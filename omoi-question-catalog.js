@@ -1,5 +1,6 @@
-const DATA_VERSION = '20260829-beta-817c115';
-const DATA_FILES = [1, 2, 3, 4].map((level) => `assets/omoi/data/level${level}.json?v=${DATA_VERSION}`);
+const DATA_VERSION = '20261129-beta-e46e2ec';
+const DATA_FILES = [2, 3, 4].map((level) => `assets/omoi/data/level${level}.json?v=${DATA_VERSION}`);
+const LEVEL_LABELS = { 2: '低', 3: '中', 4: '高' };
 const PAGE_SIZE = 36;
 
 const state = {
@@ -99,14 +100,21 @@ function createQuestionEntry(question) {
   const header = document.createElement("header");
   const level = document.createElement("span");
   level.className = "question-level";
-  level.textContent = `Level ${question.level}`;
+  level.textContent = LEVEL_LABELS[question.level] ? `${LEVEL_LABELS[question.level]}（level${question.level}）` : `level${question.level}`;
   const id = document.createElement("code");
   id.textContent = question.id || "id未設定";
   header.append(level, id);
 
   const title = document.createElement("h3");
   title.textContent = question.question;
-  entry.append(header, title, createMeta(question));
+  entry.append(header, title);
+  if (question.scenario) {
+    const scenario = document.createElement("p");
+    scenario.className = "question-scenario";
+    scenario.textContent = `場面: ${question.scenario}`;
+    entry.appendChild(scenario);
+  }
+  entry.appendChild(createMeta(question));
   const warning = createWarning(question);
   if (warning) entry.appendChild(warning);
   const details = createDetails(question);
@@ -121,7 +129,7 @@ function updateFilterOptions() {
   const sensitivity = sensitivityFilter.value;
 
   state.filtered = state.all.filter((question) => {
-    const searchable = [question.question, question.category, question.topic, question.content_warning?.join(" "), question.detail?.text].filter(Boolean).join(" ").toLocaleLowerCase("ja-JP");
+    const searchable = [question.question, question.scenario, question.category, question.topic, question.labels?.join(" "), question.content_warning?.join(" "), question.detail?.text].filter(Boolean).join(" ").toLocaleLowerCase("ja-JP");
     return (!query || searchable.includes(query)) &&
       (!level || String(question.level) === level) &&
       (!category || question.category === category) &&
@@ -146,7 +154,7 @@ async function loadQuestions() {
   })));
   state.all = responses.flatMap((questions, index) => questions.map((question) => ({
     ...question,
-    sourceFileLevel: index + 1
+    sourceFileLevel: DATA_FILES[index]
   })));
   fillCategoryOptions();
   filterControls.forEach((control) => { control.disabled = false; });

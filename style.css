@@ -850,6 +850,7 @@ body:not(.docs-body) .site-footer {
 .question-level { color: var(--muted); font-size: 12px; font-weight: 600; }
 .question-entry code { color: var(--muted); font-size: 12px; }
 .question-entry h3 { margin: 0 0 8px; font-size: clamp(18px, 2vw, 22px); }
+.question-scenario { margin: 0 0 8px !important; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .question-meta { margin: 0 0 12px !important; color: var(--muted); font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .question-warning { margin: 0 0 12px !important; color: var(--orange-dark); font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 .question-entry details { border-top: 1px solid var(--line); }
