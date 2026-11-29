@@ -1,19 +1,139 @@
 <!DOCTYPE html>
 
 <html lang="ja">
-<head>
-<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>質問カタログ — Omoi Documentation</title>
-<meta content="Omoiの全質問データを検索し、質問文、場面、深さ（低・中・高）、カテゴリ、sensitivity、詳細文を確認できます。" name="description"/>
-<link href="https://viuk-light.org/omoi-question-catalog.html" rel="canonical"/><link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/><link href="interior.css?v=20260914-refine" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261129-data-sync"></script>
+<meta content="Omoiの質問データをバージョン別に検索できます。v3.0.0（749問・Level 2〜4）と、v2.01・v2.1・v2.0.0・v1.0.0・v0.1.0の質問文、Level、背景や参照元を確認できます。" name="description"/>
+    <link href="https://viuk-light.org/omoi-question-catalog.html" rel="canonical"/>
+    <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
+    <link href="interior.css?v=20261203-catalog-v3-1" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261126-beta-4bef94f-catalog-v3"></script>
+  <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
 </head>
-<body class="docs-body" data-product="omoi">
+  <body class="docs-body" data-product="omoi">
 <a class="skip-link" href="#docs-content">本文へ移動</a>
-<header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="638" src="assets/viuk-light-logo.png?v=20260825" width="712"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-docs.html">Omoi Documentation</a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi.viuk-light.org/">Omoiを開く</a></nav></header>
-<div class="docs-layout">
-<aside aria-label="Omoiドキュメントナビゲーション" class="docs-sidebar"><details class="docs-mobile-nav" data-doc-mobile-nav="" open=""><summary>Omoiの目次</summary><div class="docs-sidebar-content"><a class="docs-back" href="omoi.html">Omoi<span>製品紹介へ</span></a><div class="docs-search"><label for="omoi-doc-filter">目次を検索</label><input data-doc-filter="" id="omoi-doc-filter" placeholder="キーワードを入力" type="search"/><p data-doc-search-status="" role="status"></p></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話の深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">データと品質</p><a aria-current="page" data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">参加する</p><a data-doc-link="" href="omoi-contributing.html">質問データに参加する</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">ヘルプ</p><a data-doc-link="" href="omoi-help.html">ヘルプ</a></div></div></details></aside>
-<main class="docs-main" id="docs-content"><div class="docs-page-heading"><p class="docs-breadcrumb"><a href="omoi-docs.html">Omoi Documentation</a> / 質問カタログ</p><header class="docs-hero"><h1>質問カタログ</h1><p class="docs-lead">公開中の質問JSONから質問文と詳細を読み込みます。キーワードや深さ（低・中・高）などで絞り込み、個々の質問を確認できます。</p></header></div><aside class="page-toc"><details open=""><summary>このページ</summary><nav aria-label="ページ内の目次"><a href="#section-1">全質問を検索</a><a href="#section-2">データ項目</a></nav></details></aside><div class="docs-article"><section class="docs-page-content"><div class="notice"><p>反映日：2026-11-29 / 参照元：VIUK-Light/Omoi / branch: Beta / commit: e46e2ec / 質問件数: 749件 / コンテンツライセンス：CC BY-SA 4.0</p></div><section><h2 id="section-1">全質問を検索</h2><div class="question-catalog-controls"><label>キーワード<input id="questionSearch" placeholder="質問文・場面・category・topic・detailを検索" type="search"/></label><label>深さ<select id="questionLevelFilter"><option value="">すべて</option><option value="2">低（level2）</option><option value="3">中（level3）</option><option value="4">高（level4）</option></select></label><label>category<select id="questionCategoryFilter"><option value="">すべて</option></select></label><label>sensitivity<select id="questionSensitivityFilter"><option value="">すべて</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div><p aria-live="polite" class="question-catalog-status" id="questionResultCount">質問データを読み込み中...</p><div class="question-catalog" id="questionCatalogList"></div><p class="question-catalog-empty" hidden="" id="questionCatalogEmpty" role="status">該当する質問がありません。</p><button class="button secondary question-catalog-load" hidden="" id="questionLoadMore" type="button">さらに読み込む</button></section><section><h2 id="section-2">データ項目</h2><table class="spec-table"><tbody><tr><th scope="row">question</th><td>表示する質問文</td></tr><tr><th scope="row">scenario</th><td>質問の前に表示する場面・前提。登録されている場合だけ表示します。</td></tr><tr><th scope="row">level</th><td>話の深さ。内部値は2〜4で、画面では低・中・高と表示します（Level 1は廃止済み）。</td></tr><tr><th scope="row">category</th><td>12の上位テーマ分類</td></tr><tr><th scope="row">topic</th><td>具体的な論点</td></tr><tr><th scope="row">sensitivity</th><td>内容のセンシティブ度</td></tr><tr><th scope="row">perspective</th><td>中・高（level3・4）の主な立場</td></tr><tr><th scope="row">labels</th><td>表示・絞り込み用の細分類ラベルID（学校・家族・仕事など）。表示名は正本の labels.json で定義します。</td></tr><tr><th scope="row">content_warning</th><td>高リスク内容の編集用タグ。登録されている場合は各質問に表示します。</td></tr><tr><th scope="row">detail.text</th><td>問いの背景・論点・異なる見解</td></tr><tr><th scope="row">detail.sources</th><td>解説に紐づく出典情報。登録されている場合だけ表示します。</td></tr></tbody></table><div class="link-list"><a href="omoi-safety.html">安全設計を見る</a><a href="omoi-contributing.html">質問データへの参加方法を見る</a><a class="external" href="https://github.com/VIUK-Light/Omoi">公式JSONとソースコードを見る</a></div></section></section><nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question.html"><span>前の資料</span><strong>質問画面</strong></a><a href="omoi-data.html"><span>次の資料</span><strong>データ構造</strong></a></nav></div></main>
-</div>
-<footer class="docs-footer"><span>Omoi Documentation / VIUK-Light</span><nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">Privacy</a></nav></footer>
-</body>
+<header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="638" src="assets/viuk-light-logo.png?v=20260825" width="712"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-docs.html"><span>Omoi</span><span class="docs-title-context">/ 資料</span></a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi.viuk-light.org/">Omoiを開く</a></nav>
+    </header>
+    <div class="docs-layout">
+      <aside aria-label="Omoiドキュメントナビゲーション" class="docs-sidebar">
+        <details class="docs-mobile-nav" data-doc-mobile-nav="" open="">
+          <summary>Omoiの目次</summary>
+          <div class="docs-sidebar-content"><a class="docs-back" href="omoi.html">Omoi<span>製品紹介へ</span></a><div class="docs-search"><label for="omoi-doc-filter">目次を検索</label><input data-doc-filter="" id="omoi-doc-filter" placeholder="キーワードを入力" type="search"/><p data-doc-search-status="" role="status">
+              </p>
+            </div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">選び方とLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">データと品質</p><a aria-current="page" data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">参加する</p><a data-doc-link="" href="omoi-contributing.html">質問データに参加する</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">更新記録</p><a data-doc-link="" href="omoi-history.html">バージョン履歴</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">利用にあたって</p><a data-doc-link="" href="omoi-terms.html">利用規約</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">ヘルプ</p><a data-doc-link="" href="omoi-help.html">ヘルプ</a></div>
+          </div>
+        </details>
+      </aside>
+      <main class="docs-main" id="docs-content">
+        <div class="docs-page-heading">
+          <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
+          <header class="docs-hero">
+            <h1>質問カタログ</h1>
+            <p class="docs-lead">公開元のv3.0.0（749問）と、過去の公開版を切り替えて確認できます。場面文・ヒント・背景・用語を収録し、質問IDやキーワード、Level、分類、配慮度で絞り込めます。</p>
+          </header>
+        </div>
+        <aside class="page-toc">
+          <details open="">
+            <summary>このページ</summary>
+            <nav aria-label="ページ内の目次"><a href="#catalog-version-title">バージョンを選ぶ</a><a href="#section-1">全質問を検索</a><a href="#section-2">データ項目</a></nav>
+          </details>
+        </aside>
+        <div class="docs-article">
+          <section class="docs-page-content">
+            <section class="question-catalog-version" aria-labelledby="catalog-version-title">
+              <h2 id="catalog-version-title">バージョンを選ぶ</h2>
+              <label for="questionVersion">Omoiのバージョン</label>
+              <select id="questionVersion" disabled=""><option value="v3.0.0">v3.0.0（最新）</option></select>
+              <p>質問・分類・補助情報は、それぞれの公開版の内容をそのまま収録しています。v3.0.0は2026年12月3日公開予定のBetaブランチ <code>4bef94f</code> の内容です。選んだバージョンはURLでも共有できます。</p>
+              <p class="question-catalog-status" id="questionVersionNote" role="status" hidden=""></p>
+            </section>
+            <div class="notice">
+              <p id="questionVersionSource">反映日：2026-11-26 / 参照元：VIUK-Light/Omoi / branch: Beta / commit: <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/4bef94f5e8474bb8d311408c4852f07b202d348d">4bef94f</a> / 公開日：2026-12-03 / 質問件数: 749件 / コンテンツライセンス：CC BY-SA 4.0</p>
+            </div>
+            <section>
+              <h2 id="section-1">全質問を検索</h2>
+              <div class="question-catalog-controls"><label>キーワード<input id="questionSearch" placeholder="ID・問い・場面・ヒント・背景・用語を検索" type="search"/></label><label>話題カテゴリ / Level<select id="questionLevelFilter"><option value="">すべて</option><option value="1">Level 1（v2以前）</option><option value="2">日常・集団・境界線 / Level 2</option><option value="3">制度・社会・役割 / Level 3</option><option value="4">個人的利害・倫理 / Level 4</option></select></label><label>上位分類 / category<select id="questionCategoryFilter"><option value="">すべて</option></select></label><label>配慮度 / sensitivity<select id="questionSensitivityFilter"><option value="">すべて</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>
+              <p aria-live="polite" class="question-catalog-status" id="questionResultCount">質問データを読み込み中...</p>
+              <div class="question-catalog" id="questionCatalogList">
+              </div>
+              <p class="question-catalog-empty" hidden="" id="questionCatalogEmpty" role="status">該当する質問がありません。</p><button class="button secondary question-catalog-load" hidden="" id="questionLoadMore" type="button">さらに読み込む</button></section>
+            <section>
+              <h2 id="section-2">データ項目</h2>
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">question</th>
+                    <td>表示する質問文</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">level</th>
+                    <td>各版のデータ上の1〜4の分類（v3は2〜4）。利用画面の名称や選び方は版によって異なります</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">category</th>
+                    <td>各版のテーマ分類。過去版には現在の12分類と異なる値も含まれます</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">topic</th>
+                    <td>具体的な論点</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">sensitivity</th>
+                    <td>内容のセンシティブ度</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">perspective</th>
+                    <td>Level 3・4の主な立場</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">content_warning</th>
+                    <td>高リスク内容の編集用タグ。登録されている場合は各質問に表示します。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">scenario</th>
+                    <td>問いを考える場面や前提。収録されている場合に表示します。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">hints</th>
+                    <td>会話を深める問いかけ。収録されている場合に表示します。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">terms</th>
+                    <td>用語と説明。「問いの背景」で確認できます。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">detail.text</th>
+                    <td>問いの背景・論点・異なる見解</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">detail.sources</th>
+                    <td>解説に紐づく出典情報。登録されている場合だけ表示します。</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="link-list"><a href="omoi-safety.html">安全設計を見る</a><a href="omoi-contributing.html">質問データへの参加方法を見る</a><a class="external" href="https://github.com/VIUK-Light/Omoi">公式JSONとソースコードを見る</a></div>
+            </section>
+          </section>
+          <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question.html"><span>前の資料</span><strong>質問画面</strong></a><a href="omoi-data.html"><span>次の資料</span><strong>データ構造</strong></a></nav>
+        </div>
+      </main>
+    </div>
+    <footer class="docs-footer"><span>© 2026 VIUK-Light</span><nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">プライバシー</a></nav>
+    </footer>
+  </body>
 </html>

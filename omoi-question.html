@@ -1,19 +1,106 @@
 <!DOCTYPE html>
 
 <html lang="ja">
-<head>
-<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>質問画面 — Omoi Documentation</title>
 <meta content="Omoiの質問画面にある表示と操作を説明します。" name="description"/>
-<link href="https://viuk-light.org/omoi-question.html" rel="canonical"/><link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/><link href="interior.css?v=20260914-refine" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
+    <link href="https://viuk-light.org/omoi-question.html" rel="canonical"/>
+    <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
+    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
+  <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
 </head>
-<body class="docs-body" data-product="omoi">
+  <body class="docs-body" data-product="omoi">
 <a class="skip-link" href="#docs-content">本文へ移動</a>
-<header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="638" src="assets/viuk-light-logo.png?v=20260825" width="712"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-docs.html">Omoi Documentation</a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi.viuk-light.org/">Omoiを開く</a></nav></header>
-<div class="docs-layout">
-<aside aria-label="Omoiドキュメントナビゲーション" class="docs-sidebar"><details class="docs-mobile-nav" data-doc-mobile-nav="" open=""><summary>Omoiの目次</summary><div class="docs-sidebar-content"><a class="docs-back" href="omoi.html">Omoi<span>製品紹介へ</span></a><div class="docs-search"><label for="omoi-doc-filter">目次を検索</label><input data-doc-filter="" id="omoi-doc-filter" placeholder="キーワードを入力" type="search"/><p data-doc-search-status="" role="status"></p></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話の深さ</a><a aria-current="page" data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">参加する</p><a data-doc-link="" href="omoi-contributing.html">質問データに参加する</a></div><div class="docs-group" data-doc-group=""><p class="docs-group-label">ヘルプ</p><a data-doc-link="" href="omoi-help.html">ヘルプ</a></div></div></details></aside>
-<main class="docs-main" id="docs-content"><div class="docs-page-heading"><p class="docs-breadcrumb"><a href="omoi-docs.html">Omoi Documentation</a> / 質問画面</p><header class="docs-hero"><h1>質問画面</h1><p class="docs-lead">場面と問いを読む、補助を開く、次へ進む、終える。質問画面にある表示と操作を説明します。</p></header></div><aside class="page-toc"><details open=""><summary>このページ</summary><nav aria-label="ページ内の目次"><a href="#section-1">画面の要素</a><a href="#section-2">3つの補助</a><a href="#section-3">その他の操作</a><a href="#section-4">読みやすさ設定</a><a href="#section-5">終えるとき</a></nav></details></aside><div class="docs-article"><section class="docs-page-content"><section><h2 id="section-1">画面の要素</h2><figure class="docs-screenshot is-phone article-lead-media"><img alt="Omoiの質問画面。場面と問い、その他メニュー、次の問いを見るボタンが表示されている。" src="assets/omoi/08-question-mid.webp"/><figcaption>質問画面の基本構造</figcaption></figure><div class="rule-list"><div class="rule-item"><span class="number">01</span><div><h3>場面</h3><p>「こんな場面を想像してください」として、問いを考える状況を表示します。場面がない問いもあります。</p></div></div><div class="rule-item"><span class="number">02</span><div><h3>問い本文</h3><p>いま考える問いを、大きな文字で表示します。</p></div></div><div class="rule-item"><span class="number">03</span><div><h3>その他メニュー</h3><p>問いの要点・会話のヒント・問いの背景・読み上げ・共有をひとつのメニューにまとめています。</p></div></div><div class="rule-item"><span class="number">04</span><div><h3>次の問いを見る</h3><p>現在の問いを終えて、次の問いへ進みます。「話さずに次へ進んでも大丈夫です」。</p></div></div><div class="rule-item"><span class="number">05</span><div><h3>前の問い／ここで終える</h3><p>前の問いへ戻る、または会話を終えます。</p></div></div></div></section><section><h2 id="section-2">3つの補助</h2><p>補助は中・高のうち必要な問いだけに用意します。初期状態では閉じており、同時に開くのは一つです。補助を読まずに対話やスキップができます。</p><div class="docs-media-grid"><figure class="docs-screenshot"><img alt="Omoiの質問画面で問いの要点を開いた様子。" src="assets/omoi/10-question-mid-summary.webp"/><figcaption>問いの要点</figcaption></figure><figure class="docs-screenshot"><img alt="Omoiの質問画面で会話のヒントを開いた様子。" src="assets/omoi/11-question-mid-hints.webp"/><figcaption>会話のヒント</figcaption></figure><figure class="docs-screenshot"><img alt="Omoiの質問画面で問いの背景を開いた様子。" src="assets/omoi/12-question-mid-background.webp"/><figcaption>問いの背景</figcaption></figure></div><table class="spec-table"><tbody><tr><th scope="row">問いの要点</th><td>複雑な前提や、何を判断する問いなのかを整理します。問いの言い換えだけになる場合は設けません。</td></tr><tr><th scope="row">会話のヒント</th><td>別の見方や、相手の理由を聞いて対話を深める問い返しです。</td></tr><tr><th scope="row">問いの背景</th><td>必要な用語や、確認できた知識を説明します。未確認の外部の事実説明は掲載しません。</td></tr></tbody></table><p>理解を助けるが、結論は誘導しません。考えるための補助であり、考えることの代わりにはなりません。</p></section><section><h2 id="section-3">その他の操作</h2><figure class="docs-screenshot is-phone article-lead-media"><img alt="Omoiの質問画面のその他メニュー。問いの要点、会話のヒント、問いの背景、読み上げ、共有が並んでいる。" src="assets/omoi/09-question-tools.webp"/><figcaption>その他メニューを開いたところ</figcaption></figure><table class="spec-table"><tbody><tr><th scope="row">読み上げ</th><td>問いと補助を読み上げます。声の種類は読みやすさ設定で選べます。</td></tr><tr><th scope="row">共有</th><td>「リンクを共有」「問いの画像を保存」「この問いを印刷」から選べます。</td></tr></tbody></table></section><section><h2 id="section-4">読みやすさ設定</h2><figure class="docs-screenshot is-phone article-lead-media"><img alt="Omoiの読みやすさ設定パネル。文字の大きさ、ふりがなを表示、読み上げの声が表示されている。" src="assets/omoi/13-readability-settings.webp"/><figcaption>読みやすさ設定パネル</figcaption></figure><p>質問画面右上の「あ」ボタンから、文字の大きさ（小・中・大）、ふりがなの表示、読み上げの声を設定できます。設定は端末に保存されます。</p></section><section><h2 id="section-5">終えるとき</h2><figure class="docs-screenshot is-phone article-lead-media"><img alt="Omoiの終了確認ダイアログ。ここまでの続きはこの端末に保存されると表示されている。" src="assets/omoi/17-finish-confirm.webp"/><figcaption>終了確認</figcaption></figure><p>「ここで終える」を選ぶと確認のうえ会話を終え、ホームへ戻ります。途中で終えたときは続きが端末に保存され、次に開いたとき選び方の画面から再開できます。全問を終えたときは「おつかれさまでした」の画面が出ます。</p></section></section><nav aria-label="前後の資料" class="document-pagination"><a href="omoi-levels.html"><span>前の資料</span><strong>話の深さ</strong></a><a href="omoi-live.html"><span>次の資料</span><strong>対話モード（Omoi Live）</strong></a></nav></div></main>
-</div>
-<footer class="docs-footer"><span>Omoi Documentation / VIUK-Light</span><nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">Privacy</a></nav></footer>
-</body>
+<header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="638" src="assets/viuk-light-logo.png?v=20260825" width="712"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-docs.html"><span>Omoi</span><span class="docs-title-context">/ 資料</span></a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi.viuk-light.org/">Omoiを開く</a></nav>
+    </header>
+    <div class="docs-layout">
+      <aside aria-label="Omoiドキュメントナビゲーション" class="docs-sidebar">
+        <details class="docs-mobile-nav" data-doc-mobile-nav="" open="">
+          <summary>Omoiの目次</summary>
+          <div class="docs-sidebar-content"><a class="docs-back" href="omoi.html">Omoi<span>製品紹介へ</span></a><div class="docs-search"><label for="omoi-doc-filter">目次を検索</label><input data-doc-filter="" id="omoi-doc-filter" placeholder="キーワードを入力" type="search"/><p data-doc-search-status="" role="status">
+              </p>
+            </div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">選び方とLevel</a><a aria-current="page" data-doc-link="" href="omoi-question.html">質問画面</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">参加する</p><a data-doc-link="" href="omoi-contributing.html">質問データに参加する</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">更新記録</p><a data-doc-link="" href="omoi-history.html">バージョン履歴</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">利用にあたって</p><a data-doc-link="" href="omoi-terms.html">利用規約</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">ヘルプ</p><a data-doc-link="" href="omoi-help.html">ヘルプ</a></div>
+          </div>
+        </details>
+      </aside>
+      <main class="docs-main" id="docs-content">
+        <div class="docs-page-heading">
+          <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
+          <header class="docs-hero">
+            <h1>質問画面</h1>
+            <p class="docs-lead">場面と問いを読む、次へ進む、前の問いに戻る、途中で終える。ヒントや背景の開き方も説明します。</p>
+          </header>
+        </div>
+        <aside class="page-toc">
+          <details open="">
+            <summary>このページ</summary>
+            <nav aria-label="ページ内の目次"><a href="#section-1">画面の要素</a><a href="#section-2">会話のヒントと問いの背景</a></nav>
+          </details>
+        </aside>
+        <div class="docs-article">
+          <section class="docs-page-content">
+            <section>
+              <h2 id="section-1">画面の要素</h2>
+              <figure class="docs-screenshot is-phone article-lead-media"><img alt="Omoiの質問画面。場面文と問い、会話のヒント、問いの背景、次の問い、前の問い、終了の操作が表示されている。" src="assets/omoi/omoi-question-v3.png" width="780" height="1688"/><figcaption>問いを読み、自分たちのペースで進める</figcaption>
+              </figure>
+              <div class="rule-list">
+                <div class="rule-item"><span class="number">01</span><div>
+                    <h3>場面と問い</h3>
+                    <p>問いを大きな文字で表示します。場面文がある場合は「こんな場面を想像してください」と状況を示します。</p>
+                  </div>
+                </div>
+                <div class="rule-item"><span class="number">02</span><div>
+                    <h3>次の問いを見る</h3>
+                    <p>次の問いへ進みます。今の問いに答えずに進むこともでき、理由の入力は必要ありません。</p>
+                  </div>
+                </div>
+                <div class="rule-item"><span class="number">03</span><div>
+                    <h3>前の問い</h3>
+                    <p>直前の問いへ戻ります。最初の問いでは選べません。</p>
+                  </div>
+                </div>
+                <div class="rule-item"><span class="number">04</span><div>
+                    <h3>ここで終える</h3>
+                    <p>終了の確認を開きます。「終了する」で開始画面へ戻り、「続ける」で問いに戻ります。</p>
+                  </div>
+                </div>
+                <div class="rule-item"><span class="number">05</span><div>
+                    <h3>カテゴリーを変える</h3>
+                    <p>選択画面へ戻り、今話したいテーマを選び直せます。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section>
+              <h2 id="section-2">会話のヒントと問いの背景</h2>
+              <p>会話のヒントがある問いでは、ボタンを押すと考えるきっかけを表示します。同じボタンをもう一度押すと閉じられます。</p>
+              <figure class="docs-screenshot is-phone"><img alt="Omoiで会話のヒントを開き、問いを考えるための視点が表示された画面。" src="assets/omoi/omoi-hints.png"/><figcaption>会話のヒントは、答えを決めるためのものではありません</figcaption>
+              </figure>
+              <p>「問いの背景」は、解説、用語、出典のいずれかが用意されている場合に表示されます。問いの背景や判断が変わる条件を確認でき、用語と出典は登録がある場合だけ表示します。</p>
+              <p>背景を開くとボタンは「背景を閉じる」に変わります。ヒントと背景は同時には開かず、一方を開くともう一方は閉じます。キーボードのEscapeでも閉じられます。</p>
+            </section>
+          </section>
+          <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-levels.html"><span>前の資料</span><strong>選び方とLevel</strong></a><a href="omoi-question-catalog.html"><span>次の資料</span><strong>質問カタログ</strong></a></nav>
+        </div>
+      </main>
+    </div>
+    <footer class="docs-footer"><span>© 2026 VIUK-Light</span><nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">プライバシー</a></nav>
+    </footer>
+  </body>
 </html>
