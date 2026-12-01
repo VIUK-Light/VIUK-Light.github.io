@@ -36,13 +36,13 @@ h1,h2,h3,h4 {
   letter-spacing:0;
 }
 h1 {
-  font-size:clamp(32px,3.2vw,46px);
+  font-size:clamp(36px,4vw,56px);
 }
 h2 {
-  font-size:27px;
+  font-size:32px;
 }
 h3 {
-  font-size:20px;
+  font-size:22px;
 }
 p {
   margin:0 0 18px;
@@ -824,23 +824,24 @@ section[id],h2[id],h3[id] {
   margin-bottom:28px;
 }
 .docs-hero h1 {
-  font-size:34px;
+  font-size:42px;
   margin-bottom:12px;
 }
 .docs-lead {
-  font-size:16px;
+  font-size:18px;
   color:var(--muted);
   margin:0;
 }
 .docs-article p {
   overflow-wrap:break-word;
 }
+.docs-page-content section + section { margin-top:48px; }
 .docs-page-content h2 {
-  font-size:24px;
+  font-size:30px;
   margin:0 0 16px;
 }
 .docs-page-content h3 {
-  font-size:18px;
+  font-size:20px;
   margin:20px 0 10px;
 }
 .article-section {
