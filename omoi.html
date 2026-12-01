@@ -133,9 +133,10 @@
       .v3-zoom-link { display: block; cursor: zoom-in; text-decoration: none; }
       .v3-zoom-link:hover .v3-image-slot { border-color: #111111; }
       .v3-shot figcaption span { display: block; color: var(--muted); font-size: 11px; }
-      .v3-lightbox { width: fit-content; max-width: 92vw; max-height: 92vh; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+      .v3-lightbox { position: relative; width: fit-content; max-width: 92vw; max-height: 92vh; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+      .v3-lightbox .v3-close { position: absolute; top: 8px; right: 8px; margin: 0; }
       .v3-lightbox::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-      .v3-lightbox img, .v3-lightbox .v3-image-slot { max-width: 100%; max-height: 82vh; width: auto; height: auto; aspect-ratio: auto; margin: 0 auto; }
+      .v3-lightbox img, .v3-lightbox .v3-image-slot { max-width: 100%; max-height: calc(92vh - 60px); width: auto; height: auto; aspect-ratio: auto; display: block; }
       .v3-lightbox .v3-close { display: block; margin: 12px 0 0 auto; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
 
       .js .omoi-v3-page .v3-section { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
@@ -322,7 +323,7 @@
       </section>
 
       <section class="v3-section" id="live" aria-labelledby="live-title">
-        <div class="project-overview-heading"><h2 id="live-title" class="v3-live-title">05　Omoi Live・電話越し</h2></div>
+        <div class="project-overview-heading"><h2 id="live-title" class="v3-live-title">05　Omoi Live</h2></div>
         <div class="project-overview-copy">
           <p class="lead-copy v3-lead">近くに集まらなくても大丈夫。Omoi Live は、各自のスマホから同じルームに入る対話モードです。電話で声をつないだまま、離れた場所から参加して、同じタイミングで考えを見せ合えます。全員の意見がそろった瞬間に、一度に公開されます。「すべてから選ぶ」と「自分で選ぶ」で使えます。</p>
           <figure class="v3-pullquote"><p>「不倫相手との子どもができたら、配偶者に隠して育てる？」</p><figcaption>深さ「高」の問い。自分に置き換えて考える、非常に重い問いです。</figcaption></figure>
@@ -394,9 +395,9 @@
 <img src="assets/omoi/v3/resume-notice.png" width="780" height="1688" alt="途中のセッションを再開する案内。" decoding="async">
 <figcaption>続きから再開する案内</figcaption>
             </figure>
-            <figure class="v3-shot">
-<img src="assets/omoi/v3/print-card.png" width="780" height="1688" alt="A4カード形式の印刷プレビュー。" decoding="async">
-<figcaption>A4カード印刷</figcaption>
+            <figure class="v3-shot v3-shot--wide">
+<img src="assets/omoi/v3/print-card.png" width="1440" height="900" alt="A4カード形式の印刷プレビュー。" decoding="async">
+<figcaption>A4カード印刷（PC 画面）</figcaption>
             </figure>
           </div>
         </div>
@@ -410,10 +411,6 @@
           <p>質問画面の「読みやすさ設定」から、文字サイズ（小・中・大）とふりがな表示、授業モードを切り替えられます。開発中に試作していた関係図は、検証用を含めて廃止しました。通常画面に実験用の操作や比較フッター、質問 ID を出すことはありません。</p>
           <h3>背景の演出</h3>
           <p>星空をはじめ、季節に合わせた背景の演出を用意しました。星がきらめく夜空、花火、クリスマスのガーランド、舞い落ちる紅葉や桜など、場の雰囲気に合わせて選べます。演出が重い端末では背景を静止画に切り替えます。動きは問いを読むためのものであり、その逆ではありません。</p>
-          <h3>問いを読む画面の細部</h3>
-          <p>問いを切り替えるときの動き、長い問いの読みやすさ、ボタンの位置。細かなところですが、ここが揺れると会話のリズムも乱れます。スマホでも PC でも読み続けられるように調整しました。読み上げボタンも、ほかの道具と並んで使えるようにしています。</p>
-          <h3>組み合わせは自由</h3>
-          <p>テーマ7種と背景6種は、自由に組み合わせられます。問いがいちばん読みやすい形に、自分で整えられます。下は背景の全パターンと、組み合わせの例です。</p>
           <div class="v3-bg-grid">
                         <figure class="v3-shot" id="bg-none">
               <a class="v3-zoom-link" href="#bg-none" data-zoom aria-label="なしを拡大表示">
@@ -471,8 +468,13 @@
             </figure>
 
           </div>
-          <figure class="v3-shot">
-<img src="assets/omoi/v3/display-settings.png" width="780" height="1688" alt="表示設定パネル。テーマ、背景、文字サイズなどを選べる。" decoding="async">
+
+          <h3>問いを読む画面の細部</h3>
+          <p>問いを切り替えるときの動き、長い問いの読みやすさ、ボタンの位置。細かなところですが、ここが揺れると会話のリズムも乱れます。スマホでも PC でも読み続けられるように調整しました。読み上げボタンも、ほかの道具と並んで使えるようにしています。</p>
+          <h3>組み合わせは自由</h3>
+          <p>テーマ7種と背景6種は、自由に組み合わせられます。問いがいちばん読みやすい形に、自分で整えられます。下は背景の全パターンと、組み合わせの例です。</p>
+          <figure class="v3-shot v3-shot--wide">
+<img src="assets/omoi/v3/display-settings.png" width="1440" height="900" alt="表示設定パネル。テーマ、背景、文字サイズなどを選べる。" decoding="async">
 <figcaption>表示設定パネル（テーマ・背景・濃さ）</figcaption>
           </figure>
         </div>
@@ -481,7 +483,6 @@
       <section class="v3-section" id="tech" aria-labelledby="tech-title">
         <div class="project-overview-heading"><h2 id="tech-title">08　技術面と安全設計</h2></div>
         <div class="project-overview-copy">
-          <p class="lead-copy v3-lead">細かいしくみの話です。使うときに意識する必要はありませんが、記録しておきます。</p>
           <h3>預けない設計</h3>
           <p>質問カードに答えを入力・保存する欄はなく、会話はその場に残ります。途中で終えたセッションの進み具合は端末にだけ保存され、7日間を過ぎると消えます。ほかの端末には引き継がれず、はじめの選び方の画面から続きを再開できます。</p>
           <h3>共有リンクと共有画像</h3>
