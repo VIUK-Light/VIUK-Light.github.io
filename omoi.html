@@ -64,10 +64,10 @@
       .omoi-v3-page .v3-section h2 { margin: 0 0 24px; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; line-height: 1.25; }
       .omoi-v3-page .v3-section h2::after { content: ""; display: block; width: 48px; height: 2px; margin-top: 16px; background: var(--ink); }
       .omoi-v3-page .v3-section h3 { margin-top: 30px; color: var(--ink); }
-      .omoi-v3-page .v3-section p, .omoi-v3-page .v3-section li { color: #333333; }
+      .omoi-v3-page .v3-section p, .omoi-v3-page .v3-section li { color: #333333; font-size: 17px; }
       .omoi-v3-page .v3-section ul, .omoi-v3-page .v3-section ol { color: #333333; }
       .omoi-v3-page .project-overview-copy { max-width: 100%; margin-inline: auto; }
-      .omoi-v3-page .v3-lead { max-width: 920px; font-size: 17px !important; margin-inline: auto; }
+      .omoi-v3-page .v3-lead { max-width: 920px; font-size: 18px !important; margin-inline: auto; }
       .omoi-v3-page .v3-pullquote { margin: 30px 0; padding: 20px 24px; border-left: 3px solid var(--ink); background: #f7f7f7; }
       .omoi-v3-page .v3-pullquote p { margin: 0 !important; color: var(--ink) !important; font-size: 18px !important; font-weight: 600; line-height: 1.8 !important; }
       .omoi-v3-page .v3-pullquote figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; }
@@ -79,9 +79,9 @@
       .omoi-v3-page .v3-bg-grid .v3-image-slot { aspect-ratio: 16 / 10; }
       .omoi-v3-page .v3-bg-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
       .omoi-v3-page .v3-bg-grid figcaption { font-size: 11px; }
-      .omoi-v3-page .v3-shot { max-width: 300px; margin: 26px auto 0; }
+      .omoi-v3-page .v3-shot { max-width: 240px; margin: 26px auto 0; }
       .omoi-v3-page .v3-shot-grid .v3-shot { max-width: none; margin: 0; }
-      .omoi-v3-page .project-hero-media .v3-image-slot, .omoi-v3-page .project-hero-media img { max-width: 360px; max-height: none; margin-inline: auto; }
+      .omoi-v3-page .project-hero-media .v3-image-slot, .omoi-v3-page .project-hero-media img { max-width: 240px; max-height: none; margin-inline: auto; }
       .omoi-v3-page .v3-shot figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
       .omoi-v3-page .v3-shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 22px 16px; margin-top: 26px; }
       .omoi-v3-page .v3-shot-grid .v3-shot { margin: 0; transition: transform .3s ease; }
@@ -131,17 +131,14 @@
       .omoi-v3-page .v3-compare tbody tr { transition: background .25s ease; }
       .omoi-v3-page .v3-compare tbody tr:hover { background: rgba(0,0,0,.04); }
 
-      .v3-zoom-link { display: block; cursor: zoom-in; text-decoration: none; }
+      .v3-zoom-link { display: block; cursor: zoom-in; border: 0; padding: 0; background: none; font: inherit; }
       .v3-zoom-link:hover .v3-image-slot { border-color: #111111; }
       .v3-shot figcaption span { display: block; color: var(--muted); font-size: 11px; }
-      .v3-lightbox { position: relative; width: fit-content; max-width: 92vw; max-height: 92vh; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); overflow: hidden; display: flex; flex-direction: column; align-items: center; }
-      .v3-lightbox .v3-close { position: absolute; top: 8px; right: 8px; margin: 0; }
+      .v3-lightbox { width: min(92vw, 460px); max-height: 92vh; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); overflow: hidden; }
       .v3-lightbox::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-      .v3-lightbox img, .v3-lightbox .v3-image-slot { max-width: 100%; max-height: calc(92vh - 60px); width: auto; height: auto; aspect-ratio: auto; display: block; }
-      .v3-lightbox .v3-close { display: block; margin: 12px 0 0 auto; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+      .v3-lightbox img, .v3-lightbox .v3-image-slot { max-width: 100%; max-height: 82vh; width: auto; height: auto; aspect-ratio: auto; margin: 0 auto; display: block; }
+      .v3-lightbox .v3-close { display: block; margin: 12px 0 0 auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; font-size: 13px; }
 
-      .js .omoi-v3-page .v3-section { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
-      .js .omoi-v3-page .v3-section.is-visible { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) {
         .omoi-v3-page *, .omoi-v3-page *::before, .omoi-v3-page *::after { animation: none !important; transition: none !important; }
         .js .omoi-v3-page .v3-section { opacity: 1 !important; transform: none !important; }
@@ -280,8 +277,8 @@
 <img src="assets/omoi/v3/classroom-mode.png" width="1440" height="900" alt="授業モードの画面。文字が大きく、前へ・次へ・終えるだけの操作で進められる。" decoding="async">
 <figcaption>授業モード（PC 画面）。文字を大きくし、操作を最小限に。</figcaption>
           </figure>
-          <figure class="v3-shot">
-<img src="assets/omoi/v3/student-select.png" width="780" height="1688" alt="学校・若者向けを選んだ画面。" decoding="async">
+          <figure class="v3-shot v3-shot--wide">
+<img src="assets/omoi/v3/student-select.png" width="1440" height="900" alt="学校・若者向けを選んだ画面。" decoding="async">
 <figcaption>学校・若者向け：使う人を選んで、設定へ進みます</figcaption>
           </figure>
         </div>
@@ -331,6 +328,34 @@
         <div class="project-overview-heading"><h2 id="live-title" class="v3-live-title">05　Omoi Live</h2></div>
         <div class="project-overview-copy">
           <p class="lead-copy v3-lead">Omoi Live は、各自のスマホから同じルームに入る対話モードです。近くにいても離れていても、同じタイミングで考えを見せ合えます。全員の意見がそろった瞬間に、一度に公開されます。「すべてから選ぶ」と「自分で選ぶ」で使えます。</p>
+
+          <div class="v3-shot-grid">
+            <figure class="v3-shot" id="live-lobby">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="ルームのロビーを拡大表示">
+<img src="assets/omoi/v3/live-lobby.png" width="780" height="1688" alt="対話モードのルームに参加者が集まるロビー画面。" decoding="async">
+              </button>
+<figcaption>ルームのロビー<span>クリックで拡大</span></figcaption>
+            </figure>
+            <figure class="v3-shot" id="live-writing">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="意見を書く画面を拡大表示">
+<img src="assets/omoi/v3/live-writing.png" width="780" height="1688" alt="各自が意見を書いている画面。" decoding="async">
+              </button>
+<figcaption>各自のスマホで記入<span>クリックで拡大</span></figcaption>
+            </figure>
+            <figure class="v3-shot" id="live-revealed">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="一斉公開の画面を拡大表示">
+<img src="assets/omoi/v3/live-revealed.png" width="780" height="1688" alt="全員の意見が一斉に公開された画面。" decoding="async">
+              </button>
+<figcaption>一斉公開<span>クリックで拡大</span></figcaption>
+            </figure>
+            <figure class="v3-shot" id="live-ended">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="対話終了の画面を拡大表示">
+<img src="assets/omoi/v3/live-ended.png" width="780" height="1688" alt="対話を終えた画面。" decoding="async">
+              </button>
+<figcaption>対話の終了<span>クリックで拡大</span></figcaption>
+            </figure>
+          </div>
+
           <h3>書いているあいだは、だれの意見も見えない</h3>
           <p>意見を書いている間、ほかの人の答えは画面に現れません。だから、自分の言葉を書きながら「あの人はなんて答えるだろう」と予想できるのが、Omoi Live のおもしろさです。公開の瞬間、全員の意見が一度に並びます。声の大きさや口の速さに関係なく、書いた考えから対話が始まります。</p>
           <h3>進め方</h3>
@@ -345,32 +370,6 @@
           <p>ルームを作った人も参加者も同じ立場です。全員が同じボタンで進み、誰かが先に進めることはありません。途中で接続が切れても、同じルームに戻れば続きから参加できます。書いた意見をほかの人が書き換えることはできません。</p>
           <p>「…」メニューから、確認のうえで対話を終えられます。戻り先があるときは、入室画面や終了後の画面に「← 戻る」が現れます。ロビーには「やめて戻る」があります。会話のヒントや問いの背景はルームでも確認できます。</p>
           <p>アカウント登録は不要です。書いた意見の取り扱いは Omoi の<a class="external" href="https://omoi.viuk-light.org/画面/案内/terms.html">利用規約</a>をご確認ください。</p>
-          <div class="v3-shot-grid">
-            <figure class="v3-shot" id="live-lobby">
-              <a class="v3-zoom-link" href="#live-lobby" data-zoom aria-label="ルームのロビーを拡大表示">
-<img src="assets/omoi/v3/live-lobby.png" width="780" height="1688" alt="対話モードのルームに参加者が集まるロビー画面。" decoding="async">
-              </a>
-<figcaption>ルームのロビー<span>クリックで拡大</span></figcaption>
-            </figure>
-            <figure class="v3-shot" id="live-writing">
-              <a class="v3-zoom-link" href="#live-writing" data-zoom aria-label="意見を書く画面を拡大表示">
-<img src="assets/omoi/v3/live-writing.png" width="780" height="1688" alt="各自が意見を書いている画面。" decoding="async">
-              </a>
-<figcaption>各自のスマホで記入<span>クリックで拡大</span></figcaption>
-            </figure>
-            <figure class="v3-shot" id="live-revealed">
-              <a class="v3-zoom-link" href="#live-revealed" data-zoom aria-label="一斉公開の画面を拡大表示">
-<img src="assets/omoi/v3/live-revealed.png" width="780" height="1688" alt="全員の意見が一斉に公開された画面。" decoding="async">
-              </a>
-<figcaption>一斉公開<span>クリックで拡大</span></figcaption>
-            </figure>
-            <figure class="v3-shot" id="live-ended">
-              <a class="v3-zoom-link" href="#live-ended" data-zoom aria-label="対話終了の画面を拡大表示">
-<img src="assets/omoi/v3/live-ended.png" width="780" height="1688" alt="対話を終えた画面。" decoding="async">
-              </a>
-<figcaption>対話の終了<span>クリックで拡大</span></figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 
@@ -417,57 +416,57 @@
           <p>星空をはじめ、季節に合わせた背景の演出を用意しました。星がきらめく夜空、花火、クリスマスのガーランド、舞い落ちる紅葉や桜など、場の雰囲気に合わせて選べます。演出が重い端末では背景を静止画に切り替えます。動きは問いを読むためのものであり、その逆ではありません。</p>
           <div class="v3-bg-grid">
                         <figure class="v3-shot" id="bg-none">
-              <a class="v3-zoom-link" href="#bg-none" data-zoom aria-label="なしを拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="なしを拡大表示">
 <img src="assets/omoi/v3/bg-none.png" width="780" height="1688" alt="背景なしの画面。" decoding="async">
-              </a>
+              </button>
 <figcaption>なし<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="bg-star">
-              <a class="v3-zoom-link" href="#bg-star" data-zoom aria-label="星空を拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="星空を拡大表示">
 <img src="assets/omoi/v3/bg-star.png" width="780" height="1688" alt="星空の背景。" decoding="async">
-              </a>
+              </button>
 <figcaption>星空<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="bg-sakura">
-              <a class="v3-zoom-link" href="#bg-sakura" data-zoom aria-label="桜を拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="桜を拡大表示">
 <img src="assets/omoi/v3/bg-sakura.png" width="780" height="1688" alt="桜の背景。" decoding="async">
-              </a>
+              </button>
 <figcaption>桜<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="bg-momiji">
-              <a class="v3-zoom-link" href="#bg-momiji" data-zoom aria-label="紅葉を拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="紅葉を拡大表示">
 <img src="assets/omoi/v3/bg-momiji.png" width="780" height="1688" alt="紅葉の背景。" decoding="async">
-              </a>
+              </button>
 <figcaption>紅葉<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="bg-hanabi">
-              <a class="v3-zoom-link" href="#bg-hanabi" data-zoom aria-label="花火を拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="花火を拡大表示">
 <img src="assets/omoi/v3/bg-hanabi.png" width="780" height="1688" alt="花火の背景。" decoding="async">
-              </a>
+              </button>
 <figcaption>花火<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="bg-christmas">
-              <a class="v3-zoom-link" href="#bg-christmas" data-zoom aria-label="クリスマスを拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="クリスマスを拡大表示">
 <img src="assets/omoi/v3/bg-christmas.png" width="780" height="1688" alt="クリスマスの背景。" decoding="async">
-              </a>
+              </button>
 <figcaption>クリスマス<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="combo-sakura-sepia">
-              <a class="v3-zoom-link" href="#combo-sakura-sepia" data-zoom aria-label="桜 × セピアを拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="桜 × セピアを拡大表示">
 <img src="assets/omoi/v3/combo-sakura-sepia.png" width="780" height="1688" alt="桜の背景とセピアの組み合わせ。" decoding="async">
-              </a>
+              </button>
 <figcaption>桜 × セピア<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="combo-star-viuk-dark">
-              <a class="v3-zoom-link" href="#combo-star-viuk-dark" data-zoom aria-label="星空 × VIUK-Lightダークを拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="星空 × VIUK-Lightダークを拡大表示">
 <img src="assets/omoi/v3/combo-star-viuk-dark.png" width="780" height="1688" alt="星空の背景とVIUK-Lightダークの組み合わせ。" decoding="async">
-              </a>
+              </button>
 <figcaption>星空 × VIUK-Lightダーク<span>クリックで拡大</span></figcaption>
             </figure>
                         <figure class="v3-shot" id="combo-hanabi-dark">
-              <a class="v3-zoom-link" href="#combo-hanabi-dark" data-zoom aria-label="花火 × ダークを拡大表示">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="花火 × ダークを拡大表示">
 <img src="assets/omoi/v3/combo-hanabi-dark.png" width="780" height="1688" alt="花火の背景とダークの組み合わせ。" decoding="async">
-              </a>
+              </button>
 <figcaption>花火 × ダーク<span>クリックで拡大</span></figcaption>
             </figure>
 
@@ -542,27 +541,13 @@
 <script defer="" src="site-nav.js?v=20261017-ja-1"></script>
 <script>
 (function () {
-  var dialog = document.createElement('dialog');
-  dialog.className = 'v3-lightbox';
-  document.body.appendChild(dialog);
   document.querySelectorAll('.v3-zoom-link').forEach(function (link) {
     link.addEventListener('click', function (event) {
       event.preventDefault();
-      var scrollY = window.scrollY;
-      dialog.dataset.scrollY = String(scrollY);
-      var media = link.firstElementChild.cloneNode(true);
-      dialog.replaceChildren(media);
-      var close = document.createElement('button');
-      close.className = 'v3-close';
-      close.type = 'button';
-      close.textContent = '閉じる';
-      close.addEventListener('click', function () { var sy = Number(dialog.dataset.scrollY || 0); dialog.close(); setTimeout(function () { window.scrollTo(0, sy); }, 0); });
-      dialog.appendChild(close);
-      dialog.showModal();
-      setTimeout(function () { window.scrollTo(0, scrollY); }, 0);
+      var img = link.querySelector('img');
+      if (img) window.open(img.getAttribute('src'), '_blank');
     });
   });
-  dialog.addEventListener('click', function (event) { if (event.target === dialog) { var sy = Number(dialog.dataset.scrollY || 0); dialog.close(); setTimeout(function () { window.scrollTo(0, sy); }, 0); } });
 })();
 </script>
 <script>
