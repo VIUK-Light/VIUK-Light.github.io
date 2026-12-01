@@ -46,7 +46,9 @@
         font-weight: 700;
         transition: background .25s ease;
       }
-      .omoi-v3-page .button.primary:hover { background: #000000; }
+      .omoi-v3-page .button.primary:hover { background: #000000; transform: translateY(-2px); }
+      .omoi-v3-page .button.secondary:hover { transform: translateY(-2px); }
+      .omoi-v3-page .v3-shot:hover img { transform: scale(1.02); transition: transform .3s ease; }
       .omoi-v3-page .button.secondary { border-color: #bbbbbb; color: var(--ink); }
       .omoi-v3-page .text-link { color: var(--ink); }
       .omoi-v3-page .project-hero-media {
@@ -57,8 +59,8 @@
         background: #ffffff;
       }
 
-      .omoi-v3-page .v3-section { position: relative; padding: 56px 0; }
-      .omoi-v3-page .v3-section h2 { margin: 0 0 20px; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.04em; line-height: 1.35; }
+      .omoi-v3-page .v3-section { position: relative; padding: 72px 0; }
+      .omoi-v3-page .v3-section h2 { margin: 0 0 24px; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; line-height: 1.25; }
       .omoi-v3-page .v3-section h2::after { content: ""; display: block; width: 48px; height: 2px; margin-top: 16px; background: var(--ink); }
       .omoi-v3-page .v3-section h3 { margin-top: 30px; color: var(--ink); }
       .omoi-v3-page .v3-section p, .omoi-v3-page .v3-section li { color: #333333; }
@@ -151,7 +153,7 @@
         .omoi-v3-page .v3-compare td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 11px; }
       }
       @media (max-width: 700px) {
-        .omoi-v3-page .v3-section { padding: 36px 0; }
+        .omoi-v3-page .v3-section { padding: 48px 0; }
         .omoi-v3-page .v3-compare th { width: 32%; }
       }
     </style>
@@ -186,6 +188,13 @@
         <div class="project-overview-heading"><h2 id="about-title">01　Omoiとは？</h2></div>
         <div class="project-overview-copy">
           <p class="lead-copy v3-lead">Omoi は、正解のない問いを一枚置く質問カードです。スマホにも PC にもブラウザだけで動き、アプリの追加もアカウント登録も不要。隣の人と机を囲んででも、離れた人とルームをつないででも、問いを一枚ずつめくりながら、考えを伝え合えます。</p>
+          <h3>こんな瞬間に</h3>
+          <ul>
+            <li><strong>家族の食卓で沈黙が流れたとき。</strong> 「最近どう？」の次に、一枚の問いを置くだけで、話題が変わります。</li>
+            <li><strong>職場の 1on1 が表面的になったとき。</strong> 正解のない問いが、評価や報告ではない会話を生みます。</li>
+            <li><strong>友人との会話がいつも同じ話題に偏るとき。</strong> 違う考えに出会うきっかけになります。</li>
+            <li><strong>授業や部活で、考えを words にしたいとき。</strong> 低・中・高の深さから、場面に合わせて選べます。</li>
+          </ul>
           <p>「どうしてそう思う？」——その一言が、いちばん聞きにくいときがあります。Omoi の問いは、答えを決めるためではなく、理由を話すために置かれます。会話はその場にだけ残り、答えを入力・保存する欄はありません。無料で、広告も課金もありません。</p>
           <p>収録するのは<strong>749問</strong>。多くの問いに「誰が・どこで・何を判断するのか」を描く場面文が添えられ（481問）、いきなり重い問いを投げるのではなく、場面から入ります。</p>
           <figure class="v3-pullquote"><p>「女性が少ない分野への進学を支援するため、女性だけが応募できる奨学金を設けることは公平だと思う？」</p><figcaption>深さ「中」の問い。立場が違えば、同じ制度の見え方も変わります。</figcaption></figure>
@@ -489,6 +498,19 @@
               <tr><th scope="row">質問・場面・解説など</th><td>CC BY-SA 4.0 を維持します。</td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="v3-section" id="beta" aria-labelledby="beta-title">
+        <div class="project-overview-heading"><h2 id="beta-title">ベータに参加する</h2></div>
+        <div class="project-overview-copy">
+          <p class="lead-copy v3-lead">Omoi v3 は 2026 年 12 月 3 日に公開予定です。公開前から、実際に使ってみて感じたことを教えてください。</p>
+          <p>問いの分かりにくさ、偏り、事実関係、表示や操作の問題、もっとこうしたいという要望。どんな些細なことでも歓迎します。会話の回答や個人情報は、報告に書かないでください。</p>
+          <div class="action-row">
+            <a class="button primary external" href="https://github.com/VIUK-Light/Omoi">GitHub でフィードバックする</a>
+            <a class="button secondary" href="https://omoi.viuk-light.org/">今の公開版を試す</a>
+          </div>
+          <p class="v3-note">Omoi は VIUK-Light の独立したプロジェクトです。法人ではなく、広告・課金はありません。</p>
         </div>
       </section>
 
