@@ -4,8 +4,8 @@
   <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>話題カテゴリとLevel — Omoi Documentation</title>
-<meta content="Omoiの4つの話題カテゴリ、内部Level、質問データの件数を説明します。" name="description"/>
+<title>始め方と深さ — Omoi Documentation</title>
+<meta content="Omoi v3の3つの始め方、問いの深さ（低・中・高）、質問データの件数を説明します。" name="description"/>
     <link href="https://viuk-light.org/omoi-levels.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
@@ -25,7 +25,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a aria-current="page" data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a aria-current="page" data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -39,51 +39,39 @@
         <div class="docs-page-heading">
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
-            <h1>話題カテゴリとLevel</h1>
-            <p class="docs-lead">画面で選ぶ4つの話題カテゴリと、質問データで使うLevelの関係を説明します。</p>
+            <h1>始め方と深さ</h1>
+            <p class="docs-lead">v3 では、学校・若者向け／すべてから選ぶ／自分で選ぶの3つの始め方と、問いの深さ（低・中・高）の関係を説明します。</p>
           </header>
         </div>
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">4つの話題カテゴリ</a><a href="#section-2">内部Levelと続け方</a><a href="#section-3">JSONファイル別の件数</a><a href="#section-4">質問画面の例</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">3つの始め方</a><a href="#section-2">内部Levelと続け方</a><a href="#section-3">JSONファイル別の件数</a><a href="#section-4">質問画面の例</a></nav>
           </details>
         </aside>
         <div class="docs-article">
           <section class="docs-page-content">
             <section>
-              <h2 id="section-1">4つの話題カテゴリ</h2>
-              <figure class="docs-screenshot is-phone article-lead-media"><img alt="Omoiで4つの話題カテゴリから選ぶ画面。" src="assets/omoi/omoi-categories.png"/><figcaption>今話したいテーマから選ぶ</figcaption>
+              <h2 id="section-1">3つの始め方</h2>
+              <figure class="docs-screenshot is-phone article-lead-media"><img alt="Omoi v3で3つの始め方から選ぶ画面。" src="assets/omoi/v3/home-modes.png" width="780" height="1688"/><figcaption>使う人や場面に合わせて選ぶ</figcaption>
               </figure>
               <table class="spec-table">
                 <thead>
-                  <tr>
-                    <th scope="col">画面で選ぶカテゴリ</th>
-                    <th scope="col">扱う内容</th>
-                    <th scope="col">内部Level</th>
-                  </tr>
+                  <tr><th scope="col">始め方</th><th scope="col">扱う内容</th></tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <th scope="row">日常や自分のこと</th>
-                    <td>友達・恋愛・普段の考え方について</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">意見が分かれる身近な話</th>
-                    <td>学校・人間関係・日常の判断について</td>
-                    <td>2</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">社会や価値観について</th>
-                    <td>社会制度・人権・倫理などについて</td>
-                    <td>3</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">人生に関わる難しい選択</th>
-                    <td>自分が当事者だったらどう判断するか</td>
-                    <td>4</td>
-                  </tr>
+                  <tr><th scope="row">学校・若者向け</th><td>学校や若者に関わる問いから、案内なしで始められます。学生／教師で設定が変わり、教師は問いを個別に選んで授業用セットを作れます。授業モードあり。</td></tr>
+                  <tr><th scope="row">すべてから選ぶ</th><td>深さ（低・中・高）か、今月のピックアップ質問30問を選びます。Omoi Live にも対応。</td></tr>
+                  <tr><th scope="row">自分で選ぶ</th><td>約20のラベルで絞り込み、個別の問いを組み合わせます。全level横断。Omoi Live にも対応。</td></tr>
+                </tbody>
+              </table>
+              <h3>問いの深さは、低・中・高</h3>
+              <p>画面では <strong>低・中・高</strong>と表示します。内部データと URL では従来どおり level 2・3・4 を使い、<strong>Level 1 は廃止</strong>しています。深さは対象年齢ではなく、会話の深さと扱う判断の重さを表します。</p>
+              <table class="spec-table">
+                <tbody>
+                  <tr><th scope="row">低</th><td>少し意見が分かれる話について。日常や身近な選択を手がかりに、考えの違いを話しやすくします。</td></tr>
+                  <tr><th scope="row">中</th><td>社会や倫理についての重い話。出来事や場面を手がかりに、判断の理由を確かめ合います。</td></tr>
+                  <tr><th scope="row">高</th><td>自分に置き換えて考える、非常に重く深い話。価値観やこれからの生き方に踏み込みます。</td></tr>
                 </tbody>
               </table>
             </section>
@@ -97,29 +85,13 @@
               <h2 id="section-3">JSONファイル別の件数</h2>
               <table class="spec-table">
                 <tbody>
-                  <tr>
-                    <th scope="row">level1.json</th>
-                    <td>163件</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">level2.json</th>
-                    <td>80件</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">level3.json</th>
-                    <td>301件</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">level4.json</th>
-                    <td>362件</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">合計</th>
-                    <td>906件</td>
-                  </tr>
+                  <tr><th scope="row">level2.json</th><td>80件</td></tr>
+                  <tr><th scope="row">level3.json</th><td>301件</td></tr>
+                  <tr><th scope="row">level4.json</th><td>368件</td></tr>
+                  <tr><th scope="row">合計</th><td>749問</td></tr>
                 </tbody>
               </table>
-              <p>2026-11-08確認。公開版のOmoiリポジトリmainブランチ（commit: <a href="https://github.com/VIUK-Light/Omoi/tree/3eeff5a9618ba1503d2716c6fe89d47d30bd710d"><code>3eeff5a</code></a> / v2.1）のデータです。反映元は<a href="omoi-question-catalog.html">質問カタログ</a>でも確認できます。</p>
+              <p>v3 は Level 1 を廃止し、低・中・高（level 2〜4）の749問です。中・高669問は採用・省略の理由と確認した文面の指紋をレビュー記録に残し、出典を41問に追加しました。反映元は<a href="omoi-question-catalog.html">質問カタログ</a>でも確認できます。</p>
             </section>
             <section>
               <h2 id="section-4">質問画面の例</h2>
