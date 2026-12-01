@@ -49,7 +49,7 @@ python3 tools/sync-omoi-data.py --check
 
 ## 質問カタログの更新
 
-Omoiの質問JSONは、公開元mainと公開タグの特定コミットからそのまま同期します。カタログではv2.01・v2.1・v2.0.0・v1.0.0・v0.1.0を切り替えられます。
+Omoiの質問JSONは、公開元main・Betaブランチと公開タグの特定コミットからそのまま同期します。カタログではv3・v2.01・v2.1・v2.0.0・v1.0.0・v0.1.0を切り替えられます。
 
 ```sh
 python3 tools/sync-omoi-data.py
@@ -59,9 +59,9 @@ python3 tools/sync-omoi-data.py
 
 `--check`ではネットワークを使わず、全保存版の件数・SHA-256・参照情報と、最新JSONのID・Levelを確認します。過去版に含まれる重複やLevelの不一致は修正せず、当時のデータのまま保存し、`legacy_warnings`に件数を記録します。集計や画面の操作説明、Newsは正本と照合して別途更新してください。
 
-`omoi-question-catalog.html?version=v2.01`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は現在同じコミットの906件です。
+`omoi-question-catalog.html?version=v3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v3はBetaブランチの749件、v2.01とv2.1は同じコミットの906件です。
 
-2026-11-08の確認元はOmoiの[`3eeff5a`](https://github.com/VIUK-Light/Omoi/tree/3eeff5a9618ba1503d2716c6fe89d47d30bd710d)（906問）とOmoi for Seriesの[`3449535`](https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74)（611問）です。
+2026-12-01の確認元はOmoiの[Beta / `ad0aab7`](https://github.com/VIUK-Light/Omoi/tree/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035)（749問）とOmoi for Seriesの[`3449535`](https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74)（611問）です。
 
 ## Contributing
 

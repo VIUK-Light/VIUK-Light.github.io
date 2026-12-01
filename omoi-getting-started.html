@@ -5,7 +5,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Omoiをはじめる — Omoi Documentation</title>
-<meta content="Omoiを始めるまでの画面と手順を説明します。" name="description"/>
+<meta content="Omoiを始めるまでの画面と手順、3つの選び方、続きからの再開、対話モード（Omoi Live）、表示設定を説明します。" name="description"/>
     <link href="https://viuk-light.org/omoi-getting-started.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
@@ -40,13 +40,13 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>Omoiをはじめる</h1>
-            <p class="docs-lead">開始画面から話題カテゴリを選び、問いを読み、自分たちのペースで進める手順です。</p>
+            <p class="docs-lead">開始画面から3つの選び方を選び、問いを読み、自分たちのペースで進める手順です。続きからの再開、対話モード、表示設定も合わせて説明します。</p>
           </header>
         </div>
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">誰と使うか</a><a href="#section-2">始める前に</a><a href="#section-3">はじめる</a><a href="#section-4">話題カテゴリを選ぶ</a><a href="#section-5">内容を確認する</a><a href="#section-6">質問へ進む</a><a href="#section-7">話したくないときは飛ばす</a><a href="#section-8">使い方を確認する</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">誰と使うか</a><a href="#section-2">始める前に</a><a href="#section-3">はじめる</a><a href="#section-4">選び方を選ぶ</a><a href="#section-5">内容を確認する</a><a href="#section-6">質問へ進む</a><a href="#section-7">話したくないときは飛ばす</a><a href="#section-8">続きから話す</a><a href="#section-9">対話モード（Omoi Live）</a><a href="#section-10">表示を変える</a><a href="#section-11">質問データベースと使い方</a></nav>
           </details>
         </aside>
         <div class="docs-article">
@@ -70,25 +70,38 @@
             </section>
             <section>
               <h2 id="section-3">はじめる</h2>
-              <p>開始画面の「はじめる」から進みます。</p>
-              <p>選ぶと、「どんな話をしたい？」と表示された話題カテゴリの選択画面へ移ります。</p>
+              <p>開始画面の「はじめる」を押すと、「問いの選び方」の画面へ進みます。選び方は3つで、今の状況に合わせて選べます。</p>
+              <figure class="docs-screenshot is-phone"><img alt="Omoi v3の問いの選び方の画面。学校・若者向け、すべてから選ぶ、自分で選ぶが並んでいる。" src="assets/omoi/v3/home-modes.png" width="780" height="1688"/><figcaption>01 / 問いの選び方を選ぶ</figcaption>
+              </figure>
             </section>
             <section>
-              <h2 id="section-4">話題カテゴリを選ぶ</h2>
-              <p>「日常や自分のこと」「意見が分かれる身近な話」「社会や価値観について」「人生に関わる難しい選択」から、今話したい内容を一つ選びます。</p>
-              <p>選んだら「次へ」を押します。問題数を選ぶ操作はありません。迷ったら身近なテーマから始められます。</p>
-              <figure class="docs-screenshot is-phone"><img alt="Omoiで4つの話題カテゴリから選ぶ画面。" src="assets/omoi/omoi-categories.png"/><figcaption>02 / 今話したいテーマを選ぶ</figcaption>
+              <h2 id="section-4">選び方を選ぶ</h2>
+              <table class="spec-table">
+                <thead>
+                  <tr><th scope="col">選び方</th><th scope="col">次の画面で選ぶもの</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">学校・若者向け</th><td>そのまま開始します。いじめ、友人関係、家族、SNSなど、学校や若者に関わる問いから話します。</td></tr>
+                  <tr><th scope="row">すべてから選ぶ</th><td>話の深さ（低・中・高）か、「今月のピックアップ質問30」を選びます。</td></tr>
+                  <tr><th scope="row">自分で選ぶ</th><td>学校・家族・仕事・健康などの細かいカテゴリーと、個別の問いを組み合わせます。</td></tr>
+                </tbody>
+              </table>
+              <p>どれにするか迷ったら、「学校・若者向け」か「すべてから選ぶ」の「低」から始められます。問題数を先に選ぶ操作はありません。</p>
+              <figure class="docs-screenshot is-phone"><img alt="Omoi v3で話の深さを選ぶ画面。今月のピックアップ質問30と、低・中・高が並んでいる。" src="assets/omoi/v3/level-select.png" width="780" height="1688"/><figcaption>02 / 話の深さを選ぶ</figcaption>
               </figure>
-              <p>各カテゴリと内部Levelの関係は、<a href="omoi-levels.html">話題カテゴリとLevel</a>で確認できます。</p>
+              <p>「今月のピックアップ質問30」は、新着・おすすめの30問を低→中→高の順で話すセットです。各選び方と深さの関係は、<a href="omoi-levels.html">話題カテゴリとLevel</a>で確認できます。</p>
             </section>
             <section>
               <h2 id="section-5">内容を確認する</h2>
-              <p>「社会や価値観について」「人生に関わる難しい選択」では、質問を始める前に内容の確認画面が表示されます。読んでから「続ける」を選ぶか、「戻る」からカテゴリを選び直せます。</p>
+              <p>「すべてから選ぶ」で「中」「高」を選んだときは、質問を始める前に内容の確認画面が表示されます。読んでから「続ける」を選ぶか、「戻る」から選び直せます。ピックアップ質問にも中・高の問いが含まれるため、同じく確認画面が出ます。</p>
+              <p>「学校・若者向け」と「自分で選ぶ」では確認画面を挟みません。重い内容が含まれる場合があるため、質問画面で話したくない問いは飛ばしてください。</p>
+              <figure class="docs-screenshot is-phone"><img alt="Omoi v3で深さ「高」を選んだときに表示される、内容の確認画面。" src="assets/omoi/v3/warning-high.png" width="780" height="1688"/><figcaption>03 / 中・高では内容を確認する</figcaption>
+              </figure>
             </section>
             <section>
               <h2 id="section-6">質問へ進む</h2>
-              <p>選んだカテゴリの問いが一つずつ表示されます。場面文がある問いでは、その状況を想像しながら話します。「会話のヒント」や「問いの背景」は、用意されている問いで開けます。</p>
-              <p>詳しい操作は、<a href="omoi-question.html">質問画面</a>を確認してください。</p>
+              <p>選んだ問いが一つずつ表示されます。場面文がある問いでは、その状況を想像しながら話します。中・高の問いでは、「問いの要点」「会話のヒント」「問いの背景」が用意されているものだけを開けます。読まずに進んでも構いません。</p>
+              <p>問いは「共有」からリンクや画像で共有でき、「この問いを印刷」も選べます。詳しい操作は、<a href="omoi-question.html">質問画面</a>を確認してください。</p>
             </section>
             <section>
               <h2 id="section-7">話したくないときは飛ばす</h2>
@@ -96,9 +109,38 @@
               <p>「前の問い」で戻ることも、「ここで終える」から途中で終了することもできます。話す長さはその場で決められます。</p>
             </section>
             <section>
-              <h2 id="section-8">使い方を確認する</h2>
-              <p>開始画面の右上に「使い方」があります。</p>
-              <div class="link-list"><a href="omoi-levels.html">話題カテゴリとLevelを見る</a><a href="omoi-question.html">質問画面の操作を見る</a></div>
+              <h2 id="section-8">続きから話す</h2>
+              <p>途中で「ここで終える」を選ぶと、ここまでの進み具合がその端末に保存されます。次に開いたとき、選び方の画面に「前回の続きがあります」と表示され、「続きから話す」から中断した問いへ戻れます。</p>
+              <p>保存されるのは選び方・深さ・進んだ位置などの続きに必要な情報だけで、回答や会話の内容は含みません。保存は7日間で消えます。別の端末から続きを引き継ぐことはできません。</p>
+              <figure class="docs-screenshot is-phone"><img alt="Omoi v3の選び方の画面に表示された、前回の続きがありますというお知らせ。" src="assets/omoi/v3/resume-notice.png" width="780" height="1688"/><figcaption>04 / 前回の続きから話す</figcaption>
+              </figure>
+            </section>
+            <section>
+              <h2 id="section-9">対話モード（Omoi Live）</h2>
+              <p>「すべてから選ぶ」と「自分で選ぶ」では、「対話モード（Omoi Live）」にチェックを入れて始められます。全員が同じルームに入り、各自のスマホで意見を書いて、全員の意見を一斉に見ます。</p>
+              <ol>
+                <li>ホストがルームを作り、QRコードかルームコード（6文字）を参加者に配ります。</li>
+                <li>参加者はニックネーム（1〜20文字）を入れて入室します。アカウント登録は不要です。</li>
+                <li>各自がスマホで意見を書きます。書かずに「書かずに済ませる」で待つこともできます。</li>
+                <li>全員分がそろった問いから、意見が同時に公開されます。画面の「なぜそう思った？　誰の意見が一番予想と違った？」を手がかりに話します。</li>
+                <li>ホストが「対話を終える」を選ぶと、ルームの保存データはすべて削除されます。</li>
+              </ol>
+              <p>書いた意見は、全員に表示するためだけにサーバー上で一時的に保持され、ルームの終了時と3時間無操作後に削除されます。参加者の画面やスクリーンショットには残る場合があります。扱いの詳細は<a href="omoi-safety.html">安全設計</a>と<a href="omoi-technical.html#section-6">技術仕様</a>にあります。</p>
+              <figure class="docs-screenshot is-phone"><img alt="Omoi Liveの待機画面。参加者へのQRコードと、準備できた人数が表示されている。" src="assets/omoi/v3/live-lobby.png" width="780" height="1688"/><figcaption>05 / ルームに招待する</figcaption>
+              </figure>
+            </section>
+            <section>
+              <h2 id="section-10">表示を変える</h2>
+              <p>右上の「表示設定」から、配色と背景を選べます。テーマは自動・ライト・ダーク・セピア・ナイト・VIUK-Light・VIUK-Light darkの7種類で、「自動」は端末のライト／ダーク設定に従います。</p>
+              <p>背景はなし・星空・クリスマス・桜・紅葉・花火の6種類で、濃さを100%（背景そのまま）から0%（単色）まで調整できます。設定は端末に保存され、ページを移動しても続きます。色が気になるときは「なし」か濃さ0%にしてください。</p>
+              <figure class="docs-screenshot"><img alt="Omoi v3の表示設定パネル。テーマと背景の見本、背景の濃さのつまみが表示されている。" src="assets/omoi/v3/display-settings.png" width="1440" height="900"/><figcaption>06 / テーマと背景を選ぶ</figcaption>
+              </figure>
+            </section>
+            <section>
+              <h2 id="section-11">質問データベースと使い方</h2>
+              <p>ホームの「質問データベース」では、749問を検索・絞り込み、場面や背景も確認できます。印刷する問いを選ぶと、カード型（80 × 125mm・4枚）、A4 2枚、A4全体のいずれかで印刷できます。</p>
+              <p>ホームの「使い方」では、選び方や進め方をもう一度確認できます。</p>
+              <div class="link-list"><a href="omoi-levels.html">話題カテゴリとLevelを見る</a><a href="omoi-question.html">質問画面の操作を見る</a><a href="omoi-help.html">ヘルプを見る</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-details.html"><span>前の資料</span><strong>Omoiについて</strong></a><a href="omoi-levels.html"><span>次の資料</span><strong>話題カテゴリとLevel</strong></a></nav>

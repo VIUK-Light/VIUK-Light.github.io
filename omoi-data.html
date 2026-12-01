@@ -5,7 +5,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>データ構造 — Omoi Documentation</title>
-<meta content="Omoiの906件の質問データ、JSONスキーマ、カテゴリ、視点、content_warning、ライセンスを説明します。" name="description"/>
+<meta content="Omoiの749件の質問データ、JSONスキーマ、カテゴリ、視点、content_warning、ライセンスを説明します。" name="description"/>
     <link href="https://viuk-light.org/omoi-data.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
@@ -40,7 +40,7 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>データ構造</h1>
-            <p class="docs-lead">906件の質問を管理するJSONの構造と、場面文・会話のヒント・背景・用語の扱いを説明します。</p>
+            <p class="docs-lead">749件の質問を管理するJSONの構造と、場面文・会話のヒント・背景・用語の扱いを説明します。</p>
           </header>
         </div>
         <aside class="page-toc">
@@ -53,28 +53,24 @@
           <section class="docs-page-content">
             <section>
               <h2 id="section-1">現在のデータセット</h2>
-              <p>2026年11月8日確認。公開元の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/3eeff5a9618ba1503d2716c6fe89d47d30bd710d">main / 3eeff5a（v2.1）</a> の質問JSONを同期しました。以下の件数は、この版のデータに基づきます。</p>
+              <p>2026年12月1日確認。公開元の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/Beta">Beta / ad0aab7（v3）</a> の質問JSONを同期しました。以下の件数は、この版のデータに基づきます。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>
-                    <th scope="row">Level 1</th>
-                    <td>163件 — 日常や自分のこと</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Level 2</th>
+                    <th scope="row">Level 2（低）</th>
                     <td>80件 — 意見が分かれる身近な話</td>
                   </tr>
                   <tr>
-                    <th scope="row">Level 3</th>
+                    <th scope="row">Level 3（中）</th>
                     <td>301件 — 社会や価値観について</td>
                   </tr>
                   <tr>
-                    <th scope="row">Level 4</th>
-                    <td>362件 — 人生に関わる難しい選択</td>
+                    <th scope="row">Level 4（高）</th>
+                    <td>368件 — 人生に関わる難しい選択</td>
                   </tr>
                   <tr>
                     <th scope="row">合計</th>
-                    <td>906件</td>
+                    <td>749件（80 / 301 / 368）</td>
                   </tr>
                 </tbody>
               </table>
@@ -149,7 +145,7 @@
                   </tr>
                 </tbody>
               </table>
-              <p>この版では、Level 3・4の663件すべてに背景文とヒントがあります。場面文は475件、用語は427件に収録されています。Level 1・2にはこれらの補助情報はありません。補助情報がないカードでは、対応するボタンや場面文を表示しません。</p><pre class="code-block"><code>{
+              <p>この版では、Level 3・4の669件すべてに会話のヒントがあり、うち663件には背景文もあります。場面文は481件、用語は274件に収録されています。Level 2にはこれらの補助情報はありません。補助情報がないカードでは、対応するボタンや場面文を表示しません。</p><pre class="code-block"><code>{
   &quot;id&quot;: &quot;example-001&quot;,
   &quot;level&quot;: 4,
   &quot;sensitivity&quot;: 4,
@@ -266,7 +262,7 @@
                   </tr>
                   <tr>
                     <th scope="row"><code>infidelity</code></th>
-                    <td>27件</td>
+                    <td>29件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>family_conflict</code></th>
@@ -302,7 +298,7 @@
             <section>
               <h2 id="section-7">正本とライセンス</h2>
               <p>質問JSONと編集ルールはOmoiリポジトリを正本とし、公式カタログへ同じデータを同期します。ソースコードはMIT License、質問・解説などのコンテンツはCC BY-SA 4.0です。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/3eeff5a9618ba1503d2716c6fe89d47d30bd710d/QUESTION_DATA_SCHEMA.md">この版のスキーマを読む</a><a href="omoi-question-catalog.html">906問を検索する</a><a href="assets/omoi/data/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035/%E8%B3%87%E6%96%99/QUESTION_DATA_SCHEMA.md">この版のスキーマを読む</a><a href="omoi-question-catalog.html">749問を検索する</a><a href="assets/omoi/data/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question-catalog.html"><span>前の資料</span><strong>質問カタログ</strong></a><a href="omoi-editorial.html"><span>次の資料</span><strong>編集方針</strong></a></nav>

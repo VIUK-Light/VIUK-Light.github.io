@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Sync Omoi main and public tags, or verify all bundled versions offline."""
+"""Sync Omoi main, the Beta branch and public tags, or verify all bundled versions offline."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
 import re
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'assets/omoi/data'
@@ -18,12 +18,23 @@ REPOSITORY = 'VIUK-Light/Omoi'
 CATALOG = ROOT / 'omoi-question-catalog.html'
 SCRIPT = ROOT / 'omoi-question-catalog.js'
 NAMES = [f'level{level}.json' for level in range(1, 5)]
+BETA_ID = 'v3'
+BETA_LABEL = 'v3'
 
 
 def fetch(url):
     request = Request(url, headers={'User-Agent': 'VIUK-Light-question-catalog'})
     with urlopen(request, timeout=30) as response:
         return response.read()
+
+
+def fetch_optional(url):
+    try:
+        return fetch(url)
+    except HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
 
 
 def collection(resource):
@@ -39,10 +50,18 @@ def collection(resource):
         page += 1
 
 
+def level_of(name):
+    match = re.fullmatch(r'level(\d)\.json', name)
+    if not match or int(match.group(1)) not in range(1, 5):
+        raise ValueError(f'Unexpected question file name: {name}')
+    return int(match.group(1))
+
+
 def describe(files, strict=True):
     seen = set()
     result = []
-    for level, (name, content) in enumerate(files.items(), 1):
+    for name, content in sorted(files.items(), key=lambda item: level_of(item[0])):
+        level = level_of(name)
         questions = json.loads(content)
         if not isinstance(questions, list) or not questions:
             raise ValueError(f'{name}: expected a nonempty question array')
@@ -64,7 +83,8 @@ def describe(files, strict=True):
 def legacy_warnings(files):
     ids = []
     mismatches = 0
-    for level, content in enumerate(files.values(), 1):
+    for name, content in files.items():
+        level = level_of(name)
         for question in json.loads(content):
             ids.append(question['id'])
             mismatches += question['level'] != level
@@ -82,15 +102,21 @@ def validate_snapshot(metadata, files, strict=False):
     datetime.fromisoformat(metadata['synced_at'])
 
 
+def normalize(content):
+    # Git may check the bundled JSON out with CRLF; hashes are recorded over the original LF bytes.
+    return content.replace(b'\r\n', b'\n')
+
+
 def read_snapshot(directory, strict=False):
     metadata = json.loads((directory / 'source.json').read_text())
-    files = {name: (directory / name).read_bytes() for name in NAMES}
+    files = {file['file']: normalize((directory / file['file']).read_bytes()) for file in metadata['files']}
     validate_snapshot(metadata, files, strict)
     return metadata, files
 
 
 def version(metadata):
-    return f"{metadata['synced_at'].replace('-', '')}-main-{metadata['commit'][:7]}-catalog-v2"
+    branch = metadata.get('branch', 'main')
+    return f"{metadata['synced_at'].replace('-', '')}-{branch}-{metadata['commit'][:7]}-catalog-v2"
 
 
 def replace_once(pattern, replacement, text):
@@ -102,7 +128,7 @@ def replace_once(pattern, replacement, text):
 
 def check():
     metadata, files = read_snapshot(DATA, strict=True)
-    assert metadata['branch'] == 'main'
+    assert metadata['branch'] == 'Beta'
     index = json.loads((DATA / 'versions.json').read_text())
     assert index['schema_version'] == 1 and index['versions']
     entries = {entry['id']: entry for entry in index['versions']}
@@ -129,8 +155,9 @@ def check():
 
 
 def sync():
-    today = datetime.now(ZoneInfo('Asia/Tokyo')).date().isoformat()
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     head = json.loads(fetch(f'https://api.github.com/repos/{REPOSITORY}/commits/main'))['sha']
+    beta_head = json.loads(fetch(f'https://api.github.com/repos/{REPOSITORY}/commits/Beta'))['sha']
     tags = collection('tags')
     releases = {item['tag_name']: item for item in collection('releases') if not item.get('draft')}
     index_path = DATA / 'versions.json'
@@ -153,7 +180,16 @@ def sync():
             if root_metadata.get('commit') == commit:
                 metadata, files = read_snapshot(DATA, strict=True)
             else:
-                files = {name: fetch(f'https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{name}') for name in NAMES}
+                raw = {}
+                for name in NAMES:
+                    for prefix in ('', quote('データ/質問/') + '/'):
+                        content = fetch_optional(f'https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{prefix}{name}')
+                        if content is not None:
+                            raw[name] = content
+                            break
+                files = {name: content for name, content in raw.items() if content is not None}
+                if not files:
+                    raise ValueError(f'{commit}: no question files found')
                 metadata = {'repository': REPOSITORY, 'commit': commit, 'synced_at': today,
                             'license': 'CC BY-SA 4.0', 'files': describe(files, strict=False)}
                 metadata['total'] = sum(file['count'] for file in metadata['files'])
@@ -164,9 +200,10 @@ def sync():
         snapshots[commit] = metadata, files
         return metadata, files
 
-    root_metadata, root_files = snapshot(head)
-    root_metadata = {**root_metadata, 'branch': 'main', 'synced_at': today}
-    validate_snapshot(root_metadata, root_files, strict=True)
+    beta_metadata, beta_files = snapshot(beta_head)
+    beta_metadata = {**beta_metadata, 'branch': 'Beta', 'synced_at': today}
+    validate_snapshot(beta_metadata, beta_files, strict=True)
+    snapshots[beta_head] = beta_metadata, beta_files
     entries = []
     ids = set()
     for tag in tags:
@@ -174,37 +211,46 @@ def sync():
         label = name.removeprefix('Omoi-')
         if label[:1].isdigit():
             label = 'v' + label
-        if label in ids:
+        if label in ids or label == BETA_ID:
             raise ValueError(f'Ambiguous normalized version: {label}')
         if label in previous_by_id and previous_by_id[label]['commit'] != commit:
             raise ValueError(f'Tag {name} moved; refusing to replace an archived version')
         ids.add(label)
         release = releases.get(name)
         release_date = (datetime.fromisoformat(release['published_at'].replace('Z', '+00:00'))
-                        .astimezone(ZoneInfo('Asia/Tokyo')).date().isoformat()) if release else None
+                        .astimezone(timezone(timedelta(hours=9))).date().isoformat()) if release else None
         metadata, _ = snapshot(commit)
         entries.append({'id': label, 'label': label, 'tag': name, 'commit': commit,
                         'release_date': release_date,
                         'release_url': f'https://github.com/{REPOSITORY}/releases/tag/{quote(name, safe="")}' if release else None,
                         'total': metadata['total']})
     matching = [entry for entry in entries if entry['commit'] == head]
-    if matching:
-        current = max(matching, key=lambda entry: releases.get(entry['tag'], {}).get('published_at') or '')
-    else:
-        current = {'id': f'main-{head[:12]}', 'label': f'公開元main（{today}確認）', 'tag': None,
-                   'commit': head, 'release_date': None, 'release_url': None, 'total': root_metadata['total']}
-        entries.append(current)
-        ids.add(current['id'])
+    if not matching:
+        metadata, _ = snapshot(head)
+        entry = {'id': f'main-{head[:12]}', 'label': f'公開元main（{today}確認）', 'tag': None,
+                 'commit': head, 'release_date': None, 'release_url': None, 'total': metadata['total']}
+        entries.append(entry)
+        ids.add(entry['id'])
+    if BETA_ID in previous_by_id and previous_by_id[BETA_ID]['commit'] != beta_head:
+        raise ValueError('Beta branch moved under a fixed ID; refusing to replace an archived version')
+    current = {'id': BETA_ID, 'label': BETA_LABEL, 'tag': None, 'commit': beta_head,
+               'release_date': None, 'release_url': None, 'total': beta_metadata['total']}
+    entries.append(current)
+    ids.add(BETA_ID)
     # Previously indexed versions and their share links remain available.
     for entry in previous:
         if entry['id'] not in ids:
             snapshot(entry['commit'])
             entries.append({key: value for key, value in entry.items() if key != 'same_as'})
             ids.add(entry['id'])
-    entries.sort(key=lambda entry: (entry['id'] != current['id'], entry['commit'] != head,
-                                   entry['release_date'] is None,
-                                   -datetime.fromisoformat(entry['release_date']).toordinal() if entry['release_date'] else 0,
-                                   entry['id']))
+    # v2.01 (2.0.1) is an older line than v2.1, so order by version number rather than release date.
+    def order(entry):
+        match = re.fullmatch(r'v(\d+(?:\.\d+)+)', entry['id'])
+        return (entry['id'] != current['id'], match is None,
+                -datetime.fromisoformat(entry['release_date']).toordinal() if match is None and entry['release_date'] else 0,
+                tuple(-int(part) for part in match.group(1).split('.')) if match else (),
+                len(entry['id']), entry['id'])
+    entries.sort(key=order)
     canonical = {}
     for entry in entries:
         if entry['commit'] in canonical:
@@ -212,11 +258,11 @@ def sync():
         else:
             canonical[entry['commit']] = entry['id']
     index = {'schema_version': 1, 'default': current['id'], 'versions': entries}
-    script = replace_once(r"const DATA_VERSION = '[^']+';", f"const DATA_VERSION = '{version(root_metadata)}';", SCRIPT.read_text())
-    html = replace_once(r'omoi-question-catalog\.js\?v=[^"\s]+', f'omoi-question-catalog.js?v={version(root_metadata)}', CATALOG.read_text())
-    notice = (f'<p id="questionVersionSource">反映日：{today} / 参照元：{REPOSITORY} / branch: main / commit: '
-              f'<a class="external" href="https://github.com/{REPOSITORY}/tree/{head}">{head[:7]}</a>'
-              f" / 質問件数: {root_metadata['total']}件 / コンテンツライセンス：CC BY-SA 4.0</p>")
+    script = replace_once(r"const DATA_VERSION = '[^']+';", f"const DATA_VERSION = '{version(beta_metadata)}';", SCRIPT.read_text())
+    html = replace_once(r'omoi-question-catalog\.js\?v=[^"\s]+', f'omoi-question-catalog.js?v={version(beta_metadata)}', CATALOG.read_text())
+    notice = (f'<p id="questionVersionSource">反映日：{today} / 参照元：{REPOSITORY} / branch: Beta / commit: '
+              f'<a class="external" href="https://github.com/{REPOSITORY}/tree/{beta_head}">{beta_head[:7]}</a>'
+              f" / 質問件数: {beta_metadata['total']}件 / コンテンツライセンス：CC BY-SA 4.0</p>")
     html = replace_once(r'<p id="questionVersionSource">反映日：[^<]*<a[^>]*>[^<]*</a>[^<]*</p>', notice, html)
     option = f'<select id="questionVersion" disabled=""><option value="{escape(current["id"], quote=True)}">{escape(current["label"])}（最新）</option></select>'
     html = replace_once(r'<select id="questionVersion"[^>]*>.*?</select>', option, html)
@@ -228,9 +274,12 @@ def sync():
             for name, content in files.items():
                 (directory / name).write_bytes(content)
             (directory / 'source.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + '\n')
-    for name, content in root_files.items():
+    stale = {name for name in NAMES if (DATA / name).exists()} - set(beta_files)
+    for name, content in beta_files.items():
         (DATA / name).write_bytes(content)
-    (DATA / 'source.json').write_text(json.dumps(root_metadata, ensure_ascii=False, indent=2) + '\n')
+    for name in stale:
+        (DATA / name).unlink()
+    (DATA / 'source.json').write_text(json.dumps(beta_metadata, ensure_ascii=False, indent=2) + '\n')
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
     SCRIPT.write_text(script)
     CATALOG.write_text(html)

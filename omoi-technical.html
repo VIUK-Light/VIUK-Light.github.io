@@ -108,32 +108,28 @@
             </section>
             <section>
               <h2 id="section-3">質問データ</h2>
-              <p>2026年11月8日確認。公開元の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/3eeff5a9618ba1503d2716c6fe89d47d30bd710d">main / 3eeff5a（v2.1）</a> の実装と質問JSONに基づきます。</p>
+              <p>2026年12月1日確認。公開元の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/Beta">Beta / ad0aab7（v3）</a> の実装と質問JSONに基づきます。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>
-                    <th scope="row">Level 1</th>
-                    <td>163件 / sensitivity 1</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Level 2</th>
+                    <th scope="row">Level 2（低）</th>
                     <td>80件 / sensitivity 1〜2</td>
                   </tr>
                   <tr>
-                    <th scope="row">Level 3</th>
+                    <th scope="row">Level 3（中）</th>
                     <td>301件 / 全件に背景文とヒント</td>
                   </tr>
                   <tr>
-                    <th scope="row">Level 4</th>
-                    <td>362件 / 全件に背景文とヒント</td>
+                    <th scope="row">Level 4（高）</th>
+                    <td>368件 / 362件に背景文、全件にヒント</td>
                   </tr>
                   <tr>
                     <th scope="row">合計</th>
-                    <td>906件</td>
+                    <td>749件</td>
                   </tr>
                 </tbody>
               </table>
-              <p><code>scenario</code>、<code>hints</code>、<code>terms</code>は任意の補助情報です。Level 3・4では<code>perspective</code>と<code>detail.text</code>を持ちます。詳しい項目と集計は<a href="omoi-data.html">データ構造</a>を確認してください。</p>
+              <p><code>scenario</code>、<code>hints</code>、<code>terms</code>は任意の補助情報です。Level 3・4では<code>perspective</code>を持ちます。詳しい項目と集計は<a href="omoi-data.html">データ構造</a>を確認してください。</p>
             </section>
             <section>
               <h2 id="section-4">表示ロジック</h2>
@@ -173,7 +169,7 @@
             <section>
               <h2 id="section-6">正本とライセンス</h2>
               <p>公開中の動作はmainと公開サイトで確認します。READMEの説明と画面の操作名が異なる場合は、対応するHTML・JavaScriptも照合します。コードはMIT License、質問・解説のコンテンツデータはCC BY-SA 4.0です。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/3eeff5a9618ba1503d2716c6fe89d47d30bd710d/select.html">カテゴリ選択のHTML</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/3eeff5a9618ba1503d2716c6fe89d47d30bd710d/question.js">この版の質問表示ロジック</a><a href="omoi-validation.html">検証と公開</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035/%E7%94%BB%E9%9D%A2/%E9%81%B8%E6%8A%9E/select.html">カテゴリ選択のHTML</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88/question.js">この版の質問表示ロジック</a><a href="omoi-validation.html">検証と公開</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-validation.html"><span>前の資料</span><strong>検証と公開</strong></a><a href="omoi-safety.html"><span>次の資料</span><strong>安全設計</strong></a></nav>
