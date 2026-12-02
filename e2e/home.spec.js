@@ -40,6 +40,9 @@ test('the Omoi contents can find and open the Live guide on mobile', async ({ pa
   await expect(displaySettings).toBeHidden();
   await contents.getByRole('link', { name: '対話モード（Omoi Live）', exact: true }).click();
 
-  await expect(page).toHaveURL(/omoi-getting-started\.html#section-9$/);
-  await expect(page.getByRole('heading', { name: '対話モード（Omoi Live）', exact: true })).toBeInViewport();
+  await expect(page).toHaveURL(/omoi-live\.html$/);
+  await expect(page.getByRole('heading', { name: 'Omoi Live', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: /^招待された方へ/ }).click();
+  await expect(page).toHaveURL(/omoi-live\.html#join$/);
+  await expect(page.getByRole('heading', { name: '招待する・参加する', exact: true })).toBeInViewport();
 });

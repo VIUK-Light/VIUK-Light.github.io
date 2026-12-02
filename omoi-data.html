@@ -28,7 +28,7 @@
               <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">機能から探す</p>
-              <a data-doc-link="" href="omoi-getting-started.html#section-9">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
               <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
               <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
               <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
@@ -59,14 +59,14 @@
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">現在のデータセット</a><a href="#section-2">共通フィールド</a><a href="#section-3">場面と補助のフィールド</a><a href="#section-4">12の上位カテゴリ</a><a href="#section-5">Level 4の主視点</a><a href="#section-6">content_warning</a><a href="#section-7">正本とライセンス</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">現在のデータセット</a><a href="#section-2">共通フィールド</a><a href="#section-3">場面と補助のフィールド</a><a href="#readings-and-indexes">ふりがなと索引</a><a href="#section-4">12の上位カテゴリ</a><a href="#section-5">Level 4の主視点</a><a href="#section-6">content_warning</a><a href="#section-7">正本とライセンス</a></nav>
           </details>
         </aside>
         <div class="docs-article">
           <section class="docs-page-content">
             <section>
               <h2 id="section-1">現在のデータセット</h2>
-              <p>カタログのv3は、2026年12月1日に同期した749問です。3つの質問JSONは、v3の参照実装（4b71e7f）とSHA-256が一致しています。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035">同期元 ad0aab7</a></p>
+              <p>カタログのv3は、2026年12月2日に同期した749問です。Level 2・3・4のJSONは、同じ参照コミットから取得し、ファイルごとの件数とSHA-256を確認しています。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/87a1e48d8b440ede4d015771308b4d430f565972">同期元 87a1e48</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -124,6 +124,7 @@
                 </tbody>
               </table>
               <p>ラベルの表示名と順序は<code>データ/索引/labels.json</code>にあります。テーマ用ラベルは21種類で、<code>student</code>は学校・若者向けの対象判定に使います。</p>
+              <p><code>category</code>は問いごとに一つの上位分類です。<code>labels</code>は複数付けられます。たとえば学校で友人と話す場面では、上位分類を学校・若者に置いたまま、学校や友人関係のラベルからも探せます。<code>topic</code>は分類より具体的な論点を記録する項目です。</p>
             </section>
             <section>
               <h2 id="section-3">場面と補助のフィールド</h2>
@@ -167,7 +168,9 @@
                   </tr>
                 </tbody>
               </table>
-              <p>この版では、場面文が481問、要点が170問、ヒントが669問、背景文が663問、用語が274問にあります。出典が登録されている問いは41問です。要点・ヒント・背景は、中・高の問いで用意されているものだけを表示します。</p><pre class="code-block"><code>{
+              <p>この版では、場面文が484問、要点が160問、ヒントが669問、背景文が653問、用語が270問にあります。出典が登録されている問いは41問です。要点・ヒント・背景は、中・高の問いで用意されているものだけを表示します。</p>
+              <p>通常カードでは、要点、ヒント、背景が別々の操作に対応します。用語だけを載せる場合は<code>terms</code>を使えます。背景文を入れる場合は<code>detail.text</code>に置き、出典がある場合は各項目の<code>title</code>と<code>url</code>を<code>detail.sources</code>に記録します。</p>
+              <pre class="code-block"><code>{
   &quot;id&quot;: &quot;example-001&quot;,
   &quot;level&quot;: 4,
   &quot;sensitivity&quot;: 4,
@@ -191,7 +194,16 @@
     &quot;sources&quot;: []
   }
 }</code></pre>
-</section>
+            </section>
+            <section>
+              <h2 id="readings-and-indexes">ふりがなと索引</h2>
+              <h3>本文と読みの対応</h3>
+              <p>読みは対応するLevelの<code>level2-furigana.json</code>・<code>level3-furigana.json</code>・<code>level4-furigana.json</code>に置きます。質問IDの下に<code>question</code>や<code>scenario</code>、<code>hints.0</code>など表示項目のパスを指定します。一つの項目は、通常文字の<code>text</code>と、親文字・読みを持つ<code>ruby</code>セグメントを並べた形です。</p>
+              <p>たとえば見出し「学校で話す」を表す場合は「学校（がっこう）」「で」「話（はな）」「す」のように分けます。セグメントの親文字をつないだ結果は元の表示文と一致させます。本文を変えた場合は、そのIDの読みも更新して検証します。</p>
+              <h3>一覧、選択、閲覧のための索引</h3>
+              <p><code>データ/索引/</code>には、ラベルの定義や、質問を選ぶための一覧・絞り込み用の生成データがあります。編集時は質問JSONを参照し、ラベルや本文を変えた後に生成物の一致を確認します。カタログは保存した版のJSONと<code>source.json</code>を使い、版ごとの出典と件数を表示します。</p>
+              <div class="link-list"><a href="omoi-validation.html#section-1">ふりがなの検証方法</a><a href="omoi-question-catalog.html#catalog-version-title">カタログの参照コミットを確認する</a></div>
+            </section>
             <section>
               <h2 id="section-4">12の上位カテゴリ</h2>
               <table class="spec-table">
@@ -321,7 +333,7 @@
             <section>
               <h2 id="section-7">正本とライセンス</h2>
               <p>Omoiリポジトリの質問JSONを公式カタログへ同期します。質問・解説などのコンテンツはCC BY-SA 4.0です。<a href="omoi-technical.html#section-6">Omoi本体のライセンスを読む</a></p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/資料/QUESTION_DATA_SCHEMA.md">v3のスキーマを読む</a><a href="omoi-question-catalog.html">749問を検索する</a><a href="assets/omoi/data/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/87a1e48d8b440ede4d015771308b4d430f565972/資料/QUESTION_DATA_SCHEMA.md">v3のスキーマを読む</a><a href="omoi-question-catalog.html">749問を検索する</a><a href="assets/omoi/data/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question-catalog.html"><span>前の資料</span><strong>質問カタログ</strong></a><a href="omoi-editorial.html"><span>次の資料</span><strong>編集方針</strong></a></nav>

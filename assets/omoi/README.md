@@ -3,10 +3,11 @@
 ## Omoi v3
 
 - `v3/`には、製品紹介と資料で使うv3のスクリーンショットがあります。
-- `data/level2.json`〜`level4.json`は、Omoi Betaの`ad0aab7`から同期した749問です。参照元、反映日、件数、SHA-256を記録しています。[同期元の記録](data/source.json)
+- `v3/live-guide/`は、Omoi Liveの入室・待機・記入・一斉表示の画面例です。`87a1e48`の画面を使用し、説明用のルームと意見を表示しています。
+- `data/level2.json`〜`level4.json`は、Omoi Betaの`87a1e48`から同期した749問です。参照元、反映日、件数、SHA-256を記録しています。[同期元の記録](data/source.json)
 - `data/versions.json`には各版のコミットと件数、公開タグの情報があります。`data/versions/<commit>/`には版ごとの質問JSONと照合情報があります。[版一覧](data/versions.json)
 
-質問・解説などのコンテンツデータはVIUK-LightのCC BY-SA 4.0です。[Omoi v3の利用とライセンス](https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/README.md)
+質問・解説などのコンテンツデータはVIUK-LightのCC BY-SA 4.0です。[Omoi v3の利用とライセンス](https://github.com/VIUK-Light/Omoi/blob/87a1e48d8b440ede4d015771308b4d430f565972/README.md)
 
 ## 過去の画像
 

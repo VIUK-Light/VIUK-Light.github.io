@@ -8,7 +8,7 @@
 <meta content="Omoiの質問データをバージョン別に検索できます。v3・v2.1・v2.01・v2.0.0・v1.0.0・v0.1.0の質問文、深さ（低・中・高）、背景や参照元を確認できます。" name="description"/>
     <link href="https://viuk-light.org/omoi-question-catalog.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
-    <link href="interior.css?v=20261108-catalog-versions-1" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261201-Beta-ad0aab7-catalog-v3"></script>
+    <link href="interior.css?v=20261108-catalog-versions-1" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261202-Beta-87a1e48-catalog-v3"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -28,7 +28,7 @@
               <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">機能から探す</p>
-              <a data-doc-link="" href="omoi-getting-started.html#section-9">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
               <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
               <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
               <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
@@ -69,13 +69,16 @@
               <label for="questionVersion">Omoiのバージョン</label>
               <select id="questionVersion" disabled=""><option value="v3">v3（最新）</option></select>
               <p>各版の質問・分類・補助情報を、参照コミットの内容で表示します。選んだバージョンはURLでも共有できます。</p>
+              <p>v3の既定表示は749問です。過去の資料で見た問いを探すときは、まず当時の版を選びます。v2.1とv2.01は同じデータに対応し、一番古い版などでは当時の分類や集計を参照できます。参照コミット、件数、ライセンスは版を切り替えるたびに更新されます。</p>
               <p class="question-catalog-status" id="questionVersionNote" role="status" hidden=""></p>
             </section>
             <div class="notice">
-              <p id="questionVersionSource">反映日：2026-12-01 / 参照元：VIUK-Light/Omoi / branch: Beta / commit: <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035">ad0aab7</a> / 質問件数: 749件 / コンテンツライセンス：CC BY-SA 4.0</p>
+              <p id="questionVersionSource">反映日：2026-12-02 / 参照元：VIUK-Light/Omoi / branch: Beta / commit: <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/87a1e48d8b440ede4d015771308b4d430f565972">87a1e48</a> / 質問件数: 749件 / コンテンツライセンス：CC BY-SA 4.0</p>
             </div>
             <section>
               <h2 id="section-1">全質問を検索</h2>
+              <p>問いの一部、場面の語句、表示されているIDをキーワード欄に入れます。要点・ヒント・背景・用語の文言も検索できます。たとえば問いの本文を覚えていなくても、以前読んだ要点の一節から探せます。</p>
+              <p>深さ、上位分類、配慮度を指定すると、キーワードを含み、選んだ条件にも合う問いを表示します。最初は36件まで見られ、「さらに読み込む」で同じ条件の続きを表示します。結果が少ないときは、フィルタを「すべて」に戻すか、短い語に変えて検索します。</p>
               <div class="question-catalog-controls"><label>キーワード<input id="questionSearch" placeholder="ID・問い・場面・要点・ヒント・背景・用語を検索" type="search"/></label><label>話題カテゴリ / Level<select id="questionLevelFilter"><option value="">すべて</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label><label>上位分類 / category<select id="questionCategoryFilter"><option value="">すべて</option></select></label><label>配慮度 / sensitivity<select id="questionSensitivityFilter"><option value="">すべて</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>
               <p aria-live="polite" class="question-catalog-status" id="questionResultCount">質問データを読み込み中...</p>
               <div class="question-catalog" id="questionCatalogList">
@@ -139,6 +142,7 @@
                   </tr>
                 </tbody>
               </table>
+              <p>問いを共有・報告するときは、版と質問ID、必要な場合は収録ファイルを確認します。同じIDでも版によって本文や補助が異なるため、対象の版を選んだURLを添えると、相手が同じ版を開けます。<a href="omoi-contributing.html#section-2">質問を報告する手順</a></p>
               <div class="link-list"><a href="omoi-safety.html">安全設計を見る</a><a href="omoi-contributing.html">質問データへの参加方法を見る</a><a class="external" href="https://github.com/VIUK-Light/Omoi">公式JSONとソースコードを見る</a></div>
             </section>
           </section>

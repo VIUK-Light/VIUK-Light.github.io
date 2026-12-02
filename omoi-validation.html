@@ -24,7 +24,7 @@
               <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">機能から探す</p>
-              <a data-doc-link="" href="omoi-getting-started.html#section-9">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
               <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
               <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
               <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
@@ -68,10 +68,11 @@ node tools/verify-pickup-questions.mjs
 node tools/verify-v3-review.mjs --summary
 node tools/verify-question-furigana.mjs</code></pre>
               <p>レビュー検証では、変更前の対象と照合するためOmoiリポジトリのコミット履歴を使います。</p>
+              <p>質問データの検証は、配置したLevelとカードのLevel、ID、必須項目、補助の形式を見ます。レビュー検証は、起点のコミットと照合し、対象になった中・高の問いに確認記録がそろっているかを確認します。ふりがなの検証は、漢字を含む表示項目の読みと、分割をつないだ本文が元の文に一致するかを確認します。</p>
             </section>
             <section>
               <h2 id="section-2">今回のデータ検証結果</h2>
-              <p>2026年12月2日に、Omoi v3の検証スクリプトで以下を確認しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/4b71e7f21059bf99ff0efc9c1b1bb72322508eff">参照コミット 4b71e7f</a></p>
+              <p>2026年12月2日に、Omoi v3の検証スクリプトで以下を確認しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/87a1e48d8b440ede4d015771308b4d430f565972">参照コミット 87a1e48</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -88,7 +89,7 @@ node tools/verify-question-furigana.mjs</code></pre>
                   </tr>
                   <tr>
                     <th scope="row">背景文と出典</th>
-                    <td>背景文は663件、出典があるカードは41件</td>
+                    <td>背景文は653問、出典があるカードは41問</td>
                   </tr>
                   <tr>
                     <th scope="row">今月のピックアップ</th>
@@ -117,10 +118,13 @@ npm run test:e2e</code></pre>
                 <li>対話モードの試験環境で、入室、書かずに参加する操作、意見の一斉表示、参加者からの終了を確認します。</li>
                 <li>質問カタログで6版の切り替え、検索と各フィルタ、版を指定したURL、戻る・進む、読み込み失敗後の切り替えを確認します。</li>
               </ol>
+              <h3>対話モードを確認する例</h3>
+              <p>二つのブラウザ画面で同じルームに入り、両方の準備がそろってから最初の問いが出ることを確かめます。一方だけが送信した状態で、送信済みの本人の画面と待機側の画面を見ます。もう一方が「書かずに済ませる」を選んだら意見が表示され、両方が「次の問いへ」で確認すると進みます。</p>
+              <p>再入室では、同じタブを再読み込みして、現在の問いと送信済みの状態を確認します。終了では、参加者側から終了でき、終了後に同じルームへ入り直せないことを試験環境で確認します。<a href="omoi-live.html">画面と操作名を照合する</a></p>
             </section>
             <section>
               <h2 id="section-5">公式カタログへの同期</h2>
-              <p>同梱済みのv3は、<code>ad0aab7</code>から同期したLevel 2・3・4の3ファイルです。参照実装<code>4b71e7f</code>の質問JSONとSHA-256が一致しています。<a href="assets/omoi/data/source.json">件数と参照コミットを見る</a></p>
+              <p>同梱済みのv3は、<code>87a1e48</code>から同期したLevel 2・3・4の3ファイルです。参照実装の質問JSONとSHA-256が一致しています。<a href="assets/omoi/data/source.json">件数と参照コミットを見る</a></p>
               <p>公式サイトのリポジトリで<code>--check</code>を実行すると、同梱した版の件数・SHA-256・表示元を確認できます。</p>
 <pre class="code-block"><code>python3 tools/sync-omoi-data.py --check</code></pre>
               <p><code>--check</code>を付けない同期はGitHubから質問JSONを取得します。版一覧は<code>versions.json</code>、ファイルとSHA-256は<code>versions/&lt;commit&gt;/</code>に保存します。既存の版IDに対応するコミットが変わっている場合は、その版への上書きを防ぐために停止します。</p>
@@ -165,7 +169,7 @@ npm run test:e2e</code></pre>
             <section>
               <h2 id="section-7">検証に失敗した場合</h2>
               <p>原因をデータ、表示、操作、配信に分けて確認します。失敗を通すために質問を隠したり機能を削除したりせず、既存の警告や別作業の変更も記録して修正します。</p>
-              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/tools/verify-question-dataset.mjs">v3の検証スクリプト</a><a href="assets/omoi/data/source.json">同期元と照合情報</a></div>
+              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/87a1e48d8b440ede4d015771308b4d430f565972/tools/verify-question-dataset.mjs">v3の検証スクリプト</a><a href="assets/omoi/data/source.json">同期元と照合情報</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-accessibility.html"><span>前の資料</span><strong>アクセシビリティ</strong></a><a href="omoi-technical.html"><span>次の資料</span><strong>技術仕様</strong></a></nav>

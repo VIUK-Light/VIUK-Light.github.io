@@ -1,4 +1,4 @@
-const DATA_VERSION = '20261201-Beta-ad0aab7-catalog-v3';
+const DATA_VERSION = '20261202-Beta-87a1e48-catalog-v3';
 const PAGE_SIZE = 36;
 const DEPTH_LABELS = { 2: "低", 3: "中", 4: "高" };
 const levelName = (level) => state.depthLabels ? `深さ：${DEPTH_LABELS[level] || level}` : `Level ${level}`;

@@ -24,7 +24,7 @@
               <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">機能から探す</p>
-              <a data-doc-link="" href="omoi-getting-started.html#section-9">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
               <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
               <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
               <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
@@ -126,7 +126,14 @@
                 </tbody>
               </table>
               <p><code>scenario</code>には、誰がどのような状況で判断するのかを置きます。<code>hints</code>は会話の視点を増やす問いかけ、<code>terms</code>は必要な用語の説明です。主語や判断対象を省いて意味を取りにくくしたり、日常の問いで学校への在籍などを不用意に前提にしたりしないようにします。</p>
-              <p>v3では、<code>question</code>と<code>scenario</code>だけで「誰が、何を望み、何を判断するか」が分かることを確認します。「重大な秘密」「希望が違う」などで済ませず、判断に必要な出来事と双方の希望を具体的に示します。問いを変えたら、要点・ヒント・背景・用語も読み合わせます。<a href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/資料/QUESTION_DATA_SCHEMA.md">質問文・状況説明の書き方を読む</a></p>
+              <p>v3では、<code>question</code>と<code>scenario</code>だけで「誰が、何を望み、何を判断するか」が分かることを確認します。「重大な秘密」「希望が違う」などで済ませず、判断に必要な出来事と双方の希望を具体的に示します。問いを変えたら、要点・ヒント・背景・用語も読み合わせます。<a href="https://github.com/VIUK-Light/Omoi/blob/87a1e48d8b440ede4d015771308b4d430f565972/資料/QUESTION_DATA_SCHEMA.md">質問文・状況説明の書き方を読む</a></p>
+              <h3>一枚のカードを読み直す例</h3>
+              <p>放課後に一つの部屋しか使えず、二つの班が同じ日に集まりたい場面を考えます。場面文には、どの班がいつ必要としているかを書きます。問いでは、その条件で割り当てを決める人に判断を尋ねます。</p>
+              <ul>
+                <li>要点には、同じ時間帯に使える部屋が一つで、二つの希望が重なっているなど、判断に必要な条件を短く置きます。</li>
+                <li>ヒントには「片方が別の日にも集まれるなら、判断は変わる？」のように、考えを深める条件を置きます。</li>
+                <li>背景や用語は、本文だけでは前提を理解しづらい場合に補います。実際の学校の制度について説明を付ける場合は、対象となる学校や時点と、出典の対応を確かめます。</li>
+              </ul>
             </section>
             <section>
               <h2 id="section-4">視点の編集</h2>
@@ -165,6 +172,7 @@
             </section>
             <section>
               <h2 id="section-7">レビューで確認する項目</h2>
+              <p>本文と場面を読んで判断を説明できるかを確認し、その後で要点・ヒント・背景・用語のそれぞれを読みます。要点が判断を先取りしていないか、用語の定義が実際の使い方と合うか、出典が本文の主張を支えるかを、該当する欄ごとに見ます。採用と省略の理由は、確認した文面との対応が分かる形でレビュー記録に残します。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>

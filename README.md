@@ -61,9 +61,9 @@ python3 tools/sync-omoi-data.py --check
 
 `omoi-question-catalog.html?version=v3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は同じコミットの906件です。
 
-2026-12-01の確認元はOmoiの[Beta / `ad0aab7`](https://github.com/VIUK-Light/Omoi/tree/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035)（749問）とOmoi for Seriesの[`3449535`](https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74)（611問）です。
+Omoi v3の操作と同梱データは、2026年12月2日に`87a1e48`で確認しました。質問JSONは同コミットの3ファイルとSHA-256が一致します。[Omoi v3の参照実装](https://github.com/VIUK-Light/Omoi/tree/87a1e48d8b440ede4d015771308b4d430f565972)
 
-Omoi v3の操作と利用条件は`4b71e7f`を参照しています。同梱したv3の質問JSONは、同コミットの3ファイルとSHA-256が一致します。[Omoi v3の参照実装](https://github.com/VIUK-Light/Omoi/tree/4b71e7f21059bf99ff0efc9c1b1bb72322508eff)
+Omoi for Seriesの611問は`3449535`を参照しています。[Omoi for Seriesの参照コミット](https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74)
 
 ## Contributing
 

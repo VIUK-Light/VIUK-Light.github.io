@@ -29,7 +29,7 @@
               <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">機能から探す</p>
-              <a data-doc-link="" href="omoi-getting-started.html#section-9">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
               <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
               <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
               <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
@@ -89,6 +89,12 @@
               <h2 id="section-2">質問を報告する</h2>
               <p>質問画面の「問いを報告」を開き、理由を選びます。補足があれば入力し、利用規約・質問報告ポリシーに同意して、不正利用防止の確認を済ませてから「送信する」を押します。</p>
               <p>報告は公開GitHub Issueとして扱います。会話の回答、氏名、連絡先などは書かないでください。GitHubの報告フォームを使う場合は、質問カタログでID・Level・本文・収録ファイルを確認できます。</p>
+              <h3>報告に添えると確認しやすい情報</h3>
+              <ul>
+                <li>問いの文言・場面・補助に関する報告では、該当する箇所と、どこが分かりにくかったかを書きます。たとえば「場面文の『その人』が、AさんとBさんのどちらを指すか分からない」と書くと、見直す箇所が特定できます。</li>
+                <li>出典については、表示されていた資料名と、本文のどの説明に対応するかを書きます。確認した時点やページが分かれば添えます。</li>
+                <li>表示や操作については、選んだ始め方、画面、操作の順、期待した結果と実際の結果、ブラウザと端末を書きます。Omoi Liveの報告では、入室・待機・記入・一斉表示・終了のどこで起きたかを添えます。</li>
+              </ul>
               <div class="link-list"><a class="external" href="https://omoi.viuk-light.org/画面/案内/質問報告ポリシー.html">質問報告ポリシーを読む</a><a class="external" href="https://github.com/VIUK-Light/Omoi/issues/new?template=question-report.yml">GitHubの報告フォームを開く</a><a href="omoi-question-catalog.html">質問カタログを開く</a></div>
             </section>
             <section>
@@ -125,6 +131,7 @@
               <h2 id="section-4">必須の検証</h2>
 <pre class="code-block"><code>node tools/verify-question-dataset.mjs --enforce-quality-targets --summary</code></pre>
 <p>この検証は、JSON構文、IDの一意性、重複質問、配置ファイルとLevelの一致、必須フィールド、ラベルと補助の形式、カテゴリと警告値、品質目標を確認します。<a href="omoi-validation.html#section-1">v3の検証手順を読む</a></p>
+              <p>質問文、場面文、要点、用語、出典名など、画面に出る文字を変えたときは、同じ質問IDのふりがなも確かめます。レビュー対象のLevel 3・4では、変更する欄、補助を残すか省くか、その判断を記録します。Pull RequestにはカードのIDと変更理由、画面で確認した点、実行した検証を添えます。</p>
             </section>
             <section>
               <h2 id="section-5">質問をレビューするときの基準</h2>
@@ -140,7 +147,7 @@
             <section>
               <h2 id="section-6">正本とライセンス</h2>
               <p>質問JSON、スキーマ、検証スクリプトはOmoiリポジトリを正本として確認します。質問・解説などのコンテンツはCC BY-SA 4.0です。<a href="omoi-technical.html#section-6">コードと文書のライセンスを読む</a></p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/資料/QUESTION_DATA_SCHEMA.md">v3の質問スキーマ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/tools/verify-question-dataset.mjs">検証スクリプト</a><a href="omoi-editorial.html">編集方針を見る</a><a href="omoi-validation.html">検証と公開を見る</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/87a1e48d8b440ede4d015771308b4d430f565972/資料/QUESTION_DATA_SCHEMA.md">v3の質問スキーマ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/87a1e48d8b440ede4d015771308b4d430f565972/tools/verify-question-dataset.mjs">検証スクリプト</a><a href="omoi-editorial.html">編集方針を見る</a><a href="omoi-validation.html">検証と公開を見る</a></div>
               <nav aria-label="前後のページ" class="next-page"><a href="omoi-safety.html">← 安全設計</a><a href="omoi-help.html">ヘルプ →</a></nav>
             </section>
           </section>
