@@ -1,4 +1,4 @@
-const DATA_VERSION = '20261126-beta-4bef94f-catalog-v3';
+const DATA_VERSION = '20261202-beta-ad0aab7-catalog-v3';
 const PAGE_SIZE = 36;
 
 const state = {

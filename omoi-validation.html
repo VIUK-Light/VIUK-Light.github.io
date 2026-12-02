@@ -59,7 +59,7 @@ node tools/verify-v3-review.mjs --summary</code></pre><p>Omoiリポジトリで�
             </section>
             <section>
               <h2 id="section-2">今回のデータ検証結果</h2>
-              <p>2026年12月3日に、公開元の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/4bef94f5e8474bb8d311408c4852f07b202d348d">Beta / 4bef94f</a> と公開サイトを照合しました。以下の件数は、この版の質問JSONに基づきます。</p>
+              <p>2026年12月2日に、Omoi本体の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035">Beta / ad0aab7</a> の質問データを確認しました。以下の件数は、この版の質問JSONに基づきます。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -108,7 +108,7 @@ node tools/verify-seo.mjs</code></pre><p>この公式サイトのリンク・ア
             </section>
             <section>
               <h2 id="section-5">公式カタログへの同期</h2>
-              <p>公開元の特定commit（v3.0.0はBeta <code>4bef94f</code>）を記録し、Omoiの質問JSONを<code>assets/omoi/data</code>へそのまま同期します。未公開の変更を公開済みとして扱わないよう、版ごとに固定コミットと照合情報を保存します。</p>
+              <p>公開元の特定commit（v3.0.0はBeta <code>ad0aab7</code>）を記録し、Omoiの質問JSONを<code>assets/omoi/data</code>へそのまま同期します。未公開の変更を公開済みとして扱わないよう、版ごとに固定コミットと照合情報を保存します。</p>
               <p>公式サイトのリポジトリで次を実行すると、公開元mainと公開タグのcommitを確定して質問JSONを取得します。版一覧を<code>versions.json</code>、各版の元データと件数・SHA-256を<code>versions/&lt;commit&gt;/</code>へ保存します。最新版のJSONファイルとカタログの参照情報・キャッシュ版も更新します。関連資料の集計と操作説明は別途確認します。</p>
               <p>過去版に含まれるIDの重複やLevelの不一致は修正せず、当時の内容で閲覧できるように保ちます。最新データの検証と、過去版のファイルの一致確認は別に扱います。同じコミットを指すv2.01とv2.1も、それぞれの名前で選択できます。</p>
 <pre class="code-block"><code>python3 tools/sync-omoi-data.py

@@ -7,6 +7,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -37,6 +38,21 @@ def collection(resource):
         if len(batch) < 100:
             return items
         page += 1
+
+
+def fetch_question_files(commit):
+    base = f'https://raw.githubusercontent.com/{REPOSITORY}/{commit}'
+    v3_directory = quote('データ/質問')
+    try:
+        first = fetch(f'{base}/{v3_directory}/level2.json')
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+        return {name: fetch(f'{base}/{name}') for name in LEVEL_NAMES}
+    return {
+        'level2.json': first,
+        **{name: fetch(f'{base}/{v3_directory}/{name}') for name in LEVEL_NAMES[2:]},
+    }
 
 
 def describe(files, strict=True):
@@ -160,7 +176,7 @@ def sync():
             if root_metadata.get('commit') == commit:
                 metadata, files = read_snapshot(DATA, strict=True)
             else:
-                files = {name: fetch(f'https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{name}') for name in LEVEL_NAMES}
+                files = fetch_question_files(commit)
                 metadata = {'repository': REPOSITORY, 'commit': commit, 'synced_at': today,
                             'license': 'CC BY-SA 4.0', 'files': describe(files, strict=False)}
                 metadata['total'] = sum(file['count'] for file in metadata['files'])
