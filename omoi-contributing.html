@@ -26,7 +26,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -60,7 +60,7 @@
               <div class="docs-scope-list">
                 <section>
                   <h3>質問を報告する</h3>
-                  <p>誤字、分かりにくい表現、偏り、事実関係、解説・出典、重複など、質問固有の問題をIssueで伝えます。</p>
+                  <p>誤字、分かりにくい表現、偏り、事実関係、解説・出典など、質問固有の問題を質問画面から伝えます。</p>
                 </section>
                 <section>
                   <h3>質問JSONを編集する</h3>
@@ -74,9 +74,9 @@
             </section>
             <section>
               <h2 id="section-2">質問を報告する</h2>
-              <p>現行の質問画面には、質問報告専用のリンクはありません。<a href="omoi-question-catalog.html">質問カタログ</a>で対象のID・Level・質問文・収録ファイルを確認し、<a class="external" href="https://github.com/VIUK-Light/Omoi/issues/new?template=question-report.yml">質問報告のIssue Form</a>へ記入してください。</p>
-              <p>質問IDと本文が報告したい内容に一致するかを確認し、問題の種類、起きていること、期待する改善を記入してください。表示元URLを添える場合も、会話内容や個人情報は含めないでください。</p>
-              <div class="link-list"><a class="external" href="https://omoi.viuk-light.org/">Omoiを開いて質問を確認する</a><a class="external" href="https://github.com/VIUK-Light/Omoi/issues">OmoiのIssue一覧を見る</a></div>
+              <p>質問画面の「問いを報告」を開き、理由を選びます。補足があれば入力し、利用規約・質問報告ポリシーに同意して、不正利用防止の確認を済ませてから「送信する」を押します。</p>
+              <p>報告は公開GitHub Issueとして扱います。会話の回答、氏名、連絡先などは書かないでください。GitHubの報告フォームを使う場合は、質問カタログでID・Level・本文・収録ファイルを確認できます。</p>
+              <div class="link-list"><a class="external" href="https://omoi.viuk-light.org/画面/案内/質問報告ポリシー.html">質問報告ポリシーを読む</a><a class="external" href="https://github.com/VIUK-Light/Omoi/issues/new?template=question-report.yml">GitHubの報告フォームを開く</a><a href="omoi-question-catalog.html">質問カタログを開く</a></div>
             </section>
             <section>
               <h2 id="section-3">JSONを編集する流れ</h2>
@@ -88,12 +88,12 @@
                 </div>
                 <div class="rule-item"><span class="number">02</span><div>
                     <h3>最小の変更に分ける</h3>
-                    <p>質問文、場面文、ヒント、用語、背景、出典、metadata、Level変更を一度に混ぜず、レビューできる単位にします。</p>
+                    <p>質問文・場面文と補助を読み合わせ、目的ごとにレビューできる変更にします。</p>
                   </div>
                 </div>
                 <div class="rule-item"><span class="number">03</span><div>
                     <h3>スキーマを満たす</h3>
-                    <p>共通フィールドを確認し、Level 3・4では<code>perspective</code>と<code>detail.text</code>を用意します。高リスク内容には定義済みの<code>content_warning</code>だけを使います。</p>
+                    <p>共通フィールドと<code>labels</code>を確認します。Level 3・4では<code>perspective</code>が必須です。要点・ヒント・背景は必要に応じて用意します。高リスク内容には定義済みの<code>content_warning</code>を使います。</p>
                   </div>
                 </div>
                 <div class="rule-item"><span class="number">04</span><div>
@@ -103,7 +103,7 @@
                 </div>
                 <div class="rule-item"><span class="number">05</span><div>
                     <h3>表示と文脈を確認する</h3>
-                    <p>質問画面と公開カタログで、場面文、ヒント、背景、用語、出典、次へ・前へ・終了、モバイル表示を確認してからレビューへ出します。</p>
+                    <p>質問画面とカタログで、場面文、要点、ヒント、背景、用語、出典、次へ・前へ・終了、モバイル表示を確認してからレビューへ出します。</p>
                   </div>
                 </div>
               </div>
@@ -111,7 +111,7 @@
             <section>
               <h2 id="section-4">必須の検証</h2>
 <pre class="code-block"><code>node tools/verify-question-dataset.mjs --enforce-quality-targets --summary</code></pre>
-<p>この検証は、JSON構文、IDの一意性、重複質問、配置ファイルとLevelの一致、必須metadata、カテゴリと警告値、Level 2の件数目標、Level 4の主視点比率を確認します。</p>
+<p>この検証は、JSON構文、IDの一意性、重複質問、配置ファイルとLevelの一致、必須フィールド、ラベルと補助の形式、カテゴリと警告値、品質目標を確認します。<a href="omoi-validation.html#section-1">v3の検証手順を読む</a></p>
             </section>
             <section>
               <h2 id="section-5">質問をレビューするときの基準</h2>
@@ -126,8 +126,8 @@
             </section>
             <section>
               <h2 id="section-6">正本とライセンス</h2>
-              <p>質問JSON、スキーマ、検証スクリプトはOmoiリポジトリを正本として確認します。ソースコードはMIT License、質問・解説などのコンテンツデータはCC BY-SA 4.0です。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/main/QUESTION_DATA_SCHEMA.md">QUESTION_DATA_SCHEMA.md</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/main/tools/verify-question-dataset.mjs">検証スクリプト</a><a href="omoi-editorial.html">編集方針を見る</a><a href="omoi-validation.html">検証と公開を見る</a></div>
+              <p>質問JSON、スキーマ、検証スクリプトはOmoiリポジトリを正本として確認します。質問・解説などのコンテンツはCC BY-SA 4.0です。<a href="omoi-technical.html#section-6">コードと文書のライセンスを読む</a></p>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/資料/QUESTION_DATA_SCHEMA.md">v3の質問スキーマ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/tools/verify-question-dataset.mjs">検証スクリプト</a><a href="omoi-editorial.html">編集方針を見る</a><a href="omoi-validation.html">検証と公開を見る</a></div>
               <nav aria-label="前後のページ" class="next-page"><a href="omoi-safety.html">← 安全設計</a><a href="omoi-help.html">ヘルプ →</a></nav>
             </section>
           </section>

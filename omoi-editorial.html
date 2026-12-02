@@ -21,7 +21,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a aria-current="page" data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -42,7 +42,7 @@
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">質問文の編集基準</a><a href="#section-2">Levelの編集</a><a href="#section-3">detailの役割</a><a href="#section-4">視点の編集</a><a href="#section-5">重複と差別化</a><a href="#section-6">高リスク内容</a><a href="#section-7">レビューで確認する項目</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">質問文の編集基準</a><a href="#section-2">Levelの編集</a><a href="#section-3">問いの補助の役割</a><a href="#section-4">視点の編集</a><a href="#section-5">重複と差別化</a><a href="#section-6">高リスク内容</a><a href="#section-7">レビューで確認する項目</a></nav>
           </details>
         </aside>
         <div class="docs-article">
@@ -93,13 +93,14 @@
               <p>Levelは対象年齢や利用者属性ではありません。Level変更は、カードID、現在Level、提案Level、理由、枚数影響、安全上の影響を一覧で確認してから行います。</p>
             </section>
             <section>
-              <h2 id="section-3">detailの役割</h2>
-              <p><code>detail.text</code>は問題文を弱める場所でも、正解を教える場所でもありません。問いに含めきれない背景、対立する考え、条件、不確実性を補います。</p>
+              <h2 id="section-3">問いの補助の役割</h2>
+              <p><code>summary</code>は、複雑な前提や判断対象を整理するときに使います。問いだけで分かることは繰り返さず、元の場面にない事実や心情も加えません。</p>
+              <p><code>detail.text</code>は、必要な背景や判断が変わる条件を補います。事実を載せるときは、説明と出典の対応を確認します。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>
                     <th scope="row">含める</th>
-                    <td>異なる立場、判断が変わる条件、問題文にない当事者、制度と個人の違い</td>
+                    <td>異なる立場、判断が変わる条件、必要な用語や背景</td>
                   </tr>
                   <tr>
                     <th scope="row">避ける</th>
@@ -112,7 +113,7 @@
                 </tbody>
               </table>
               <p><code>scenario</code>には、誰がどのような状況で判断するのかを置きます。<code>hints</code>は会話の視点を増やす問いかけ、<code>terms</code>は必要な用語の説明です。主語や判断対象を省いて意味を取りにくくしたり、日常の問いで学校への在籍などを不用意に前提にしたりしないようにします。</p>
-              <p>v3では、<code>question</code>と<code>scenario</code>だけで「誰が、何を望み、何を判断するか」が分かることを確認します。「重大な秘密」「希望が違う」などで済ませず、判断に必要な出来事と双方の希望を具体的に示します。問いを変えたら、ヒント・背景・用語も読み合わせます。正本の<a href="https://github.com/VIUK-Light/Omoi/blob/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035/%E8%B3%87%E6%96%99/QUESTION_DATA_SCHEMA.md">質問文・状況説明の書き方</a>を参照してください。</p>
+              <p>v3では、<code>question</code>と<code>scenario</code>だけで「誰が、何を望み、何を判断するか」が分かることを確認します。「重大な秘密」「希望が違う」などで済ませず、判断に必要な出来事と双方の希望を具体的に示します。問いを変えたら、要点・ヒント・背景・用語も読み合わせます。<a href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/資料/QUESTION_DATA_SCHEMA.md">質問文・状況説明の書き方を読む</a></p>
             </section>
             <section>
               <h2 id="section-4">視点の編集</h2>

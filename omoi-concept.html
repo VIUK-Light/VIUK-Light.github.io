@@ -21,7 +21,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a aria-current="page" data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -182,7 +182,7 @@
             </section>
             <section>
               <h2 id="section-8">答えをサービスに預けない理由</h2>
-              <p>利用者の答えを入力させ、保存し、評価する仕組みはありません。</p>
+              <p>通常の質問カードでは、画面に問いを置き、利用者はその場で考えを話します。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -208,7 +208,7 @@
                 </tbody>
               </table>
               <h3>見せるための意見にしない</h3>
-              <p>思いは、その場にいる人のものです。答えをデータにすると、想いは採取になります。入力欄を置かないのは、その場の話し言葉のままにするためです。</p>
+              <p>思いは、その場にいる人のものです。答えをデータにすると、想いは採取になります。通常の質問カードに入力欄を置かないのは、その場の話し言葉のままにするためです。</p>
               <h3>預けると名前が壊れる</h3>
               <ul>
                 <li>思いが保存データになり、その場の言葉ではなくなる</li>
@@ -219,20 +219,15 @@
             </section>
             <section>
               <h2 id="section-9">会話は目の前に残る</h2>
-              <p>質問はブラウザへ表示します。打ち込んだ答えをサーバーが持つ設計ではありません。残るのは、その場で話した言葉です。</p>
-              <h3>サービスへは残さない</h3>
-              <p>画面は問いを出して終わります。会話の内容を預かり、あとから返す仕組みはありません。</p>
-              <ul>
-                <li>表示先はブラウザ</li>
-                <li>答えのサーバー保存はない</li>
-                <li>残るのはその場の言葉</li>
-              </ul>
+              <p>通常の質問カードでは、問いを表示したブラウザのそばで話します。残るのは、その場で話した言葉です。</p>
+              <h3>対話モードで書いた意見</h3>
+              <p>Omoi Liveでは、書いた意見をルームの参加者に一斉表示し、その場で話すきっかけにします。意見は表示のため一時的に保持し、ルーム終了時または3時間無操作後にサーバーから削除します。<a href="omoi-safety.html#section-4">データとプライバシーを読む</a></p>
             </section>
             <section>
               <h2 id="section-10">重さは選べる</h2>
               <p>名前に重いが入っていることと、今すぐ最も重い話をさせることは違います。</p>
               <h3>強制しない</h3>
-              <p>出口のない重さは、想いと矛盾します。どの話題カテゴリでも、話したくない問いは「次の問いを見る」から答えずに進めます。カテゴリを選び直し、前の問いに戻り、「ここで終える」から終了することもできます。</p>
+              <p>出口のない重さは、想いと矛盾します。通常の質問カードでは、話したくない問いを「次の問いを見る」で飛ばせます。前の問いに戻り、「ここで終える」から終了することもできます。</p>
               <ul>
                 <li>全問スキップ可能</li>
                 <li>話題は途中で選び直せる</li>
@@ -288,7 +283,7 @@
                   </tr>
                   <tr>
                     <th scope="row">背景</th>
-                    <td>Level 3・4は全件にdetail.text。場面文や会話のヒントは用意された問いで表示</td>
+                    <td>場面文や要点・ヒント・背景を、用意された問いで表示</td>
                   </tr>
                   <tr>
                     <th scope="row">拒否</th>
@@ -304,7 +299,7 @@
               <ul>
                 <li>重い — skip。話したくない問いは飛ばせる</li>
                 <li>想い — detail。条件と背景を置いて場を残す</li>
-                <li>思い — no-input。答えを入力させない</li>
+                <li>思い — 通常の質問カードでは、答えをその場の会話で伝える</li>
               </ul>
               <div class="link-list"><a href="omoi-details.html">Omoiについて</a><a href="omoi-editorial.html">編集方針</a><a href="omoi-data.html">質問データ</a></div>
             </section>

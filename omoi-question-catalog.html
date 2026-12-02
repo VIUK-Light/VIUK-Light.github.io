@@ -8,7 +8,7 @@
 <meta content="Omoiの質問データをバージョン別に検索できます。v3・v2.1・v2.01・v2.0.0・v1.0.0・v0.1.0の質問文、深さ（低・中・高）、背景や参照元を確認できます。" name="description"/>
     <link href="https://viuk-light.org/omoi-question-catalog.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
-    <link href="interior.css?v=20261108-catalog-versions-1" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261201-Beta-ad0aab7-catalog-v2"></script>
+    <link href="interior.css?v=20261108-catalog-versions-1" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261201-Beta-ad0aab7-catalog-v3"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -25,7 +25,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a aria-current="page" data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -40,7 +40,7 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>質問カタログ</h1>
-            <p class="docs-lead">バージョンごとの質問データを、場面文・ヒント・背景・用語とともに確認できます。質問IDやキーワード、Level、分類、配慮度で絞り込めます。</p>
+            <p class="docs-lead">バージョンごとの問いを、場面文・要点・ヒント・背景・用語とともに確認できます。質問IDやキーワード、深さ、分類、配慮度で絞り込めます。</p>
           </header>
         </div>
         <aside class="page-toc">
@@ -55,7 +55,7 @@
               <h2 id="catalog-version-title">バージョンを選ぶ</h2>
               <label for="questionVersion">Omoiのバージョン</label>
               <select id="questionVersion" disabled=""><option value="v3">v3（最新）</option></select>
-              <p>質問・分類・補助情報は、それぞれの公開タグの内容をそのまま収録しています。選んだバージョンはURLでも共有できます。</p>
+              <p>各版の質問・分類・補助情報を、参照コミットの内容で表示します。選んだバージョンはURLでも共有できます。</p>
               <p class="question-catalog-status" id="questionVersionNote" role="status" hidden=""></p>
             </section>
             <div class="notice">
@@ -63,7 +63,7 @@
             </div>
             <section>
               <h2 id="section-1">全質問を検索</h2>
-              <div class="question-catalog-controls"><label>キーワード<input id="questionSearch" placeholder="ID・問い・場面・ヒント・背景・用語を検索" type="search"/></label><label>話題カテゴリ / Level<select id="questionLevelFilter"><option value="">すべて</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label><label>上位分類 / category<select id="questionCategoryFilter"><option value="">すべて</option></select></label><label>配慮度 / sensitivity<select id="questionSensitivityFilter"><option value="">すべて</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>
+              <div class="question-catalog-controls"><label>キーワード<input id="questionSearch" placeholder="ID・問い・場面・要点・ヒント・背景・用語を検索" type="search"/></label><label>話題カテゴリ / Level<select id="questionLevelFilter"><option value="">すべて</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label><label>上位分類 / category<select id="questionCategoryFilter"><option value="">すべて</option></select></label><label>配慮度 / sensitivity<select id="questionSensitivityFilter"><option value="">すべて</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>
               <p aria-live="polite" class="question-catalog-status" id="questionResultCount">質問データを読み込み中...</p>
               <div class="question-catalog" id="questionCatalogList">
               </div>
@@ -78,7 +78,7 @@
                   </tr>
                   <tr>
                     <th scope="row">level</th>
-                    <td>各版のデータ上の1〜4の分類。利用画面の名称や選び方は版によって異なります</td>
+                    <td>v3の低・中・高はLevel 2・3・4です。過去版は当時のLevelで表示します</td>
                   </tr>
                   <tr>
                     <th scope="row">category</th>
@@ -103,6 +103,10 @@
                   <tr>
                     <th scope="row">scenario</th>
                     <td>問いを考える場面や前提。収録されている場合に表示します。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">summary</th>
+                    <td>場面や判断対象の要点。収録されている場合は「問いの要点」で確認できます。</td>
                   </tr>
                   <tr>
                     <th scope="row">hints</th>

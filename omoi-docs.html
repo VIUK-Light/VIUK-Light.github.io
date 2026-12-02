@@ -26,7 +26,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a aria-current="page" data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -41,7 +41,7 @@
           <header class="docs-hero docs-hero--overview">
             <div>
               <h1>使い方と資料</h1>
-              <p class="docs-lead">Omoiの使い方、質問データ、設計方針をまとめています。友達、恋人、家族と価値観や社会問題について話すための資料です。</p>
+              <p class="docs-lead">Omoi v3の使い方、質問データ、設計方針をまとめています。友達、恋人、家族と価値観や社会問題について話すための資料です。</p>
               <div class="docs-hero-actions"><a class="button primary external" href="https://omoi.viuk-light.org/">Omoiをはじめる</a><a class="text-link has-arrow" href="omoi-question-catalog.html">質問カタログを見る</a></div>
             </div>
           </header>
@@ -54,7 +54,7 @@
         </aside>
         <div class="docs-article">
           <nav aria-label="目的から資料を選ぶ" class="docs-purpose-list"><a href="omoi-getting-started.html"><strong>使う</strong><span>開始から質問まで</span></a><a href="omoi-details.html"><strong>理解する</strong><span>背景と設計を読む</span></a><a href="omoi-contributing.html"><strong>開発する</strong><span>質問データへの参加</span></a></nav>
-          <figure class="overview-screenshot"><img alt="Omoiの質問画面。場面文と問い、会話のヒント、問いの背景、前の問いと終了の操作が表示されている。" decoding="async" src="assets/omoi/omoi-question-20261103.png" width="780" height="1688"/></figure>
+          <figure class="overview-screenshot"><img alt="Omoi v3の質問画面。場面文、問い、次の問いへ進む操作が表示されている。" decoding="async" src="assets/omoi/v3/question-mid.png" width="780" height="1688"/></figure>
           <section class="docs-page-content docs-page-content--overview">
             <section>
               <h2 id="section-1">Omoiとは</h2>
@@ -66,7 +66,7 @@
               <dl class="docs-facts">
                 <div>
                   <dt>749問の質問</dt>
-                  <dd>公開カタログに質問文とmetadataがあります。</dd>
+                  <dd>公開カタログで質問文、場面、要点、出典を確認できます。</dd>
                 </div>
                 <div>
                   <dt>3つの始め方</dt>
@@ -77,8 +77,8 @@
                   <dd>登録やログインなしで始められます。</dd>
                 </div>
                 <div>
-                  <dt>会話内容を保存しない</dt>
-                  <dd>Omoiは回答の入力・保存・収集を前提にしていません。</dd>
+                  <dt>対話モード（Omoi Live）</dt>
+                  <dd>各自のスマホで書いた意見を参加者に一斉に表示します。意見はルーム終了時または3時間無操作後にサーバーから削除されます。</dd>
                 </div>
               </dl>
             </section>
@@ -88,23 +88,37 @@
                 <tbody>
                   <tr>
                     <th scope="row">質問データ</th>
-                    <td>v3 は level2.json・level3.json・level4.json の749問です。場面文や会話のヒントは、用意されている問いで表示します。</td>
+                    <td>v3はLevel 2・3・4の749問です。掲載元と版ごとの件数は<a href="omoi-question-catalog.html">質問カタログ</a>で確認できます。</td>
                   </tr>
                   <tr>
                     <th scope="row">編集ルール</th>
-                    <td>Level、sensitivity、topic、perspective、content_warningの意味は公式リポジトリのスキーマ文書を確認します。</td>
+                    <td>ラベルや補助情報の形式は<a href="omoi-data.html">データ構造</a>にまとめています。</td>
                   </tr>
                   <tr>
-                    <th scope="row">最新の実装</th>
-                    <td>Omoi v3 の実装と質問データは、<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/Beta">OmoiリポジトリのBetaブランチ</a>を正本として確認します。このドキュメントはv3の内容に合わせて更新中です。</td>
+                    <th scope="row">実装の参照元</th>
+                    <td>操作と利用条件は<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/4b71e7f21059bf99ff0efc9c1b1bb72322508eff">Omoi v3（4b71e7f）</a>を参照しています。</td>
                   </tr>
                 </tbody>
               </table>
             </section>
             <section>
               <h2 id="section-4">すべての資料</h2>
-              <div class="docs-index" data-doc-overview-index=""><a href="omoi-concept.html"><strong>Omoi（重い・想い・思い）</strong><span>名前に重なる3つの意味と、作った理由</span></a><a href="omoi-details.html"><strong>Omoiについて</strong><span>背景と使い方</span></a><a href="omoi-getting-started.html"><strong>はじめる</strong><span>開始から最初の質問まで</span></a><a href="omoi-levels.html"><strong>始め方と深さ</strong><span>3つの始め方と低・中・高</span></a><a href="omoi-question.html"><strong>質問画面</strong><span>次へ・戻る・終了・ヒント・背景</span></a><a href="omoi-question-catalog.html"><strong>質問カタログ</strong><span>バージョン別の質問・深さ・詳細文</span></a><a href="omoi-safety.html"><strong>安全設計</strong><span>止める・離れる・知る</span></a><a href="omoi-technical.html"><strong>技術仕様</strong><span>コードとデータ構造</span></a><a href="omoi-contributing.html"><strong>質問データに参加する</strong><span>提案・編集・検証・レビュー</span></a><a href="omoi-help.html"><strong>ヘルプ</strong><span>FAQと問題報告</span></a></div>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/tree/Beta">OmoiのBetaブランチを開く</a></div>
+              <div class="docs-index" data-doc-overview-index="">
+                <a href="omoi-concept.html"><strong>Omoi（重い・想い・思い）</strong><span>名前に重なる3つの意味と、作った理由</span></a>
+                <a href="omoi-details.html"><strong>Omoiについて</strong><span>背景と使い方</span></a>
+                <a href="omoi-getting-started.html"><strong>はじめる</strong><span>開始から最初の質問、対話モードまで</span></a>
+                <a href="omoi-levels.html"><strong>始め方と深さ</strong><span>3つの始め方と低・中・高</span></a>
+                <a href="omoi-question.html"><strong>質問画面</strong><span>問いの要点・操作・共有</span></a>
+                <a href="omoi-question-catalog.html"><strong>質問カタログ</strong><span>バージョン別の質問・深さ・補助情報</span></a>
+                <a href="omoi-data.html"><strong>データ構造</strong><span>質問JSONと収録件数</span></a>
+                <a href="omoi-editorial.html"><strong>編集方針</strong><span>問いと補助情報の書き方</span></a>
+                <a href="omoi-accessibility.html"><strong>アクセシビリティ</strong><span>読みやすさとキーボード操作</span></a>
+                <a href="omoi-validation.html"><strong>検証と公開</strong><span>データ検証とカタログの確認</span></a>
+                <a href="omoi-safety.html"><strong>安全設計</strong><span>話題の確認とデータの扱い</span></a>
+                <a href="omoi-technical.html"><strong>技術仕様</strong><span>画面、保存、ライセンス</span></a>
+                <a href="omoi-contributing.html"><strong>質問データに参加する</strong><span>提案・編集・検証・レビュー</span></a>
+                <a href="omoi-help.html"><strong>ヘルプ</strong><span>FAQと問題報告</span></a>
+              </div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><span></span><a href="omoi-concept.html"><span>次の資料</span><strong>Omoi（重い・想い・思い）</strong></a></nav>

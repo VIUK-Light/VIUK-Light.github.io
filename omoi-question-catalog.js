@@ -1,4 +1,4 @@
-const DATA_VERSION = '20261201-Beta-ad0aab7-catalog-v2';
+const DATA_VERSION = '20261201-Beta-ad0aab7-catalog-v3';
 const PAGE_SIZE = 36;
 const DEPTH_LABELS = { 2: "低", 3: "中", 4: "高" };
 const levelName = (level) => state.depthLabels ? `深さ：${DEPTH_LABELS[level] || level}` : `Level ${level}`;
@@ -76,6 +76,36 @@ function createScenario(question) {
   scenario.className = "question-scenario";
   scenario.textContent = `場面：${question.scenario}`;
   return scenario;
+}
+
+function createSummary(question) {
+  if (!question.summary?.length) return null;
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "問いの要点";
+  details.appendChild(summary);
+
+  question.summary.forEach((block) => {
+    if (block.type === "text") {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = block.text;
+      details.appendChild(paragraph);
+    } else if (block.type === "bullets") {
+      const items = document.createElement("ul");
+      block.items.forEach((item) => {
+        const entry = document.createElement("li");
+        if (item.label) {
+          const label = document.createElement("strong");
+          label.textContent = item.label;
+          entry.append(label, " ");
+        }
+        entry.append(item.text);
+        items.appendChild(entry);
+      });
+      details.appendChild(items);
+    }
+  });
+  return details;
 }
 
 function createHints(question) {
@@ -165,6 +195,8 @@ function createQuestionEntry(question) {
   entry.append(title, createMeta(question));
   const warning = createWarning(question);
   if (warning) entry.appendChild(warning);
+  const summary = createSummary(question);
+  if (summary) entry.appendChild(summary);
   const hints = createHints(question);
   if (hints) entry.appendChild(hints);
   const details = createDetails(question);
@@ -179,10 +211,16 @@ function updateFilterOptions() {
   const sensitivity = sensitivityFilter.value;
 
   state.filtered = state.all.filter((question) => {
+    const summary = question.summary?.flatMap((block) => {
+      if (block.type === "text") return block.text;
+      if (block.type === "bullets") return block.items.flatMap((item) => [item.label, item.text]);
+      return [];
+    }).join(" ");
     const searchable = [
       question.id,
       question.question,
       question.scenario,
+      summary,
       question.hints?.join(" "),
       question.terms?.map((term) => `${term.term} ${term.definition}`).join(" "),
       question.category,
@@ -288,7 +326,7 @@ async function loadQuestions(entry) {
     state.all = snapshot.questions;
     if (state.depthLabels !== snapshot.depthLabels) {
       state.depthLabels = snapshot.depthLabels;
-      levelFilter.closest("label").firstChild.textContent = state.depthLabels ? "話題カテゴリ / 深さ" : "話題カテゴリ / Level";
+      levelFilter.closest("label").firstChild.textContent = state.depthLabels ? "深さ" : "話題カテゴリ / Level";
       levelFilter.replaceChildren(createOption("", "すべて"), ...[...new Set(state.all.map((question) => question.level))].sort().map((level) => createOption(String(level), levelName(level))));
     }
     fillCategoryOptions();

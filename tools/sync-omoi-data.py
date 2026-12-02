@@ -116,7 +116,7 @@ def read_snapshot(directory, strict=False):
 
 def version(metadata):
     branch = metadata.get('branch', 'main')
-    return f"{metadata['synced_at'].replace('-', '')}-{branch}-{metadata['commit'][:7]}-catalog-v2"
+    return f"{metadata['synced_at'].replace('-', '')}-{branch}-{metadata['commit'][:7]}-catalog-v3"
 
 
 def replace_once(pattern, replacement, text):

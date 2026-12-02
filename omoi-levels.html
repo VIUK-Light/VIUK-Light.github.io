@@ -60,9 +60,9 @@
                   <tr><th scope="col">始め方</th><th scope="col">扱う内容</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">学校・若者向け</th><td>学校や若者に関わる問いから、案内なしで始められます。学生／教師で設定が変わり、教師は問いを個別に選んで授業用セットを作れます。授業モードあり。</td></tr>
+                  <tr><th scope="row">学校・若者向け</th><td>学校や若者に関わる問いを使います。学生・教師を選び、おまかせで始めるか、カテゴリー・深さ・問いの数を設定できます。教師は授業用の問いを個別に選べます。</td></tr>
                   <tr><th scope="row">すべてから選ぶ</th><td>深さ（低・中・高）か、今月のピックアップ質問30問を選びます。Omoi Live にも対応。</td></tr>
-                  <tr><th scope="row">自分で選ぶ</th><td>約20のラベルで絞り込み、個別の問いを組み合わせます。全level横断。Omoi Live にも対応。</td></tr>
+                  <tr><th scope="row">自分で選ぶ</th><td>ラベルに合う問いと個別に選んだ問いを、すべての深さから組み合わせます。Omoi Liveにも対応します。</td></tr>
                 </tbody>
               </table>
               <h3>問いの深さは、低・中・高</h3>
@@ -77,9 +77,9 @@
             </section>
             <section>
               <h2 id="section-2">内部Levelと続け方</h2>
-              <p>画面では話したいカテゴリを選び、内部では対応するLevelのJSONを読み込みます。質問データの<code>category</code>は12の上位分類を表す編集用metadataで、ここにある4つの表示カテゴリとは別の項目です。</p>
-              <p>「社会や価値観について」「人生に関わる難しい選択」では、開始前に内容の確認画面が表示されます。進むか、戻って選び直すかを選べます。</p>
-              <p>事前の問題数選択はありません。「次の問いを見る」で読み進め、「前の問い」で戻り、終えたいときに「ここで終える」を選びます。</p>
+              <p>質問データの<code>category</code>は検索・編集用の12の上位分類です。画面でテーマを選ぶときは、質問に付いた<code>labels</code>を使います。</p>
+              <p>「すべてから選ぶ」で「中」「高」またはピックアップ質問を選ぶと、開始前に内容の確認画面が表示されます。「戻る」か「続ける」を選べます。</p>
+              <p>通常の質問カードは「次の問いを見る」で読み進め、「前の問い」で戻れます。終えたいときは「ここで終える」を選びます。</p>
             </section>
             <section>
               <h2 id="section-3">JSONファイル別の件数</h2>
@@ -91,14 +91,14 @@
                   <tr><th scope="row">合計</th><td>749問</td></tr>
                 </tbody>
               </table>
-              <p>v3 は Level 1 を廃止し、低・中・高（level 2〜4）の749問です。中・高669問は採用・省略の理由と確認した文面の指紋をレビュー記録に残し、出典を41問に追加しました。反映元は<a href="omoi-question-catalog.html">質問カタログ</a>でも確認できます。</p>
+              <p>中・高の669問について、補助を載せるかどうかの判断と確認した文面をレビュー記録に残しています。出典が登録されている問いは41問です。<a href="omoi-question-catalog.html">質問カタログで版と反映元を確認する</a></p>
             </section>
             <section>
               <h2 id="section-4">質問画面の例</h2>
               <div class="docs-media-grid">
-                <figure class="docs-screenshot"><img alt="場面文と問い、ヒントや背景、次へ・戻る・終了の操作があるOmoiの質問画面。" src="assets/omoi/omoi-question-20261103.png" width="780" height="1688"/><figcaption>場面と問いを読む</figcaption>
+                <figure class="docs-screenshot"><img alt="場面文と問いを表示したOmoi v3の質問画面。" src="assets/omoi/v3/question-mid.png" width="780" height="1688"/><figcaption>場面と問いを読む</figcaption>
                 </figure>
-                <figure class="docs-screenshot"><img alt="Omoiで会話のヒントを開いた画面。" src="assets/omoi/omoi-hints.png"/><figcaption>用意されている問いでは会話のヒントを使える</figcaption>
+                <figure class="docs-screenshot"><img alt="Omoi v3で会話のヒントを開いた画面。" src="assets/omoi/v3/question-hints.png" width="780" height="1688"/><figcaption>用意されている問いでは会話のヒントを使える</figcaption>
                 </figure>
               </div>
               <div class="link-list"><a href="omoi-question-catalog.html">現在の質問データを検索する</a><a href="omoi-question.html">質問画面の操作を見る</a></div>

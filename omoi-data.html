@@ -25,7 +25,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a aria-current="page" data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -46,27 +46,27 @@
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">現在のデータセット</a><a href="#section-2">共通フィールド</a><a href="#section-3">背景・場面・ヒントのフィールド</a><a href="#section-4">12の上位カテゴリ</a><a href="#section-5">Level 4の主視点</a><a href="#section-6">content_warning</a><a href="#section-7">正本とライセンス</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">現在のデータセット</a><a href="#section-2">共通フィールド</a><a href="#section-3">場面と補助のフィールド</a><a href="#section-4">12の上位カテゴリ</a><a href="#section-5">Level 4の主視点</a><a href="#section-6">content_warning</a><a href="#section-7">正本とライセンス</a></nav>
           </details>
         </aside>
         <div class="docs-article">
           <section class="docs-page-content">
             <section>
               <h2 id="section-1">現在のデータセット</h2>
-              <p>2026年12月1日確認。公開元の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/Beta">Beta / ad0aab7（v3）</a> の質問JSONを同期しました。以下の件数は、この版のデータに基づきます。</p>
+              <p>カタログのv3は、2026年12月1日に同期した749問です。3つの質問JSONは、v3の参照実装（4b71e7f）とSHA-256が一致しています。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035">同期元 ad0aab7</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
                     <th scope="row">Level 2（低）</th>
-                    <td>80件 — 意見が分かれる身近な話</td>
+                    <td>80件</td>
                   </tr>
                   <tr>
                     <th scope="row">Level 3（中）</th>
-                    <td>301件 — 社会や価値観について</td>
+                    <td>301件</td>
                   </tr>
                   <tr>
                     <th scope="row">Level 4（高）</th>
-                    <td>368件 — 人生に関わる難しい選択</td>
+                    <td>368件</td>
                   </tr>
                   <tr>
                     <th scope="row">合計</th>
@@ -74,7 +74,7 @@
                   </tr>
                 </tbody>
               </table>
-              <p>Levelはデータ上の分類です。利用画面では4つの話題カテゴリから選びます。ここで扱う12の<code>category</code>は、検索や編集に使う上位テーマ分類で、画面の4カテゴリとは別です。</p>
+              <p>画面の低・中・高は、内部のLevel 2・3・4に対応します。<code>category</code>は検索・編集用の上位分類、<code>labels</code>は画面でテーマや対象を選ぶためのラベルです。</p>
             </section>
             <section>
               <h2 id="section-2">共通フィールド</h2>
@@ -86,7 +86,7 @@
                   </tr>
                   <tr>
                     <th scope="row">level</th>
-                    <td>配置ファイルと一致する1〜4の整数</td>
+                    <td>配置ファイルと一致する2・3・4のいずれかの整数</td>
                   </tr>
                   <tr>
                     <th scope="row">sensitivity</th>
@@ -101,14 +101,19 @@
                     <td>具体的な論点。検索・編集・重複確認の軸</td>
                   </tr>
                   <tr>
+                    <th scope="row">labels</th>
+                    <td>定義済みラベルIDの配列。テーマ用ラベルを一つ以上含む</td>
+                  </tr>
+                  <tr>
                     <th scope="row">question</th>
                     <td>画面に表示する問い</td>
                   </tr>
                 </tbody>
               </table>
+              <p>ラベルの表示名と順序は<code>データ/索引/labels.json</code>にあります。テーマ用ラベルは21種類で、<code>student</code>は学校・若者向けの対象判定に使います。</p>
             </section>
             <section>
-              <h2 id="section-3">背景・場面・ヒントのフィールド</h2>
+              <h2 id="section-3">場面と補助のフィールド</h2>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -120,8 +125,12 @@
                     <td>任意。parent、teacher、friendなど具体的な立場</td>
                   </tr>
                   <tr>
+                    <th scope="row">summary</th>
+                    <td>任意。問いの要点を表すブロックの配列。文章は<code>type: "text"</code>と<code>text</code>、箇条書きは<code>type: "bullets"</code>と<code>items</code>を持ちます。各項目の<code>text</code>は必須、<code>label</code>は任意です</td>
+                  </tr>
+                  <tr>
                     <th scope="row">detail.text</th>
-                    <td>Level 3・4で必須。問いの背景、対立、条件、不確実性</td>
+                    <td><code>detail</code>を設ける場合に必須の背景文</td>
                   </tr>
                   <tr>
                     <th scope="row">detail.sources</th>
@@ -145,12 +154,13 @@
                   </tr>
                 </tbody>
               </table>
-              <p>この版では、Level 3・4の669件すべてに会話のヒントがあり、うち663件には背景文もあります。場面文は481件、用語は274件に収録されています。Level 2にはこれらの補助情報はありません。補助情報がないカードでは、対応するボタンや場面文を表示しません。</p><pre class="code-block"><code>{
+              <p>この版では、場面文が481問、要点が170問、ヒントが669問、背景文が663問、用語が274問にあります。出典が登録されている問いは41問です。要点・ヒント・背景は、中・高の問いで用意されているものだけを表示します。</p><pre class="code-block"><code>{
   &quot;id&quot;: &quot;example-001&quot;,
   &quot;level&quot;: 4,
   &quot;sensitivity&quot;: 4,
   &quot;category&quot;: &quot;ethics_and_decision_making&quot;,
   &quot;topic&quot;: &quot;example_tradeoff&quot;,
+  &quot;labels&quot;: [&quot;ethics&quot;],
   &quot;perspective&quot;: &quot;decision_maker&quot;,
   &quot;scenario&quot;: &quot;判断が必要になった場面を説明します。&quot;,
   &quot;question&quot;: &quot;あなたなら、何を優先しますか？&quot;,
@@ -175,19 +185,19 @@
                 <tbody>
                   <tr>
                     <th scope="row"><code>self_and_values</code></th>
-                    <td>55件</td>
+                    <td>2件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>relationships_and_communication</code></th>
-                    <td>265件</td>
+                    <td>181件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>family_and_care</code></th>
-                    <td>47件</td>
+                    <td>48件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>school_and_youth</code></th>
-                    <td>142件</td>
+                    <td>120件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>work_and_economy</code></th>
@@ -195,7 +205,7 @@
                   </tr>
                   <tr>
                     <th scope="row"><code>gender_sexuality_and_identity</code></th>
-                    <td>100件</td>
+                    <td>101件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>health_and_disability</code></th>
@@ -230,19 +240,19 @@
                 <tbody>
                   <tr>
                     <th scope="row"><code>affected</code></th>
-                    <td>169件 / 46.7%</td>
+                    <td>172件 / 46.7%</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>actor</code></th>
-                    <td>90件 / 24.9%</td>
+                    <td>92件 / 25.0%</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>decision_maker</code></th>
-                    <td>74件 / 20.4%</td>
+                    <td>75件 / 20.4%</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>observer</code></th>
-                    <td>29件 / 8.0%</td>
+                    <td>29件 / 7.9%</td>
                   </tr>
                 </tbody>
               </table>
@@ -297,8 +307,8 @@
             </section>
             <section>
               <h2 id="section-7">正本とライセンス</h2>
-              <p>質問JSONと編集ルールはOmoiリポジトリを正本とし、公式カタログへ同じデータを同期します。ソースコードはMIT License、質問・解説などのコンテンツはCC BY-SA 4.0です。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/ad0aab7e0fbffcb169ad5a1fb70fbca4afe51035/%E8%B3%87%E6%96%99/QUESTION_DATA_SCHEMA.md">この版のスキーマを読む</a><a href="omoi-question-catalog.html">749問を検索する</a><a href="assets/omoi/data/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
+              <p>Omoiリポジトリの質問JSONを公式カタログへ同期します。質問・解説などのコンテンツはCC BY-SA 4.0です。<a href="omoi-technical.html#section-6">Omoi本体のライセンスを読む</a></p>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/4b71e7f21059bf99ff0efc9c1b1bb72322508eff/資料/QUESTION_DATA_SCHEMA.md">v3のスキーマを読む</a><a href="omoi-question-catalog.html">749問を検索する</a><a href="assets/omoi/data/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question-catalog.html"><span>前の資料</span><strong>質問カタログ</strong></a><a href="omoi-editorial.html"><span>次の資料</span><strong>編集方針</strong></a></nav>

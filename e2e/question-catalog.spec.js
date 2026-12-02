@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const source = require('../assets/omoi/data/source.json');
 const versions = require('../assets/omoi/data/versions.json');
+const defaultResult = source.total + '件中 36件を表示';
 
 test('the refreshed catalog supports search, filters, details and pagination', async ({ page }) => {
   const errors = [];
@@ -8,17 +9,19 @@ test('the refreshed catalog supports search, filters, details and pagination', a
   await page.goto('/omoi-question-catalog.html');
 
   await expect(page).toHaveTitle('質問カタログ — Omoi Documentation');
-  await expect(page.locator('#questionResultCount')).toHaveText('906件中 36件を表示');
+  await expect(page.locator('#questionResultCount')).toHaveText(defaultResult);
   await expect(page.getByRole('link', { name: new RegExp(`^${source.commit.slice(0, 7)}`) })).toHaveAttribute(
     'href', `https://github.com/VIUK-Light/Omoi/tree/${source.commit}`
   );
   await page.getByRole('button', { name: 'さらに読み込む' }).click();
   await expect(page.locator('.question-entry')).toHaveCount(72);
 
-  await page.getByLabel('話題カテゴリ / Level').selectOption('4');
-  await expect(page.locator('#questionResultCount')).toHaveText('362件中 36件を表示');
+  const depth = page.getByRole('combobox', { name: '深さ', exact: true });
+  await expect(depth.locator('option')).toHaveText(['すべて', '深さ：低', '深さ：中', '深さ：高']);
+  await depth.selectOption('4');
+  await expect(page.locator('#questionResultCount')).toHaveText('368件中 36件を表示');
   await page.getByLabel('上位分類 / category').selectOption('relationships_and_communication');
-  await expect(page.locator('#questionResultCount')).toHaveText('102件中 36件を表示');
+  await expect(page.locator('#questionResultCount')).toHaveText('105件中 36件を表示');
   await page.getByLabel('配慮度 / sensitivity').selectOption('4');
   await expect(page.locator('.question-entry')).not.toHaveCount(0);
   await expect(page.locator('.question-meta').first()).toContainText('sensitivity: 4');
@@ -30,15 +33,40 @@ test('the refreshed catalog supports search, filters, details and pagination', a
   await expect(page.locator('.question-entry h3')).toHaveText('事実の確認、子どもとの関係、配偶者との信頼のうち、何を優先する？');
   await expect(page.locator('.question-scenario')).toBeVisible();
   await page.getByText('会話のヒント', { exact: true }).click();
-  await expect(page.locator('.question-entry details').first()).toHaveAttribute('open', '');
+  await expect(page.locator('.question-entry details[open] > summary')).toHaveText('会話のヒント');
   await page.getByText('問いの背景', { exact: true }).click();
-  await expect(page.locator('.question-entry details').last()).toHaveAttribute('open', '');
+  await expect(page.locator('.question-entry details[open] > summary')).toHaveText(['会話のヒント', '問いの背景']);
 
   await page.getByLabel('キーワード', { exact: true }).fill('該当しない検索語-viuk-catalog');
   await expect(page.locator('#questionResultCount')).toHaveText('0件中 0件を表示');
   await expect(page.locator('#questionCatalogEmpty')).toBeVisible();
   await expect(page.getByRole('button', { name: 'さらに読み込む' })).toBeHidden();
   expect(errors).toEqual([]);
+});
+
+test('v3 summaries display and search both paragraphs and bullets', async ({ page }) => {
+  await page.goto('/omoi-question-catalog.html');
+  const search = page.getByLabel('キーワード', { exact: true });
+  const entry = page.locator('.question-entry');
+  const summary = entry.locator('details').filter({ has: page.getByText('問いの要点', { exact: true }) });
+
+  await search.fill('仕事以外の会話をしない距離の取り方');
+  await expect(entry.locator('header code')).toHaveText('gender-relations-001');
+  await expect(summary.locator('p')).toBeHidden();
+  await summary.locator('summary').press('Enter');
+  await expect(summary.locator('p')).toBeVisible();
+  await expect(summary.locator('p')).toContainText('仕事以外の会話をしない距離の取り方');
+
+  const bulletText = '子どもと自分に血のつながりがあるかは、まだ分からない。';
+  await search.fill('未確定のこと ' + bulletText);
+  await expect(entry.locator('header code')).toHaveText('relationship-401');
+  await summary.locator('summary').click();
+  await expect(summary.locator('li').first()).toHaveText('未確定のこと ' + bulletText);
+
+  await search.clear();
+  await page.getByRole('combobox', { name: '深さ', exact: true }).selectOption('2');
+  await expect(page.locator('#questionResultCount')).toHaveText('80件中 36件を表示');
+  await expect(page.getByText('問いの要点', { exact: true })).toHaveCount(0);
 });
 
 test('failed data requests show an error without a partial catalog', async ({ page }) => {
@@ -57,20 +85,24 @@ test('failed data requests show an error without a partial catalog', async ({ pa
   await expect(page.locator('#questionVersionSource')).toContainText('表示中：v1.0.0');
 });
 
-test('all five public versions show their own records and provenance', async ({ page }) => {
+test('all catalog versions show their own records and provenance', async ({ page }) => {
   await page.goto('/omoi-question-catalog.html');
   const select = page.getByLabel('Omoiのバージョン', { exact: true });
   await expect(select).toBeEnabled();
-  await expect(select.locator('option')).toHaveCount(5);
+  await expect(select.locator('option')).toHaveCount(versions.versions.length);
   await expect(select).toHaveValue(versions.default);
 
   for (const entry of versions.versions) {
     await select.selectOption(entry.id);
     await expect(page.locator('#questionResultCount')).toHaveText(`${entry.total}件中 36件を表示`);
     await expect(page.locator('#questionVersionSource')).toContainText(`表示中：${entry.label}`);
-    await expect(page.locator('#questionVersionSource')).toContainText(`公開日：${entry.release_date}`);
+    if (entry.release_date) {
+      await expect(page.locator('#questionVersionSource')).toContainText(`公開日：${entry.release_date}`);
+    }
     await expect(page.locator('#questionVersionSource a').first()).toHaveAttribute('href', `https://github.com/VIUK-Light/Omoi/tree/${entry.commit}`);
   }
+  await expect(page.getByLabel('話題カテゴリ / Level').locator('option[value="1"]')).toHaveText('Level 1');
+  await expect(page.getByText('問いの要点', { exact: true })).toHaveCount(0);
   await expect(page.locator('#questionVersionNote')).toContainText('IDの重複');
   await page.getByLabel('キーワード', { exact: true }).fill('life-001');
   await expect(page.locator('#questionResultCount')).toHaveText('2件中 2件を表示');
@@ -110,7 +142,7 @@ test('version links, reload and browser history restore the selected snapshot', 
 
   await page.goto('/omoi-question-catalog.html?version=not-a-version');
   await expect(select).toHaveValue(versions.default);
-  await expect(page.locator('#questionResultCount')).toHaveText('906件中 36件を表示');
+  await expect(page.locator('#questionResultCount')).toHaveText(defaultResult);
   await expect(page.locator('#questionVersionNote')).toContainText('指定されたバージョンが見つからない');
 });
 
@@ -131,7 +163,7 @@ test('switching away from a slow version cannot overwrite the selected version',
     finishRequest();
   });
   await page.goto('/omoi-question-catalog.html');
-  await expect(page.locator('#questionResultCount')).toHaveText('906件中 36件を表示');
+  await expect(page.locator('#questionResultCount')).toHaveText(defaultResult);
   const select = page.getByLabel('Omoiのバージョン', { exact: true });
   await select.selectOption('v1.0.0');
   await started;

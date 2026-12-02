@@ -13,3 +13,17 @@ test('home links to the Omoi projects page', async ({ page }) => {
   await expect(publishedProjects.getByRole('link', { name: 'Omoi', exact: true })).toBeVisible();
   await expect(publishedProjects.getByRole('link', { name: 'Omoi for series', exact: true })).toBeVisible();
 });
+
+test('the Omoi Live presentation fits the viewport', async ({ page }) => {
+  await page.goto('/omoi.html');
+  await expect(page.locator('#live')).toBeVisible();
+
+  for (const width of [320, 390, 600, 601, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const overflow = await page.evaluate(() => {
+      const { clientWidth, scrollWidth } = document.documentElement;
+      return scrollWidth - clientWidth;
+    });
+    expect(overflow, `horizontal overflow at ${width}px`).toBe(0);
+  }
+});
