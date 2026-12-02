@@ -27,3 +27,19 @@ test('the Omoi Live presentation fits the viewport', async ({ page }) => {
     expect(overflow, `horizontal overflow at ${width}px`).toBe(0);
   }
 });
+
+test('the Omoi contents can find and open the Live guide on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/omoi-docs.html');
+  const contents = page.getByRole('complementary', { name: 'Omoiドキュメントナビゲーション' });
+  await contents.getByText('Omoiの目次', { exact: true }).click();
+
+  const displaySettings = contents.getByRole('link', { name: '表示設定', exact: true });
+  await expect(displaySettings).toBeVisible();
+  await contents.getByRole('searchbox', { name: '目次を検索' }).fill('omoi live');
+  await expect(displaySettings).toBeHidden();
+  await contents.getByRole('link', { name: '対話モード（Omoi Live）', exact: true }).click();
+
+  await expect(page).toHaveURL(/omoi-getting-started\.html#section-9$/);
+  await expect(page.getByRole('heading', { name: '対話モード（Omoi Live）', exact: true })).toBeInViewport();
+});
