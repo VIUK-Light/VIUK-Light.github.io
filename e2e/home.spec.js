@@ -62,5 +62,5 @@ test('the Omoi contents lead to the school guide and school page on mobile', asy
   await page.getByRole('link', { name: /^学校での活用を見る/ }).click();
 
   await expect(page).toHaveURL(/\/omoi-school\.html$/);
-  await expect(page.getByRole('heading', { name: '学校向けのOmoi', exact: true, level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '教育現場向けのOmoi', exact: true, level: 1 })).toBeVisible();
 });
