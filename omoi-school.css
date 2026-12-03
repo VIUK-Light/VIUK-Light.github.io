@@ -50,6 +50,10 @@
   text-wrap: balance;
 }
 
+.school-hero h1 > span {
+  white-space: nowrap;
+}
+
 .school-lead {
   max-width: 27em;
   margin-bottom: 0;

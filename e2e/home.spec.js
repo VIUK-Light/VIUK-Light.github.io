@@ -64,3 +64,20 @@ test('the Omoi contents lead to the school guide and school page on mobile', asy
   await expect(page).toHaveURL(/\/omoi-school\.html$/);
   await expect(page.getByRole('heading', { name: '教育現場向けのOmoi', exact: true, level: 1 })).toBeVisible();
 });
+
+test('the school title keeps its Japanese phrase together', async ({ page }) => {
+  await page.goto('/omoi-school.html');
+  const heading = page.getByRole('heading', { name: '教育現場向けのOmoi', exact: true, level: 1 });
+  const phrase = heading.getByText('教育現場向けの', { exact: true });
+
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(heading).toBeVisible();
+    const fitsOnOneLine = await phrase.evaluate((element) => {
+      const phraseBounds = element.getBoundingClientRect();
+      const headingBounds = element.parentElement.getBoundingClientRect();
+      return element.getClientRects().length === 1 && phraseBounds.right <= headingBounds.right;
+    });
+    expect(fitsOnOneLine).toBe(true);
+  }
+});
