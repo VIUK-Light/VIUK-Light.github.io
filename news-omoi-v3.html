@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omoiの新バージョンを発表 | News | VIUK-Light</title>
+  <meta name="description" content="Omoi v3の新機能を実画面とともに紹介。Omoi Live、教室での使い方、700件を超える質問の選び方。">
+  <link rel="canonical" href="https://viuk-light.org/news-omoi-v3.html">
+  <link rel="icon" href="assets/viuk-light-logo.png?v=20260825" type="image/png">
+  <link rel="stylesheet" href="style.css?v=20261103-header-height-2">
+  <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
+  <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
+  <style>
+    .omoi-news-story { --story-ink: #1c1f24; --story-muted: #4e565e; --story-rule: #dcdfe1; --story-panel: #eff2f3; color: var(--story-ink); }
+    .omoi-news-story, .omoi-news-story * { box-sizing: border-box; }
+    .omoi-news-story .story-wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    .omoi-news-story .story-nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: 1.25rem; color: var(--story-muted); font-size: .875rem; }
+    .omoi-news-story .story-nav a, .omoi-news-story .story-inline-link { color: #253a59; text-decoration: underline; text-underline-offset: .22em; }
+    .omoi-news-story .story-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 245px); align-items: center; gap: clamp(1.25rem, 6vw, 5rem); padding: clamp(1.5rem, 5vw, 4.25rem); background: var(--story-panel); border: 1px solid var(--story-rule); border-radius: 22px; }
+    .omoi-news-story .story-meta { color: var(--story-muted); font-size: .875rem; font-weight: 650; margin: 0 0 .85rem; }
+    .omoi-news-story h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.9rem); line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+    .omoi-news-story .story-no-break { white-space: nowrap; }
+    .omoi-news-story .story-deck { color: #303942; font-size: clamp(1rem, 2vw, 1.28rem); line-height: 1.85; margin: 1.25rem 0 0; }
+    .omoi-news-story .story-content { width: min(100%, 730px); margin-inline: auto; padding-block: clamp(2rem, 6vw, 4.75rem); }
+    .omoi-news-story .story-content p { margin: 0 0 1.2rem; line-height: 1.95; }
+    .omoi-news-story .story-section { border-top: 1px solid var(--story-rule); margin-top: 2.5rem; padding-top: 2.2rem; }
+    .omoi-news-story .story-section h2 { font-size: clamp(1.42rem, 3vw, 2rem); margin: 0 0 .85rem; line-height: 1.42; }
+    .omoi-news-story .story-image { margin: 0; min-width: 0; }
+    .omoi-news-story .story-image img { display: block; width: 100%; height: auto; border: 1px solid #cfd4d9; border-radius: 14px; background: #fff; }
+    .omoi-news-story figcaption { margin-top: .55rem; color: var(--story-muted); font-size: .85rem; line-height: 1.55; }
+    .omoi-news-story .story-shots { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: clamp(.65rem, 3vw, 1.5rem); max-width: 580px; margin: 1.6rem auto; }
+    .omoi-news-story .story-wide { margin: 1.6rem 0; }
+    .omoi-news-story .story-end { border-top: 1px solid var(--story-rule); padding-top: 1.45rem; margin-top: 2.5rem; }
+    .omoi-news-story .story-end nav { display: flex; flex-wrap: wrap; gap: .8rem 1.3rem; align-items: center; }
+    .omoi-news-story .story-open { display: inline-block; color: #fff; background: #222832; border-radius: .55rem; padding: .7rem 1rem; font-weight: 700; text-decoration: none; }
+    @media (max-width: 635px) {
+      .omoi-news-story .story-wrap { width: calc(100% - 32px); }
+      .omoi-news-story .story-hero { grid-template-columns: minmax(0, 1fr); }
+      .omoi-news-story .story-hero .story-image { width: min(70%, 216px); justify-self: center; }
+    }
+    @media (max-width: 380px) {
+      .omoi-news-story .story-shots { grid-template-columns: minmax(0, 1fr); width: min(100%, 244px); row-gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body class="omoi-news-story">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="VIUK-Light ホーム">
+      <img class="brand-logo" src="assets/viuk-light-logo.png?v=20260825" width="712" height="638" alt="">
+      <span>VIUK-Light</span>
+    </a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="about.html">VIUK-Lightについて</a>
+      <a href="projects.html">プロジェクト</a>
+      <a href="principles.html">大切にしていること</a>
+      <a href="contribute.html">参加する</a>
+      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <div class="story-wrap">
+      <nav class="story-nav" aria-label="パンくず"><a href="index.html">VIUK-Light</a><span aria-hidden="true">/</span><a href="news.html#20261203-omoi-v3">News</a></nav>
+      <article aria-labelledby="story-title">
+        <header class="story-hero">
+          <div>
+            <p class="story-meta"><time datetime="2026-12-03">2026.12.03</time>　/　Omoi</p>
+            <h1 id="story-title">Omoiの<wbr><span class="story-no-break">新バージョン</span>を発表</h1>
+            <p class="story-deck">ひとつの問いから、ふだんは聞けない理由や考えを話す。Omoi v3では、質問の選び方を見直し、同じ問いにみんなで答えられるOmoi Liveを加えました。</p>
+          </div>
+          <figure class="story-image"><img src="assets/omoi/v3/hero-question.png" width="780" height="1688" alt="場面と問いが並んだOmoi v3の質問カード" fetchpriority="high" decoding="async"><figcaption>Omoi v3の質問カード</figcaption></figure>
+        </header>
+        <div class="story-content">
+          <p>Omoi v3は、身近な人間関係から社会の問題まで、ひとつの問いをきっかけにお互いの考えを話せる、無料の質問カードです。たとえば、友達に貸したノートが戻ってこないとき、あなたならどうするか。若い世代の負担を減らすために、自分の年金が減ることをどう考えるか。同じ問いでも、何を大切にするかで答えは変わります。答えだけでなく、その理由を聞ける時間をつくりたい。それがOmoiの出発点です。</p>
+          <section class="story-section" aria-labelledby="live">
+            <h2 id="live">Omoi Live：同じ問いに、自分の言葉で答える</h2>
+            <p>新しく加わったOmoi Liveでは、ホストがQRコードやルームコードを共有し、参加者はそれぞれの端末からニックネームで入室します。回答は、全員が書き終えるかパスするまで他の参加者には表示されません。ひとりずつ発表するのとは違い、先に出た意見に引っ張られず、まず自分の考えを書く時間が取れます。一斉に回答を見たら、違いがあったところから話を始めてみてください。</p>
+            <div class="story-shots">
+              <figure class="story-image"><img src="assets/omoi/v3/live-writing.png" width="780" height="1688" alt="同じ問いを読み、各自の端末で意見を入力する画面" loading="lazy" decoding="async"><figcaption>まずは、自分の端末で考えを書く。</figcaption></figure>
+              <figure class="story-image"><img src="assets/omoi/v3/live-revealed.png" width="780" height="1688" alt="ニックネームとともに参加者の回答が並ぶ画面" loading="lazy" decoding="async"><figcaption>全員が回答かパスを選んだあと、意見を一斉に見る。</figcaption></figure>
+            </div>
+          </section>
+          <section class="story-section" aria-labelledby="school">
+            <h2 id="school">教室では、回答を集めてから話し合う</h2>
+            <p>「学校・若者向け」では、先生が授業で使う問いを選び、事前にセットを確認できます。Liveの授業モードでは、先生が回答を集めて公開範囲を決めます。クラスに公開した回答を投影したり、同じグループの回答を見ながら班内で意見を交わしたりできます。その場で手を挙げて話すのが難しいときも、まずは自分の端末から参加できます。</p>
+            <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/classroom-mode.png" width="1440" height="900" alt="教室に投影して読める大きな文字の質問画面" loading="lazy" decoding="async"><figcaption>教室で使うときは、問いを大きく映せます。</figcaption></figure></div>
+            <p><a class="story-inline-link" href="omoi-school-guide.html">先生向けガイドを読む</a></p>
+          </section>
+          <section class="story-section" aria-labelledby="questions">
+            <h2 id="questions">700件を超える質問から、その場に合う一問を</h2>
+            <p>質問は「低・中・高」の3段階。話題や深さから選ぶほか、「今月のピックアップ質問30」からも始められます。v3では、何が起きていて、何を迷う場面なのかが伝わるように、質問文や場面文を見直しました。必要な問いには「問いの要点」「会話のヒント」「問いの背景」もあります。うまく話し始められないときや、別の見方を探したいときに開いてみてください。</p>
+            <p>表示は文字サイズやふりがなで調整できます。気になった問いはリンクや画像で共有でき、端末を使わずに話したいときはカードとして印刷できます。通常のカードでは回答を入力・保存しません。Liveでは表示に必要な回答やメッセージを一時的に保持し、ルーム終了時または3時間無操作後に削除します。授業モードでは、次の問いに進むと前の回答とメッセージが削除されます。</p>
+          </section>
+          <div class="story-end">
+            <p>使うのにアカウント登録は必要ありません。友達とでも、授業でも、まずは話してみたい一問を選んでみてください。</p>
+            <nav aria-label="記事を読んだあと">
+              <a class="story-open" href="https://omoi.viuk-light.org/">Omoiを開く</a>
+              <a class="story-inline-link" href="news.html#20261203-omoi-v3">Newsに戻る</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="home-container">
+      <div class="footer-top">
+        <a class="footer-brand" href="index.html">
+          <img class="brand-logo" src="assets/viuk-light-logo.png?v=20260825" width="712" height="638" alt="">
+          <span>VIUK-Light</span>
+        </a>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="about.html">VIUK-Lightについて</a>
+          <a href="projects.html">プロジェクト</a>
+          <a href="principles.html">大切にしていること</a>
+          <a href="contribute.html">参加する</a>
+          <a href="privacy.html">プライバシー</a>
+          <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+        </nav>
+      </div>
+      <p class="footer-meta">© 2026 VIUK-Light</p>
+      <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br>VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
+    </div>
+  </footer>
+</body>
+</html>
