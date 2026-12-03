@@ -72,7 +72,7 @@ for name, page in pages.items():
         if current != [name]:
             errors.append(f'{name}: incorrect current documentation link')
         for link in page.doc_links:
-            target = pages.get(link.get('href'))
+            target = pages.get((link.get('href') or '').partition('#')[0])
             if target is None or target.product != page.product:
                 errors.append(f'{name}: cross-product documentation link {link.get("href")}')
 

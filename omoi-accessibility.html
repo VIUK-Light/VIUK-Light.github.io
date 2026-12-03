@@ -21,7 +21,20 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-school-guide.html">学校で使う</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">機能から探す</p>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
+              <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
+              <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-8">続きから話す</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-10">表示設定</a>
+              <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
+              <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
+              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+            </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a aria-current="page" data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -36,7 +49,7 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>アクセシビリティ</h1>
-            <p class="docs-lead">質問の読み上げ通知、ヒント・背景の開閉、終了確認、長文表示に実装されている対応と確認項目を説明します。</p>
+            <p class="docs-lead">質問の通知、キーボード操作、文字の大きさ・ふりがな・読み上げと、表示を確かめる項目を説明します。</p>
           </header>
         </div>
         <aside class="page-toc">
@@ -61,7 +74,7 @@
                   </tr>
                   <tr>
                     <th scope="row">操作</th>
-                    <td>次へ、前へ、ヒント、背景、終了はネイティブのbutton。カテゴリはラベル付きradioで選択</td>
+                    <td>次へ、前へ、問いの補助、終了は<code>button</code>。最初の選び方はラベル付きの<code>radio</code>で選択</td>
                   </tr>
                   <tr>
                     <th scope="row">状態</th>
@@ -69,7 +82,7 @@
                   </tr>
                   <tr>
                     <th scope="row">回答</th>
-                    <td>入力は不要。時間制限や自動で次へ進む操作はありません</td>
+                    <td>通常のカードでは「次の問いを見る」を押したときに進みます</td>
                   </tr>
                 </tbody>
               </table>
@@ -81,17 +94,20 @@
             </section>
             <section>
               <h2 id="section-3">キーボードとフォーカス</h2>
-              <p>ヒントと背景のボタンは<code>aria-expanded</code>と<code>aria-controls</code>で開閉状態と対象を示します。パネルは名前付きの<code>region</code>で、一度に片方だけ開きます。Escapeキーで閉じると、対応するボタンへフォーカスが戻ります。</p>
+              <p>要点・ヒント・背景のボタンは<code>aria-expanded</code>と<code>aria-controls</code>で開閉状態と対象を示します。一度に開くのは一つです。Escapeキーで閉じると、対応するボタンへフォーカスが戻ります。</p>
               <p>「ここで終える」はネイティブの<code>dialog</code>で確認します。開いた直後は「続ける」にフォーカスを置き、キャンセルして戻った場合は終了ボタンへ戻します。</p>
+              <p>通常の質問画面では、左右の矢印キーで前後の問いへ移動できます。入力欄や選択メニューを操作している間は、その入力を優先します。表示するテーマや大きさを変えたあとも、Tabで次の操作へ移れます。</p>
             </section>
             <section>
               <h2 id="section-4">文字・色・レスポンシブ</h2>
-              <p>文字サイズを<code>clamp()</code>で画面幅に合わせ、長文の配置も調整します。操作には「次の問いを見る」「前の問い」「ここで終える」などの文字ラベルがあります。質問本体とヒント・背景のパネルは、それぞれ内容を読み進められる構成です。</p>
-              <p>これらは実装上の対応です。小さい画面や拡大表示での読みやすさは、実際の表示と操作で確認する必要があります。</p>
+              <p>文字サイズを<code>clamp()</code>で画面幅に合わせ、長文の配置も調整します。「読みやすさ設定」で文字の大きさを選び、ふりがなデータのある箇所に読みを表示できます。授業モードでは、投影に向けて文字と操作の表示を調整します。</p>
+              <p>右上の「表示設定」で、テーマ、背景、背景の濃さを選べます。ブラウザで日本語音声を利用できる場合は、場面文と問いを「読み上げ」で聞けます。</p>
+              <p>授業モードでは、日本語の読みやすいまとまりを使って長い文を折り返します。投影や画面拡大を使う前に、長い場面文、問い、次へ進む操作が実際の画面で収まるかを確認してください。</p>
             </section>
             <section>
               <h2 id="section-5">答えずに進む操作</h2>
               <p>「次の問いを見る」は、話していても、話さなくても使えます。答えや理由の入力、回答しないことへの確認は求めません。「ここで終える」から終了を選ぶこともできます。</p>
+              <p>Omoi Liveの対話モードでは、待機・問い・一斉表示・終了で表示が切り替わると、主な見出しにフォーカスが移ります。準備や送信待ちの人数は文字で確認でき、「書かずに済ませる」で意見を書かずに進められます。<a href="omoi-live.html#reading-settings">Omoi Liveの読みやすさ設定を読む</a></p>
             </section>
             <section>
               <h2 id="section-6">現在の制約</h2>
@@ -99,7 +115,7 @@
                 <tbody>
                   <tr>
                     <th scope="row">補助情報</th>
-                    <td>ヒント・背景はモーダルdialogではなくregionです。開いたときにパネル内へフォーカスを自動移動する構成ではありません</td>
+                    <td>開いた後もボタンにフォーカスがあり、その位置から読み進められます</td>
                   </tr>
                   <tr>
                     <th scope="row">警告metadata</th>
@@ -115,13 +131,14 @@
             <section>
               <h2 id="section-7">表示と操作の確認項目</h2>
               <ul>
-                <li>キーボードでカテゴリ選択、開始前の案内、次へ・前へ、終了まで進めるか</li>
+                <li>キーボードで始め方の選択、開始前の案内、次へ・前へ、終了まで進めるか</li>
                 <li>質問の切り替えや読み込み状態が読み上げで伝わるか</li>
-                <li>ヒント・背景の開閉とEscape、終了の確認からの復帰で、フォーカス位置を見失わないか</li>
+                <li>要点・ヒント・背景の開閉とEscape、終了の確認からの復帰で、フォーカス位置を見失わないか</li>
+                <li>文字の大きさ・ふりがなを切り替えたときに、読んでいた問いを引き続き操作できるか</li>
                 <li>長文の続き表示がスクロール状態と一致するか</li>
                 <li>200%ズームや狭い画面で、本文と操作が重ならず読めるか</li>
               </ul>
-              <div class="link-list"><a href="omoi-question.html">質問画面の説明</a><a href="omoi-validation.html">検証と公開</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/3eeff5a9618ba1503d2716c6fe89d47d30bd710d/question.html">公開版のHTMLを確認</a></div>
+              <div class="link-list"><a href="omoi-question.html">質問画面の説明</a><a href="omoi-validation.html">検証と公開</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/画面/対話/question.html">v3の質問画面のHTMLを確認</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-editorial.html"><span>前の資料</span><strong>編集方針</strong></a><a href="omoi-validation.html"><span>次の資料</span><strong>検証と公開</strong></a></nav>

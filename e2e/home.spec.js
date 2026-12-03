@@ -13,3 +13,71 @@ test('home links to the Omoi projects page', async ({ page }) => {
   await expect(publishedProjects.getByRole('link', { name: 'Omoi', exact: true })).toBeVisible();
   await expect(publishedProjects.getByRole('link', { name: 'Omoi for series', exact: true })).toBeVisible();
 });
+
+test('the Omoi Live presentation fits the viewport', async ({ page }) => {
+  await page.goto('/omoi.html');
+  await expect(page.locator('#live')).toBeVisible();
+
+  for (const width of [320, 390, 600, 601, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const overflow = await page.evaluate(() => {
+      const { clientWidth, scrollWidth } = document.documentElement;
+      return scrollWidth - clientWidth;
+    });
+    expect(overflow, `horizontal overflow at ${width}px`).toBe(0);
+  }
+});
+
+test('the Omoi contents can find and open the Live guide on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/omoi-docs.html');
+  const contents = page.getByRole('complementary', { name: 'Omoiドキュメントナビゲーション' });
+  await contents.getByText('Omoiの目次', { exact: true }).click();
+
+  const displaySettings = contents.getByRole('link', { name: '表示設定', exact: true });
+  await expect(displaySettings).toBeVisible();
+  await contents.getByRole('searchbox', { name: '目次を検索' }).fill('omoi live');
+  await expect(displaySettings).toBeHidden();
+  await contents.getByRole('link', { name: '対話モード（Omoi Live）', exact: true }).click();
+
+  await expect(page).toHaveURL(/omoi-live\.html$/);
+  await expect(page.getByRole('heading', { name: 'Omoi Live', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: /^招待された方へ/ }).click();
+  await expect(page).toHaveURL(/omoi-live\.html#join$/);
+  await expect(page.getByRole('heading', { name: '招待する・参加する', exact: true })).toBeInViewport();
+});
+
+test('the Omoi contents lead to the school guide and school page on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/omoi-docs.html');
+
+  const contents = page.getByRole('complementary', { name: 'Omoiドキュメントナビゲーション' });
+  await contents.getByText('Omoiの目次', { exact: true }).click();
+  await contents.getByRole('searchbox', { name: '目次を検索' }).fill('学校');
+  const guide = contents.getByRole('link', { name: '学校で使う', exact: true });
+  await guide.click();
+
+  await expect(page).toHaveURL(/\/omoi-school-guide\.html$/);
+  await expect(page.getByRole('heading', { name: '学校で使う', level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: /^学校での活用を見る/ }).click();
+
+  await expect(page).toHaveURL(/\/omoi-school\.html$/);
+  await expect(page.getByRole('heading', { name: '教育現場向けのOmoi', exact: true, level: 1 })).toBeVisible();
+});
+
+test('the school title keeps its Japanese phrase together', async ({ page }) => {
+  await page.goto('/omoi-school.html');
+  const heading = page.getByRole('heading', { name: '教育現場向けのOmoi', exact: true, level: 1 });
+  const phrase = heading.getByText('教育現場向けの', { exact: true });
+
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(heading).toBeVisible();
+    const fitsOnOneLine = await phrase.evaluate((element) => {
+      const phraseBounds = element.getBoundingClientRect();
+      const headingBounds = element.parentElement.getBoundingClientRect();
+      return element.getClientRects().length === 1 && phraseBounds.right <= headingBounds.right;
+    });
+    expect(fitsOnOneLine).toBe(true);
+  }
+});

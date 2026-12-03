@@ -49,19 +49,21 @@ python3 tools/sync-omoi-data.py --check
 
 ## 質問カタログの更新
 
-Omoiの質問JSONは、公開元mainと公開タグの特定コミットからそのまま同期します。カタログではv2.01・v2.1・v2.0.0・v1.0.0・v0.1.0を切り替えられます。
+Omoiの質問JSONは、各版の参照コミットからそのまま同期します。カタログではv3・v2.1・v2.01・v2.0.0・v1.0.0・v0.1.0を切り替えられます。v3はLevel 2・3・4の749問です。
 
 ```sh
-python3 tools/sync-omoi-data.py
+python3 tools/sync-omoi-data.py --check
 ```
 
-各版の4ファイルを同じコミットから取得して検査した後、最新JSONと`assets/omoi/data/source.json`、版一覧の`versions.json`、`versions/<commit>/`の保存データ、カタログの参照情報とキャッシュ版を更新します。同じコミットを指すタグは、保存データを共有します。既存の保存データは上書きせず、タグの付け替えを検出した場合は更新を中止します。
+同梱データの確認には`--check`を使います。`--check`を付けない同期は、質問JSONを取得し、`assets/omoi/data/source.json`、版一覧の`versions.json`、`versions/<commit>/`の保存データ、カタログの参照情報とキャッシュ版を更新します。同じコミットを指すタグは保存データを共有します。既存の版IDに対応するコミットが変わっている場合は、その版への上書きを防ぐために同期を停止します。
 
 `--check`ではネットワークを使わず、全保存版の件数・SHA-256・参照情報と、最新JSONのID・Levelを確認します。過去版に含まれる重複やLevelの不一致は修正せず、当時のデータのまま保存し、`legacy_warnings`に件数を記録します。集計や画面の操作説明、Newsは正本と照合して別途更新してください。
 
-`omoi-question-catalog.html?version=v2.01`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は現在同じコミットの906件です。
+`omoi-question-catalog.html?version=v3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は同じコミットの906件です。
 
-2026-11-08の確認元はOmoiの[`3eeff5a`](https://github.com/VIUK-Light/Omoi/tree/3eeff5a9618ba1503d2716c6fe89d47d30bd710d)（906問）とOmoi for Seriesの[`3449535`](https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74)（611問）です。
+Omoi v3の操作と同梱データは、2026年12月3日に開発ブランチBetaの`81f03da`で確認しました。質問JSONは同コミットの3ファイルとSHA-256が一致します。[Omoi v3の参照実装](https://github.com/VIUK-Light/Omoi/tree/81f03da1aff20099242f7587449c59c8a74c2ab4)
+
+Omoi for Seriesの611問は`3449535`を参照しています。[Omoi for Seriesの参照コミット](https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74)
 
 ## Contributing
 

@@ -1,10 +1,13 @@
-const DATA_VERSION = '20261108-main-3eeff5a-catalog-v2';
+const DATA_VERSION = '20261203-Beta-81f03da-catalog-v3';
 const PAGE_SIZE = 36;
+const DEPTH_LABELS = { 2: "低", 3: "中", 4: "高" };
+const levelName = (level) => state.depthLabels ? `深さ：${DEPTH_LABELS[level] || level}` : `Level ${level}`;
 
 const state = {
   all: [],
   filtered: [],
-  visible: PAGE_SIZE
+  visible: PAGE_SIZE,
+  depthLabels: false
 };
 
 const list = document.getElementById("questionCatalogList");
@@ -73,6 +76,36 @@ function createScenario(question) {
   scenario.className = "question-scenario";
   scenario.textContent = `場面：${question.scenario}`;
   return scenario;
+}
+
+function createSummary(question) {
+  if (!question.summary?.length) return null;
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "問いの要点";
+  details.appendChild(summary);
+
+  question.summary.forEach((block) => {
+    if (block.type === "text") {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = block.text;
+      details.appendChild(paragraph);
+    } else if (block.type === "bullets") {
+      const items = document.createElement("ul");
+      block.items.forEach((item) => {
+        const entry = document.createElement("li");
+        if (item.label) {
+          const label = document.createElement("strong");
+          label.textContent = item.label;
+          entry.append(label, " ");
+        }
+        entry.append(item.text);
+        items.appendChild(entry);
+      });
+      details.appendChild(items);
+    }
+  });
+  return details;
 }
 
 function createHints(question) {
@@ -149,7 +182,7 @@ function createQuestionEntry(question) {
   const header = document.createElement("header");
   const level = document.createElement("span");
   level.className = "question-level";
-  level.textContent = `Level ${question.level}`;
+  level.textContent = levelName(question.level);
   const id = document.createElement("code");
   id.textContent = question.id || "id未設定";
   header.append(level, id);
@@ -162,6 +195,8 @@ function createQuestionEntry(question) {
   entry.append(title, createMeta(question));
   const warning = createWarning(question);
   if (warning) entry.appendChild(warning);
+  const summary = createSummary(question);
+  if (summary) entry.appendChild(summary);
   const hints = createHints(question);
   if (hints) entry.appendChild(hints);
   const details = createDetails(question);
@@ -176,10 +211,16 @@ function updateFilterOptions() {
   const sensitivity = sensitivityFilter.value;
 
   state.filtered = state.all.filter((question) => {
+    const summary = question.summary?.flatMap((block) => {
+      if (block.type === "text") return block.text;
+      if (block.type === "bullets") return block.items.flatMap((item) => [item.label, item.text]);
+      return [];
+    }).join(" ");
     const searchable = [
       question.id,
       question.question,
       question.scenario,
+      summary,
       question.hints?.join(" "),
       question.terms?.map((term) => `${term.term} ${term.definition}`).join(" "),
       question.category,
@@ -233,7 +274,7 @@ function renderVersionSource(entry, metadata) {
   versionSource.replaceChildren(
     `表示中：${entry.label} / `,
     ...(entry.release_date ? [`公開日：${entry.release_date} / `] : []),
-    `反映日：${metadata.synced_at} / 参照元：VIUK-Light/Omoi / ${entry.tag ? `tag: ${entry.tag}` : "branch: main"} / commit: `,
+    `反映日：${metadata.synced_at} / 参照元：VIUK-Light/Omoi / ${entry.tag ? `tag: ${entry.tag}` : `branch: ${metadata.branch || "main"}`} / commit: `,
     source,
     ` / 質問件数: ${metadata.total}件 / コンテンツライセンス：${metadata.license} / `,
     release
@@ -272,16 +313,22 @@ async function loadQuestions(entry) {
       const directory = `assets/omoi/data/versions/${entry.commit}`;
       const metadata = await fetchJSON(`${directory}/source.json?v=${entry.commit}`, { signal: controller.signal });
       if (metadata.commit !== entry.commit || metadata.total !== entry.total) throw new Error("Question version metadata does not match");
-      const responses = await Promise.all([1, 2, 3, 4].map(async (level) => {
-        const questions = await fetchJSON(`${directory}/level${level}.json?v=${entry.commit}`, { signal: controller.signal });
-        if (!Array.isArray(questions) || questions.length !== metadata.files[level - 1].count) throw new Error("Question file count does not match");
+      const responses = await Promise.all(metadata.files.map(async (file) => {
+        const level = Number(file.file.match(/^level(\d)\.json$/)[1]);
+        const questions = await fetchJSON(`${directory}/${file.file}?v=${entry.commit}`, { signal: controller.signal });
+        if (!Array.isArray(questions) || questions.length !== file.count) throw new Error("Question file count does not match");
         return questions.map((question) => ({ ...question, sourceFileLevel: level }));
       }));
-      snapshot = { metadata, questions: responses.flat() };
+      snapshot = { metadata, questions: responses.flat(), depthLabels: !metadata.files.some((file) => file.file === "level1.json") };
       snapshots.set(entry.commit, snapshot);
     }
     if (request !== activeRequest) return;
     state.all = snapshot.questions;
+    if (state.depthLabels !== snapshot.depthLabels) {
+      state.depthLabels = snapshot.depthLabels;
+      levelFilter.closest("label").firstChild.textContent = state.depthLabels ? "深さ" : "話題カテゴリ / Level";
+      levelFilter.replaceChildren(createOption("", "すべて"), ...[...new Set(state.all.map((question) => question.level))].sort().map((level) => createOption(String(level), levelName(level))));
+    }
     fillCategoryOptions();
     renderVersionSource(entry, snapshot.metadata);
     filterControls.forEach((control) => { control.disabled = false; });

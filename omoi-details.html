@@ -26,7 +26,20 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a aria-current="page" data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-school-guide.html">学校で使う</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">機能から探す</p>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
+              <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
+              <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-8">続きから話す</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-10">表示設定</a>
+              <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
+              <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
+              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+            </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -63,13 +76,15 @@
             </section>
             <section>
               <h2 id="screen">画面で何をするか</h2>
-              <p>話題カテゴリを選ぶと、画面に問いが表示されます。その問いについて、お互いに考えを話します。場面文や「会話のヒント」「問いの背景」は、用意されている問いで確認できます。</p>
-              <ul>
-                <li>答えを入力する欄はありません。</li>
-                <li>アカウントはありません。</li>
-                <li>回答の保存はありません。</li>
-                <li>会話は、目の前の人とのあいだに残ります。</li>
-              </ul>
+              <p>始め方を選ぶと、画面に問いが表示されます。その問いについて、お互いに考えを話します。場面文や「問いの要点」「会話のヒント」「問いの背景」は、用意されている問いで確認できます。</p>
+              <p>通常の質問カードでは、画面を見ながらその場で話します。Omoi Liveには、各自の端末で書いた意見を一斉に見る対話モードと、教師が進行と回答の公開範囲を管理する授業モードがあります。どちらも登録やログインなしで始められます。<a href="omoi-live.html">Omoi Liveの使い方</a></p>
+              <h3>一つの問いを話す流れ</h3>
+              <ol>
+                <li>場面がある問いでは、何が起きていて、誰が判断するのかを一緒に読みます。</li>
+                <li>「その場ならどう思う？」と聞き、結論に加えて、その考えになった理由を話します。</li>
+                <li>聞いて気になった条件を一つ出します。「時間に余裕があったら？」「別の立場なら？」と聞くと、どこで考えが変わるかを聞けます。</li>
+                <li>もう少し話したいときは同じ問いを読み返します。区切りがついたら次の問いに進むか、その場で終えます。</li>
+              </ol>
             </section>
             <section>
               <h2 id="no-answer">正しい答えは出さない</h2>
@@ -148,20 +163,20 @@
             </section>
             <section>
               <h2 id="depth">深さは選べる</h2>
-              <p>話す内容は、その日の状態に合わせて4つの話題カテゴリから選べます。表示カテゴリとデータのLevelの関係は、<a href="omoi-levels.html">話題カテゴリとLevel</a>に書いています。</p>
-              <h3>4つの話題カテゴリ</h3>
+              <p>その日の状態や、一緒に話す人に合わせて選べます。問いが扱う判断の重さは低・中・高で示します。</p>
+              <h3>3つの始め方</h3>
               <ul>
-                <li>日常や自分のこと：友達・恋愛・普段の考え方について。</li>
-                <li>意見が分かれる身近な話：学校・人間関係・日常の判断について。</li>
-                <li>社会や価値観について：社会制度・人権・倫理などについて。</li>
-                <li>人生に関わる難しい選択：自分が当事者だったらどう判断するか。</li>
+                <li>「学校・若者向け」で、学校生活や人間関係に関わる問いから始めます。</li>
+                <li>「すべてから選ぶ」で、深さか今月のピックアップ質問30問を選びます。</li>
+                <li>「自分で選ぶ」で、話したいテーマや個別の問いを組み合わせます。</li>
               </ul>
               <h3>話す長さはその場で決める</h3>
-              <p>問いを一つずつ読み進め、終えたいときに「ここで終える」を選べます。事前に問題数を選ぶ必要はありません。</p>
+              <p>問いを一つずつ読み進め、終えたいときに「ここで終える」を選べます。選択画面でできることは<a href="omoi-levels.html">始め方と深さ</a>にまとめています。</p>
+              <p>たとえば初めて使う相手には「低」で身近な選択から始められます。すでに話したいテーマが決まっているなら、「自分で選ぶ」で数問を見ておき、相手と話したいものを選べます。人の考えを聞く前にそれぞれ書いておきたい場合は、同じ選択をOmoi Liveのルームで使えます。</p>
               <div class="docs-media-grid">
-                <figure class="docs-screenshot"><img alt="Omoiで4つの話題カテゴリから選ぶ画面。" src="assets/omoi/omoi-categories.png"/><figcaption>今話したい内容から選ぶ</figcaption>
+                <figure class="docs-screenshot"><img alt="Omoi v3の3つの始め方が並ぶ画面。" src="assets/omoi/v3/home-modes.png" width="780" height="1688"/><figcaption>今話したい内容から選ぶ</figcaption>
                 </figure>
-                <figure class="docs-screenshot"><img alt="場面文と問い、ヒントや背景、次へ・戻る・終了の操作が表示されたOmoiの画面。" src="assets/omoi/omoi-question-20261103.png" width="780" height="1688"/><figcaption>問いを読む。話さずに進むこともできる</figcaption>
+                <figure class="docs-screenshot"><img alt="場面文と問い、次へ進む操作が表示されたOmoi v3の画面。" src="assets/omoi/v3/question-mid.png" width="780" height="1688"/><figcaption>問いを読む。話さずに進むこともできる</figcaption>
                 </figure>
               </div>
             </section>

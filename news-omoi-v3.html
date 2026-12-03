@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omoiの新バージョンを発表 | News | VIUK-Light</title>
+  <meta name="description" content="なぜ、同じ問いから話すのか。Omoi v3の出発点と、友人同士や教室で生まれる対話、これから広げていきたい使い方を、実際の画面とともに紹介します。">
+  <link rel="canonical" href="https://viuk-light.org/news-omoi-v3.html">
+  <link rel="icon" href="assets/viuk-light-logo.png?v=20260825" type="image/png">
+  <link rel="stylesheet" href="style.css?v=20261103-header-height-2">
+  <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
+  <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
+  <style>
+    .omoi-news-story { --story-ink: #1c1f24; --story-muted: #4e565e; --story-rule: #dcdfe1; --story-panel: #eff2f3; color: var(--story-ink); }
+    .omoi-news-story, .omoi-news-story * { box-sizing: border-box; }
+    .omoi-news-story .story-wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    .omoi-news-story .story-nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: 1.25rem; color: var(--story-muted); font-size: .875rem; }
+    .omoi-news-story .story-nav a, .omoi-news-story .story-inline-link { color: #253a59; text-decoration: underline; text-underline-offset: .22em; }
+    .omoi-news-story .story-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 245px); align-items: center; gap: clamp(1.25rem, 6vw, 5rem); padding: clamp(1.5rem, 5vw, 4.25rem); background: var(--story-panel); border: 1px solid var(--story-rule); border-radius: 22px; }
+    .omoi-news-story .story-meta { color: var(--story-muted); font-size: .875rem; font-weight: 650; margin: 0 0 .85rem; }
+    .omoi-news-story h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.9rem); line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+    .omoi-news-story .story-no-break { white-space: nowrap; }
+    .omoi-news-story .story-deck { color: #303942; font-size: clamp(1rem, 2vw, 1.28rem); line-height: 1.85; margin: 1.25rem 0 0; }
+    .omoi-news-story .story-content { width: min(100%, 730px); margin-inline: auto; padding-block: clamp(2rem, 6vw, 4.75rem); }
+    .omoi-news-story .story-content p { margin: 0 0 1.2rem; line-height: 1.95; }
+    .omoi-news-story .story-section { border-top: 1px solid var(--story-rule); margin-top: 2.5rem; padding-top: 2.2rem; }
+    .omoi-news-story .story-section h2 { font-size: clamp(1.42rem, 3vw, 2rem); margin: 0 0 .85rem; line-height: 1.42; }
+    .omoi-news-story .story-image { margin: 0; min-width: 0; }
+    .omoi-news-story .story-image img { display: block; width: 100%; height: auto; border: 1px solid #cfd4d9; border-radius: 14px; background: #fff; }
+    .omoi-news-story figcaption { margin-top: .55rem; color: var(--story-muted); font-size: .85rem; line-height: 1.55; }
+    .omoi-news-story .story-shots { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: clamp(.65rem, 3vw, 1.5rem); max-width: 580px; margin: 1.6rem auto; }
+    .omoi-news-story .story-wide { margin: 1.6rem 0; }
+    .omoi-news-story .story-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 3vw, 1.5rem); margin: 1.6rem auto; }
+    .omoi-news-story .story-comparison img { aspect-ratio: 5 / 9; object-fit: contain; }
+    @media (max-width: 600px) {
+      .omoi-news-story .story-comparison { grid-template-columns: minmax(0, 1fr); width: min(100%, 268px); gap: 1.25rem; }
+      .omoi-news-story .story-comparison img { aspect-ratio: auto; }
+    }
+    .omoi-news-story .story-end { border-top: 1px solid var(--story-rule); padding-top: 1.45rem; margin-top: 2.5rem; }
+    .omoi-news-story .story-end nav { display: flex; flex-wrap: wrap; gap: .8rem 1.3rem; align-items: center; }
+    .omoi-news-story .story-open { display: inline-block; color: #fff; background: #222832; border-radius: .55rem; padding: .7rem 1rem; font-weight: 700; text-decoration: none; }
+    @media (max-width: 635px) {
+      .omoi-news-story .story-wrap { width: calc(100% - 32px); }
+      .omoi-news-story .story-hero { grid-template-columns: minmax(0, 1fr); }
+      .omoi-news-story .story-hero .story-image { width: min(70%, 216px); justify-self: center; }
+    }
+    @media (max-width: 380px) {
+      .omoi-news-story .story-shots { grid-template-columns: minmax(0, 1fr); width: min(100%, 244px); row-gap: 1.2rem; }
+    }
+    .omoi-news-story .story-video { margin: 0 0 1.75rem; }
+    .omoi-news-story .story-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #f7f8f9; }
+    .omoi-news-story .story-toc { border: 1px solid var(--story-rule); border-radius: 14px; padding: clamp(1rem, 3vw, 1.5rem); background: #f7f8f9; }
+    .omoi-news-story .story-toc p { font-weight: 700; margin: 0 0 .45rem; }
+    .omoi-news-story .story-toc ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem 1.9rem; padding-left: 1.4rem; margin: 0; }
+    .omoi-news-story .story-toc a { color: #253a59; text-decoration: underline; text-underline-offset: .22em; }
+    .omoi-news-story .story-section h2 { scroll-margin-top: 8rem; }
+    .omoi-news-story .story-first { border-top: 0; padding-top: 0; }
+    .omoi-news-story .story-single { max-width: 280px; margin: 1.6rem auto; }
+    @media (max-width: 520px) {
+      .omoi-news-story .story-toc ol { grid-template-columns: minmax(0,1fr); }
+    }
+  </style>
+</head>
+<body class="omoi-news-story">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="VIUK-Light ホーム">
+      <img class="brand-logo" src="assets/viuk-light-logo.png?v=20260825" width="712" height="638" alt="">
+      <span>VIUK-Light</span>
+    </a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="about.html">VIUK-Lightについて</a>
+      <a href="projects.html">プロジェクト</a>
+      <a href="principles.html">大切にしていること</a>
+      <a href="contribute.html">参加する</a>
+      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <div class="story-wrap">
+      <nav class="story-nav" aria-label="パンくず"><a href="index.html">VIUK-Light</a><span aria-hidden="true">/</span><a href="news.html#20261203-omoi-v3">News</a></nav>
+      <article aria-labelledby="story-title">
+        <header class="story-hero">
+          <div>
+            <p class="story-meta"><time datetime="2026-12-03">2026.12.03</time>　/　Omoi</p>
+            <h1 id="story-title">Omoiの<wbr><span class="story-no-break">新バージョン</span>を発表</h1>
+            <p class="story-deck">Omoi v3は、ひとつの問いを囲んで、お互いが何を大切にしているかを知るための道具です。答えが違ったとき、その理由を聞けるだけで、次の会話は変わります。</p>
+          </div>
+          <figure class="story-image"><img src="assets/omoi/v3/hero-question.png" width="780" height="1688" alt="場面と問いが並んだOmoi v3の質問カード" fetchpriority="high" decoding="async"><figcaption>Omoi v3の質問カード</figcaption></figure>
+        </header>
+        <div class="story-content">
+          <figure class="story-video" id="intro-video">
+            <video aria-label="Omoi v3の紹介動画" controls playsinline preload="none" width="1280" height="720" poster="assets/omoi/v3/omoi-v3-intro-official-poster.webp">
+              <source src="assets/omoi/v3/omoi-v3-intro-official.mp4" type="video/mp4">
+              <a href="assets/omoi/v3/omoi-v3-intro-official.mp4">Omoi v3の紹介動画（MP4）を開く</a>
+            </video>
+            <figcaption>Omoi v3 紹介動画（1分31秒）</figcaption>
+          </figure>
+          <nav class="story-toc" aria-labelledby="story-toc-label">
+            <p id="story-toc-label">この記事の内容</p>
+            <ol>
+              <li><a href="#beginning">Omoiの出発点</a></li>
+              <li><a href="#value">問いを囲むことで生まれる価値</a></li>
+              <li><a href="#versions">v1・v2との比較</a></li>
+              <li><a href="#changes">v3で変わったこと</a></li>
+              <li><a href="#live">Omoi Live</a></li>
+              <li><a href="#school">教室で使う</a></li>
+              <li><a href="#groups">グループ討議</a></li>
+              <li><a href="#lesson">15分の授業例</a></li>
+              <li><a href="#questions">質問を選ぶ</a></li>
+              <li><a href="#editing">問いの見直し</a></li>
+              <li><a href="#helpers">3つの補助</a></li>
+              <li><a href="#use-cases">友達と使う</a></li>
+              <li><a href="#display">表示・共有・印刷</a></li>
+              <li><a href="#privacy">回答の公開と保存</a></li>
+              <li><a href="#feedback">改善に参加する</a></li>
+              <li><a href="#future">これから広げたい使い方</a></li>
+              <li><a href="#start">Omoiを始める</a></li>
+            </ol>
+          </nav>
+          <section class="story-section story-first" aria-labelledby="beginning">
+            <h2 id="beginning">会話の始まりに、ひとつの問いを</h2>
+            <p>Omoi v3は、身近な人間関係から社会の問題まで、同じ問いをきっかけに互いの考えを話せる、無料の質問カードです。たとえば、仲のいい友達とでも、お互いの考えを聞く機会は意外とありません。話してみたいことがあっても、「なんでそう思うの？」といきなり聞くと、相手を問い詰めているように聞こえることがあります。</p>
+            <p>そこで、二人とも当事者ではない架空の場面を、会話の真ん中に置きます。「あなたは前にどうした？」と経験を聞き出さなくても、「この場面なら、何が気になる？」と聞ける。どちらかが話題を持ち出す側、もう一人が答える側になる代わりに、二人が同じ場面から考え始められます。これがOmoiの出発点です。</p>
+            <p>誰かと話していて、結論は同じなのに理由が違うと知ることがあります。反対に、意見が合わないと思って聞いてみると、どちらも同じことを心配していて、考えていた状況が違っただけということもあります。普段は結論だけで会話が終わりやすくても、共通の場面がひとつあると「そのとき、何を気にした？」と聞けます。Omoiで増やしたいのは、そうやって相手の考えをもう一歩聞ける時間です。</p>
+            <p>たとえば、来週の小テストで使うノートを友達に貸したのに、何度頼んでも戻ってこない場面。もう一度本人に話すと答える人がいても、理由は人それぞれです。先生を巻き込みたくないからかもしれないし、相手にも返せない事情があると考えたのかもしれません。先生に間に入ってもらう人は、テストまでの時間を重く見ているかもしれません。どの答えを選んだかだけでは見えにくい、その違いを話すためのカードです。</p>
+            <p>ひとつの問いを最後まで話し切る必要もありません。「似たことがあった」と経験を話しても、場面の中の人物として想像してもかまいません。考えがまとまらなければ、理由をひとつだけ言う、ほかの人の意見を聞く、次の問いへ移るという選び方もあります。知らない相手と話すときにも、長く付き合ってきた相手と改めて話すときにも、使い方を固定しないことを大切にしています。</p>
+          </section>
+          <section class="story-section" aria-labelledby="value">
+            <h2 id="value">答えの違いから、相手が大切にしていることが見えてくる</h2>
+            <p>身近な話なら、答えより理由のほうが次の会話に役立つことがあります。たとえば急に予定が変わったとき、片方は「分かった時点で早く教えてほしい」と思い、もう片方は「予定が決まってから伝えるほうが親切だ」と思っているかもしれません。共通の場面でその違いに気づけたら、次は「決まってなくても一言もらえると助かる」と伝えやすくなります。一度で相手のことが全部分かるわけではなくても、普段のやり取りを変えるきっかけになります。</p>
+            <p>教室では、最初に手を挙げた人の答えを聞く前に、自分でも考える時間があると、違う意見を出しやすくなることがあります。全員が話す必要はなく、短く書く、パスする、誰かの理由を聞いてから考え直すという参加の仕方もあります。Omoi Liveの一斉表示は、そのために回答を書く時間と読む時間を分けています。先生にとっても、正解を見せる前の生徒の考え方や、同じ答えの中にある理由の違いを扱う機会になります。</p>
+            <p>社会の問いでは、「賛成か反対か」だけだと、どの条件を想像していたかが分からないまま終わりがちです。何が変われば別の判断をするか、どの人に影響があるかまで話せば、結論が違っていても、同じことを心配していたと気づく場合があります。Omoiでは、判断を左右する場面の条件を質問に書き、必要に応じて背景を確かめられるようにしています。</p>
+            <p>会話がうまくいったかを、意見がそろったかどうかだけで判断する必要はありません。「その事情は考えていなかった」と一人が気づく。今は答えたくないと、自分で決められる。相手の言葉を聞いたうえで、次に何を聞きたいかが分かる。そんな小さな変化を、身近な会話でも起こしやすくしたいと考えています。</p>
+          </section>
+          <section class="story-section" aria-labelledby="versions">
+            <h2 id="versions">v1・v2からv3へ。変わったのは、問いを囲む人の参加のしかた</h2>
+            <div class="story-comparison">
+              <figure class="story-image"><img src="assets/omoi/02-depth-and-count.webp" width="1179" height="2259" alt="初期版の選択画面。四段階の深さと今回の質問数を選ぶ" loading="lazy" decoding="async"><figcaption><strong>初期版</strong>　深さと質問数を選んで始める。</figcaption></figure>
+              <figure class="story-image"><img src="assets/omoi/omoi-question-20261017.png" width="904" height="1420" alt="v2期の質問カード。会話のヒント、問いの背景、前の問いへの移動が表示されている" loading="lazy" decoding="async"><figcaption><strong>v2</strong>　カードを読みながら補助を開き、前の問いにも戻れる。</figcaption></figure>
+              <figure class="story-image"><img src="assets/omoi/v3/home-modes.png" width="780" height="1688" alt="v3の開始画面。学校・若者向け、すべてから選ぶ、自分で選ぶの三つの入口がある" loading="lazy" decoding="async"><figcaption><strong>v3</strong>　話す相手や場に合わせて、問いの選び方から変えられる。</figcaption></figure>
+            </div>
+            <h3>v1：目の前の人と、普段は聞かないことを話す</h3>
+            <p>v1では、四つの深さから問いを選び、画面に出たカードを一緒に読んで話すのが基本でした。身近な話から社会や価値観の話までを扱い、重い問いには背景を添え、話したくなければ飛ばせるようにしました。v1.0.0では質問数と画面を改善しました。話題を持ち出す役を一人に任せず、二人で同じ問いを見られる。ここで、今も続いているOmoiの形ができました。</p>
+            <h3>v2・v2.1：問いを読み、考えを深めやすくする</h3>
+            <p>v2では、開始前のレベル表記や問題数の選択を整理し、前の問いに戻れるようにしました。カードに会話のヒントや背景を置き、必要なときに手を止めて考えたり、話を再開したりしやすくしました。続くv2.1では、抽象的だった問いを具体化し、登場人物のうち誰の立場で、何を判断するのかを見直しました。v1からv2への変化の中心は、同じカードを囲む体験を磨くことでした。</p>
+            <h3>v3：問いを選ぶところから、全員が考えて話すところまで</h3>
+            <p>v3では、カードそのものを磨きながら、話す前の準備と、問いを読んだあとの進め方まで変えました。友人と一問を選ぶのか、先生が授業用の問いを組むのかで、入口を選べます。複数の端末で同じ問いを読み、誰かが口火を切る前に各自で書き、回答を一斉に見ることもできます。教室なら、先生が問いを映し、回答をどこまで見せるかを選び、必要に応じて班で話す時間を取れます。</p>
+            <p>たとえば授業で一つの問いを扱うとします。v2でも、先生がカードを見せ、ヒントで話を深めることはできました。v3なら、問いを選ぶところから、読む、各自で考える、先生が共有する、班で話すところまでをOmoiの中でつなげられます。問いを読む人だけでなく、話し出すのに時間がかかる人や、進行する人の使い方まで変わる。そこが、カードの体験を改善したv1からv2への更新より、今回の進化が大きいと考える理由です。</p>
+            <p>もちろん、友達と一台の画面を囲む従来の使い方も残っています。何も入力せず話すだけの日に、Liveを使う必要はありません。以前と同じ一問から始められて、必要なときだけ参加のしかたを増やせるようにしました。</p>
+            <p>過去の更新記録：<a class="story-inline-link" href="https://github.com/VIUK-Light/Omoi/releases/tag/Omoi-v1.0.0">v1.0.0</a>、<a class="story-inline-link" href="https://github.com/VIUK-Light/Omoi/pull/33">v2</a>、<a class="story-inline-link" href="https://github.com/VIUK-Light/Omoi/releases/tag/2.1">v2.1</a></p>
+          </section>
+          <section class="story-section" aria-labelledby="changes">
+            <h2 id="changes">今回のv3で見直したこと</h2>
+            <p>これまでのOmoiでも、問いを読みながら目の前の相手と話すことはできました。v3では、その基本を残したまま、話し始めるまでの選択肢を増やしています。今日は気軽に一問だけ、学校で扱える内容から始めたい、先に候補を見て自分で決めたい。こうした違いを、全部同じ入口で処理しないようにしました。いつもの使い方で始めることも、目的に合わせて選ぶこともできます。</p>
+            <p>もうひとつ変えたのは、問いを読んだときに、どんな立場で何を決めるのかが伝わるようにしたことです。社会的なテーマの名前だけを出して賛成・反対を聞くと、相手と違う前提で話していても気づきにくくなります。そこで必要なカードには場面を置き、誰にどんな選択があり、何が変わるのかを具体的にしました。ただし、場面を細かくすることと、答えまで決めてしまうことは別です。大切な条件を示しつつ、何を優先するかは読む人に残しています。</p>
+            <p>v3で扱う話の深さは、画面では「低」「中」「高」の三つです。以前のレベル番号をそのまま前面に出すより、内容をどの程度掘り下げて考える問いなのかを選ぶ手がかりにしました。これは年齢や知識の段階分けではありません。「高」を選べばいい対話になるわけでもありません。関係や時間に合う問いを選ぶことのほうが大事です。</p>
+            <p>そして、全員が同じ画面をのぞき込む必要のないOmoi Liveを加えました。一方で、端末を一台だけ置いて話す方法も、紙のカードで話す方法も残っています。機能を使い切ることより、どう話したいかを決めてから道具を選べることが、今回の変更を通して目指したところです。</p>
+          </section>
+          <section class="story-section" aria-labelledby="live">
+            <h2 id="live">Omoi Live：同じ問いに、自分の言葉で答える</h2>
+            <p>Omoi Liveは、ひとつの問いを複数の端末で見ながら話すための機能です。通常の対話モードを始める人は、「すべてから選ぶ」か「自分で選ぶ」で問いを用意し、対話モードを選んでルームを開きます。参加する人にはQRコードやルームコードを渡します。専用のアカウントを作らなくても、ニックネームを入力すれば部屋に入れます。手元の端末で同じ問いを読めるので、一台の画面を順番に回さずに始められます。</p>
+            <div class="story-single"><figure class="story-image"><img src="assets/omoi/v3/live-guide/join.png" width="780" height="1740" alt="Omoi Liveの入室画面例。ルームコードとニックネーム入力欄がある" loading="lazy" decoding="async"><figcaption>参加する人は、共有されたルームを開いてニックネームを入れる。</figcaption></figure></div>
+            <p>ひとつの問いが表示されたら、まず各自が自分の考えを書きます。この間、ほかの参加者が書いた内容は見えません。書き終えた人は提出し、書かない人はパスを選べます。全員がいずれかを選んだところで、その問いに届いた回答が一斉に表示されます。会話の順番をいったん止めて、それぞれが考える時間を取れるのが、通常のカードとの大きな違いです。</p>
+            <div class="story-shots">
+              <figure class="story-image"><img src="assets/omoi/v3/live-writing.png" width="780" height="1688" alt="同じ問いを読み、各自の端末で意見を入力する画面" loading="lazy" decoding="async"><figcaption>まずは、自分の端末で考えを書く。</figcaption></figure>
+              <figure class="story-image"><img src="assets/omoi/v3/live-revealed.png" width="780" height="1688" alt="ニックネームとともに参加者の回答が並ぶ画面" loading="lazy" decoding="async"><figcaption>全員が回答かパスを選んだあと、意見を一斉に見る。</figcaption></figure>
+            </div>
+            <p>たとえば友人同士で、同じ出来事を経験しているつもりでも、最初の一人が話し始めると、ほかの人はその言い方に沿って答えやすくなります。Liveでは、自分がどこに引っかかったかを先に残せます。あとで回答を開いたとき、選んだ結論が同じなら理由を比べられますし、結論が分かれたなら、何を前提に考えたかを聞けます。回答の上手さを比べるための機能ではありません。短い言葉で十分です。</p>
+            <p>一斉に見たあとも、すぐ次の問いへ進まなくてかまいません。たとえば「最初に気にしたのはどこ？」「条件がひとつ違えば考えは変わる？」と聞くと、書いた意見を決めつけずに話を続けられます。気持ちが変わっても、最初に書いた言葉を守り通す必要はありません。書く時間と話す時間を分けることで、話しながら考え直す余地をつくっています。</p>
+            <p>パスは、参加しなかったことを責めるための表示ではありません。その問いについて自分の意見を書かずに、ほかの人の話を聞く選択です。聞かれたくないことを説明する必要もありません。また、ルームコードは話したい相手にだけ共有し、表示された回答を別の場所に転載する場合は、書いた人に先に確かめてください。</p>
+          </section>
+          <section class="story-section" aria-labelledby="school">
+            <h2 id="school">教室で使う：投影と、先生が進行するLive授業</h2>
+            <p>授業でOmoiを使うとき、全員に端末を用意して始める必要はありません。先生が一つの問いを選び、教室のスクリーンに大きく映して、席の近い人と話してもらうこともできます。問いや場面が見えたほうが、口頭で一度だけ説明するより、考える間に文面を読み返しやすくなります。画面の問いを残したまま、必要に応じて読み上げたり、先生が言葉を補ったりできます。</p>
+            <p>一人ひとりから意見を集めたいときは、Omoi Liveに授業専用のルームがあります。「学校・若者向け」で「教師」を選び、授業で使う問いを用意して「セットの確認」へ進みます。そこで授業の開始ボタンを選ぶと、児童・生徒40名と教師1名が入れるルームを用意できます。先生は参加用のリンク、QRコード、ルームコードを配ります。授業を操作する先生用のリンクと、生徒が入るためのリンクは区別してください。</p>
+            <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/teacher-dashboard-news.webp" width="1440" height="900" alt="教師向けダッシュボード。Liveの授業準備、問い選び、質問データベース、カードやワークシートの印刷が並ぶ" loading="lazy" decoding="async"><figcaption>先生はダッシュボードから、Liveの授業準備や、問い選び・印刷を始められる。</figcaption></figure></div>
+            <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/classroom-mode.png" width="1440" height="900" alt="教室に投影して読める大きな文字の質問画面" loading="lazy" decoding="async"><figcaption>教室で使うときは、問いを大きく映せます。</figcaption></figure></div><p><a class="story-inline-link" href="omoi-school-guide.html">先生向けガイドを読む</a></p>
+            <p>クラス全体から回答を集める場合、最初の公開範囲は「教師のみ」です。先生は、どの生徒が提出したかと、届いた回答を手元で確認できます。「クラス全員」に切り替えたあとに初めて送信された回答は、先生の公開操作でクラスに表示できます。切り替える前に先生だけに届いた回答を、まとめてクラスに公開する仕組みではありません。使う前に、今回の回答を誰が見られるのかを、口頭でも伝えておくと分かりやすくなります。</p>
+            <p>Liveの投影画面には、今の問いと場面、クラスへの公開が済んだ回答が表示されます。先生の操作画面とは別に開くか、投影用のリンクを使うことができます。授業中に先生が見たすべての回答を、そのままプロジェクターに出すための画面ではありません。投影先で実際に何が見えるかを確認してから、生徒に回答してもらうと安心です。</p>
+            <p>先生が次の問いに進めたり、途中で授業を終えたりすることもできます。すべての生徒が書き終えるまで待つかどうかは、問いの内容や時間によって判断できます。その場で手を挙げない生徒も考えを書ける一方、答えを書く代わりに「書かずに済ませる」を選べます。問いを読んでどう思ったかを知る時間と、全員に同じ形の参加を求めることは、分けて考えています。</p>
+          </section>
+          <section class="story-section" aria-labelledby="groups">
+            <h2 id="groups">グループ討議：回答を見てから、班の中で話す</h2>
+            <p>授業ルームでは、クラス全体で回答を集める方法のほかに「グループで話し合う」を選べます。先生がグループを用意し、それぞれのコードを生徒に伝えます。生徒は授業ルームに入ったうえで、自分のグループのコードを入力します。全体で口頭発表する前に、まず小さなまとまりで考えを比べたいときに使えます。</p>
+            <p>グループ討議でも、最初から会話欄だけを開いて話し始める仕組みではありません。まず同じ問いを読み、自分の考えを書きます。先生が回答を締め切ると、同じグループに公開された回答を読みながら、そのグループの中でメッセージを交わせます。自分の答えをもう少し説明したり、意見が違った人に理由を尋ねたりして、書いた内容を出発点に話を進められます。全員の画面で同じ範囲が見えていると思い込まず、先生は「この段階では誰に見えるか」を先に説明してください。</p>
+            <p>一例として、友達同士で同じ遊びを続けるか、別のことをしたい人の意見も取り入れるかを考える場面なら、班で「一人だけ違う希望を言い出しにくいのはなぜか」「先に全員の希望を聞けたら決め方は変わるか」と話を広げられます。結論を班で一つにそろえる必要はありません。最後に全体へ伝えるのは、誰がどの答えを出したかではなく、班の中で見つかった異なる考え方、と決めることもできます。これは利用場面の一例で、Omoiが決め方を指定するわけではありません。</p>
+            <p>グループ内のメッセージは、参加者が読めるように一時的に保持されます。授業で次の問いに進むと、前の問いの回答と会話は削除されます。先生が授業を終えたときにもサーバー側で削除されます。ただし、参加者の画面で既に表示を見たことまで取り消せるわけではなく、スクリーンショットなどで残る場合もあります。身近な出来事を題材にする授業でも、他人の名前や個人を特定できることを入力しないよう、事前に伝えてください。</p>
+            <p>先生用の授業メモは、この回答欄とも別です。問いごとに現在のタブで一時的にメモを残し、授業中や終了画面でまとめてコピーできます。授業を振り返るなら、個人ごとの回答を控えるより「どんな理由が出たか」「次の授業でどんな条件を足して考えたいか」といった観点をメモする使い方もあります。</p>
+          </section>
+          <section class="story-section" aria-labelledby="lesson">
+            <h2 id="lesson">15分なら、問いを一つに絞ってみる</h2>
+            <p>準備に使える時間が短ければ、最初から複数の機能を使う必要はありません。先生が一問を選び、いつもの授業の終わりに投影するだけでも使えます。次は15分ほどで進める一例です。問いの内容、教室の人数、ふだんの授業の進め方に合わせて調整してください。</p>
+            <p>最初の数分で、場面と問いを声に出して確認します。「同じ考えになることが目的ではない」「話したくなければ、いったん聞くだけでもいい」と先に伝えます。文章だけではイメージしづらい言葉があれば、答えを誘導する説明ではなく、その言葉の意味や、場面で確かに分かっていることに絞って補足します。もし自分や身近な人の経験に触れないと話せない問いだと気づいたら、その場で別の問いに替えてもかまいません。</p>
+            <p>次の数分は、一人ずつ考える時間です。すぐ答えがある人に合わせて始めず、まず理由を一つ考えてもらいます。紙に書くなら、その紙は提出しなくてもいい形にできます。Liveを使うなら、提出前に「先生だけが見るのか」「あとでどこに公開するのか」を説明します。考えがまだ決まらなければ「何が分からないと決めにくいか」だけを挙げても、話し合いの材料になります。</p>
+            <p>そのあと、隣どうしや班で、同じ点と違う点を一つずつ探してみます。意見が合わないときは「どっちが正しいか」の前に、「どんな状況を思い浮かべたか」を聞いてみます。ノートを借りた相手にもう一度話すかという問いなら、相手との関係だけでなく、テストまでの日数を重く見たかどうかでも答えは変わります。先生は、理由がいくつか出たところで、答えを決めずに次へつなぐことができます。</p>
+            <p>最後に、話す前とあとで変わったこと、あるいは変わらなかった理由を振り返ります。すべてのグループから発表を求める必要はありません。「違う理由を一つ知った」「答えは変わらないが、迷う点は分かった」といった感想でも、問いを使う意味があります。端末が少ない日、通信を使わない授業、少人数の話し合いであれば、同じ流れを投影や紙のカードだけでも組み立てられます。</p>
+          </section>
+          <section class="story-section" aria-labelledby="questions">
+            <h2 id="questions">700件を超える質問から、その場に合う一問を</h2>
+            <p>Omoi v3には700件を超える問いがあります。「はじめる」のあとに出る入口は「学校・若者向け」「すべてから選ぶ」「自分で選ぶ」の三つです。迷ったら、まず「すべてから選ぶ」から、話の深さをひとつ選ぶだけで始められます。話題が決まっている場合や、見せる問いを先に確かめたい場合は、別の入口が向いています。</p>
+            <p>「学校・若者向け」では、学校生活や身近な人との関係など、その場から話を広げやすい問いを探せます。授業で使う先生と、自分で問いを開く生徒とでは準備が違うため、入口で役割を選びます。問いを用意する側が、話題や深さを組み合わせて事前に見ておけることもポイントです。相手が話しにくそうな内容は、無理に選ぶ必要がありません。</p>
+            <div class="story-shots"><figure class="story-image"><img src="assets/omoi/v3/level-select.png" width="780" height="1688" alt="話の深さを低・中・高から選ぶ画面" loading="lazy" decoding="async"><figcaption>その場に合わせて、話の深さを選ぶ。</figcaption></figure><figure class="story-image"><img src="assets/omoi/v3/pickup-list.png" width="780" height="1688" alt="今月のピックアップ質問を選ぶ画面" loading="lazy" decoding="async"><figcaption>迷ったときは、今月の30問から選ぶ。</figcaption></figure></div>
+            <p>「すべてから選ぶ」では、少し意見が分かれる身近な問いから、自分がその状況に置かれたらどうするかを深く考える問いまで、踏み込み方を選べます。どれにしようか迷ったら「今月のピックアップ質問30」も使えます。低・中・高を10問ずつ、軽いほうから順に並べたセットです。30問をその日のうちに消化するためのものではありません。時間が短い日なら、気になった一問で止めて十分です。</p>
+            <p>「自分で選ぶ」では、学校、家族、仕事、健康などの話題を組み合わせ、さらに気になる問いを一つずつ加えられます。たとえば家族について話したいけれど、今日は子どもの頃の経験を詳しく聞く場ではない、というように、話題は同じでも扱いたい範囲はその日ごとに違います。カードの順番や枚数ありきで進めるのではなく、相手とその場を思い浮かべながら選んでみてください。</p>
+            <div class="story-single"><figure class="story-image"><img src="assets/omoi/v3/custom-individual.png" width="780" height="1688" alt="個別の質問をキーワード、深さ、カテゴリーで探し、チェックして選ぶ画面" loading="lazy" decoding="async"><figcaption>扱いたい話題が決まっていれば、候補を読んで一問ずつ選べる。</figcaption></figure></div>
+            <p>深さの表示は、意見に優劣をつけるためのものでも、誰かの得意・不得意を測るためのものでもありません。初対面の人とは「低」から始め、もっと話したいことが出てきたら次を選ぶ。反対に、よく知っている相手でも、疲れている日には軽い問いを一問だけ選ぶ。そうした調整が自然にできることを意識しています。</p>
+          </section>
+          <section class="story-section" aria-labelledby="editing">
+            <h2 id="editing">問いの言葉を、どう見直したか</h2>
+            <p>問いをつくるとき、まず確かめたのは「誰が」「どんな場面で」「何を考えるのか」です。たとえば年金についてのカードでは、若い世代の保険料を下げるために自分の年金を減らす制度案を、受け取る側の立場から考えます。改稿後の場面では、受け取る年金額を見込んで退職後の生活費を計画してきたことが加わりました。減額に賛成かどうかだけではなく、それまでの生活設計を見直すことになる条件も読んだうえで話せます。</p>
+            <p>状況のどこを具体的にするかで、会話の行き先は変わります。「貸した物」が「来週の小テストに使うノート」になると、期限と、困る理由が伝わります。反対に、その友達がわざと返さなかったと決めつけてしまうと、考える余地が狭くなります。何が分かっていて、何はまだ分からないか。その境目を残すよう、場面文と質問文の役割を整理しました。</p>
+            <p>「あなたならどうする？」という聞き方でも、答えを出すだけが会話ではありません。ある人は家計に余裕がなければ賛成できないと答え、別の人は制度を持続させるために必要だと考えるかもしれません。条件が変われば判断も変わるのか、どこまでなら引き受けられるのか、それ以外に選択肢があるのか。意見が違ったあとに何を確かめたいかまで残る問いを目指しました。</p>
+            <p>扱いにくい話題ほど、言葉だけをやわらかくすると、本来考えたい対立まで見えなくなることがあります。難しさを全部消すのではなく、圧力や利害がどこにあるか分かるようにしながら、特定の立場の人を一括りにしないことを重視しました。問いの言葉に気になる箇所があれば、その違和感も対話の出発点になります。ただし、そこで自分やほかの人の経験を説明しなければならないわけではありません。</p>
+          </section>
+          <section class="story-section" aria-labelledby="helpers">
+            <h2 id="helpers">問いの要点・会話のヒント・問いの背景</h2>
+            <p>画面の中心にあるのは、場面と問いです。補助は、読みたいときだけ開きます。すべてのカードに長い説明を並べると、誰かと話している途中でも、まず画面を読み切らなければならなくなります。そこで、補助がなくても読み進められるようにし、必要のある問いだけに補助を置きました。問いによって、使える補助の種類は異なります。</p>
+            <p>「問いの要点」は、複雑な場面で何を判断するのかを整理するためにあります。読み終えたけれど、論点をうまく言い表せないときに使えます。本文がすでに十分明快な場合は、別の言い方で同じことを繰り返すためだけに要点を置きません。「会話のヒント」は、ほかの角度から見たり、相手の理由を聞いたりするための問い返しです。答えが出たあと、会話をここで終えるか、もう少し聞くか迷ったときにも使えます。</p>
+            <div class="story-single"><figure class="story-image"><img src="assets/omoi/v3/question-hints.png" width="780" height="1688" alt="会話のヒントを開いたOmoiのカード" loading="lazy" decoding="async"><figcaption>問いを読み、必要なときだけ補助を開く。</figcaption></figure></div>
+            <p>「問いの背景」は、用語や制度、問いの前提を理解するための補助です。制度について話すときに、用語を知らない人だけが会話から離れてしまったり、違う意味で同じ言葉を使っていたりすることがあります。そんなときに必要な部分を確認できます。外部の事実については、確認できる出典との対応を重視しています。背景の説明そのものを、ある意見が正しいことの証明として読むためのものではありません。</p>
+            <p>たとえば、一人がすぐに結論を言い、もう一人が判断できずに止まったときに、ヒントから好きなものを一つ拾ってみる。「どちらを選ぶべき？」では話しにくくても、「何がもう少し分かれば決められそう？」なら、二人とも考えやすくなることがあります。逆に、そのまま話が続いているなら、補助を開く必要はありません。その日の会話に必要な分だけを取り出せる形にしています。</p>
+          </section>
+          <section class="story-section" aria-labelledby="use-cases">
+            <h2 id="use-cases">友達と話すときも、人数や時間に合わせて</h2>
+            <p>二人で話したいだけなら、Omoiを開く端末は一台で十分です。どちらが操作するかも、ずっと同じ人に任せる必要はありません。片方が問いを読み、もう片方が場面をどう受け取ったかを話す。次の問いでは役割を入れ替える。画面を見続ける時間を減らして、相手の言葉を聞く時間を取るために、カードを最初と途中だけ見る使い方もできます。</p>
+            <p>三人以上のとき、普段は話し始める人が決まっているなら、Liveで全員が一度考えてから話す方法があります。一方、考えを書き出すより話すほうが自然な集まりなら、紙に印刷した問いを机に置いたり、共有したリンクをそれぞれが開いたりするだけで十分です。近くに集まれない場合も、問いのリンクを先に渡しておけば、連絡が取れたときに同じ場面から話せます。</p>
+            <p>役に立つのは、会話を深くすることだけではありません。たとえば、身近な相手に「前からどう思っていた？」と直接聞くと重くなりそうな話でも、カードの中の場面について「この人なら、どこで迷うと思う？」と聞くことはできます。本人の経験や気持ちを聞き出すためではなく、架空の場面を置くことで、個人的なことまで話さずに意見を交わせる場合があります。</p>
+            <p>逆に、仕事や学校など、立場の差がある場では、話すように促すだけでは答えにくい問いもあります。答えない選択を残し、全員に同じ深さの話を求めないことが大切です。実在の人の事情が話題になりそうなら、具体的な名前を出さずに考えられる別のカードを選べます。話が重くなったときに深さを下げる、一問で終える、今日は使わないと決めることも、Omoiの使い方の一部です。</p>
+            <p>終わる前に、相手の発言を自分なりに要約して「今のはこういう理由で合ってる？」と確かめると、違う意見を勝手に読み替えずに会話を閉じられます。みんなで結論を揃えなくても、最初は分からなかった理由を一つ聞けたなら、それで十分な日もあります。</p>
+          </section>
+          <section class="story-section" aria-labelledby="display">
+            <h2 id="display">読む、見せる、持ち出すための機能</h2>
+            <p>同じ文章でも、スマートフォンで手元から読むときと、教室の後ろから投影画面を見るときとでは、読みやすい表示が違います。Omoiでは文字サイズやふりがなを調整でき、必要に応じて読み上げを使えます。テーマや背景も設定できますが、背景があると文字を追いづらい場面では、シンプルな表示を選べます。設定はご自身の端末に残るので、毎回同じ調整をし直さずに使えます。</p>
+            <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/display-settings.png" width="1440" height="900" alt="質問カードの横に表示設定を開き、テーマと背景を確認している画面" loading="lazy" decoding="async"><figcaption>読む人や場所に合わせて、表示を調整する。</figcaption></figure></div>
+            <p>読みやすい環境は全員で同じとは限りません。教室で大きく投影しても、内容を手元で読み返せるほうが考えやすい人がいます。口頭での説明を聞きながら、ふりがな付きの文章を見たい人もいます。始めに問いを一度読み上げ、画面をしばらく残す。文字が小さいときは拡大する。そうした小さな調整ができるように、問いを選ぶ機能とは別に表示を用意しています。</p>
+            <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/print-card.png" width="1440" height="900" alt="選んだ質問カードを用紙に配置した印刷プレビュー" loading="lazy" decoding="async"><figcaption>選んだ問いを紙に印刷して使う。</figcaption></figure></div>
+            <p>気になった問いを別の人に送るときは、問いのリンクを共有したり、問いを画像にして保存したりできます。たとえば、明日の話し合いで扱いたい問いだけを先に渡す、移動中に見つけた問いをあとで友達に送る、といった使い方ができます。問いを共有することと、Liveで誰かが書いた回答を共有することは別です。回答を写した画像を転送する場合は、書いた相手の了承を取ってください。</p>
+            <p>紙で使いたいときは、質問データベースから扱いたいカードを選び、印刷用のレイアウトを開けます。少ない枚数で配りたい日と、場面を遠くから読む日とでは、印刷の大きさや載せたい情報が違います。印刷前に、場面や用語まで載せるか、端末で見るときと同じように読めるかをプレビューで確かめてください。紙のカードだけを使うなら、話し合いの間ずっと通信したり、全員が端末を操作したりする必要はありません。</p>
+            <p>途中で話し合いを終えた場合、通常のカードでは、同じ端末で開き直して続きを始められます。次の機会に同じ話を続けたいなら便利ですが、前回と違う相手がいるときは、相手に合わせて新しく選び直してもかまいません。機能の数よりも、話したい場面に合わせて扱い方を変えられることを大切にしています。</p>
+          </section>
+          <section class="story-section" aria-labelledby="privacy">
+            <h2 id="privacy">誰に見えるか、どこに残るか</h2>
+            <p>通常の質問カードには、回答を入力して運営者に送る欄はありません。目の前で交わした会話を、Omoiが記録することもありません。表示設定や進行状況は使用中の端末に保存されます。サイトやデータを取得する際には通信が発生し、ホスティング事業者側にアクセスログが残る場合があります。会話を記録しないことと、ページを見る際に通信がないことは別です。</p>
+            <p>Omoi Liveでは、参加者に設定された範囲で表示したり、先生が授業を進行したりするため、入力した回答などをサーバーで一時的に保持します。回答を見る人や表示されるタイミングは、通常の対話モードか、先生が進める授業モードかで違います。授業の前に、生徒が先生だけに見せるつもりで書くのか、クラスや班で読むことを想定して書くのかを伝えておくと、参加する側も判断しやすくなります。</p>
+            <p>ルームのデータは、ルームの終了時、または3時間無操作のあとにサーバーから削除されます。授業モードでは、次の問いに移ると前の回答やグループ内のメッセージが削除されます。表示されている間に誰かが写した画面や、別の場所にコピーした内容は、この削除の対象ではありません。ニックネームの利用は、参加者自身や第三者について識別できる情報を入力してよいということでもありません。</p>
+            <p>学校や少人数の集まりで使う場合、操作の説明とあわせて「話したくないことは書かなくてよい」「人の名前や詳しい事情は書かない」「回答を画面の外へ持ち出さない」など、その場に合わせた約束を先に伝えられます。それでも入力して共有する方法が合わないときは、通常のカードや投影だけで進められます。回答の入力を必要としない使い方も、最初から選択肢にしています。</p>
+            <p><a class="story-inline-link" href="https://omoi.viuk-light.org/terms.html">Omoiの利用規約を読む</a></p>
+          </section>
+          <section class="story-section" aria-labelledby="feedback">
+            <h2 id="feedback">問いを読み直し、気づいたことを届ける</h2>
+            <p>どの言葉なら話しやすいかは、実際に使う場で分かることがあります。作る側が分かりやすいと思って置いた前提が、別の人には急に感じられることもあります。背景を読んでみて、出典をもう少し明確にしたほうがよいと気づく場合もあります。Omoiでは、質問文や補助の内容、表示の問題について、気づいたことを報告できるようにしています。</p>
+            <p>報告するときは、結論に賛成か反対かだけでなく、どの一文で何が分かりにくかったかがあると役立ちます。たとえば「誰の立場で考えるのか、問いを読むだけでは分からなかった」「二択の間に別の選び方がありそうだった」「背景に出てくる制度の範囲が分かりにくい」といった、短い指摘で十分です。実際の会話の回答、授業で出た意見、氏名などの個人情報は、報告に含めないでください。</p>
+            <p>表示や操作の問題なら、どの画面で何をしたか、期待した表示と実際の表示の違いがあると確かめやすくなります。質問そのものへの提案と、不具合の報告で使う言葉は同じでなくてもかまいません。画面では難しく見えたが、紙で読むと話しやすかった、というような使い方の違いも、どこを改善するか考える材料になります。</p>
+            <p>Omoiは、意見の違いを採点したり、正解を示したりするためのものではありません。深刻な困りごとの相談先や緊急支援の代わりにもなりません。たとえ話がうまく続かなくても、その問いを終える選択は残っています。すべての問いを試すことより、その場で無理なく考えられる一問を選ぶところから始めてください。</p>
+            <p><a class="story-inline-link" href="https://github.com/VIUK-Light/Omoi">OmoiのGitHubを見る</a></p>
+          </section>
+          <section class="story-section" aria-labelledby="future">
+            <h2 id="future">これから：同じ問いを、もっといろいろな場で囲めるように</h2>
+            <p>Omoiでこれから伸ばしていきたいのは、質問の数だけではありません。同じ問いをどこで、誰と、どう使うと会話が始まりやすいのか。身近な相手と一台の端末を囲む、授業で別々の端末から考える、読書会や地域の集まりで一問だけ紙に印刷して配る。場が違っても、大切なのは参加する人がその場に合った方法を選べることです。すでにあるカード、Live、共有、印刷を土台に、先生や進行役が迷わず準備できる方法や、端末を使わない人も一緒に参加できる方法を考えていきたいと思います。</p>
+            <p>問いそのものにも、まだ伸ばせるところがあります。同じ制度や出来事でも、どの立場から見るかで前提が変わります。背景を読んで「ここが分かりづらかった」と気づいた人や、授業で使って「別の聞き方だと意見が出た」と分かった人の知見があれば、問いをもっと丁寧に磨けます。そのとき必要なのは、誰が何と答えたかではなく、どんな言い回しなら読みやすく、何を補うと話しやすかったかです。</p>
+            <p>無料で、専用アカウントを作らずに始められることにも意味があります。一問使ってみたい友人同士や、次の授業で一度試したい先生に、まず登録の手間をかけずに済むからです。今後も、うまくいっているかを考えるときは、どれだけ長く画面を見てもらえたかより、問いを置いたあとに画面から目を離し、目の前の人の話を聞けたかを大切にしたいと思います。</p>
+            <p>同じ問いでも、相手や時期が変われば、出てくる話は変わります。以前は気にしなかった条件に目が向いたり、違う理由から同じ答えを選んだりする。その変化を、一度きりのアンケートで終わらせず、また誰かと話すきっかけにできる。そこにOmoiのこれからの可能性があります。</p>
+          </section>
+          <section class="story-section" aria-labelledby="start">
+            <h2 id="start">まずは一問、話してみる</h2>
+            <p>Omoi v3は、ブラウザーから無料で使えます。通常のカードを読むときも、Omoi Liveに参加するときも、利用者のアカウント登録は必要ありません。初めてなら、目の前の相手と「今日はどんな話ならできそう？」と決めてから、話の深さを選んでみてください。先生が授業で使うときは、事前に問いと参加方法を確かめられるよう、先生向けのガイドも用意しています。</p>
+            <p>いつも話している人と一問だけ選ぶ。話す前に、それぞれのスマートフォンから意見を書いてみる。教室に同じ問いを映し、何を大切にして答えたのかを聞く。どれも、Omoi v3が考えている使い方です。相手と違う答えが出たときに、「どうしてそう思った？」と聞ける。今回の更新で、その始め方を増やしました。</p>
+          </section>
+          <div class="story-end">
+            <nav aria-label="記事を読んだあと">
+              <a class="story-open" href="https://omoi.viuk-light.org/">Omoiを開く</a>
+              <a class="story-inline-link" href="news.html#20261203-omoi-v3">Newsに戻る</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="home-container">
+      <div class="footer-top">
+        <a class="footer-brand" href="index.html">
+          <img class="brand-logo" src="assets/viuk-light-logo.png?v=20260825" width="712" height="638" alt="">
+          <span>VIUK-Light</span>
+        </a>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="about.html">VIUK-Lightについて</a>
+          <a href="projects.html">プロジェクト</a>
+          <a href="principles.html">大切にしていること</a>
+          <a href="contribute.html">参加する</a>
+          <a href="privacy.html">プライバシー</a>
+          <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+        </nav>
+      </div>
+      <p class="footer-meta">© 2026 VIUK-Light</p>
+      <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br>VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
+    </div>
+  </footer>
+</body>
+</html>

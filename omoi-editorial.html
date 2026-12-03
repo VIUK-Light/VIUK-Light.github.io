@@ -21,7 +21,20 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-school-guide.html">学校で使う</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">機能から探す</p>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
+              <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
+              <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-8">続きから話す</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-10">表示設定</a>
+              <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
+              <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
+              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+            </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a aria-current="page" data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -42,7 +55,7 @@
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">質問文の編集基準</a><a href="#section-2">Levelの編集</a><a href="#section-3">detailの役割</a><a href="#section-4">視点の編集</a><a href="#section-5">重複と差別化</a><a href="#section-6">高リスク内容</a><a href="#section-7">レビューで確認する項目</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">質問文の編集基準</a><a href="#section-2">Levelの編集</a><a href="#section-3">問いの補助の役割</a><a href="#section-4">視点の編集</a><a href="#section-5">重複と差別化</a><a href="#section-6">高リスク内容</a><a href="#section-7">レビューで確認する項目</a></nav>
           </details>
         </aside>
         <div class="docs-article">
@@ -77,19 +90,15 @@
               <table class="spec-table">
                 <tbody>
                   <tr>
-                    <th scope="row">Level 1</th>
-                    <td>短く、音読しやすく、経験から答えられる入口</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Level 2</th>
+                    <th scope="row">Level 2（低）</th>
                     <td>日常の衝突・集団・境界線を扱う橋渡し</td>
                   </tr>
                   <tr>
-                    <th scope="row">Level 3</th>
-                    <td>制度、社会、役割の判断。背景説明を必須にする</td>
+                    <th scope="row">Level 3（中）</th>
+                    <td>制度、社会、役割の判断。必要に応じて背景を添える</td>
                   </tr>
                   <tr>
-                    <th scope="row">Level 4</th>
+                    <th scope="row">Level 4（高）</th>
                     <td>自分の利害や責任が動く、高い倫理的トレードオフ</td>
                   </tr>
                 </tbody>
@@ -97,13 +106,14 @@
               <p>Levelは対象年齢や利用者属性ではありません。Level変更は、カードID、現在Level、提案Level、理由、枚数影響、安全上の影響を一覧で確認してから行います。</p>
             </section>
             <section>
-              <h2 id="section-3">detailの役割</h2>
-              <p><code>detail.text</code>は問題文を弱める場所でも、正解を教える場所でもありません。問いに含めきれない背景、対立する考え、条件、不確実性を補います。</p>
+              <h2 id="section-3">問いの補助の役割</h2>
+              <p><code>summary</code>は、複雑な前提や判断対象を整理するときに使います。問いだけで分かることは繰り返さず、元の場面にない事実や心情も加えません。</p>
+              <p><code>detail.text</code>は、必要な背景や判断が変わる条件を補います。事実を載せるときは、説明と出典の対応を確認します。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>
                     <th scope="row">含める</th>
-                    <td>異なる立場、判断が変わる条件、問題文にない当事者、制度と個人の違い</td>
+                    <td>異なる立場、判断が変わる条件、必要な用語や背景</td>
                   </tr>
                   <tr>
                     <th scope="row">避ける</th>
@@ -116,7 +126,14 @@
                 </tbody>
               </table>
               <p><code>scenario</code>には、誰がどのような状況で判断するのかを置きます。<code>hints</code>は会話の視点を増やす問いかけ、<code>terms</code>は必要な用語の説明です。主語や判断対象を省いて意味を取りにくくしたり、日常の問いで学校への在籍などを不用意に前提にしたりしないようにします。</p>
-              <p>v2.1では、<code>question</code>と<code>scenario</code>だけで「誰が、何を望み、何を判断するか」が分かることを確認します。「重大な秘密」「希望が違う」などで済ませず、判断に必要な出来事と双方の希望を具体的に示します。問いを変えたら、ヒント・背景・用語も読み合わせます。正本の<a href="https://github.com/VIUK-Light/Omoi/blob/3eeff5a9618ba1503d2716c6fe89d47d30bd710d/QUESTION_DATA_SCHEMA.md">質問文・状況説明の書き方</a>を参照してください。</p>
+              <p>v3では、<code>question</code>と<code>scenario</code>だけで「誰が、何を望み、何を判断するか」が分かることを確認します。「重大な秘密」「希望が違う」などで済ませず、判断に必要な出来事と双方の希望を具体的に示します。問いを変えたら、要点・ヒント・背景・用語も読み合わせます。<a href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/資料/QUESTION_DATA_SCHEMA.md">質問文・状況説明の書き方を読む</a></p>
+              <h3>一枚のカードを読み直す例</h3>
+              <p>放課後に一つの部屋しか使えず、二つの班が同じ日に集まりたい場面を考えます。場面文には、どの班がいつ必要としているかを書きます。問いでは、その条件で割り当てを決める人に判断を尋ねます。</p>
+              <ul>
+                <li>要点には、同じ時間帯に使える部屋が一つで、二つの希望が重なっているなど、判断に必要な条件を短く置きます。</li>
+                <li>ヒントには「片方が別の日にも集まれるなら、判断は変わる？」のように、考えを深める条件を置きます。</li>
+                <li>背景や用語は、本文だけでは前提を理解しづらい場合に補います。実際の学校の制度について説明を付ける場合は、対象となる学校や時点と、出典の対応を確かめます。</li>
+              </ul>
             </section>
             <section>
               <h2 id="section-4">視点の編集</h2>
@@ -155,6 +172,7 @@
             </section>
             <section>
               <h2 id="section-7">レビューで確認する項目</h2>
+              <p>本文と場面を読んで判断を説明できるかを確認し、その後で要点・ヒント・背景・用語のそれぞれを読みます。要点が判断を先取りしていないか、用語の定義が実際の使い方と合うか、出典が本文の主張を支えるかを、該当する欄ごとに見ます。採用と省略の理由は、確認した文面との対応が分かる形でレビュー記録に残します。問いや場面文を改稿した場合は、質問IDと変更前後の文面を承認記録に残し、ふりがなも読み直します。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>

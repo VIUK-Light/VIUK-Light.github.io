@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "default": "v2.01",
+  "default": "v3",
   "versions": [
     {
-      "id": "v2.01",
-      "label": "v2.01",
-      "tag": "v2.01",
-      "commit": "3eeff5a9618ba1503d2716c6fe89d47d30bd710d",
-      "release_date": "2026-11-08",
-      "release_url": "https://github.com/VIUK-Light/Omoi/releases/tag/v2.01",
-      "total": 906
+      "id": "v3",
+      "label": "v3",
+      "tag": null,
+      "commit": "81f03da1aff20099242f7587449c59c8a74c2ab4",
+      "release_date": null,
+      "release_url": null,
+      "total": 749
     },
     {
       "id": "v2.1",
@@ -18,8 +18,17 @@
       "commit": "3eeff5a9618ba1503d2716c6fe89d47d30bd710d",
       "release_date": "2026-11-05",
       "release_url": "https://github.com/VIUK-Light/Omoi/releases/tag/2.1",
+      "total": 906
+    },
+    {
+      "id": "v2.01",
+      "label": "v2.01",
+      "tag": "v2.01",
+      "commit": "3eeff5a9618ba1503d2716c6fe89d47d30bd710d",
+      "release_date": "2026-11-08",
+      "release_url": "https://github.com/VIUK-Light/Omoi/releases/tag/v2.01",
       "total": 906,
-      "same_as": "v2.01"
+      "same_as": "v2.1"
     },
     {
       "id": "v2.0.0",

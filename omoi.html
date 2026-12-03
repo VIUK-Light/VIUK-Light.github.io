@@ -3,17 +3,178 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8"/>
+<script>document.documentElement.classList.add("js");</script>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Omoi — VIUK-Light</title>
-<meta content="Omoiは、人間関係から社会や倫理、人生の選択まで、正解のない問いをきっかけに違う考えを知るための無料の質問カードです。" name="description"/>
+<title>Omoi — Omoi v3 — VIUK-Light</title>
+<meta content="Omoi v3は、749問の質問と3つの始め方、対話と授業に使えるOmoi Liveを備えた質問カードです。" name="description"/>
     <link href="https://viuk-light.org/omoi.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/>
-    <link rel="stylesheet" href="site-motion.css?v=20261016-motion-2">
     <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
     <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
+    <style>
+      /* Omoi v3 専用テーマ（白基調）。サイト共通のダーク設定を上書きする。 */
+      .omoi-v3-page {
+        color-scheme: light;
+        --bg: #ffffff;
+        --canvas: #f6f6f6;
+        --surface: #ffffff;
+        --ink: #111111;
+        --muted: #666666;
+        --line: #dddddd;
+        --accent: #111111;
+        --accent-2: #444444;
+        --selected: #f0f0f0;
+        position: relative;
+        isolation: isolate;
+      }
+      .omoi-v3-page .project-hero { position: relative; padding: 72px 0 56px; }
+      .omoi-v3-page .project-hero-video { box-sizing: border-box; width: min(100%, 840px); min-width: 0; justify-self: center; margin: 0; padding: clamp(6px, 2vw, 16px); }
+      .omoi-v3-page .project-hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #f7f8f9; }
+      .omoi-v3-page .project-hero-copy { max-width: 900px; margin-inline: auto; }
+      .omoi-v3-page .v3-overline { margin: 0 0 14px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .16em; display: flex; align-items: center; }
+      .omoi-v3-page .v3-overline::before { content: ""; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--accent); }
+      .omoi-v3-page .project-hero h1 {
+        font-size: clamp(44px, 7vw, 86px);
+        line-height: 1.08;
+        letter-spacing: -.06em;
+        color: var(--ink);
+      }
+      .omoi-v3-page .project-catch { color: var(--ink); font-size: clamp(19px, 2.4vw, 26px); font-weight: 600; }
+      .omoi-v3-page .project-intro { color: #333333; }
+      .omoi-v3-page .button.primary {
+        background: var(--ink);
+        border: 0;
+        color: #fff;
+        font-weight: 700;
+        transition: background .25s ease;
+      }
+      .omoi-v3-page .button.primary:hover { background: #000000; transform: translateY(-2px); }
+      .omoi-v3-page .button.secondary:hover { transform: translateY(-2px); }
+      .omoi-v3-page .v3-shot:hover img { transform: scale(1.02); transition: transform .3s ease; }
+      .omoi-v3-page .button.secondary { border-color: #bbbbbb; color: var(--ink); }
+      .omoi-v3-page .text-link { color: var(--ink); }
+      .omoi-v3-page .project-hero-media {
+        position: relative;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #ffffff;
+      }
+
+      .omoi-v3-page .v3-section { position: relative; padding: 72px 0; text-align: left; }
+      .omoi-v3-page .v3-section h2 { margin: 0 0 24px; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; line-height: 1.25; }
+      .omoi-v3-page .v3-section h2::after { content: ""; display: block; width: 48px; height: 2px; margin-top: 16px; background: var(--ink); }
+      .omoi-v3-page .v3-section h3 { margin-top: 30px; color: var(--ink); }
+      .omoi-v3-page .v3-section p, .omoi-v3-page .v3-section li { color: #333333; font-size: 17px; }
+      .omoi-v3-page .v3-section ul, .omoi-v3-page .v3-section ol { color: #333333; }
+      .omoi-v3-page .project-overview-copy { max-width: 100%; margin-inline: auto; }
+      .omoi-v3-page .v3-lead { max-width: 920px; font-size: 18px !important; margin-inline: auto; }
+      .omoi-v3-page .v3-pullquote { margin: 30px 0; padding: 20px 24px; border-left: 3px solid var(--ink); background: #f7f7f7; }
+      .omoi-v3-page .v3-pullquote p { margin: 0 !important; color: var(--ink) !important; font-size: 18px !important; font-weight: 600; line-height: 1.8 !important; }
+      .omoi-v3-page .v3-pullquote figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; }
+      .omoi-v3-page .v3-note { padding: 16px 20px; border: 1px solid var(--line); border-left: 3px solid var(--ink); background: #f7f7f7; color: #333333 !important; font-size: 14px !important; }
+      .omoi-v3-page code { padding: 2px 7px; border-radius: 5px; background: rgba(0,0,0,.05); color: var(--ink); }
+
+      .omoi-v3-page .v3-bg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 12px; margin-top: 20px; }
+      .omoi-v3-page .v3-bg-grid .v3-shot { max-width: none; margin: 0; }
+      .omoi-v3-page .v3-bg-grid .v3-image-slot { aspect-ratio: 16 / 10; }
+      .omoi-v3-page .v3-bg-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
+      .omoi-v3-page .v3-bg-grid figcaption { font-size: 11px; }
+      .omoi-v3-page .v3-shot { max-width: 240px; margin: 26px auto 0; }
+      .omoi-v3-page .v3-shot-grid .v3-shot { max-width: none; margin: 0; }
+      .omoi-v3-page .project-hero-media .v3-image-slot, .omoi-v3-page .project-hero-media img { max-width: 240px; max-height: none; margin-inline: auto; }
+      .omoi-v3-page .v3-shot figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+      .omoi-v3-page .v3-shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 22px 16px; margin-top: 26px; }
+      .omoi-v3-page .v3-shot-grid .v3-shot { margin: 0; transition: transform .3s ease; }
+      .omoi-v3-page .v3-shot-grid .v3-shot:hover { transform: translateY(-5px); }
+      .omoi-v3-page .v3-shot-grid img { display: block; width: 100%; height: auto; border-radius: 12px; }
+      /* 画像到着後にこの div を <img> に差し替える。ラベルは差し替え位置の目印。 */
+      .omoi-v3-page .v3-image-slot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        aspect-ratio: 780 / 1688;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: linear-gradient(155deg, #ffffff, #f0f0f0 70%);
+      }
+      .omoi-v3-page .v3-image-slot::after {
+        content: attr(data-image-slot);
+        font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: rgba(0,0,0,.32);
+      }
+
+      .omoi-v3-page .v3-flow { counter-reset: v3flow; margin: 24px 0 0; padding: 0; list-style: none; }
+      .omoi-v3-page .v3-flow li { position: relative; margin: 0 0 16px; padding: 0 0 0 46px; }
+      .omoi-v3-page .v3-flow li::before {
+        counter-increment: v3flow;
+        content: counter(v3flow);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 30px;
+        height: 30px;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 28px;
+        text-align: center;
+      }
+      .omoi-v3-page .spec-table, .omoi-v3-page .v3-compare { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #ffffff; }
+      .omoi-v3-page .spec-table th, .omoi-v3-page .spec-table td, .omoi-v3-page .v3-compare th, .omoi-v3-page .v3-compare td { border-bottom: 1px solid var(--line); }
+      .omoi-v3-page .spec-table th, .omoi-v3-page .v3-compare th { color: var(--ink); }
+      .omoi-v3-page .v3-compare tbody tr { transition: background .25s ease; }
+      .omoi-v3-page .v3-compare tbody tr:hover { background: rgba(0,0,0,.04); }
+
+      .v3-zoom-link { display: block; cursor: zoom-in; border: 0; padding: 0; background: none; font: inherit; }
+      .v3-zoom-link:hover .v3-image-slot { border-color: #111111; }
+      .v3-shot figcaption span { display: block; color: var(--muted); font-size: 11px; }
+      .v3-lightbox { width: min(92vw, 460px); max-height: 92vh; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); overflow: hidden; }
+      .v3-lightbox::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+      .v3-lightbox img, .v3-lightbox .v3-image-slot { max-width: 100%; max-height: 82vh; width: auto; height: auto; aspect-ratio: auto; margin: 0 auto; display: block; }
+      .v3-lightbox .v3-close { display: block; margin: 12px 0 0 auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; font-size: 13px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .omoi-v3-page *, .omoi-v3-page *::before, .omoi-v3-page *::after { animation: none !important; transition: none !important; }
+        .js .omoi-v3-page .v3-section { opacity: 1 !important; transform: none !important; }
+      }
+      @media (max-width: 600px) {
+        .omoi-v3-page .v3-compare thead { display: none; }
+        .omoi-v3-page .v3-compare, .omoi-v3-page .v3-compare tbody, .omoi-v3-page .v3-compare tr, .omoi-v3-page .v3-compare th, .omoi-v3-page .v3-compare td { display: block; width: auto; }
+        .omoi-v3-page .v3-compare tr { padding: 16px; border-bottom: 1px solid var(--line); }
+        .omoi-v3-page .v3-compare th { padding: 0 0 10px; }
+        .omoi-v3-page .v3-compare td { padding: 6px 0; border: 0; }
+        .omoi-v3-page .v3-compare td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 11px; }
+      }
+      @media (max-width: 700px) {
+        .omoi-v3-page .v3-section { padding: 48px 0; }
+        .omoi-v3-page .v3-compare th { width: 32%; }
+      }
+      .omoi-v3-page #live .v3-live-title { color: #1e4a8a; }
+      .omoi-v3-page #live .v3-live-title::after { background: #1e4a8a; }
+      .omoi-v3-page #live .v3-pullquote { border-left-color: #1e4a8a; background: #f0f4fa; }
+      .omoi-v3-page #live .v3-live-copy { background: linear-gradient(180deg, #eef3fa 0%, #f7f9fd 100%); border-radius: 12px; padding: 24px; }
+      .omoi-v3-page .v3-badge { display: inline-block; font-size: .28em; font-weight: 700; letter-spacing: .08em; color: var(--muted); vertical-align: baseline; margin-left: -.04em; transform: translateY(4px); }
+      .omoi-v3-page .v3-shot--wide { max-width: 100%; }
+      .omoi-v3-page .v3-shot--wide img { border-radius: 12px; }
+      .omoi-v3-page .project-hero--split { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .omoi-v3-page .project-hero-copy { max-width: 900px; margin-inline: auto; }
+      .omoi-v3-page #live { position: relative; border-radius: 16px; padding: 48px 24px; margin: 0 -24px; overflow: hidden; }
+      @media (max-width: 600px) {
+        .omoi-v3-page #live { margin-inline: -20px; padding-inline: 20px; }
+      }
+      .omoi-v3-page #live::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #e8eef8 0%, #f3f6fb 40%, #ffffff 100%); animation: livePulse 6s ease-in-out infinite; }
+      @keyframes livePulse { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+    </style>
   </head>
-  <body data-motion-page class="interior-body product-body">
+  <body class="interior-body product-body omoi-v3-page">
 <a class="skip-link" href="#main-content">本文へ移動</a>
 <header class="site-header">
 <a aria-label="VIUK-Light ホーム" class="brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="638" src="assets/viuk-light-logo.png?v=20260825" width="712"/><span>VIUK-Light</span></a>
@@ -23,107 +184,366 @@
       <section class="project-hero project-hero--split">
         <div class="project-hero-copy">
           <p class="breadcrumb"><a href="projects.html">プロジェクト</a> / Omoi</p>
-          <h1>Omoi</h1>
-          <p class="project-catch">違う考えを知るために。</p>
-          <p class="project-intro">人間関係から社会や倫理、人生の選択まで。正解のない問いをきっかけに、相手の考えと自分の考えを深める質問カードです。</p>
+          <h1>Omoi <span class="v3-badge">v3</span></h1>
+          <p class="project-catch">『Omoi』を伝え合おう</p>
+          <p class="project-intro">「どうしてそう思う？」——その一言が、いちばん聞きにくいときがあります。Omoi は、正解のない問いを一枚置くことで、その一言を自然にする質問カードです。使う人や場面に合わせて選べる3つの入口と、意見を見せ合う Omoi Live を備えています。</p>
           <div class="action-row">
 <a class="button primary external" href="https://omoi.viuk-light.org/">Omoiを開く</a>
-<a class="button secondary" href="omoi-docs.html">ドキュメント</a>
+<a class="button secondary" href="#about">詳しく見る</a>
 <a class="text-link external" href="https://github.com/VIUK-Light/Omoi">GitHubを見る</a>
 </div>
         </div>
-        <figure class="project-hero-media">
-<img alt="Omoiの質問画面。場面文と問い、会話のヒントや問いの背景を開くボタンが表示されている。" decoding="async" height="1688" src="assets/omoi/omoi-question-20261103.png" width="780"/>
-<figcaption>Omoiの質問画面</figcaption>
+        <figure class="project-hero-media project-hero-video" id="intro-video">
+          <video aria-label="Omoi v3の紹介動画" controls playsinline preload="none" width="1280" height="720" poster="assets/omoi/v3/omoi-v3-intro-official-poster.webp">
+            <source src="assets/omoi/v3/omoi-v3-intro-official.mp4" type="video/mp4">
+            <a href="assets/omoi/v3/omoi-v3-intro-official.mp4">Omoi v3の紹介動画（MP4）を開く</a>
+          </video>
+          <figcaption>Omoi v3 紹介動画（1分31秒）</figcaption>
         </figure>
       </section>
-      <nav aria-label="Omoiプロジェクトナビゲーション" class="project-subnav"><a aria-current="page" href="omoi.html">概要</a><a href="#how-to-use">使い方</a><a href="#features">できること</a><a href="omoi-docs.html">ドキュメント</a><a href="omoi-details.html">詳細</a><a href="omoi-help.html">ヘルプ</a></nav>
-      <section class="project-overview">
-        <div class="project-overview-heading">
-          <h2>『重い』　問いで、互いの　『想い』　を
-          </h2>
-        </div>
+
+<section class="v3-section" id="about" aria-labelledby="about-title">
+        <div class="project-overview-heading"><h2 id="about-title">01　Omoiとは？</h2></div>
         <div class="project-overview-copy">
-          <p class="lead-copy">Omoiは、身近な人と正解のない問いについて話すための質問カードです。相手の答えを評価したり、同じ考えにそろえたりするのではなく、「どうしてそう思う？」を通じて、お互いの考えを知ることを大切にしています。</p>
-          <h3>重い話題</h3>
-          <p>日常でわざわざ重い話題を話さないはず。最近ではネットが普及し、さまざまな人の意見に触れられるようになった。でも、身近な人が同じ話題をどう考えているのか、その理由まで聞く機会は少ないのかもしれない。</p>
-          <p>お金や仕事、社会のこと、これからの生き方。少し話しにくい問いにも、その人が大切にしていることや、これまでの経験が表れる。一枚のカードをきっかけに、普段は言葉にしない「想い」を話してみよう。</p>
+          <p class="lead-copy v3-lead">Omoi は、正解のない問いを一枚置く質問カードです。スマホにも PC にもブラウザだけで動き、アプリの追加もアカウント登録も不要。隣の人と机を囲んででも、離れた人とルームをつないででも、問いを一枚ずつめくりながら、考えを伝え合えます。</p>
+          <h3>こんな瞬間に</h3>
+          <ul>
+            <li><strong>家族や友人と、話題が続かなくなったとき。</strong> 一枚の問いが、会話の入口になります。</li>
+            <li><strong>職場の 1on1 が表面的になったとき。</strong> 正解のない問いが、評価や報告ではない会話を生みます。</li>
+            <li><strong>友人との会話がいつも同じ話題に偏るとき。</strong> 違う考えに出会うきっかけになります。</li>
+            <li><strong>授業や部活で、考えを words にしたいとき。</strong> 低・中・高の深さから、場面に合わせて選べます。</li>
+          </ul>
+          <p>「どうしてそう思う？」——その一言が、いちばん聞きにくいときがあります。Omoi の問いは、答えを決めるためではなく、理由を話すために置かれます。通常の質問カードでは、画面を見ながらその場で話します。無料で、広告も課金もありません。</p>
+          <p>収録するのは<strong>749問</strong>。うち649問に場面文があり、登場人物が何を選ぶのかを具体的な状況から考えます。</p>
+          <figure class="v3-pullquote"><p>「この大学が女性だけを対象に奨学金を設けるのは公平だと思う？」</p><figcaption>深さ「中」の問い。工学科の女性が少ない大学で、応募資格をどう決めるかを考えます。</figcaption></figure>
+          <h3 id="levels">話の深さは、低・中・高</h3>
+          <p>問いの深さは、画面では<strong>低・中・高</strong>と表示します。過去の版の問いは<a href="omoi-question-catalog.html">質問カタログ</a>で当時のまま読めます。</p>
           <table class="spec-table">
             <tbody>
-              <tr>
-                <th scope="row">話題を選ぶ</th>
-                <td>「日常や自分のこと」「意見が分かれる身近な話」「社会や価値観について」「人生に関わる難しい選択」から選びます。</td>
-              </tr>
-              <tr>
-                <th scope="row">問いを読む</th>
-                <td>問いを読み、相手と話します。場面文があるカードでは、状況も手がかりにします。</td>
-              </tr>
-              <tr>
-                <th scope="row">ヒントと背景</th>
-                <td>用意されている問いでは、「会話のヒント」や「問いの背景」を開けます。</td>
-              </tr>
-              <tr>
-                <th scope="row">質問</th>
-                <td>v2.1の906問を収録。<a href="omoi-question-catalog.html">質問カタログ</a>で内容と背景を確認できます。</td>
-              </tr>
-              <tr>
-                <th scope="row">利用</th>
-                <td>無料で、アカウント登録は不要です。</td>
-              </tr>
-              <tr>
-                <th scope="row">回答</th>
-                <td>会話の答えを入力・保存する機能はありません。</td>
-              </tr>
-              <tr>
-                <th scope="row">関連</th>
-                <td><a href="omoi-for.html">Omoi for series</a>は、相手や場面に合わせて会話のきっかけを選ぶ別シリーズです。</td>
-              </tr>
+              <tr><th scope="row">低</th><td>少し意見が分かれる話について。日常や身近な選択を手がかりに、考えの違いを話しやすくします。</td></tr>
+              <tr><th scope="row">中</th><td>社会や倫理についての重い話。出来事や場面を手がかりに、判断の理由を確かめ合います。</td></tr>
+              <tr><th scope="row">高</th><td>自分に置き換えて考える、非常に重く深い話。価値観やこれからの生き方に踏み込みます。</td></tr>
+            </tbody>
+          </table>
+          <p>この深さは<strong>対象年齢ではありません</strong>。会話の深さと、扱う判断の重さを表します。学校・若者向けの入口はありますが、それ以外の深さを年齢で制限するものではありません。Omoi は相談窓口や緊急支援の代わりにはならないため、必要なときは適切な窓口を使ってください。</p>
+          <figure class="v3-shot">
+<img src="assets/omoi/v3/level-select.png" width="780" height="1688" alt="Omoi v3で話の深さ「低・中・高」を選ぶ画面。" decoding="async">
+<figcaption>話の深さは「低・中・高」で表示されます</figcaption>
+          </figure>
+          <h3>一枚の問いを、深く読む補助</h3>
+          <p>中・高のうち必要な問いにだけ、<strong>3つの補助</strong>を用意しています。初期状態では閉じており、内容がある問いにだけボタンが出ます。同時に開くのは一つだけ。カードを移動したり読み込んだりすると閉じた状態に戻り、補助を読まずに話すこともスキップすることもできます。</p>
+          <table class="spec-table">
+            <tbody>
+              <tr><th scope="row">問いの要点</th><td>複雑な前提や、何を判断する問いなのかを整理します。160問。言い換えだけになる問いには設けません。</td></tr>
+              <tr><th scope="row">会話のヒント</th><td>別の見方や、相手の理由を聞くための問い返しです。669問（中・高の全問）に用意しました。</td></tr>
+              <tr><th scope="row">問いの背景</th><td>必要な用語や、出典との対応が確認できた知識を説明します。背景654問、用語271問。未確認の外部の事実説明は掲載しません。</td></tr>
+            </tbody>
+          </table>
+          <p>補助の原則は「<strong>理解を助けるが、結論は誘導しない</strong>」です。原文にない事実・需要・意図・感情を補わず、同じ内容を複数の補助へ重複させません。すべてをそろえることを品質基準にはしていません。</p>
+          <figure class="v3-pullquote"><p>「寝坊で遅刻した友達から、ほかの人には『電車が遅れた』と説明してほしいと頼まれた。友達をかばって嘘をつく？」</p><figcaption>深さ「低」の問い。答えを決めるのではなく、理由を話すためのカードです。</figcaption></figure>
+          <div class="v3-shot-grid">
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/question-mid.png" width="780" height="1688" alt="場面文と問いが表示されたOmoi v3の質問画面。" decoding="async">
+<figcaption>場面文と問い</figcaption>
+            </figure>
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/question-hints.png" width="780" height="1688" alt="会話のヒントを開いた質問画面。" decoding="async">
+<figcaption>会話のヒントを開いた状態</figcaption>
+            </figure>
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/question-background.png" width="780" height="1688" alt="問いの背景を開いた質問画面。" decoding="async">
+<figcaption>問いの背景</figcaption>
+            </figure>
+          </div>
+          <h3>共通の操作</h3>
+          <ul>
+            <li>答えずに進むのは「次の問いを見る」。理由を入力する必要はありません。</li>
+            <li>「前の問い」で戻り、「ここで終える」でいつでも終了できます。</li>
+            <li>選んだ内容は共有 URL に載せられます。「自分で選ぶ」で選んだ問いも共有できます。</li>
+          </ul>
+          <p>始め方は、使う人と場面に合わせて3つ。次の3つのセクションで、それぞれの使い方を紹介します。</p>
+          <figure class="v3-shot">
+<img src="assets/omoi/v3/home-modes.png" width="780" height="1688" alt="Omoi v3のホーム画面。3つの開始方法が並んでいる。" decoding="async">
+<figcaption>「はじめる」から、使う場面に合わせて3つの始め方を選びます</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="v3-section" id="student" aria-labelledby="student-title">
+        <div class="project-overview-heading"><h2 id="student-title">02　学生・授業で使う</h2></div>
+        <div class="project-overview-copy">
+          <p class="lead-copy v3-lead">授業や部活、短い時間でも。学校や若者に関わる問いを対象にした入口で、選択画面で案内を挟まず、選んだ内容から始められます。</p>
+          <div class="action-row"><a class="button secondary" href="omoi-school.html">学校向けの紹介を見る</a><a class="text-link" href="omoi-school-guide.html">先生向けガイドを読む</a></div>
+          <h3>学生の場合</h3>
+          <p>テーマや深さを選んで、そのまま始めます。重い内容を避けたいときは、配慮が必要な問いを除いて出題できます。迷ったときは「おまかせで始める」——学校・若者向けの問いから、毎回シャッフルして出題します。</p>
+          <h3>教師の場合</h3>
+          <p>テーマや深さに加えて、問いを個別に選んで授業用のセットを作れます。作ったセットは共有リンクで配布でき、ワークシートとして印刷することもできます。</p>
+          <ul>
+            <li><strong>授業モードで始める。</strong> 文字を大きくし、「前へ・次へ・終える」だけの画面で進められます。教師が作ったセットと組み合わせることもできます。</li>
+            <li><strong>場面から入る問い。</strong> 多くの問いに場面文が添えられているため、いきなり重い問いを投げるのではなく、場面から入れます。</li>
+            <li><strong>Omoi Liveで授業を始める。</strong> 児童・生徒は手元の端末で回答し、教師が進行と公開範囲を管理します。<a href="omoi-live.html#classroom-live">Omoi Liveの授業モードを見る</a></li>
+            <li><strong>ワークシートとして印刷。</strong> 選んだ問いを A4 カード形式で印刷し、紙でも使えます。</li>
+          </ul>
+          <figure class="v3-shot v3-shot--wide">
+<img src="assets/omoi/v3/classroom-mode.png" width="1440" height="900" alt="授業モードの画面。文字が大きく、前へ・次へ・終えるだけの操作で進められる。" decoding="async">
+<figcaption>授業モード（PC 画面）。文字を大きくし、操作を最小限に。</figcaption>
+          </figure>
+          <figure class="v3-shot v3-shot--wide">
+<img src="assets/omoi/v3/student-select.png" width="1440" height="900" alt="学校・若者向けを選んだ画面。" decoding="async">
+<figcaption>学校・若者向け：使う人を選んで、設定へ進みます</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="v3-section" id="daily" aria-labelledby="daily-title">
+        <div class="project-overview-heading"><h2 id="daily-title">03　友達や家族と、普段使い</h2></div>
+        <div class="project-overview-copy">
+          <p class="lead-copy v3-lead">「今日はもっと軽く話したい」「このテーマだけをじっくり」。気分に合わせて選べるのが「すべてから選ぶ」です。話の深さ（低・中・高）か、今月のピックアップ質問30問を選んで、あとは一枚ずつめくるだけ。</p>
+          <p>何問話すかを先に決める必要はなく、選んだ問いをシャッフルして一枚ずつ進めます。話したくない問いは飛ばして、いつでも終えられます。中・高を選んだ場合は、話し始める前に内容の確認画面を表示します。</p>
+          <h3>今月のピックアップ質問30問</h3>
+          <p>何から話せばよいか分からない日のために、「すべてから選ぶ」の先頭に今月のピックアップ質問30問を用意しました。低・中・高から10問ずつを選び、<strong>低 → 中 → 高</strong>の順に並べています。セッション中は並べ替えないため、軽い問いから重い問いへと自然に深まっていきます。30問は月ごとに手で選び直しています。</p>
+          <p class="v3-note">「今日は何から話せばよいか分からない」というときの入口です。全部を話し切る必要はなく、途中で終えても構いません。</p>
+          <div class="v3-shot-grid">
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/pickup-list.png" width="780" height="1688" alt="今月のピックアップ質問30問を選ぶ画面。" decoding="async">
+<figcaption>今月のピックアップ質問30問</figcaption>
+          </figure>
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/warning-high.png" width="780" height="1688" alt="中・高の問いを始める前の内容確認画面。" decoding="async">
+<figcaption>中・高の開始前案内</figcaption>
+          </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="v3-section" id="custom" aria-labelledby="custom-title">
+        <div class="project-overview-heading"><h2 id="custom-title">04　カスタムモードで、自分好みに</h2></div>
+        <div class="project-overview-copy">
+          <p class="lead-copy v3-lead">テーマを自分で組み合わせたいときは「自分で選ぶ」です。選び方の自由度が高い入口で、気になるテーマだけを集めた短いセッションも作れます。</p>
+          <p>学校、家族、仕事、健康など22のラベルで絞り込み、読み仮名で検索できるので、表記ゆれに左右されずに探せます。低・中・高すべてを横断して出題されるため、たとえば「仕事とお金」だけで10分、という組み立て方もできます。個別の問いを選んで自分だけのセットを作ることもでき、絞り込んだうえでの「表示中の問いをすべて選択」も使えます。</p>
+          <p>選んだ内容は確認画面で見直せます。そのまま始めても、リンクで共有しても。</p>
+          <div class="v3-shot-grid">
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/custom-select.png" width="780" height="1688" alt="自分で選ぶでラベルと問いを選ぶ画面。" decoding="async">
+<figcaption>カテゴリーで絞り込む</figcaption>
+            </figure>
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/custom-individual.png" width="780" height="1688" alt="自分で選ぶで個別の問いを選ぶ画面。" decoding="async">
+<figcaption>個別の問いを選ぶ</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="v3-section" id="live" aria-labelledby="live-title">
+        <div class="project-overview-heading"><h2 id="live-title" class="v3-live-title">05　Omoi Live</h2></div>
+        <div class="project-overview-copy v3-live-copy">
+          <p class="lead-copy v3-lead">Omoi Live では、各自の端末から同じルームに参加します。対話モードは全員の意見を同時に表示し、授業モードは教師が回答を集めて公開範囲を選びます。</p>
+
+          <div class="v3-shot-grid">
+            <figure class="v3-shot" id="live-lobby">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="ルームのロビーを拡大表示">
+<img src="assets/omoi/v3/live-lobby.png" width="780" height="1688" alt="対話モードのルームに参加者が集まるロビー画面。" decoding="async">
+              </button>
+<figcaption>ルームのロビー<span>クリックで拡大</span></figcaption>
+            </figure>
+            <figure class="v3-shot" id="live-writing">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="意見を書く画面を拡大表示">
+<img src="assets/omoi/v3/live-writing.png" width="780" height="1688" alt="各自が意見を書いている画面。" decoding="async">
+              </button>
+<figcaption>各自のスマホで記入<span>クリックで拡大</span></figcaption>
+            </figure>
+            <figure class="v3-shot" id="live-revealed">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="一斉公開の画面を拡大表示">
+<img src="assets/omoi/v3/live-revealed.png" width="780" height="1688" alt="全員の意見が一斉に公開された画面。" decoding="async">
+              </button>
+<figcaption>一斉公開<span>クリックで拡大</span></figcaption>
+            </figure>
+            <figure class="v3-shot" id="live-ended">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="対話終了の画面を拡大表示">
+<img src="assets/omoi/v3/live-ended.png" width="780" height="1688" alt="対話を終えた画面。" decoding="async">
+              </button>
+<figcaption>対話の終了<span>クリックで拡大</span></figcaption>
+            </figure>
+          </div>
+
+          <h3>対話モードで、考えを同時に見せ合う</h3>
+          <p>意見を書いている間、ほかの人の答えは画面に現れません。だから、自分の言葉を書きながら「あの人はなんて答えるだろう」と予想できるのが、Omoi Live のおもしろさです。公開の瞬間、全員の意見が一度に並びます。声の大きさや口の速さに関係なく、書いた考えから対話が始まります。</p>
+          <h3>進め方</h3>
+          <ol class="v3-flow">
+            <li>「すべてから選ぶ」または「自分で選ぶ」で対話モードにチェックを入れ、ルームを作成します。</li>
+            <li>QR コードかルームコードで招きます。ルームにいる全員が追加で招けて、参加者はニックネームだけで入室できます。</li>
+            <li>接続中の全員が<strong>準備できた</strong>を押すと問いが表示されます。各自が<strong>書き終えた</strong>か<strong>書かずに済ませる</strong>を選びます。</li>
+            <li>全員が書き終えた問いから、まとめて公開されます。「なぜそう思った？」を、書いた人に聞いてみてください。</li>
+            <li>接続中の全員が「次の問いへ」を押すと進みます。最後の問いでは「最後の問いを終える」を選びます。</li>
+          </ol>
+          <h3>全員が同じ立場で進める</h3>
+          <p>ルームを作った人も参加者も同じ立場です。全員が同じボタンで進み、誰かが先に進めることはありません。途中で接続が切れても、同じルームに戻れば続きから参加できます。書いた意見をほかの人が書き換えることはできません。</p>
+          <p>質問画面の「全員の対話を終える」から、確認のうえでルームを終了できます。会話のヒントや問いの背景は、ルームでも用意されている問いで開けます。</p>
+          <h3>授業モードで、クラスの回答を集める</h3>
+          <p>教師1名と児童・生徒40名までが参加できます。クラス全体で回答を集める場合、最初は教師だけに回答が届きます。グループ討議では、締め切りの後に同じグループの回答を見ながら話し合えます。投影画面では、問いとクラスに公開した回答を教室に映せます。</p>
+          <div class="action-row"><a class="button secondary" href="omoi-live.html">Omoi Liveの詳しい使い方を見る</a></div>
+          <p>アカウント登録は不要です。書いた意見の取り扱いは Omoi の<a class="external" href="https://omoi.viuk-light.org/画面/案内/terms.html">利用規約</a>をご確認ください。</p>
+        </div>
+      </section>
+
+      <section class="v3-section" id="improvements" aria-labelledby="improvements-title">
+        <div class="project-overview-heading"><h2 id="improvements-title">06　v3としての改善点と新機能</h2></div>
+        <div class="project-overview-copy">
+          <p class="lead-copy v3-lead">v2 を使う中で見えてきた使いにくさを、v3 では次の点で整えました。新しい機能を足すこと自体が目的ではなく、話したいことがある人と、話したくなる問いを、できるだけ自然に届けるための変更です。</p>
+          <ul>
+            <li><strong>始め方を3つに。</strong> 学生・普段使い・自分好みと、場面に合わせて入口を選べるようにしました。</li>
+            <li><strong>深さを言葉で示す。</strong> Level 番号ではなく「低・中・高」で、扱う重さが伝わるようにしました。Level 1 を廃止し、v2.1 の906問から749問へ選び直しています。</li>
+            <li><strong>補助を整理する。</strong> 「問いの要点」を加えた3つの補助に整理し、必要な問いにだけボタンを出すようにしました。同時に開くのは一つです。</li>
+            <li><strong>見た目を整える設定を追加。</strong> テーマ7種・背景6種・濃さに加え、文字サイズ・ふりがな・授業モードも切り替えられます。</li>
+            <li><strong>共有・再開・印刷を追加。</strong> 選んだ内容を載せた共有リンク、問いの画像保存、7日間の再開、質問データベースと A4 カード印刷に対応しました。</li>
+            <li><strong>確かめる仕組みを強化。</strong> 出典を追加し、中・高669問の採用・省略の理由をレビュー記録に残しました。アプリ内から問いを報告できるようになりました。</li>
+            <li><strong>質問データベースを追加。</strong> 749問を検索・閲覧できる画面を用意しました。問いの番号や内容を後から確認できます。</li>
+            <li><strong>授業モードとワークシート。</strong> 文字を大きくした授業画面と、A4 カード形式の印刷に対応しました。</li>
+          </ul>
+          <p>12月2日のv3データと比べ、全749問のうち648問で質問文や場面文、補助情報などを見直しました。<a href="omoi-question-catalog.html">質問カタログで収録内容と参照元を確認できます。</a></p>
+          <p>「機能が増えた」こと自体が良さではありません。問いを選ぶ所作、補助を開く所作、意見を書き終えてから見せ合う所作——その一つひとつを、会話が始まりやすくなる形に整えたのが、この版です。</p>
+          <div class="v3-shot-grid">
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/share-menu.png" width="780" height="1688" alt="共有メニューを開いた質問画面。" decoding="async">
+<figcaption>共有メニュー</figcaption>
+            </figure>
+            <figure class="v3-shot">
+<img src="assets/omoi/v3/resume-notice.png" width="780" height="1688" alt="途中のセッションを再開する案内。" decoding="async">
+<figcaption>続きから再開する案内</figcaption>
+            </figure>
+          </div>
+          <figure class="v3-shot v3-shot--wide" style="margin-top:24px;">
+<img src="assets/omoi/v3/print-card.png" width="1440" height="900" alt="A4カード形式の印刷プレビュー。" decoding="async">
+<figcaption>A4カード印刷（PC 画面）— 問いを選んで印刷</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="v3-section" id="ui" aria-labelledby="ui-title">
+        <div class="project-overview-heading"><h2 id="ui-title">07　UIの変更</h2></div>
+        <div class="project-overview-copy">
+          <p class="lead-copy v3-lead">同じ問いでも、画面が少し違うだけで話しやすさは変わります。v3 では、見た目と読みやすさを自分で整えられる設定を用意しました。</p>
+          <p>各ページ右上の「表示設定」パネルから、テーマと背景を選べます。テーマは自動・ライト・ダーク・セピア・ナイト・VIUK-Light・VIUK-Light dark の7種。端末のライト／ダーク設定にも追従します。背景はなし・星空・桜・紅葉・花火・クリスマスの6種から選べ、濃さを 100% から 0% まで調整できます。設定は端末に保存され、ページを移っても引き継がれます。</p>
+          <p>質問画面の「読みやすさ設定」から、文字サイズ（小・中・大）とふりがな表示、授業モードを切り替えられます。開発中に試作していた関係図は、検証用を含めて廃止しました。通常画面に実験用の操作や比較フッター、質問 ID を出すことはありません。</p>
+          <h3>背景の演出</h3>
+          <p>星空をはじめ、季節に合わせた背景の演出を用意しました。星がきらめく夜空、花火、クリスマスのガーランド、舞い落ちる紅葉や桜など、場の雰囲気に合わせて選べます。演出が重い端末では背景を静止画に切り替えます。動きは問いを読むためのものであり、その逆ではありません。</p>
+          <div class="v3-bg-grid">
+                        <figure class="v3-shot" id="bg-none">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="なしを拡大表示">
+<img src="assets/omoi/v3/bg-none.png" width="780" height="1688" alt="背景なしの画面。" decoding="async">
+              </button>
+<figcaption>なし<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="bg-star">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="星空を拡大表示">
+<img src="assets/omoi/v3/bg-star.png" width="780" height="1688" alt="星空の背景。" decoding="async">
+              </button>
+<figcaption>星空<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="bg-sakura">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="桜を拡大表示">
+<img src="assets/omoi/v3/bg-sakura.png" width="780" height="1688" alt="桜の背景。" decoding="async">
+              </button>
+<figcaption>桜<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="bg-momiji">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="紅葉を拡大表示">
+<img src="assets/omoi/v3/bg-momiji.png" width="780" height="1688" alt="紅葉の背景。" decoding="async">
+              </button>
+<figcaption>紅葉<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="bg-hanabi">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="花火を拡大表示">
+<img src="assets/omoi/v3/bg-hanabi.png" width="780" height="1688" alt="花火の背景。" decoding="async">
+              </button>
+<figcaption>花火<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="bg-christmas">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="クリスマスを拡大表示">
+<img src="assets/omoi/v3/bg-christmas.png" width="780" height="1688" alt="クリスマスの背景。" decoding="async">
+              </button>
+<figcaption>クリスマス<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="combo-sakura-sepia">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="桜 × セピアを拡大表示">
+<img src="assets/omoi/v3/combo-sakura-sepia.png" width="780" height="1688" alt="桜の背景とセピアの組み合わせ。" decoding="async">
+              </button>
+<figcaption>桜 × セピア<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="combo-star-viuk-dark">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="星空 × VIUK-Lightダークを拡大表示">
+<img src="assets/omoi/v3/combo-star-viuk-dark.png" width="780" height="1688" alt="星空の背景とVIUK-Lightダークの組み合わせ。" decoding="async">
+              </button>
+<figcaption>星空 × VIUK-Lightダーク<span>クリックで拡大</span></figcaption>
+            </figure>
+                        <figure class="v3-shot" id="combo-hanabi-dark">
+              <button class="v3-zoom-link" type="button" data-zoom aria-label="花火 × ダークを拡大表示">
+<img src="assets/omoi/v3/combo-hanabi-dark.png" width="780" height="1688" alt="花火の背景とダークの組み合わせ。" decoding="async">
+              </button>
+<figcaption>花火 × ダーク<span>クリックで拡大</span></figcaption>
+            </figure>
+
+          </div>
+
+          <h3>問いを読む画面の細部</h3>
+          <p>問いを切り替えるときの動き、長い問いの読みやすさ、ボタンの位置。細かなところですが、ここが揺れると会話のリズムも乱れます。スマホでも PC でも読み続けられるように調整しました。読み上げボタンも、ほかの道具と並んで使えるようにしています。</p>
+          <h3>組み合わせは自由</h3>
+          <p>テーマ7種と背景6種は、自由に組み合わせられます。問いがいちばん読みやすい形に、自分で整えられます。下は背景の全パターンと、組み合わせの例です。</p>
+          <figure class="v3-shot v3-shot--wide">
+<img src="assets/omoi/v3/display-settings.png" width="1440" height="900" alt="表示設定パネル。テーマ、背景、文字サイズなどを選べる。" decoding="async">
+<figcaption>表示設定パネル（テーマ・背景・濃さ）</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="v3-section" id="tech" aria-labelledby="tech-title">
+        <div class="project-overview-heading"><h2 id="tech-title">08　技術面と安全設計</h2></div>
+        <div class="project-overview-copy">
+          <h3>預けない設計</h3>
+          <p>質問カードに答えを入力・保存する欄はなく、会話はその場に残ります。途中で終えたセッションの進み具合は端末にだけ保存され、7日間を過ぎると消えます。ほかの端末には引き継がれず、はじめの選び方の画面から続きを再開できます。</p>
+          <h3>共有リンクと共有画像</h3>
+          <p>共有 URL は、選んだラベルや問いをビット列に圧縮して載せます。同じリンクを開けば、同じ条件から話し始められます。問いの画像は 1080×1620 の PNG として、その場で生成して保存できます。質問データベースと A4 カード印刷モードは、画面の中だけで会話を完結させないための選択肢です。</p>
+          <h3>Omoi Liveのしくみ</h3>
+          <p>ルームは Cloudflare Workers と Durable Objects で動いています。回答は公開範囲に応じて表示するためにサーバーに一時保存され、ルーム終了時または3時間無操作後に削除されます。授業モードでは、次の問いに進むと前の問いの回答とグループ内の会話を削除します。入室はニックネームだけで、アカウントは不要です。ルームの作成には、bot 対策（Cloudflare Turnstile）とレート制限を備えています。</p>
+          <h3>データと検証</h3>
+          <p>質問データは749問を JSON で管理し、表示用のふりがなデータを別に持ちます。ピックアップ30問は月ごとに手で選び、件数・重複・level の一致を検証するツールで確認しています。中・高669問については、採用・省略の理由と確認した文面の指紋をレビュー記録に残しています。文面を変えたときは、もう一度読み直してから反映します。</p>
+          <h3>問いの報告</h3>
+          <p>分かりにくい問い、偏り、事実関係、出典、表示や操作の問題は、アプリ内の報告機能や <a class="external" href="https://github.com/VIUK-Light/Omoi">GitHub</a> から伝えられます。報告機能には悪用を防ぐ仕組みがあります。<strong>会話で話した回答や個人情報は、報告に書かないでください。</strong></p>
+          <figure class="v3-shot">
+<img src="assets/omoi/v3/report-screen.png" width="780" height="1688" alt="問いを報告する画面。" decoding="async">
+<figcaption>問いの報告</figcaption>
+          </figure>
+          <h3>ライセンス</h3>
+          <table class="spec-table">
+            <tbody>
+              <tr><th scope="row">新規 v3 コード・差分・文書</th><td>Omoi v3 Perimeter Attribution License 1.0（PolyForm Perimeter 1.0.1 ベース）。公式サービスの閲覧・操作・投影は営利・非営利を問わず無料ですが、コードを別のサービスへコピーする許可とは区別されます。</td></tr>
+              <tr><th scope="row">既存 v2 コード</th><td>MIT License を維持します。</td></tr>
+              <tr><th scope="row">質問・場面・解説など</th><td>CC BY-SA 4.0 を維持します。</td></tr>
             </tbody>
           </table>
         </div>
       </section>
-      <section aria-labelledby="omoi-journey-title" class="project-journey" id="how-to-use">
-        <div class="project-journey-heading">
-          <h2 id="omoi-journey-title">使い方</h2>
-        </div>
-        <nav class="motion-story-nav" aria-label="使い方のステップ">
-<a href="#omoi-story-theme" data-story-link><span>01</span>テーマを選ぶ</a>
-<a href="#omoi-story-question" data-story-link><span>02</span>問いを読む</a>
-<a href="#omoi-story-hints" data-story-link><span>03</span>ヒントを使う</a>
-</nav>
-        <div class="project-journey-grid motion-story" data-motion-story>
-          <div class="motion-story-stage" aria-hidden="true">
-            <div class="motion-screen-stack">
-<img src="assets/omoi/omoi-categories.png" alt="" width="802" height="1398" loading="lazy" decoding="async" data-story-screen class="is-active">
-<img src="assets/omoi/omoi-question-20261103.png" alt="" loading="lazy" decoding="async" data-story-screen width="780" height="1688">
-<img src="assets/omoi/omoi-hints.png" alt="" width="802" height="1398" loading="lazy" decoding="async" data-story-screen>
-</div>
-            <div class="motion-story-track"><span></span></div>
-          </div>
-          <div class="motion-story-steps">
-            <figure class="project-journey-item" id="omoi-story-theme" data-story-step>
-<img alt="Omoiで4つの話題カテゴリから選ぶ画面。" decoding="async" height="1398" loading="lazy" src="assets/omoi/omoi-categories.png" width="802"/>
-<figcaption><strong>01　話したいテーマを選ぶ</strong><span>4つのカテゴリから今話したい話題を選択</span></figcaption>
-            </figure>
-            <figure class="project-journey-item" id="omoi-story-question" data-story-step>
-<img alt="場面を想像する文章と質問、会話のヒントや問いの背景を開くボタンがあるOmoiの画面。" decoding="async" loading="lazy" src="assets/omoi/omoi-question-20261103.png" width="780" height="1688"/>
-<figcaption><strong>02　場面と問いを読む</strong><span>問いを読んで、自分や相手の考えを話す</span></figcaption>
-            </figure>
-            <figure class="project-journey-item" id="omoi-story-hints" data-story-step>
-<img alt="会話のヒントを開き、問いを考えるための視点が表示されたOmoiの画面。" decoding="async" height="1398" loading="lazy" src="assets/omoi/omoi-hints.png" width="802"/>
-<figcaption><strong>03　会話のヒントを使う</strong><span>問いの背景も必要に応じて確認</span></figcaption>
-            </figure>
-          </div>
-        </div>
 
+      <section class="v3-section v3-cta" id="start" aria-labelledby="cta-title">
+        <div class="project-overview-heading"><h2 id="cta-title">『Omoi』を伝え合おう</h2></div>
+        <div class="project-overview-copy">
+          <p>一枚の問いを、隣の人へ。離れた人へ。リンクを渡せば同じ条件から話し始められ、問いの画像を残せば、あとで読み返すこともできます。Omoi の中心は、変わらず「違う考えを知るために」。</p>
+          <div class="action-row">
+<a class="button primary external" href="https://omoi.viuk-light.org/">Omoiを開く</a>
+<a class="button secondary" href="omoi-docs.html">使い方・資料を見る</a>
+</div>
+        </div>
       </section>
-      <section class="product-resources" id="features">
+
+      <section class="product-resources" id="resources">
         <div>
           <h2>Omoiについて</h2>
-          <p>さまざまな人が新たな発想を得られるよう、Omoiを無償で提供しています。</p>
+          <p>さまざまな人が発想と会話を得られるよう、Omoiを無償で提供しています。</p>
         </div>
         <nav aria-label="関連資料">
-          <h2>関連資料</h2><a href="omoi-docs.html">資料の一覧</a><a href="omoi-technical.html">技術仕様</a><a href="omoi-help.html">ヘルプ</a></nav>
+          <h2>関連資料</h2><a href="omoi-docs.html">資料の一覧</a><a href="omoi-school.html">教育現場向けのOmoi</a><a href="omoi-live.html">Omoi Live</a><a href="omoi-question.html">質問画面の使い方</a><a href="omoi-levels.html">選び方と深さ</a><a href="omoi-question-catalog.html">質問カタログ</a><a href="omoi-safety.html">安全な使い方</a><a href="news.html#20261203-omoi-v3">公開のお知らせ</a>
+        </nav>
       </section>
     </main>
     <footer class="site-footer">
@@ -133,6 +553,34 @@
       <nav aria-label="フッターナビゲーション" class="footer-nav"><a href="about.html">VIUK-Lightについて</a><a href="projects.html">プロジェクト</a><a href="principles.html">大切にしていること</a><a href="contribute.html">参加する</a><a href="privacy.html">プライバシー</a><a class="external" href="https://github.com/VIUK-Light/Omoi">GitHub</a></nav>
     </footer>
 <script defer="" src="site-nav.js?v=20261017-ja-1"></script>
-<script defer src="site-motion.js?v=20261016-motion-2"></script>
+<script>
+(function () {
+  document.querySelectorAll('.v3-zoom-link').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      var img = link.querySelector('img');
+      if (img) window.open(img.getAttribute('src'), '_blank');
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var sections = document.querySelectorAll('.omoi-v3-page .v3-section');
+  if (!('IntersectionObserver' in window)) {
+    sections.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  sections.forEach(function (el) { observer.observe(el); });
+})();
+</script>
 </body>
 </html>

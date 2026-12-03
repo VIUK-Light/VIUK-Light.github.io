@@ -21,7 +21,20 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-school-guide.html">学校で使う</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">機能から探す</p>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
+              <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
+              <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-8">続きから話す</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-10">表示設定</a>
+              <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
+              <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
+              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+            </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a aria-current="page" data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -36,7 +49,7 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>検証と公開</h1>
-            <p class="docs-lead">公開元mainの906問の検証結果と、カタログ同期・現行画面・公開反映を確認する手順を説明します。</p>
+            <p class="docs-lead">Omoi v3の749問の検証結果と、画面、質問カタログ、公開反映を確認する手順を説明します。</p>
           </header>
         </div>
         <aside class="page-toc">
@@ -49,64 +62,79 @@
           <section class="docs-page-content">
             <section>
               <h2 id="section-1">質問データの自動検証</h2>
-<pre class="code-block"><code>node tools/verify-question-dataset.mjs --enforce-quality-targets --summary</code></pre><p>Omoiリポジトリで実行します。4つのJSONを一つのデータセットとして読み、JSON構造、ID一意性、正規化した問いの完全重複、Levelと配置、必須metadata、12カテゴリ、視点、警告値、出典の形式を確認します。品質目標はLevel 2が80件以上、Level 4のaffected・actor・decision_makerがそれぞれ20%以上です。</p>
+              <p>Omoiリポジトリで実行します。質問データ検証では、Level 2〜4のJSONを読み、ID・重複・Level、ラベルと補助の形式、品質目標を確認します。ピックアップは深さごとに10問、レビュー記録は中・高の全問が対象です。</p>
+<pre class="code-block"><code>node tools/verify-question-dataset.mjs --enforce-quality-targets --summary
+node tools/verify-pickup-questions.mjs
+node tools/verify-v3-review.mjs --summary
+node tools/verify-question-furigana.mjs</code></pre>
+              <p>レビュー検証では、変更前の対象と照合するためOmoiリポジトリのコミット履歴を使います。</p>
+              <p>質問データの検証は、配置したLevelとカードのLevel、ID、必須項目、補助の形式を見ます。レビュー検証は、起点のコミットと照合し、対象になった中・高の問いに確認記録がそろっているかを確認します。ふりがなの検証は、漢字を含む表示項目の読みと、分割をつないだ本文が元の文に一致するかを確認します。</p>
             </section>
             <section>
               <h2 id="section-2">今回のデータ検証結果</h2>
-              <p>2026年11月8日に、公開元の <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/3eeff5a9618ba1503d2716c6fe89d47d30bd710d">main / 3eeff5a（v2.1）</a> の検証スクリプトを実行しました。以下は、この版の質問JSONの結果です。</p>
+              <p>2026年12月3日に、Omoi v3の検証スクリプトで以下を確認しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/81f03da1aff20099242f7587449c59c8a74c2ab4">参照コミット 81f03da</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
                     <th scope="row">レコード</th>
-                    <td>906件（163 / 80 / 301 / 362）</td>
+                    <td>749件（80 / 301 / 368）</td>
                   </tr>
                   <tr>
-                    <th scope="row">構造エラー</th>
-                    <td>0件</td>
+                    <th scope="row">質問データのエラー・警告</th>
+                    <td>それぞれ0件</td>
                   </tr>
                   <tr>
-                    <th scope="row">警告</th>
-                    <td>661件。すべてdetail_without_sources</td>
+                    <th scope="row">レビュー記録</th>
+                    <td>中・高の669問。検証エラー0件</td>
                   </tr>
                   <tr>
                     <th scope="row">背景文と出典</th>
-                    <td>背景文は663件、出典があるカードは2件</td>
+                    <td>背景文は654問、出典があるカードは92問</td>
                   </tr>
                   <tr>
-                    <th scope="row">扱い</th>
-                    <td>出典未接続の警告を残し、事実主張の確認と出典追加の対象にします</td>
+                    <th scope="row">ふりがな</th>
+                    <td>749問のうち、漢字を含む4,238項目を検証</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">今月のピックアップ</th>
+                    <td>低・中・高から10問ずつ、合計30問</td>
                   </tr>
                 </tbody>
               </table>
-              <p>この結果は、この版のデータ検証の結果です。文章の中立性、事実の正確さ、ブラウザ操作の成功を保証するものではありません。</p>
+              <p>文章と出典の対応は編集レビューで確認します。<a href="omoi-editorial.html">編集方針を読む</a></p>
             </section>
             <section>
               <h2 id="section-3">画面と静的サイトの確認</h2>
-              <p>Omoi本体にはビルド工程がありません。ソース変更時は該当JavaScriptの構文と画面フローを確認します。既存の確認用コマンドは次のとおりです。</p><pre class="code-block"><code>node --check select.js
-node --check question.js
-node --check warning.js
-node --check warning3.js
-node --test tools/question-flow.test.mjs tools/level-warning-flow.test.mjs
-node tools/verify-seo.mjs</code></pre><p>この公式サイトのリンク・アンカー・見出し・製品別ナビゲーションは、公式サイトリポジトリで<code>python3 tools/check-site.py</code>を実行して確認します。データ検証と画面検証は、それぞれ結果を記録します。</p>
+              <p>Omoi本体では、画面のスクリプトと単体テストを確認します。</p>
+<pre class="code-block"><code>node --check スクリプト/question.js
+node --test tools/*.test.mjs
+node tools/verify-seo.mjs</code></pre>
+              <p>公式サイトのリポジトリでは、リンクと見出し、同梱データ、ブラウザでの画面操作を確認します。</p>
+<pre class="code-block"><code>python3 tools/check-site.py
+python3 tools/sync-omoi-data.py --check
+npm run test:e2e</code></pre>
             </section>
             <section>
               <h2 id="section-4">ブラウザで確認する流れ</h2>
               <ol>
-                <li>4カテゴリから一つを選ぶまで「次へ」が無効なことを確認します。カテゴリ3・4では開始前の案内を確認します。</li>
-                <li>選択したカテゴリのJSONを読み込み、場面文・問いが表示されることを確認します。補助情報があるときだけヒント・背景のボタンを表示します。</li>
-                <li>「次の問いを見る」で進み、「前の問い」で同じ問いへ戻れることを確認します。話さず進む場合も回答入力は求めません。</li>
-                <li>ヒントと背景の開閉、用語と出典、Escape操作、長文のスクロールを確認します。</li>
-                <li>「ここで終える」の確認で「続ける」と「終了する」を試し、終了確定でホームへ戻ることを確認します。</li>
-                <li>質問カタログでバージョンの切り替え、検索・各フィルタ・追加表示を確認します。版を指定したURL、戻る・進む、読み込み失敗後の別の版への切り替えも確認します。</li>
+                <li>3つの始め方を試します。「すべてから選ぶ」の中・高・ピックアップで案内を確認し、学校・若者向けではおまかせ開始にも「重い内容を避ける」が反映されることを確認します。</li>
+                <li>通常の質問カードで前後の移動、要点・ヒント・背景の開閉、Escape、文字の大きさ、ふりがな、共有、同じブラウザでの再開を確認します。</li>
+                <li>Omoi Liveの試験環境で、対話モードの一斉表示と、授業モードの回答の公開範囲を確認します。</li>
+                <li>質問カタログで6版の切り替え、検索と各フィルタ、版を指定したURL、戻る・進む、読み込み失敗後の切り替えを確認します。</li>
               </ol>
+              <h3>対話モードを確認する例</h3>
+              <p>二つのブラウザ画面で同じルームに入り、両方の準備がそろってから最初の問いが出ることを確かめます。一方だけが送信した状態で、送信済みの本人の画面と待機側の画面を見ます。もう一方が「書かずに済ませる」を選んだら意見が表示され、両方が「次の問いへ」で確認すると進みます。</p>
+              <p>再入室では、同じタブを再読み込みして、現在の問いと送信済みの状態を確認します。終了では、参加者側から終了でき、終了後に同じルームへ入り直せないことを試験環境で確認します。<a href="omoi-live.html">画面と操作名を照合する</a></p>
+              <h3>Omoi Liveの授業モードを確認する例</h3>
+              <p>教師用と児童・生徒用の画面で、初期設定では回答が教師だけに表示されることを確かめます。公開範囲を「クラス全員」に切り替えて新しい回答を送り、教師が公開した回答だけがクラスに表示されることを確認します。次の問いに進むと前の回答が削除されることも確かめます。<a href="omoi-live.html#classroom-live">授業モードの流れを読む</a></p>
             </section>
             <section>
               <h2 id="section-5">公式カタログへの同期</h2>
-              <p>公開元mainの特定commitを記録し、Omoiの4つのJSONを<code>assets/omoi/data</code>へそのまま同期します。未公開のBetaやローカル編集を、公開中の製品仕様として扱わないようにします。</p>
-              <p>公式サイトのリポジトリで次を実行すると、公開元mainと公開タグのcommitを確定して質問JSONを取得します。版一覧を<code>versions.json</code>、各版の元データと件数・SHA-256を<code>versions/&lt;commit&gt;/</code>へ保存します。最新の4ファイルとカタログの参照情報・キャッシュ版も更新します。関連資料の集計と操作説明は別途確認します。</p>
+              <p>同梱済みのv3は、<code>81f03da</code>から同期したLevel 2・3・4の3ファイルです。参照実装の質問JSONとSHA-256が一致しています。<a href="assets/omoi/data/source.json">件数と参照コミットを見る</a></p>
+              <p>公式サイトのリポジトリで<code>--check</code>を実行すると、同梱した版の件数・SHA-256・表示元を確認できます。</p>
+<pre class="code-block"><code>python3 tools/sync-omoi-data.py --check</code></pre>
+              <p><code>--check</code>を付けない同期はGitHubから質問JSONを取得します。版一覧は<code>versions.json</code>、ファイルとSHA-256は<code>versions/&lt;commit&gt;/</code>に保存します。<code>v3</code>はOmoiのBetaブランチの最新の同期先を指し、過去に同期したファイルもコミットごとに保存します。公開タグの版IDに対応するコミットが変わった場合は、既存の版を保護するため同期を停止します。</p>
               <p>過去版に含まれるIDの重複やLevelの不一致は修正せず、当時の内容で閲覧できるように保ちます。最新データの検証と、過去版のファイルの一致確認は別に扱います。同じコミットを指すv2.01とv2.1も、それぞれの名前で選択できます。</p>
-<pre class="code-block"><code>python3 tools/sync-omoi-data.py
-python3 tools/sync-omoi-data.py --check</code></pre>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -115,7 +143,7 @@ python3 tools/sync-omoi-data.py --check</code></pre>
                   </tr>
                   <tr>
                     <th scope="row">表示</th>
-                    <td>場面文・会話のヒント・背景・用語・出典のあるカードをカタログで確認</td>
+                    <td>場面文・要点・ヒント・背景・用語・出典のあるカードをカタログで確認</td>
                   </tr>
                   <tr>
                     <th scope="row">集計</th>
@@ -147,7 +175,7 @@ python3 tools/sync-omoi-data.py --check</code></pre>
             <section>
               <h2 id="section-7">検証に失敗した場合</h2>
               <p>原因をデータ、表示、操作、配信に分けて確認します。失敗を通すために質問を隠したり機能を削除したりせず、既存の警告や別作業の変更も記録して修正します。</p>
-              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/3eeff5a9618ba1503d2716c6fe89d47d30bd710d/tools/verify-question-dataset.mjs">この版の検証スクリプト</a><a href="assets/omoi/data/source.json">同期元と照合情報</a></div>
+              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/tools/verify-question-dataset.mjs">v3の検証スクリプト</a><a href="assets/omoi/data/source.json">同期元と照合情報</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-accessibility.html"><span>前の資料</span><strong>アクセシビリティ</strong></a><a href="omoi-technical.html"><span>次の資料</span><strong>技術仕様</strong></a></nav>

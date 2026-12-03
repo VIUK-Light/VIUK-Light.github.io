@@ -5,10 +5,10 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>質問カタログ — Omoi Documentation</title>
-<meta content="Omoiの質問データをバージョン別に検索できます。v2.1・v2.01・v2.0.0・v1.0.0・v0.1.0の質問文、Level、背景や参照元を確認できます。" name="description"/>
+<meta content="Omoiの質問データをバージョン別に検索できます。v3・v2.1・v2.01・v2.0.0・v1.0.0・v0.1.0の質問文、深さ（低・中・高）、背景や参照元を確認できます。" name="description"/>
     <link href="https://viuk-light.org/omoi-question-catalog.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.png?v=20260825" rel="icon" type="image/png"/>
-    <link href="interior.css?v=20261108-catalog-versions-1" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261108-main-3eeff5a-catalog-v2"></script>
+    <link href="interior.css?v=20261108-catalog-versions-1" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script><script defer="" src="omoi-question-catalog.js?v=20261203-Beta-81f03da-catalog-v3"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -25,7 +25,20 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">話題カテゴリとLevel</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-school-guide.html">学校で使う</a></div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">機能から探す</p>
+              <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
+              <a data-doc-link="" href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
+              <a data-doc-link="" href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
+              <a data-doc-link="" href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-8">続きから話す</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-10">表示設定</a>
+              <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
+              <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
+              <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
+              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+            </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a aria-current="page" data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
             <div class="docs-group" data-doc-group="">
@@ -40,7 +53,7 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>質問カタログ</h1>
-            <p class="docs-lead">バージョンごとの質問データを、場面文・ヒント・背景・用語とともに確認できます。質問IDやキーワード、Level、分類、配慮度で絞り込めます。</p>
+            <p class="docs-lead">バージョンごとの問いを、場面文・要点・ヒント・背景・用語とともに確認できます。質問IDやキーワード、深さ、分類、配慮度で絞り込めます。</p>
           </header>
         </div>
         <aside class="page-toc">
@@ -54,16 +67,19 @@
             <section class="question-catalog-version" aria-labelledby="catalog-version-title">
               <h2 id="catalog-version-title">バージョンを選ぶ</h2>
               <label for="questionVersion">Omoiのバージョン</label>
-              <select id="questionVersion" disabled=""><option value="v2.01">v2.01（最新）</option></select>
-              <p>質問・分類・補助情報は、それぞれの公開タグの内容をそのまま収録しています。選んだバージョンはURLでも共有できます。</p>
+              <select id="questionVersion" disabled=""><option value="v3">v3（最新）</option></select>
+              <p>各版の質問・分類・補助情報を、参照コミットの内容で表示します。選んだバージョンはURLでも共有できます。</p>
+              <p>v3はOmoiのBetaブランチから最後に同期した749問を表示します。過去の公開版で見た問いを探すときは、当時の版を選びます。v2.1とv2.01は同じデータです。参照コミット、件数、ライセンスは版ごとに確認できます。</p>
               <p class="question-catalog-status" id="questionVersionNote" role="status" hidden=""></p>
             </section>
             <div class="notice">
-              <p id="questionVersionSource">反映日：2026-11-08 / 参照元：VIUK-Light/Omoi / branch: main / commit: <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/3eeff5a9618ba1503d2716c6fe89d47d30bd710d">3eeff5a</a> / 質問件数: 906件 / コンテンツライセンス：CC BY-SA 4.0</p>
+              <p id="questionVersionSource">反映日：2026-12-03 / 参照元：VIUK-Light/Omoi / branch: Beta / commit: <a class="external" href="https://github.com/VIUK-Light/Omoi/tree/81f03da1aff20099242f7587449c59c8a74c2ab4">81f03da</a> / 質問件数: 749件 / コンテンツライセンス：CC BY-SA 4.0</p>
             </div>
             <section>
               <h2 id="section-1">全質問を検索</h2>
-              <div class="question-catalog-controls"><label>キーワード<input id="questionSearch" placeholder="ID・問い・場面・ヒント・背景・用語を検索" type="search"/></label><label>話題カテゴリ / Level<select id="questionLevelFilter"><option value="">すべて</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label><label>上位分類 / category<select id="questionCategoryFilter"><option value="">すべて</option></select></label><label>配慮度 / sensitivity<select id="questionSensitivityFilter"><option value="">すべて</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>
+              <p>問いの一部、場面の語句、表示されているIDをキーワード欄に入れます。要点・ヒント・背景・用語の文言も検索できます。たとえば問いの本文を覚えていなくても、以前読んだ要点の一節から探せます。</p>
+              <p>深さ、上位分類、配慮度を指定すると、キーワードを含み、選んだ条件にも合う問いを表示します。最初は36件まで見られ、「さらに読み込む」で同じ条件の続きを表示します。結果が少ないときは、フィルタを「すべて」に戻すか、短い語に変えて検索します。</p>
+              <div class="question-catalog-controls"><label>キーワード<input id="questionSearch" placeholder="ID・問い・場面・要点・ヒント・背景・用語を検索" type="search"/></label><label>話題カテゴリ / Level<select id="questionLevelFilter"><option value="">すべて</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label><label>上位分類 / category<select id="questionCategoryFilter"><option value="">すべて</option></select></label><label>配慮度 / sensitivity<select id="questionSensitivityFilter"><option value="">すべて</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>
               <p aria-live="polite" class="question-catalog-status" id="questionResultCount">質問データを読み込み中...</p>
               <div class="question-catalog" id="questionCatalogList">
               </div>
@@ -78,7 +94,7 @@
                   </tr>
                   <tr>
                     <th scope="row">level</th>
-                    <td>各版のデータ上の1〜4の分類。利用画面の名称や選び方は版によって異なります</td>
+                    <td>v3の低・中・高はLevel 2・3・4です。過去版は当時のLevelで表示します</td>
                   </tr>
                   <tr>
                     <th scope="row">category</th>
@@ -105,6 +121,10 @@
                     <td>問いを考える場面や前提。収録されている場合に表示します。</td>
                   </tr>
                   <tr>
+                    <th scope="row">summary</th>
+                    <td>場面や判断対象の要点。収録されている場合は「問いの要点」で確認できます。</td>
+                  </tr>
+                  <tr>
                     <th scope="row">hints</th>
                     <td>会話を深める問いかけ。収録されている場合に表示します。</td>
                   </tr>
@@ -122,10 +142,11 @@
                   </tr>
                 </tbody>
               </table>
+              <p>問いを共有・報告するときは、版と質問ID、必要な場合は収録ファイルを確認します。同じIDでも版によって本文や補助が異なるため、対象の版を選んだURLを添えると、相手が同じ版を開けます。<a href="omoi-contributing.html#section-2">質問を報告する手順</a></p>
               <div class="link-list"><a href="omoi-safety.html">安全設計を見る</a><a href="omoi-contributing.html">質問データへの参加方法を見る</a><a class="external" href="https://github.com/VIUK-Light/Omoi">公式JSONとソースコードを見る</a></div>
             </section>
           </section>
-          <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question.html"><span>前の資料</span><strong>質問画面</strong></a><a href="omoi-data.html"><span>次の資料</span><strong>データ構造</strong></a></nav>
+          <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-school-guide.html"><span>前の資料</span><strong>学校で使う</strong></a><a href="omoi-data.html"><span>次の資料</span><strong>データ構造</strong></a></nav>
         </div>
       </main>
     </div>
