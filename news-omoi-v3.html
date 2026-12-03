@@ -30,6 +30,12 @@
     .omoi-news-story figcaption { margin-top: .55rem; color: var(--story-muted); font-size: .85rem; line-height: 1.55; }
     .omoi-news-story .story-shots { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: clamp(.65rem, 3vw, 1.5rem); max-width: 580px; margin: 1.6rem auto; }
     .omoi-news-story .story-wide { margin: 1.6rem 0; }
+    .omoi-news-story .story-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 3vw, 1.5rem); margin: 1.6rem auto; }
+    .omoi-news-story .story-comparison img { aspect-ratio: 5 / 9; object-fit: contain; }
+    @media (max-width: 600px) {
+      .omoi-news-story .story-comparison { grid-template-columns: minmax(0, 1fr); width: min(100%, 268px); gap: 1.25rem; }
+      .omoi-news-story .story-comparison img { aspect-ratio: auto; }
+    }
     .omoi-news-story .story-end { border-top: 1px solid var(--story-rule); padding-top: 1.45rem; margin-top: 2.5rem; }
     .omoi-news-story .story-end nav { display: flex; flex-wrap: wrap; gap: .8rem 1.3rem; align-items: center; }
     .omoi-news-story .story-open { display: inline-block; color: #fff; background: #222832; border-radius: .55rem; padding: .7rem 1rem; font-weight: 700; text-decoration: none; }
@@ -120,6 +126,11 @@
           </section>
           <section class="story-section" aria-labelledby="versions">
             <h2 id="versions">v1・v2からv3へ。変わったのは、問いを囲む人の参加のしかた</h2>
+            <div class="story-comparison">
+              <figure class="story-image"><img src="assets/omoi/02-depth-and-count.webp" width="1179" height="2259" alt="初期版の選択画面。四段階の深さと今回の質問数を選ぶ" loading="lazy" decoding="async"><figcaption><strong>初期版</strong>　深さと質問数を選んで始める。</figcaption></figure>
+              <figure class="story-image"><img src="assets/omoi/omoi-question-20261017.png" width="904" height="1420" alt="v2期の質問カード。会話のヒント、問いの背景、前の問いへの移動が表示されている" loading="lazy" decoding="async"><figcaption><strong>v2</strong>　カードを読みながら補助を開き、前の問いにも戻れる。</figcaption></figure>
+              <figure class="story-image"><img src="assets/omoi/v3/home-modes.png" width="780" height="1688" alt="v3の開始画面。学校・若者向け、すべてから選ぶ、自分で選ぶの三つの入口がある" loading="lazy" decoding="async"><figcaption><strong>v3</strong>　話す相手や場に合わせて、問いの選び方から変えられる。</figcaption></figure>
+            </div>
             <h3>v1：目の前の人と、普段は聞かないことを話す</h3>
             <p>v1では、四つの深さから問いを選び、画面に出たカードを一緒に読んで話すのが基本でした。身近な話から社会や価値観の話までを扱い、重い問いには背景を添え、話したくなければ飛ばせるようにしました。v1.0.0では質問数と画面を改善しました。話題を持ち出す役を一人に任せず、二人で同じ問いを見られる。ここで、今も続いているOmoiの形ができました。</p>
             <h3>v2・v2.1：問いを読み、考えを深めやすくする</h3>
@@ -140,6 +151,7 @@
           <section class="story-section" aria-labelledby="live">
             <h2 id="live">Omoi Live：同じ問いに、自分の言葉で答える</h2>
             <p>Omoi Liveは、ひとつの問いを複数の端末で見ながら話すための機能です。通常の対話モードを始める人は、「すべてから選ぶ」か「自分で選ぶ」で問いを用意し、対話モードを選んでルームを開きます。参加する人にはQRコードやルームコードを渡します。専用のアカウントを作らなくても、ニックネームを入力すれば部屋に入れます。手元の端末で同じ問いを読めるので、一台の画面を順番に回さずに始められます。</p>
+            <div class="story-single"><figure class="story-image"><img src="assets/omoi/v3/live-guide/join.png" width="780" height="1740" alt="Omoi Liveの入室画面例。ルームコードとニックネーム入力欄がある" loading="lazy" decoding="async"><figcaption>参加する人は、共有されたルームを開いてニックネームを入れる。</figcaption></figure></div>
             <p>ひとつの問いが表示されたら、まず各自が自分の考えを書きます。この間、ほかの参加者が書いた内容は見えません。書き終えた人は提出し、書かない人はパスを選べます。全員がいずれかを選んだところで、その問いに届いた回答が一斉に表示されます。会話の順番をいったん止めて、それぞれが考える時間を取れるのが、通常のカードとの大きな違いです。</p>
             <div class="story-shots">
               <figure class="story-image"><img src="assets/omoi/v3/live-writing.png" width="780" height="1688" alt="同じ問いを読み、各自の端末で意見を入力する画面" loading="lazy" decoding="async"><figcaption>まずは、自分の端末で考えを書く。</figcaption></figure>
@@ -152,7 +164,8 @@
           <section class="story-section" aria-labelledby="school">
             <h2 id="school">教室で使う：投影と、先生が進行するLive授業</h2>
             <p>授業でOmoiを使うとき、全員に端末を用意して始める必要はありません。先生が一つの問いを選び、教室のスクリーンに大きく映して、席の近い人と話してもらうこともできます。問いや場面が見えたほうが、口頭で一度だけ説明するより、考える間に文面を読み返しやすくなります。画面の問いを残したまま、必要に応じて読み上げたり、先生が言葉を補ったりできます。</p>
-            <p>一人ひとりから意見を集めたいときは、Omoi Liveに授業専用のルームがあります。「学校・若者向け」で「教師」を選び、授業で使う問いを用意して「セットの確認」へ進みます。そこで「Omoi Liveで授業を始める」を選ぶと、児童・生徒40名と教師1名が入れるルームを用意できます。先生は参加用のリンク、QRコード、ルームコードを配ります。授業を操作する先生用のリンクと、生徒が入るためのリンクは区別してください。</p>
+            <p>一人ひとりから意見を集めたいときは、Omoi Liveに授業専用のルームがあります。「学校・若者向け」で「教師」を選び、授業で使う問いを用意して「セットの確認」へ進みます。そこで授業の開始ボタンを選ぶと、児童・生徒40名と教師1名が入れるルームを用意できます。先生は参加用のリンク、QRコード、ルームコードを配ります。授業を操作する先生用のリンクと、生徒が入るためのリンクは区別してください。</p>
+            <div class="story-single"><figure class="story-image"><img src="assets/omoi/v3/teacher-dashboard-news.webp" width="860" height="1374" alt="教師向けダッシュボード。Liveの授業準備、問い選び、質問データベース、カードやワークシートの印刷が並ぶ" loading="lazy" decoding="async"><figcaption>先生はダッシュボードから、Liveの授業準備や、問い選び・印刷を始められる。</figcaption></figure></div>
             <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/classroom-mode.png" width="1440" height="900" alt="教室に投影して読める大きな文字の質問画面" loading="lazy" decoding="async"><figcaption>教室で使うときは、問いを大きく映せます。</figcaption></figure></div><p><a class="story-inline-link" href="omoi-school-guide.html">先生向けガイドを読む</a></p>
             <p>クラス全体から回答を集める場合、最初の公開範囲は「教師のみ」です。先生は、どの生徒が提出したかと、届いた回答を手元で確認できます。「クラス全員」に切り替えたあとに初めて送信された回答は、先生の公開操作でクラスに表示できます。切り替える前に先生だけに届いた回答を、まとめてクラスに公開する仕組みではありません。使う前に、今回の回答を誰が見られるのかを、口頭でも伝えておくと分かりやすくなります。</p>
             <p>Liveの投影画面には、今の問いと場面、クラスへの公開が済んだ回答が表示されます。先生の操作画面とは別に開くか、投影用のリンクを使うことができます。授業中に先生が見たすべての回答を、そのままプロジェクターに出すための画面ではありません。投影先で実際に何が見えるかを確認してから、生徒に回答してもらうと安心です。</p>
@@ -181,6 +194,7 @@
             <div class="story-shots"><figure class="story-image"><img src="assets/omoi/v3/level-select.png" width="780" height="1688" alt="話の深さを低・中・高から選ぶ画面" loading="lazy" decoding="async"><figcaption>その場に合わせて、話の深さを選ぶ。</figcaption></figure><figure class="story-image"><img src="assets/omoi/v3/pickup-list.png" width="780" height="1688" alt="今月のピックアップ質問を選ぶ画面" loading="lazy" decoding="async"><figcaption>迷ったときは、今月の30問から選ぶ。</figcaption></figure></div>
             <p>「すべてから選ぶ」では、少し意見が分かれる身近な問いから、自分がその状況に置かれたらどうするかを深く考える問いまで、踏み込み方を選べます。どれにしようか迷ったら「今月のピックアップ質問30」も使えます。低・中・高を10問ずつ、軽いほうから順に並べたセットです。30問をその日のうちに消化するためのものではありません。時間が短い日なら、気になった一問で止めて十分です。</p>
             <p>「自分で選ぶ」では、学校、家族、仕事、健康などの話題を組み合わせ、さらに気になる問いを一つずつ加えられます。たとえば家族について話したいけれど、今日は子どもの頃の経験を詳しく聞く場ではない、というように、話題は同じでも扱いたい範囲はその日ごとに違います。カードの順番や枚数ありきで進めるのではなく、相手とその場を思い浮かべながら選んでみてください。</p>
+            <div class="story-single"><figure class="story-image"><img src="assets/omoi/v3/custom-individual.png" width="780" height="1688" alt="個別の質問をキーワード、深さ、カテゴリーで探し、チェックして選ぶ画面" loading="lazy" decoding="async"><figcaption>扱いたい話題が決まっていれば、候補を読んで一問ずつ選べる。</figcaption></figure></div>
             <p>深さの表示は、意見に優劣をつけるためのものでも、誰かの得意・不得意を測るためのものでもありません。初対面の人とは「低」から始め、もっと話したいことが出てきたら次を選ぶ。反対に、よく知っている相手でも、疲れている日には軽い問いを一問だけ選ぶ。そうした調整が自然にできることを意識しています。</p>
           </section>
           <section class="story-section" aria-labelledby="editing">
@@ -209,6 +223,7 @@
           <section class="story-section" aria-labelledby="display">
             <h2 id="display">読む、見せる、持ち出すための機能</h2>
             <p>同じ文章でも、スマートフォンで手元から読むときと、教室の後ろから投影画面を見るときとでは、読みやすい表示が違います。Omoiでは文字サイズやふりがなを調整でき、必要に応じて読み上げを使えます。テーマや背景も設定できますが、背景があると文字を追いづらい場面では、シンプルな表示を選べます。設定はご自身の端末に残るので、毎回同じ調整をし直さずに使えます。</p>
+            <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/display-settings.png" width="1440" height="900" alt="質問カードの横に表示設定を開き、テーマと背景を確認している画面" loading="lazy" decoding="async"><figcaption>読む人や場所に合わせて、表示を調整する。</figcaption></figure></div>
             <p>読みやすい環境は全員で同じとは限りません。教室で大きく投影しても、内容を手元で読み返せるほうが考えやすい人がいます。口頭での説明を聞きながら、ふりがな付きの文章を見たい人もいます。始めに問いを一度読み上げ、画面をしばらく残す。文字が小さいときは拡大する。そうした小さな調整ができるように、問いを選ぶ機能とは別に表示を用意しています。</p>
             <div class="story-wide"><figure class="story-image"><img src="assets/omoi/v3/print-card.png" width="1440" height="900" alt="選んだ質問カードを用紙に配置した印刷プレビュー" loading="lazy" decoding="async"><figcaption>選んだ問いを紙に印刷して使う。</figcaption></figure></div>
             <p>気になった問いを別の人に送るときは、問いのリンクを共有したり、問いを画像にして保存したりできます。たとえば、明日の話し合いで扱いたい問いだけを先に渡す、移動中に見つけた問いをあとで友達に送る、といった使い方ができます。問いを共有することと、Liveで誰かが書いた回答を共有することは別です。回答を写した画像を転送する場合は、書いた相手の了承を取ってください。</p>
