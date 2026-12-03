@@ -29,6 +29,8 @@
         isolation: isolate;
       }
       .omoi-v3-page .project-hero { position: relative; padding: 72px 0 56px; }
+      .omoi-v3-page .project-hero-video { box-sizing: border-box; width: min(100%, 840px); min-width: 0; justify-self: center; margin: 0; padding: clamp(6px, 2vw, 16px); }
+      .omoi-v3-page .project-hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #f7f8f9; }
       .omoi-v3-page .project-hero-copy { max-width: 900px; margin-inline: auto; }
       .omoi-v3-page .v3-overline { margin: 0 0 14px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .16em; display: flex; align-items: center; }
       .omoi-v3-page .v3-overline::before { content: ""; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--accent); }
@@ -191,9 +193,12 @@
 <a class="text-link external" href="https://github.com/VIUK-Light/Omoi">GitHubを見る</a>
 </div>
         </div>
-        <figure class="project-hero-media">
-<img src="assets/omoi/v3/hero-question.png" width="780" height="1688" alt="Omoi v3の質問画面。場面文と問い、補助や表示設定のボタンが並んでいる。" decoding="async">
-<figcaption>Omoi v3の質問画面</figcaption>
+        <figure class="project-hero-media project-hero-video" id="intro-video">
+          <video aria-label="Omoi v3の紹介動画" controls playsinline preload="none" width="1280" height="720" poster="assets/omoi/v3/omoi-v3-intro-poster.webp">
+            <source src="assets/omoi/v3/omoi-v3-intro.mp4" type="video/mp4">
+            <a href="assets/omoi/v3/omoi-v3-intro.mp4">Omoi v3の紹介動画（MP4）を開く</a>
+          </video>
+          <figcaption>Omoi v3 紹介動画（1分37秒）</figcaption>
         </figure>
       </section>
 

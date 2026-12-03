@@ -47,6 +47,8 @@
     @media (max-width: 380px) {
       .omoi-news-story .story-shots { grid-template-columns: minmax(0, 1fr); width: min(100%, 244px); row-gap: 1.2rem; }
     }
+    .omoi-news-story .story-video { margin: 0 0 1.75rem; }
+    .omoi-news-story .story-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #f7f8f9; }
     .omoi-news-story .story-toc { border: 1px solid var(--story-rule); border-radius: 14px; padding: clamp(1rem, 3vw, 1.5rem); background: #f7f8f9; }
     .omoi-news-story .story-toc p { font-weight: 700; margin: 0 0 .45rem; }
     .omoi-news-story .story-toc ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem 1.9rem; padding-left: 1.4rem; margin: 0; }
@@ -87,6 +89,13 @@
           <figure class="story-image"><img src="assets/omoi/v3/hero-question.png" width="780" height="1688" alt="場面と問いが並んだOmoi v3の質問カード" fetchpriority="high" decoding="async"><figcaption>Omoi v3の質問カード</figcaption></figure>
         </header>
         <div class="story-content">
+          <figure class="story-video" id="intro-video">
+            <video aria-label="Omoi v3の紹介動画" controls playsinline preload="none" width="1280" height="720" poster="assets/omoi/v3/omoi-v3-intro-poster.webp">
+              <source src="assets/omoi/v3/omoi-v3-intro.mp4" type="video/mp4">
+              <a href="assets/omoi/v3/omoi-v3-intro.mp4">Omoi v3の紹介動画（MP4）を開く</a>
+            </video>
+            <figcaption>Omoi v3 紹介動画（1分37秒）</figcaption>
+          </figure>
           <nav class="story-toc" aria-labelledby="story-toc-label">
             <p id="story-toc-label">この記事の内容</p>
             <ol>
