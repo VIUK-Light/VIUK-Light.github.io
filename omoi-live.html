@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Omoi Live — 対話モードの使い方</title>
-  <meta name="description" content="Omoi Liveでルームを作り、QRコードや6文字のコードで参加する方法。準備、記入、意見の一斉表示、再入室、終了とプライバシーまで説明します。">
+  <title>Omoi Live — 対話モードと授業モードの使い方</title>
+  <meta name="description" content="Omoi Liveの対話モードと授業モードの使い方。ルームの作成、QRコードやルームコードでの参加、回答の公開範囲、再入室とプライバシーを説明します。">
   <link rel="canonical" href="https://viuk-light.org/omoi-live.html">
   <link rel="icon" href="assets/viuk-light-logo.png?v=20260825" type="image/png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="VIUK-Light">
-  <meta property="og:title" content="Omoi Live — 対話モードの使い方">
-  <meta property="og:description" content="各自の端末で意見を書き、同じ問いについて話す。ルームの作成から終了までのガイドです。">
+  <meta property="og:title" content="Omoi Live — 対話モードと授業モードの使い方">
+  <meta property="og:description" content="各自の端末で意見を書き、同じ問いについて話す。対話ルームと教師が進行する授業ルームのガイドです。">
   <meta property="og:url" content="https://viuk-light.org/omoi-live.html">
   <meta property="og:locale" content="ja_JP">
   <link rel="stylesheet" href="interior.css?v=20261108-catalog-versions-1">
@@ -59,10 +59,11 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>Omoi Live</h1>
-            <p class="docs-lead">同じ問いについて、各自の端末で考えを書きます。接続中の全員が書き終えたら、意見がそろって表示されます。それを読んで、考えた理由を話せる Omoi の対話モードです。</p>
+            <p class="docs-lead">同じ問いについて、各自の端末で考えを書きます。対話モードでは参加者全員で進め、授業モードでは教師が進行と回答の公開を管理します。</p>
             <div class="docs-hero-actions">
               <a class="button primary external" href="https://omoi.viuk-light.org/">Omoiでルームを作る</a>
               <a class="text-link has-arrow" href="#join">招待された方へ</a>
+              <a class="text-link has-arrow" href="#classroom-live">授業モードの使い方</a>
             </div>
           </header>
         </div>
@@ -70,12 +71,13 @@
           <details open>
             <summary>このページ</summary>
             <nav aria-label="ページ内の目次">
-              <a href="#overview">どんなときに使うか</a>
+              <a href="#overview">対話モード</a>
               <a href="#create-room">ルームを作る</a>
               <a href="#join">招待する・参加する</a>
               <a href="#lobby">準備して始める</a>
               <a href="#write">意見を書く</a>
               <a href="#share-answers">意見を見て話す</a>
+              <a href="#classroom-live">授業モード</a>
               <a href="#reading-settings">表示・読みやすさ</a>
               <a href="#rejoin">離席・再入室・終了</a>
               <a href="#privacy">データとプライバシー</a>
@@ -86,7 +88,7 @@
         <div class="docs-article">
           <section class="docs-page-content">
             <section>
-              <h2 id="overview">どんなときに使うか</h2>
+              <h2 id="overview">対話モード</h2>
               <p>相手の意見を聞く前に、自分の考えを整理したいときに使えます。同じ部屋にいる人同士でも、離れた場所から通話アプリで話しながらでも、招待した人と一つの問いを見られます。</p>
               <dl class="docs-facts">
                 <div><dt>参加に必要なもの</dt><dd>インターネットにつながるブラウザと、招待リンク・QRコード・ルームコードのいずれか。入室にはニックネームを使います。</dd></div>
@@ -122,7 +124,7 @@
                 <li>「入室する」を押します。入室時の不正利用防止の確認が表示されたら、画面の案内に従います。</li>
               </ol>
               <figure class="docs-screenshot is-phone"><img src="assets/omoi/v3/live-guide/join.png" width="780" height="1740" alt="ルームコード、ニックネーム入力欄、入室するボタンを表示した画面。" loading="lazy" decoding="async"><figcaption>入室前に、表示されているルームコードを確認する</figcaption></figure>
-              <p>このページの画面例では、説明用のルームコードとニックネームを使用しています。</p>
+              <p>画面例は対話モードです。説明用のルームコードとニックネームを使用しています。授業ルームへの入室も、招待リンク・QRコード・ルームコードとニックネームを使います。</p>
               <p>招待リンクやコードは、一緒に話す相手へ渡してください。参加者の名前に本名を使う必要はありません。</p>
             </section>
             <section>
@@ -148,6 +150,29 @@
               <figure class="docs-screenshot is-phone"><img src="assets/omoi/v3/live-guide/revealed.png" width="780" height="1740" alt="ニックネーム付きでみんなの意見を表示した画面。下に進行状況と次の問いへのボタンがある。" loading="lazy" decoding="async"><figcaption>一斉表示された意見を読み、次へ進む前に理由を話す</figcaption></figure>
             </section>
             <section>
+              <h2 id="classroom-live">授業モード</h2>
+              <p>教師1名と児童・生徒40名までが同じルームに入り、各自の端末で問いを読みます。教師は回答の受付と公開、次の問いへ進むタイミングを決めます。</p>
+              <h3>授業ルームを作って始める</h3>
+              <ol>
+                <li>「学校・若者向け」で「教師」を選び、「授業モードで始める」にチェックを入れます。「セットの確認」で問いの内容と順番を見て、「Omoi Liveで授業を始める」を押します。</li>
+                <li>「教師としてルームに入る」でニックネームを入力します。「招待する」に表示された参加者用の招待リンク、QRコード、または6文字のルームコードを児童・生徒に配ります。</li>
+                <li>児童・生徒はニックネームで入室し、待機します。教師が入室を確認して「授業を始める」を押すと、セットの先頭の問いが表示されます。</li>
+              </ol>
+              <h3>回答を書き、見せる相手を確認する</h3>
+              <p>児童・生徒は、入力欄の近くに表示される公開範囲を確認して回答します。「書かずに済ませる」も選べます。送信後は、教師が受付を終えるまで編集できます。</p>
+              <table class="spec-table">
+                <thead><tr><th scope="col">公開範囲</th><th scope="col">誰が回答を見られるか</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">教師のみ</th><td>最初の設定です。送信された回答は教師の画面に表示されます。教師が「回答を締め切る」を押すと、受付が終わります。</td></tr>
+                  <tr><th scope="row">クラス全員</th><td>この設定に切り替えた後に初めて送信された回答が対象です。教師が「回答を公開する」を押すと、対象の回答がニックネームとともにクラス全員に表示され、受付も終わります。</td></tr>
+                </tbody>
+              </table>
+              <p>「教師のみ」で送った回答は、「クラス全員」への切り替え後に編集しても教師だけに表示されます。教師が回答を「拡大」すると、その回答を閲覧できる画面に拡大表示されます。</p>
+              <h3>次の問いへ進む・授業を終える</h3>
+              <p>教師が「次の問いへ」を押すと、前の問いの回答はサーバーから削除されます。児童・生徒は新しい問いが表示されるまで待ちます。教師が「授業を終える」を選んで確認すると、全員の授業ルームが終了します。</p>
+              <p>投影用のカードを開く方法は、はじめ方の資料で確認できます。<a href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a></p>
+            </section>
+            <section>
               <h2 id="reading-settings">表示・読みやすさ</h2>
               <p>表示設定ではテーマや背景、背景の濃さを変えられます。作成時の表示設定を含む招待リンクを開くと、その見た目を引き継ぎます。各参加者は自分の画面で設定を変えられます。</p>
               <p>問いが表示されたら、「あ」で読みやすさ設定を開きます。文字の大きさは「標準」「大きく」から選べます。「ふりがな」をオンにすると、読みが用意された箇所に表示されます。設定は使っているブラウザに保存されます。</p>
@@ -159,19 +184,19 @@
               <table class="spec-table">
                 <thead><tr><th scope="col">したいこと</th><th scope="col">操作と結果</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">自分だけ離れる</th><td>ルームのタブを閉じます。切断された人は進行の待ち人数から外れます。同じ問いが続いている間は、送信済みの意見が参加者に表示される場合があります。</td></tr>
+                  <tr><th scope="row">自分だけ離れる</th><td>ルームのタブを閉じます。対話モードでは、切断された人は進行の待ち人数から外れます。同じ問いが続いている間は、送信済みの意見が公開範囲に応じて表示される場合があります。</td></tr>
                   <tr><th scope="row">通信が切れた後に戻る</th><td>再接続の表示が出たら待ちます。復帰できない場合はネットワークを確認し、同じタブを再読み込みして「再入室する」を選びます。そのタブに再入室の情報がある場合は、同じ参加者として現在の問いへ戻れます。</td></tr>
-                  <tr><th scope="row">全員の対話を終える</th><td>問いの画面で、参加者の誰でも「全員の対話を終える」を押せます。確認を承認すると、そのルームは終了し、サーバー上の回答が削除されます。</td></tr>
+                  <tr><th scope="row">ルームを終了する</th><td>対話モードでは参加者の誰でも「全員の対話を終える」を押せます。授業モードでは教師が「授業を終える」を押します。終了を確認するとルームが閉じ、サーバー上の回答が削除されます。</td></tr>
                 </tbody>
               </table>
-              <p>対話の途中で参加する人は、ルームでそのとき表示している段階から参加します。途中で戻った場合も、残っている参加者が進めた先の問いが表示されます。</p>
+              <p>進行中に入室すると、ルームでそのとき表示している段階から参加します。授業ルームでは、同じ参加者として再入室すると元の参加枠を使います。</p>
             </section>
             <section>
               <h2 id="privacy">データとプライバシー</h2>
               <table class="spec-table">
                 <tbody>
-                  <tr><th scope="row">意見とニックネーム</th><td>ルームの進行と参加者への表示のため、サーバーで一時的に保持します。意見の本文が参加者に表示されるのは、その問いで一斉表示が行われた後です。</td></tr>
-                  <tr><th scope="row">保持期間</th><td>ルームを終了したとき、または3時間無操作の状態が続いたときに、ルームのデータをサーバーから削除します。</td></tr>
+                  <tr><th scope="row">意見とニックネーム</th><td>ルームの進行と参加者への表示のため、サーバーで一時的に保持します。対話モードでは一斉表示の後に参加者が意見を読めます。授業モードでは教師が回答を確認し、公開された回答を児童・生徒が読めます。</td></tr>
+                  <tr><th scope="row">保持期間</th><td>ルームを終了したとき、または3時間無操作の状態が続いたときに、ルームのデータをサーバーから削除します。授業モードでは、教師が次の問いに進むと前の回答を削除します。</td></tr>
                   <tr><th scope="row">ブラウザに保存する情報</th><td>再入室に使う情報はルームを開いたタブ、配色や読みやすさ設定はブラウザに保持します。</td></tr>
                   <tr><th scope="row">参加者の画面</th><td>サーバーから削除された後も、参加者のスクリーンショットやブラウザのキャッシュなどに残る場合があります。</td></tr>
                 </tbody>
@@ -182,10 +207,11 @@
               <h2 id="troubleshooting">困ったとき</h2>
               <dl class="docs-facts">
                 <div><dt>対話モードのチェック欄が見つからない</dt><dd>「すべてから選ぶ」では深さを選ぶ画面、「自分で選ぶ」では選択内容の確認画面を開きます。</dd></div>
+                <div><dt>授業ルームを作るボタンが見つからない</dt><dd>「学校・若者向け」で「教師」を選び、「授業モードで始める」をオンにしたうえで「セットの確認」へ進みます。</dd></div>
                 <div><dt>ルームを開けない・入室できない</dt><dd>招待リンクと6文字のコードを確認します。終了済みなら、新しいルームを作って招待し直します。入室の確認に失敗した場合は、ページを読み直して再度試します。</dd></div>
                 <div><dt>「準備済み」から進まない</dt><dd>待機画面の準備済み人数を確認します。未確認の人には「準備できた」を押してもらいます。</dd></div>
-                <div><dt>意見が表示されない</dt><dd>入力中の人数を確認します。書きたい人は「書き終えた」、見送る人は「書かずに済ませる」を押します。送信中や接続が切れているときは、表示に従って復帰を待ちます。</dd></div>
-                <div><dt>意見を読んだ後に次へ進まない</dt><dd>接続中の全員が「次の問いへ」を押すと進みます。最後の問いでは「最後の問いを終える」を選びます。</dd></div>
+                <div><dt>対話モードで意見が表示されない</dt><dd>入力中の人数を確認します。書きたい人は「書き終えた」、見送る人は「書かずに済ませる」を押します。送信中や接続が切れているときは、表示に従って復帰を待ちます。</dd></div>
+                <div><dt>意見を読んだ後に次へ進まない</dt><dd>対話モードでは接続中の全員が「次の問いへ」を押します。最後の問いでは「最後の問いを終える」を選びます。授業モードでは教師が進めます。</dd></div>
                 <div><dt>同じ参加者の別画面が開いている</dt><dd>同じ参加情報で入り直すと、以前の画面は接続を終了します。続けたいタブを一つ選び、必要に応じて再入室します。</dd></div>
               </dl>
               <p>表示や操作の不具合を報告するときは、どの段階で起きたか、操作の順、画面の文言、端末とブラウザを書いてください。公開される報告から、ルームの招待リンク・コード、ニックネーム、意見を除きます。<a href="omoi-help.html#section-3">ヘルプと報告方法を読む</a></p>

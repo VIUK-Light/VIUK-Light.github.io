@@ -30,7 +30,7 @@ test('the refreshed catalog supports search, filters, details and pagination', a
   await page.getByLabel('配慮度 / sensitivity').selectOption('');
   await page.getByLabel('キーワード', { exact: true }).fill('relationship-401');
   await expect(page.locator('#questionResultCount')).toHaveText('1件中 1件を表示');
-  await expect(page.locator('.question-entry h3')).toHaveText('事実の確認、子どもとの関係、配偶者との信頼のうち、何を優先する？');
+  await expect(page.locator('.question-entry h3')).toHaveText('血のつながりを確かめる？　確かめるかどうかを決める前に、子どもとの暮らしや配偶者との関係について、何を考えておきたい？');
   await expect(page.locator('.question-scenario')).toBeVisible();
   await page.getByText('会話のヒント', { exact: true }).click();
   await expect(page.locator('.question-entry details[open] > summary')).toHaveText('会話のヒント');
@@ -50,12 +50,13 @@ test('v3 summaries display and search both paragraphs and bullets', async ({ pag
   const entry = page.locator('.question-entry');
   const summary = entry.locator('details').filter({ has: page.getByText('問いの要点', { exact: true }) });
 
-  await search.fill('仕事以外の会話をしない距離の取り方');
+  const paragraphText = '異性の同僚との会話を仕事の用件に限る人がいる';
+  await search.fill(paragraphText);
   await expect(entry.locator('header code')).toHaveText('gender-relations-001');
   await expect(summary.locator('p')).toBeHidden();
   await summary.locator('summary').press('Enter');
   await expect(summary.locator('p')).toBeVisible();
-  await expect(summary.locator('p')).toContainText('仕事以外の会話をしない距離の取り方');
+  await expect(summary.locator('p')).toContainText(paragraphText);
 
   const bulletText = '子どもと自分に血のつながりがあるかは、まだ分からない。';
   await search.fill('未確定のこと ' + bulletText);
@@ -139,6 +140,10 @@ test('version links, reload and browser history restore the selected snapshot', 
   await page.goForward();
   await expect(select).toHaveValue('v2.01');
   await expect(page.locator('#questionVersionSource')).toContainText('表示中：v2.01');
+
+  await page.goto('/omoi-question-catalog.html?version=v3');
+  await expect(select).toHaveValue('v3');
+  await expect(page.locator('#questionVersionSource a').first()).toHaveAttribute('href', `https://github.com/VIUK-Light/Omoi/tree/${source.commit}`);
 
   await page.goto('/omoi-question-catalog.html?version=not-a-version');
   await expect(select).toHaveValue(versions.default);

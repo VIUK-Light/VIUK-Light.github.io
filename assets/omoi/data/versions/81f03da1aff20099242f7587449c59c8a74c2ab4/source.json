@@ -1,0 +1,25 @@
+{
+  "repository": "VIUK-Light/Omoi",
+  "commit": "81f03da1aff20099242f7587449c59c8a74c2ab4",
+  "synced_at": "2026-12-03",
+  "license": "CC BY-SA 4.0",
+  "files": [
+    {
+      "file": "level2.json",
+      "count": 80,
+      "sha256": "9cef763c55f0594da9cf05fd5060b73f50b244a5b917b8c87b908e01eefe9132"
+    },
+    {
+      "file": "level3.json",
+      "count": 301,
+      "sha256": "a937dd8eedddb9e0e13bc7309a517eba3af6a40c08e407571151eac4596c0aed"
+    },
+    {
+      "file": "level4.json",
+      "count": 368,
+      "sha256": "bf7e73aba2d50585384d8986141e7a8392ff30f5c00931ad91122b8602fc31f3"
+    }
+  ],
+  "total": 749,
+  "branch": "Beta"
+}

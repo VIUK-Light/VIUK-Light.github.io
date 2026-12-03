@@ -72,7 +72,7 @@ node tools/verify-question-furigana.mjs</code></pre>
             </section>
             <section>
               <h2 id="section-2">今回のデータ検証結果</h2>
-              <p>2026年12月2日に、Omoi v3の検証スクリプトで以下を確認しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/87a1e48d8b440ede4d015771308b4d430f565972">参照コミット 87a1e48</a></p>
+              <p>2026年12月3日に、Omoi v3の検証スクリプトで以下を確認しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/81f03da1aff20099242f7587449c59c8a74c2ab4">参照コミット 81f03da</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -89,7 +89,11 @@ node tools/verify-question-furigana.mjs</code></pre>
                   </tr>
                   <tr>
                     <th scope="row">背景文と出典</th>
-                    <td>背景文は653問、出典があるカードは41問</td>
+                    <td>背景文は654問、出典があるカードは92問</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ふりがな</th>
+                    <td>749問のうち、漢字を含む4,238項目を検証</td>
                   </tr>
                   <tr>
                     <th scope="row">今月のピックアップ</th>
@@ -115,19 +119,21 @@ npm run test:e2e</code></pre>
               <ol>
                 <li>3つの始め方を試します。「すべてから選ぶ」の中・高・ピックアップで案内を確認し、学校・若者向けではおまかせ開始にも「重い内容を避ける」が反映されることを確認します。</li>
                 <li>通常の質問カードで前後の移動、要点・ヒント・背景の開閉、Escape、文字の大きさ、ふりがな、共有、同じブラウザでの再開を確認します。</li>
-                <li>対話モードの試験環境で、入室、書かずに参加する操作、意見の一斉表示、参加者からの終了を確認します。</li>
+                <li>Omoi Liveの試験環境で、対話モードの一斉表示と、授業モードの回答の公開範囲を確認します。</li>
                 <li>質問カタログで6版の切り替え、検索と各フィルタ、版を指定したURL、戻る・進む、読み込み失敗後の切り替えを確認します。</li>
               </ol>
               <h3>対話モードを確認する例</h3>
               <p>二つのブラウザ画面で同じルームに入り、両方の準備がそろってから最初の問いが出ることを確かめます。一方だけが送信した状態で、送信済みの本人の画面と待機側の画面を見ます。もう一方が「書かずに済ませる」を選んだら意見が表示され、両方が「次の問いへ」で確認すると進みます。</p>
               <p>再入室では、同じタブを再読み込みして、現在の問いと送信済みの状態を確認します。終了では、参加者側から終了でき、終了後に同じルームへ入り直せないことを試験環境で確認します。<a href="omoi-live.html">画面と操作名を照合する</a></p>
+              <h3>Omoi Liveの授業モードを確認する例</h3>
+              <p>教師用と児童・生徒用の画面で、初期設定では回答が教師だけに表示されることを確かめます。公開範囲を「クラス全員」に切り替えて新しい回答を送り、教師が公開した回答だけがクラスに表示されることを確認します。次の問いに進むと前の回答が削除されることも確かめます。<a href="omoi-live.html#classroom-live">授業モードの流れを読む</a></p>
             </section>
             <section>
               <h2 id="section-5">公式カタログへの同期</h2>
-              <p>同梱済みのv3は、<code>87a1e48</code>から同期したLevel 2・3・4の3ファイルです。参照実装の質問JSONとSHA-256が一致しています。<a href="assets/omoi/data/source.json">件数と参照コミットを見る</a></p>
+              <p>同梱済みのv3は、<code>81f03da</code>から同期したLevel 2・3・4の3ファイルです。参照実装の質問JSONとSHA-256が一致しています。<a href="assets/omoi/data/source.json">件数と参照コミットを見る</a></p>
               <p>公式サイトのリポジトリで<code>--check</code>を実行すると、同梱した版の件数・SHA-256・表示元を確認できます。</p>
 <pre class="code-block"><code>python3 tools/sync-omoi-data.py --check</code></pre>
-              <p><code>--check</code>を付けない同期はGitHubから質問JSONを取得します。版一覧は<code>versions.json</code>、ファイルとSHA-256は<code>versions/&lt;commit&gt;/</code>に保存します。既存の版IDに対応するコミットが変わっている場合は、その版への上書きを防ぐために停止します。</p>
+              <p><code>--check</code>を付けない同期はGitHubから質問JSONを取得します。版一覧は<code>versions.json</code>、ファイルとSHA-256は<code>versions/&lt;commit&gt;/</code>に保存します。<code>v3</code>はOmoiのBetaブランチの最新の同期先を指し、過去に同期したファイルもコミットごとに保存します。公開タグの版IDに対応するコミットが変わった場合は、既存の版を保護するため同期を停止します。</p>
               <p>過去版に含まれるIDの重複やLevelの不一致は修正せず、当時の内容で閲覧できるように保ちます。最新データの検証と、過去版のファイルの一致確認は別に扱います。同じコミットを指すv2.01とv2.1も、それぞれの名前で選択できます。</p>
               <table class="spec-table">
                 <tbody>
@@ -169,7 +175,7 @@ npm run test:e2e</code></pre>
             <section>
               <h2 id="section-7">検証に失敗した場合</h2>
               <p>原因をデータ、表示、操作、配信に分けて確認します。失敗を通すために質問を隠したり機能を削除したりせず、既存の警告や別作業の変更も記録して修正します。</p>
-              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/87a1e48d8b440ede4d015771308b4d430f565972/tools/verify-question-dataset.mjs">v3の検証スクリプト</a><a href="assets/omoi/data/source.json">同期元と照合情報</a></div>
+              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/tools/verify-question-dataset.mjs">v3の検証スクリプト</a><a href="assets/omoi/data/source.json">同期元と照合情報</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-accessibility.html"><span>前の資料</span><strong>アクセシビリティ</strong></a><a href="omoi-technical.html"><span>次の資料</span><strong>技術仕様</strong></a></nav>

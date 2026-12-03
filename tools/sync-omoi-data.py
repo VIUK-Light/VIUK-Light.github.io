@@ -201,7 +201,7 @@ def sync():
         return metadata, files
 
     beta_metadata, beta_files = snapshot(beta_head)
-    beta_metadata = {**beta_metadata, 'branch': 'Beta', 'synced_at': today}
+    beta_metadata = {**beta_metadata, 'branch': 'Beta'}
     validate_snapshot(beta_metadata, beta_files, strict=True)
     snapshots[beta_head] = beta_metadata, beta_files
     entries = []
@@ -231,8 +231,7 @@ def sync():
                  'commit': head, 'release_date': None, 'release_url': None, 'total': metadata['total']}
         entries.append(entry)
         ids.add(entry['id'])
-    if BETA_ID in previous_by_id and previous_by_id[BETA_ID]['commit'] != beta_head:
-        raise ValueError('Beta branch moved under a fixed ID; refusing to replace an archived version')
+    # The v3 selector follows Beta. Released tags remain pinned to their original commits.
     current = {'id': BETA_ID, 'label': BETA_LABEL, 'tag': None, 'commit': beta_head,
                'release_date': None, 'release_url': None, 'total': beta_metadata['total']}
     entries.append(current)
@@ -260,7 +259,7 @@ def sync():
     index = {'schema_version': 1, 'default': current['id'], 'versions': entries}
     script = replace_once(r"const DATA_VERSION = '[^']+';", f"const DATA_VERSION = '{version(beta_metadata)}';", SCRIPT.read_text())
     html = replace_once(r'omoi-question-catalog\.js\?v=[^"\s]+', f'omoi-question-catalog.js?v={version(beta_metadata)}', CATALOG.read_text())
-    notice = (f'<p id="questionVersionSource">反映日：{today} / 参照元：{REPOSITORY} / branch: Beta / commit: '
+    notice = (f'<p id="questionVersionSource">反映日：{beta_metadata["synced_at"]} / 参照元：{REPOSITORY} / branch: Beta / commit: '
               f'<a class="external" href="https://github.com/{REPOSITORY}/tree/{beta_head}">{beta_head[:7]}</a>'
               f" / 質問件数: {beta_metadata['total']}件 / コンテンツライセンス：CC BY-SA 4.0</p>")
     html = replace_once(r'<p id="questionVersionSource">反映日：[^<]*<a[^>]*>[^<]*</a>[^<]*</p>', notice, html)
