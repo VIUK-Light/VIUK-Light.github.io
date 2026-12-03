@@ -25,7 +25,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a data-doc-link="" href="omoi-docs.html">概要</a><a data-doc-link="" href="omoi-concept.html">Omoi（重い・想い・思い）</a><a data-doc-link="" href="omoi-details.html">Omoiについて</a><a data-doc-link="" href="omoi-getting-started.html">Omoiをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-levels.html">始め方と深さ</a><a data-doc-link="" href="omoi-question.html">質問画面</a><a data-doc-link="" href="omoi-school-guide.html">学校で使う</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">機能から探す</p>
               <a data-doc-link="" href="omoi-live.html">対話モード（Omoi Live）</a>
@@ -194,14 +194,15 @@
               </table>
               <h3>授業モードの進行と公開範囲</h3>
               <p>授業ルームでは、教師用リンクで入った教師が開始・締め切り・公開・次の問い・終了を操作します。児童・生徒は参加者用リンクかルームコードで入室し、手元の端末で回答します。</p>
-              <p>サーバーは受信者ごとに回答の閲覧可否を判定します。「クラス全員」に切り替えた後に初めて送信された回答が、教師の公開操作でクラスに表示されます。教師が回答を拡大したときも、その回答を閲覧できる画面にだけ表示します。</p>
+              <p>サーバーは受信者ごとに回答の閲覧可否を判定します。クラス全体で回答を集める場合、「クラス全員」に切り替えた後に初めて送信された回答が、教師の公開操作でクラスに表示されます。教師が回答を拡大したときも、その回答を閲覧できる画面にだけ表示します。</p>
+              <p>グループ討議では、締め切り後に同じグループの児童・生徒が回答を読み、メッセージを交換できます。投影は参加枠を使わない表示専用の接続で、問い・場面文とクラスに公開済みの回答を受け取ります。</p>
               <p>Liveの表示用ふりがなは、配信前に質問と読みのデータから生成します。ルームでは読みが有効になったときに、場面文と問いに対応する読みを取得します。該当データがある箇所を、本文とルビに分けて表示します。<a href="omoi-live.html#reading-settings">操作画面での読みやすさ設定</a></p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/omoi-live/README.md">Omoi Liveの実装資料</a><a href="omoi-live.html">Omoi Liveの使い方</a><a href="omoi-live.html#classroom-live">授業モードの操作</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/7cbbb5edd4321a009095d3c98c5ab9279102603e/omoi-live/README.md">Omoi Liveの実装資料</a><a href="omoi-live.html">Omoi Liveの使い方</a><a href="omoi-live.html#classroom-live">授業モードの操作</a></div>
             </section>
             <section>
               <h2 id="section-5">データとプライバシー</h2>
               <p>通常の質問カードでは、進行状況をブラウザ内に最長7日間保存します。表示設定やふりがな設定も、使っているブラウザに保存します。</p>
-              <p>Omoi LiveはWebSocketでルームの状態を同期します。書いた回答は公開範囲に応じた表示のために一時保持し、ルーム終了時または3時間無操作後に削除します。対話モードは参加者の誰でも、授業モードは教師が終了できます。授業モードでは次の問いに進むと前の回答も削除します。</p>
+              <p>Omoi LiveはWebSocketでルームの状態を同期します。書いた回答は公開範囲に応じた表示のために一時保持し、ルーム終了時または3時間無操作後に削除します。対話モードは参加者の誰でも、授業モードは教師が終了できます。授業モードでは次の問いに進むと前の回答とグループ内の会話も削除します。</p>
               <p>ルーム作成・入室や問いの報告では、Cloudflare Turnstileで不正利用を防ぎます。報告内容は公開GitHub Issueになります。<a class="external" href="https://omoi.viuk-light.org/画面/案内/terms.html#section-9">Omoiの利用規約を読む</a></p>
               <p>通常カードの進行と表示設定はブラウザ、ルームの再入室情報はタブ内のセッションに保持します。ルームの回答やニックネームは、ルームの進行・表示のためサーバーに保持し、終了時または無操作による期限切れで削除します。報告フォームから送信する内容は、ルームの進行データとは別に公開Issueへ届きます。</p>
             </section>

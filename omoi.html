@@ -268,6 +268,7 @@
         <div class="project-overview-heading"><h2 id="student-title">02　学生・授業で使う</h2></div>
         <div class="project-overview-copy">
           <p class="lead-copy v3-lead">授業や部活、短い時間でも。学校や若者に関わる問いを対象にした入口で、選択画面で案内を挟まず、選んだ内容から始められます。</p>
+          <div class="action-row"><a class="button secondary" href="omoi-school.html">学校向けの紹介を見る</a><a class="text-link" href="omoi-school-guide.html">先生向けガイドを読む</a></div>
           <h3>学生の場合</h3>
           <p>テーマや深さを選んで、そのまま始めます。重い内容を避けたいときは、配慮が必要な問いを除いて出題できます。迷ったときは「おまかせで始める」——学校・若者向けの問いから、毎回シャッフルして出題します。</p>
           <h3>教師の場合</h3>
@@ -375,7 +376,7 @@
           <p>ルームを作った人も参加者も同じ立場です。全員が同じボタンで進み、誰かが先に進めることはありません。途中で接続が切れても、同じルームに戻れば続きから参加できます。書いた意見をほかの人が書き換えることはできません。</p>
           <p>質問画面の「全員の対話を終える」から、確認のうえでルームを終了できます。会話のヒントや問いの背景は、ルームでも用意されている問いで開けます。</p>
           <h3>授業モードで、クラスの回答を集める</h3>
-          <p>教師1名と児童・生徒40名までが参加できます。回答は最初は教師だけに届きます。「クラス全員」に切り替えた後に初めて送信された回答は、教師の操作でクラスに公開できます。</p>
+          <p>教師1名と児童・生徒40名までが参加できます。クラス全体で回答を集める場合、最初は教師だけに回答が届きます。グループ討議では、締め切りの後に同じグループの回答を見ながら話し合えます。投影画面では、問いとクラスに公開した回答を教室に映せます。</p>
           <div class="action-row"><a class="button secondary" href="omoi-live.html">Omoi Liveの詳しい使い方を見る</a></div>
           <p>アカウント登録は不要です。書いた意見の取り扱いは Omoi の<a class="external" href="https://omoi.viuk-light.org/画面/案内/terms.html">利用規約</a>をご確認ください。</p>
         </div>
@@ -499,7 +500,7 @@
           <h3>共有リンクと共有画像</h3>
           <p>共有 URL は、選んだラベルや問いをビット列に圧縮して載せます。同じリンクを開けば、同じ条件から話し始められます。問いの画像は 1080×1620 の PNG として、その場で生成して保存できます。質問データベースと A4 カード印刷モードは、画面の中だけで会話を完結させないための選択肢です。</p>
           <h3>Omoi Liveのしくみ</h3>
-          <p>ルームは Cloudflare Workers と Durable Objects で動いています。回答は公開範囲に応じて表示するためにサーバーに一時保存され、ルーム終了時または3時間無操作後に削除されます。授業モードでは、次の問いに進むと前の問いの回答を削除します。入室はニックネームだけで、アカウントは不要です。ルームの作成には、bot 対策（Cloudflare Turnstile）とレート制限を備えています。</p>
+          <p>ルームは Cloudflare Workers と Durable Objects で動いています。回答は公開範囲に応じて表示するためにサーバーに一時保存され、ルーム終了時または3時間無操作後に削除されます。授業モードでは、次の問いに進むと前の問いの回答とグループ内の会話を削除します。入室はニックネームだけで、アカウントは不要です。ルームの作成には、bot 対策（Cloudflare Turnstile）とレート制限を備えています。</p>
           <h3>データと検証</h3>
           <p>質問データは749問を JSON で管理し、表示用のふりがなデータを別に持ちます。ピックアップ30問は月ごとに手で選び、件数・重複・level の一致を検証するツールで確認しています。中・高669問については、採用・省略の理由と確認した文面の指紋をレビュー記録に残しています。文面を変えたときは、もう一度読み直してから反映します。</p>
           <h3>問いの報告</h3>
@@ -536,7 +537,7 @@
           <p>さまざまな人が発想と会話を得られるよう、Omoiを無償で提供しています。</p>
         </div>
         <nav aria-label="関連資料">
-          <h2>関連資料</h2><a href="omoi-docs.html">資料の一覧</a><a href="omoi-live.html">Omoi Live</a><a href="omoi-question.html">質問画面の使い方</a><a href="omoi-levels.html">選び方と深さ</a><a href="omoi-question-catalog.html">質問カタログ</a><a href="omoi-safety.html">安全な使い方</a><a href="news.html#20261203-omoi-v3">公開のお知らせ</a>
+          <h2>関連資料</h2><a href="omoi-docs.html">資料の一覧</a><a href="omoi-school.html">学校向け特設ページ</a><a href="omoi-live.html">Omoi Live</a><a href="omoi-question.html">質問画面の使い方</a><a href="omoi-levels.html">選び方と深さ</a><a href="omoi-question-catalog.html">質問カタログ</a><a href="omoi-safety.html">安全な使い方</a><a href="news.html#20261203-omoi-v3">公開のお知らせ</a>
         </nav>
       </section>
     </main>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学校で使う — Omoi Documentation</title>
+  <meta name="description" content="Omoi v3を授業で使う教師向けのガイド。問いの準備、教室への投影、Omoi Liveでの回答の受付・公開、グループ討議、15分の授業例を紹介します。">
+  <link rel="canonical" href="https://viuk-light.org/omoi-school-guide.html">
+  <link rel="icon" href="assets/viuk-light-logo.png?v=20260825" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VIUK-Light">
+  <meta property="og:title" content="学校で使う — Omoi Documentation">
+  <meta property="og:description" content="問いの準備から投影、Omoi Liveでの回答の受付・公開まで。Omoiを使った15分の授業例も掲載しています。">
+  <meta property="og:url" content="https://viuk-light.org/omoi-school-guide.html">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="interior.css?v=20261108-catalog-versions-1">
+  <link rel="stylesheet" href="site-brand.css?v=20261108-desktop-85-1">
+  <script defer src="docs.js?v=20260913-layout-3"></script>
+</head>
+<body class="docs-body" data-product="omoi">
+  <a class="skip-link" href="#docs-content">本文へ移動</a>
+  <header class="docs-topbar">
+    <a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="638" src="assets/viuk-light-logo.png?v=20260825" width="712"><span>VIUK-Light</span></a>
+    <a class="docs-title-link" href="omoi-docs.html"><span>Omoi</span><span class="docs-title-context">/ 資料</span></a>
+    <nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi.viuk-light.org/">公開版のOmoiを開く</a></nav>
+  </header>
+  <div class="docs-layout">
+    <aside aria-label="Omoiドキュメントナビゲーション" class="docs-sidebar">
+      <details class="docs-mobile-nav" data-doc-mobile-nav open>
+        <summary>Omoiの目次</summary>
+        <div class="docs-sidebar-content">
+          <a class="docs-back" href="omoi.html">Omoi<span>製品紹介へ</span></a>
+          <div class="docs-search">
+            <label for="omoi-doc-filter">目次を検索</label>
+            <input data-doc-filter id="omoi-doc-filter" placeholder="キーワードを入力" type="search">
+            <p data-doc-search-status role="status"></p>
+          </div>
+          <div class="docs-group" data-doc-group>
+            <p class="docs-group-label">はじめに</p>
+            <a data-doc-link href="omoi-docs.html">概要</a>
+            <a data-doc-link href="omoi-concept.html">Omoi（重い・想い・思い）</a>
+            <a data-doc-link href="omoi-details.html">Omoiについて</a>
+            <a data-doc-link href="omoi-getting-started.html">Omoiをはじめる</a>
+          </div>
+          <div class="docs-group" data-doc-group>
+            <p class="docs-group-label">使い方</p>
+            <a data-doc-link href="omoi-levels.html">始め方と深さ</a>
+            <a data-doc-link href="omoi-question.html">質問画面</a>
+            <a aria-current="page" data-doc-link href="omoi-school-guide.html">学校で使う</a>
+          </div>
+          <div class="docs-group" data-doc-group>
+            <p class="docs-group-label">機能から探す</p>
+            <a data-doc-link href="omoi-live.html">対話モード（Omoi Live）</a>
+            <a data-doc-link href="omoi-getting-started.html#classroom-mode">学校・若者向けと授業モード</a>
+            <a data-doc-link href="omoi-getting-started.html#pickup-questions">今月のピックアップ質問</a>
+            <a data-doc-link href="omoi-question.html#section-2">問いの要点・ヒント・背景</a>
+            <a data-doc-link href="omoi-getting-started.html#section-8">続きから話す</a>
+            <a data-doc-link href="omoi-getting-started.html#section-10">表示設定</a>
+            <a data-doc-link href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
+            <a data-doc-link href="omoi-question.html#section-4">共有・印刷</a>
+            <a data-doc-link href="omoi-getting-started.html#section-11">質問データベース</a>
+            <a data-doc-link href="omoi-contributing.html#section-2">問いを報告</a>
+          </div>
+          <div class="docs-group" data-doc-group>
+            <p class="docs-group-label">データと品質</p>
+            <a data-doc-link href="omoi-question-catalog.html">質問カタログ</a>
+            <a data-doc-link href="omoi-data.html">データ構造</a>
+            <a data-doc-link href="omoi-editorial.html">編集方針</a>
+            <a data-doc-link href="omoi-accessibility.html">アクセシビリティ</a>
+            <a data-doc-link href="omoi-validation.html">検証と公開</a>
+            <a data-doc-link href="omoi-technical.html">技術仕様</a>
+            <a data-doc-link href="omoi-safety.html">安全設計</a>
+          </div>
+          <div class="docs-group" data-doc-group>
+            <p class="docs-group-label">参加する</p>
+            <a data-doc-link href="omoi-contributing.html">質問データに参加する</a>
+          </div>
+          <div class="docs-group" data-doc-group>
+            <p class="docs-group-label">ヘルプ</p>
+            <a data-doc-link href="omoi-help.html">ヘルプ</a>
+          </div>
+        </div>
+      </details>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-heading">
+        <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
+        <header class="docs-hero">
+          <h1>学校で使う</h1>
+          <p class="docs-lead">問いを選んで教室に投影し、話し合いを始められます。Omoi Liveでは児童・生徒の端末から回答を集めたり、グループで話し合ったりできます。Omoi v3の開発版に沿った、教師向けのガイドです。</p>
+          <div class="docs-hero-actions">
+            <a class="button primary" href="#prepare">授業の準備を見る</a>
+            <a class="text-link" href="omoi-school.html">学校での活用を見る</a>
+          </div>
+        </header>
+      </div>
+      <aside class="page-toc">
+        <details open>
+          <summary>このページ</summary>
+          <nav aria-label="ページ内の目次">
+            <a href="#prepare">授業の前に問いを選ぶ</a>
+            <a href="#projector">教室の画面に投影する</a>
+            <a href="#classroom-live">各自の端末から回答する</a>
+            <a href="#groups">グループで話し合う</a>
+            <a href="#lesson">15分の授業例</a>
+            <a href="#privacy">参加と回答の扱い</a>
+          </nav>
+        </details>
+      </aside>
+      <div class="docs-article">
+        <section class="docs-page-content">
+          <section>
+            <h2 id="prepare">授業の前に問いを選ぶ</h2>
+            <ol>
+              <li>Omoiで「はじめる」を押し、「学校・若者向け」から「教師」を選びます。</li>
+              <li>「自分で設定する」でカテゴリー、話の深さ、問いの数を決めます。一問ずつ選ぶ場合は「問いを個別に選ぶ」の「問いを選ぶ」を開き、言葉やテーマで探します。</li>
+              <li>投影やOmoi Liveで使う場合は「授業モードで始める」をオンにします。「重い内容を避ける」もオンになるので、両方の設定を確認します。</li>
+              <li>「この条件で始める」から「セットの確認」に進み、問いの文面と表示順を確認します。外したい問いは一覧の「×」で取り除けます。</li>
+            </ol>
+            <p>カテゴリーを選ぶと、学校・若者向け以外の問いも候補に入ります。初めての授業では深さ「低」の問いを一つ選び、クラスで想像しやすい場面か確かめてください。<a href="omoi-getting-started.html#classroom-mode">学校・若者向けの設定を確認する</a></p>
+            <p>紙で配る場合は、「セットの確認」の「印刷」を押すとワークシートを開けます。用紙に載せる問いを確認し、必要に応じて「背景・ヒント・用語も載せる」を選びます。</p>
+            <p>同じセットを各自の端末で開く場合は、「共有」でリンクをコピーして渡します。授業ルームに招く場合は、ルームの「招待する」に表示されたリンクを使います。</p>
+          </section>
+          <section>
+            <h2 id="projector">教室の画面に投影する</h2>
+            <h3>問いを投影して話し合う</h3>
+            <ol>
+              <li>教師の端末をプロジェクターや教室のモニターにつなぎ、「セットの確認」で「このセットで始める」を押します。</li>
+              <li>大きく表示された場面と問いを読みます。「全画面」が表示される場合は、そのボタンで画面いっぱいに表示できます。</li>
+              <li>クラスで考える時間を取り、話し終えたら「次の問いを見る」を押します。「前の問い」で戻れます。途中で終えるときは「ここで終える」、最後の問いでは「すべての問いを終える」を押します。</li>
+            </ol>
+            <figure class="docs-screenshot">
+              <img src="assets/omoi/v3/classroom-mode.png" width="1440" height="900" alt="投影向けの画面。場面に続いて問いが大きく表示され、下に前後の問いへ移動するボタンがある。" loading="lazy" decoding="async">
+              <figcaption>投影向けの授業モードでは、場面文と問いを大きく表示します。</figcaption>
+            </figure>
+            <p>投影と口頭の話し合いで進めるときは、児童・生徒の端末は不要です。文字や読みの設定は、質問画面の資料で確認できます。<a href="omoi-question.html#section-3">文字サイズ・ふりがなの設定</a></p>
+            <h3>Omoi Liveの授業ルームを投影する</h3>
+            <p>教師画面の「投影画面を開く」で、別のタブに表示専用の画面を開けます。投影する端末が別にある場合は「投影用リンクをコピー」を使います。投影画面には、現在の問いと場面、クラス全員に公開済みの回答が表示されます。<a href="#classroom-live">授業ルームの作り方</a></p>
+          </section>
+          <section>
+            <h2 id="classroom-live">各自の端末から回答する</h2>
+            <p>Omoi Liveでは教師1名と児童・生徒40名までが、ブラウザから同じ授業ルームに参加できます。入室にはニックネームを使い、アカウント登録は不要です。</p>
+            <ol>
+              <li>「教師」で「授業モードで始める」をオンにして「セットの確認」に進みます。必要なら「入室パスワード（任意）」に6〜64文字で設定し、「Omoi Liveで授業を始める」を押します。</li>
+              <li>教師として入室し、「招待する」に表示された参加者用のリンク、QRコード、または6文字のルームコードを児童・生徒に渡します。パスワードを設定した場合は別途伝えます。</li>
+              <li>待機画面で「クラス全体で回答を集める」を選び、児童・生徒が入室したら「授業を始める」を押します。児童・生徒は公開範囲を確認して考えを送り、書かない場合は「書かずに済ませる」を選べます。</li>
+              <li>教師は「回答を締め切る」または「回答を公開する」を押し、話し合いが済んだら「次の問いへ」で進めます。「授業を終える」でルームを閉じます。</li>
+            </ol>
+            <p>回答の公開範囲は最初は「教師のみ」です。「クラス全員」に切り替えた後に初めて送信された回答が、教師の公開操作でクラスに表示されます。公開範囲は書き始める前に伝えてください。<a href="omoi-live.html#classroom-live">授業ルームの詳しい操作</a></p>
+            <p>「全員の提出を待ってから締め切る」をオンにすると、入室した児童・生徒の提出がそろうまで受付を続けます。「書かずに済ませる」も提出に含まれます。「授業メモ」は問いごとに教師のタブに一時保存し、授業中と終了時にまとめてコピーできます。</p>
+          </section>
+          <section>
+            <h2 id="groups">グループで話し合う</h2>
+            <ol>
+              <li>教師は授業ルームの待機画面で「グループで話し合う」を選び、2〜10のグループを設定します。</li>
+              <li>各グループに6文字のグループコードを伝えます。児童・生徒は授業ルームに入室し、「グループに参加する」で自分のグループコードを入力します。</li>
+              <li>問いへの回答を教師が締め切ると、児童・生徒は同じグループの回答を見て、グループ内でメッセージを送れます。</li>
+            </ol>
+            <p>教師は提出された回答を確認できます。討議のメッセージは同じグループの児童・生徒の画面に表示されます。</p>
+          </section>
+          <section>
+            <h2 id="lesson">15分の授業例</h2>
+            <p>友達から助言を受ける場面を使い、伝え方で受け止め方がどう変わるかを考えます。「班の発表練習」で検索すると、例に使う深さ「低」の問いを探せます。</p>
+            <blockquote>班の発表練習で、友達から「少し早口で聞き取れない」と言われた。みんなの前で言われるのと、後で二人のときに聞くのとでは、受け止め方はどう違う？</blockquote>
+            <ol>
+              <li><strong>3分 · 場面を読む。</strong> 問いを表示し、どちらの場面でも友達から伝えられる内容は同じだと確認します。</li>
+              <li><strong>3分 · 自分の理由を一つ考える。</strong> 手元の紙やOmoi Liveに書きます。Omoi Liveでこの回の回答を全員で読む場合は、書き始める前に公開範囲を知らせて「クラス全員」に設定します。</li>
+              <li><strong>6分 · 違う考えを聞く。</strong> 挙手した人の話や、クラスに公開した回答を手がかりに、「どんな条件なら受け止め方が変わる？」と考えます。</li>
+              <li><strong>3分 · 振り返る。</strong> 「自分が助言する側なら、どこで、どう伝えるか」を一文で考えます。</li>
+            </ol>
+          </section>
+          <section>
+            <h2 id="privacy">参加と回答の扱い</h2>
+            <ul>
+              <li>始める前に、話したり書いたりするかは各自が選べることを伝えます。身近な話題でも、実際の経験や友達の名前を話す必要はありません。</li>
+              <li>児童・生徒には「招待する」に表示された参加者用リンクを渡し、教師用リンクは教師の手元で管理します。授業ルームを教室に映すときは、クラスに公開済みの回答だけを表示する投影用画面を使えます。</li>
+              <li>Omoi Liveの授業モードでは、次の問いに進むと前の回答とグループの会話がサーバーから削除されます。ルームは終了時または3時間無操作後に削除されます。参加者の画面やスクリーンショットに回答が残ることがあります。</li>
+            </ul>
+            <div class="link-list">
+              <a href="omoi-live.html#privacy">Omoi Liveのデータとプライバシー</a>
+              <a href="omoi-safety.html#section-4">Omoiの安全設計</a>
+              <a href="https://github.com/VIUK-Light/Omoi/blob/7cbbb5edd4321a009095d3c98c5ab9279102603e/画面/案内/terms.html">Omoi v3の利用規約（GitHub）</a>
+              <a href="https://github.com/VIUK-Light/Omoi/tree/7cbbb5edd4321a009095d3c98c5ab9279102603e/omoi-live">Omoi Liveの実装と資料（GitHub）</a>
+            </div>
+          </section>
+        </section>
+        <nav aria-label="前後の資料" class="document-pagination">
+          <a href="omoi-question.html"><span>前の資料</span><strong>質問画面</strong></a>
+          <a href="omoi-question-catalog.html"><span>次の資料</span><strong>質問カタログ</strong></a>
+        </nav>
+      </div>
+    </main>
+  </div>
+  <footer class="docs-footer">
+    <span>© 2026 VIUK-Light</span>
+    <nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">プライバシー</a></nav>
+  </footer>
+</body>
+</html>

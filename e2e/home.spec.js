@@ -46,3 +46,21 @@ test('the Omoi contents can find and open the Live guide on mobile', async ({ pa
   await expect(page).toHaveURL(/omoi-live\.html#join$/);
   await expect(page.getByRole('heading', { name: '招待する・参加する', exact: true })).toBeInViewport();
 });
+
+test('the Omoi contents lead to the school guide and school page on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/omoi-docs.html');
+
+  const contents = page.getByRole('complementary', { name: 'Omoiドキュメントナビゲーション' });
+  await contents.getByText('Omoiの目次', { exact: true }).click();
+  await contents.getByRole('searchbox', { name: '目次を検索' }).fill('学校');
+  const guide = contents.getByRole('link', { name: '学校で使う', exact: true });
+  await guide.click();
+
+  await expect(page).toHaveURL(/\/omoi-school-guide\.html$/);
+  await expect(page.getByRole('heading', { name: '学校で使う', level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: /^学校での活用を見る/ }).click();
+
+  await expect(page).toHaveURL(/\/omoi-school\.html$/);
+  await expect(page.getByRole('heading', { name: /Omoiを、\s*学校で。/, level: 1 })).toBeVisible();
+});
