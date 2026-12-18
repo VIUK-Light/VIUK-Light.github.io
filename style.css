@@ -353,3 +353,16 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .news-entry-links .news-source { font-size: 11px; }
   .news-back { padding-bottom: 48px; }
 }
+
+.home-feature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  padding: 12px 4px;
+  background: #f8f4eb;
+  font-size: clamp(12px, 3.5vw, 14px);
+  text-decoration: none;
+}
+.home-feature span:first-child { color: #a33416; font-size: .85em; font-weight: 700; }
+.home-feature:hover { text-decoration: underline; }
