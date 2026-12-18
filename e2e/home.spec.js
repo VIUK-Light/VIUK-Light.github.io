@@ -81,3 +81,18 @@ test('the school title keeps its Japanese phrase together', async ({ page }) => 
     expect(fitsOnOneLine).toBe(true);
   }
 });
+
+test('the feature flows directly into the existing home showcase', async ({ page }) => {
+  await page.goto('/');
+  const feature = page.getByRole('article', { name: '質問カードが切り開く世界' });
+  await expect(feature).toBeVisible();
+  await expect(feature.locator('a, button')).toHaveCount(0);
+  const showcase = page.locator('.feature + .home-project-showcase');
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await feature.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await showcase.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('#home-projects-title')).toBeInViewport();
+  }
+});

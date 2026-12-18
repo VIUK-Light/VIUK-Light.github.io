@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640">
+  <defs>
+    <pattern id="lines" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="9" height="9" fill="#ffedcc"/>
+      <path d="M0 0V9" stroke="#172329" stroke-width="5"/>
+    </pattern>
+    <clipPath id="window"><rect x="104" y="82" width="352" height="462" rx="4"/></clipPath>
+  </defs>
+  <g stroke="#172329" stroke-width="3">
+    <rect x="73" y="49" width="404" height="536" rx="23" transform="rotate(-12 275 317)" fill="#172329"/>
+    <rect x="73" y="43" width="404" height="536" rx="23" transform="rotate(-12 275 317)" fill="url(#lines)"/>
+    <rect x="79" y="55" width="404" height="536" rx="23" transform="rotate(-3 281 323)" fill="#172329"/>
+  </g>
+  <g transform="rotate(9 280 320)">
+    <rect x="78" y="51" width="404" height="536" rx="23" fill="#fff5df" stroke="#172329" stroke-width="3"/>
+    <g clip-path="url(#window)">
+      <path fill="#8bc5ed" d="M104 82H456V544H104z"/>
+      <circle cx="337" cy="221" r="85" fill="#ff5325"/>
+      <path fill="#fff5df" d="M86 180h51q15-32 43-24 33-54 78-4 29-1 34 19h39v9zM310 252h60q12-27 38-19 24-37 61-17v36z"/>
+      <path fill="#4263ae" d="M104 242l39 11 59-29 54 34 35-11 67 38 98-25v166H104"/>
+      <path fill="#192f60" d="M104 267q90 13 140 51 96-55 212-34v147H104"/>
+      <path fill="#ff5927" d="M104 327q81-22 171 1t181 9v211H104"/>
+      <path fill="#182329" d="M104 359q123-57 352 81v104H104"/>
+      <path fill="#fff5df" d="M247 318c141 16-101 32-13 78 53 28 152 26 59 148H133c216-130-23-102 63-175 26-22 117-38 51-51"/>
+      <g fill="#172329">
+        <path d="M177 122q16-4 25 5 8-15 29-16-20 6-27 24-11-11-27-13M135 139q11-3 18 4 6-10 20-10-15 4-19 16-8-8-19-10"/>
+        <path d="M343 362l12-73 10 73zm30 6 9-55 8 55zM149 348l9-62 8 62z"/>
+      </g>
+    </g>
+    <path d="M105 565h113m125 0h113" stroke="#172329" stroke-width="2"/>
+    <text x="280" y="572" font-family="Georgia,serif" font-size="21" text-anchor="middle" fill="#172329">Omoi</text>
+  </g>
+</svg>
