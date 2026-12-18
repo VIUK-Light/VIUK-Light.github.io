@@ -21,10 +21,8 @@
 :is(.site-header, .docs-topbar, .site-footer) :is(.brand, .docs-brand, .footer-brand) > .brand-logo {
   display: block;
   flex: 0 0 auto;
-  width: auto;
-  height: 28px;
-  max-width: 40px;
-  object-fit: contain;
+  width: 36px;
+  height: 36px;
 }
 
 @media (max-width: 600px) {
