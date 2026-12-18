@@ -372,7 +372,22 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   line-height: 1.16;
   word-break: keep-all;
 }
-.feature-cover img { width: 100%; height: auto; }
+/* Show only the card within the original 758 × 1522 Self-Care screen. */
+.feature-card {
+  justify-self: center;
+  width: min(70%, 360px);
+  aspect-ratio: 604 / 844;
+  overflow: hidden;
+  border-radius: 5% / 3.6%;
+  transform: rotate(6deg);
+  box-shadow: 0 18px 32px #55180430;
+}
+.feature-card img {
+  width: 125.5%;
+  max-width: none;
+  height: auto;
+  transform: translate(-10.16%, -20.5%);
+}
 .feature-spread { gap: 6vw; padding-inline: min(4vw, 60px); }
 .feature h2 {
   font: 700 clamp(30px, 3.2vw, 46px)/1.55 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
@@ -398,7 +413,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
     min-height: auto;
   }
   .feature-cover .home-container { justify-items: center; }
-  .feature-cover img { width: min(88%, 350px); }
+  .feature-card { width: min(73%, 300px); margin-block: 14px; }
   .feature h1 { font-size: min(14vw, 76px); width: 6em; margin-top: 16px; }
   .feature-label { font-size: 13px; }
   .feature-spread { padding-block: 72px; }
