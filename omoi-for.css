@@ -1,4 +1,4 @@
-/* Omoi for: five identities, one quiet canvas. */
+/* Omoi for Series */
 .omoi-for-page {
   --max: 1400px;
   --bg: #fff;
@@ -16,6 +16,7 @@
   color: var(--ink);
 }
 [data-series="couples"], [data-selected-series="couples"] { --for-color: #ed702f; --for-deep: #b7491c; --for-tint: #fcf3ed; }
+[data-series="us"], [data-selected-series="us"] { --for-color: #2947ef; --for-deep: #2947ef; --for-tint: #eef1ff; }
 [data-series="family"], [data-selected-series="family"] { --for-color: #78956a; --for-deep: #45613a; --for-tint: #f1f5ef; }
 [data-series="friends"], [data-selected-series="friends"] { --for-color: #6686a2; --for-deep: #3c5c77; --for-tint: #eff4f8; }
 [data-series="adults"], [data-selected-series="adults"] { --for-color: #805e7e; --for-deep: #65435f; --for-tint: #f5f0f5; }
@@ -148,7 +149,10 @@
 .for-series-links strong { color: var(--for-deep); font-size: 20px; }
 .for-series-links span { font-size: 13px; }
 .for-series-links .for-series-link-label { color: var(--for-deep); margin-top: auto; padding-top: 6px; text-decoration: underline; text-underline-offset: 4px; }
-.for-series-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); padding: 10px 0 0; gap: 12px; }
+.for-series-section [data-series="couples"] { --for-color: #c44a5c; --for-deep: #ad364a; --for-tint: #fff1f3; }
+.for-series-section [data-series="adults"] { --for-color: #8056b0; --for-deep: #754da5; --for-tint: #f6f1fc; }
+.for-series-section [data-series="self-care"] { --for-color: #177a62; --for-deep: #177a62; --for-tint: #eaf8f4; }
+.for-series-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); padding: 10px 0 0; gap: 12px; }
 .for-series-picker a {
   position: relative;
   display: flex;
@@ -356,8 +360,8 @@
   .omoi-for-page .for-hero .project-intro { font-size: 16px; max-width: 600px; }
   .for-card-deck { max-width: 570px; margin: 15px auto 0; height: 530px; --for-spread: 48px; }
   .for-section { padding-block: 64px; }
-  .for-series-picker { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x proximity; padding-top: 10px; }
-  .for-series-picker a { flex: 0 0 104px; scroll-snap-align: center; font-size: 17px; }
+  .for-series-picker { gap: 8px; }
+  .for-series-picker a { font-size: 17px; }
   .for-series-panel { min-height: auto; gap: 28px; padding-block: 48px; }
   .for-series-panel h3 { font-size: clamp(38px, 7vw, 60px); }
   .for-panel-catch { font-size: 24px; }
@@ -383,12 +387,13 @@
   .for-cover-name { font-size: 24px; }
   .for-cover-age { font-size: 9px; }
   .for-section > .section-header h2 { font-size: 29px; }
-  .for-series-picker { gap: 8px; }
-  .for-series-picker a { flex-basis: 90px; font-size: 15px; padding-inline: 2px; }
-  .for-series-panel { grid-template-columns: 1fr; padding: 35px 0 20px; gap: 10px; }
+  .for-series-picker { gap: 4px; }
+  .for-series-picker a { font-size: clamp(13px, 3.8vw, 15px); padding-inline: 0; }
+  .for-series-panel { grid-template-columns: minmax(0, 1fr); padding: 35px 0 20px; gap: 10px; }
   .for-series-panel h3 { font-size: 54px; }
   .for-panel-brand { font-size: 18px !important; }
   .for-panel-catch { font-size: 27px; max-width: 330px; }
+  .for-panel-count { font-size: 16px; }
   .for-panel-art { min-height: 390px; }
   .for-panel-art .for-cover { width: 210px; }
   .omoi-for-page .for-difference { display: block; }

@@ -18,6 +18,8 @@
   height: auto;
   display: block;
 }
+/* The v3 captures start at the app header, without browser chrome. */
+.for-screenshot-v3 img { left: 0; top: 0; width: 100%; }
 .for-cover--screenshot {
   aspect-ratio: 650 / 890;
   border: 0;
@@ -40,12 +42,12 @@
 .for-shot figcaption { margin-top: 16px; text-align: center; font-size: 12px; color: var(--muted); }
 .for-shot a:focus-visible { outline: 3px solid var(--for-deep); outline-offset: 5px; }
 
-/* The directory screenshot is shown above the capture thumbnail and footer. */
+/* The v3 directory ends just below the four series. */
 .for-directory-screen {
   display: block;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 758 / 1265;
+  aspect-ratio: 390 / 598;
   width: min(100%, 260px);
   margin-inline: auto;
   background: #fff;
@@ -53,7 +55,7 @@
 .project-directory-media .for-directory-screen img {
   position: absolute;
   left: 0;
-  top: -1.185771%;
+  top: 0;
   display: block;
   width: 100%;
   height: auto;
@@ -65,6 +67,7 @@
   .for-shot-gallery { gap: 12px; }
 }
 @media (max-width: 600px) {
+  .for-panel-art--screens::before { inset-inline: 0; }
   .for-panel-art--screens { display: block; min-height: 0; margin-top: 14px; }
   .for-shot-gallery {
     max-width: 100%;

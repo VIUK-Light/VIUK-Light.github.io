@@ -111,7 +111,9 @@ test('the feature animates as each part comes into view and respects pause', asy
 
   await page.getByRole('button', { name: 'ページのアニメーションを停止' }).click();
   await expect.poll(motion).toEqual([]);
-  await expect(feature.getByText('749問', { exact: true }).first()).toBeAttached();
+  await expect(feature.locator('.feature-digits')).toHaveText('1,000+');
+  await expect(feature.locator('.feature-total small')).toHaveText('目標');
+  await expect(feature.locator('.feature-total .visually-hidden')).toHaveText('質問数の目標は1,000問以上');
   await feature.locator('.feature-names').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await expect.poll(motion).toEqual([]);
   await page.getByRole('button', { name: 'ページのアニメーションを再開' }).click();
@@ -119,6 +121,55 @@ test('the feature animates as each part comes into view and respects pause', asy
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(motion).toEqual([]);
-  await expect(feature.locator('.feature-names li')).toHaveCount(5);
+  await expect(feature.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care']);
   await expect(feature.locator('img, video')).toHaveCount(0);
+});
+
+test('the feature distinguishes classroom dialogue from conversation games without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+  await page.goto('/');
+  await expect(page.locator('.feature-omoi')).toContainText('重い話も、切り出せる。');
+  await expect(page.locator('.feature-omoi')).toContainText('学校の授業');
+  await expect(page.locator('.feature-digits')).toHaveText('1,000+');
+  await expect(page.locator('.feature-for')).toContainText('遊びながら、想いを伝え合う。');
+  await expect(page.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care']);
+  await page.close();
+});
+
+test('the product gallery opens the matching v3 preview without sending visitors to an unreleased game', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const gallery = page.locator('.home-product-media-gallery--omoi-for');
+  const keys = ['couples', 'us', 'adults', 'self-care'];
+  expect(await gallery.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href'))))
+    .toEqual(keys.map(key => 'omoi-for.html#for-series-' + key));
+  await gallery.locator('a[href$="#for-series-us"]').click();
+  await expect(page).toHaveURL(/omoi-for\.html#for-series-us$/);
+  const us = page.locator('#for-series-us');
+  await expect(us.getByRole('heading', { name: 'Us', exact: true })).toBeInViewport();
+  await expect(us).toContainText('開発中');
+  await expect(us.locator('a[href^="http"]')).toHaveCount(0);
+  await expect(page.getByRole('tab')).toHaveCount(keys.length);
+  const tab = page.getByRole('tab', { name: /^Us/ });
+  await expect(tab).toHaveAttribute('aria-selected', 'true');
+  await tab.press('ArrowLeft');
+  await expect(page.locator('#for-series-couples')).toContainText('ふたりクイズ');
+  await expect(us).toBeHidden();
+  await page.getByRole('tab', { name: /^Couples/ }).press('ArrowLeft');
+  await expect(page.locator('#for-series-self-care')).toBeVisible();
+  await expect(page).toHaveURL(/#for-series-self-care$/);
+
+  for (const width of [320, 390, 560, 561, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('links to the former Family and Friends panels lead to Us', async ({ page }) => {
+  for (const key of ['family', 'friends']) {
+    await page.goto('/omoi-for.html#for-series-' + key);
+    await expect(page).toHaveURL(/#for-series-us$/);
+    await expect(page.locator('#for-series-us')).toBeVisible();
+  }
 });

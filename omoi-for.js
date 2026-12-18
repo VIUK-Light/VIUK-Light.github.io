@@ -38,12 +38,13 @@
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const series = panels.map(panel => ({ key: panel.dataset.series, name: panel.dataset.series }));
-  const visualOrder = ['friends', 'family', 'couples', 'adults', 'self-care'];
   const animations = new Set();
   const state = { series: 'couples', intensity: 'lite', style: 'deep', flipped: false };
   const seriesFromHash = () => {
     const key = window.location.hash.startsWith('#for-series-')
       ? window.location.hash.slice('#for-series-'.length) : null;
+    // Family and Friends now live in Us. Keep existing bookmarks working.
+    if (key === 'family' || key === 'friends') return 'us';
     return series.some(item => item.key === key) ? key : null;
   };
   const replaceSeriesHash = key => {
@@ -126,14 +127,15 @@
     if (!series.some(item => item.key === key)) return;
     state.series = key;
     page.dataset.selectedSeries = key;
-    const selectedPosition = visualOrder.indexOf(key);
-    cards.forEach(card => {
-      let slot = visualOrder.indexOf(card.dataset.series) - selectedPosition;
-      if (slot > 2) slot -= 5;
-      if (slot < -2) slot += 5;
-      card.style.setProperty('--slot', String(slot));
-      card.style.setProperty('--card-z', String(5 - Math.abs(slot)));
-      card.style.setProperty('--card-y', Math.abs(slot) * 12 + 'px');
+    const selectedPosition = cards.findIndex(card => card.dataset.series === key);
+    cards.forEach((card, index) => {
+      // Centre the fan between the two middle cards for an even-sized deck.
+      const offset = (index - selectedPosition + cards.length) % cards.length;
+      const depth = Math.min(offset, cards.length - offset);
+      const slot = offset <= cards.length / 2 ? offset : offset - cards.length;
+      card.style.setProperty('--slot', String(slot - (cards.length % 2 === 0 ? .5 : 0)));
+      card.style.setProperty('--card-z', String(cards.length - depth));
+      card.style.setProperty('--card-y', depth * 12 + 'px');
       card.classList.toggle('is-selected', card.dataset.series === key);
     });
     tabs.forEach(tab => {
@@ -235,9 +237,18 @@
   });
 
   page.classList.add('for-enhanced');
-  const initialSeries = seriesFromHash();
-  if (initialSeries) manualSelection = true;
-  selectSeries(initialSeries || 'couples', false);
+  const showLinkedSeries = () => {
+    const key = seriesFromHash();
+    if (!key) return;
+    markManual();
+    selectSeries(key, false);
+    const panel = document.getElementById('for-series-' + key);
+    if (window.location.hash !== '#' + panel.id) replaceSeriesHash(key);
+    // The target can be hidden when the browser first follows the fragment.
+    panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+  if (seriesFromHash()) showLinkedSeries();
+  else selectSeries('couples', false);
   // Read the final card poses before starting any of the entrance animations.
   const poses = cards.map(card => getComputedStyle(card).transform);
   cards.forEach((card, i) => animate(card, [
@@ -272,10 +283,5 @@
   document.addEventListener('site-motion-change', updatePolicy);
   document.addEventListener('visibilitychange', updatePolicy);
   reducedMotion.addEventListener('change', updatePolicy);
-  window.addEventListener('hashchange', () => {
-    const key = seriesFromHash();
-    if (!key || key === state.series) return;
-    markManual();
-    selectSeries(key, false);
-  });
+  window.addEventListener('hashchange', showLinkedSeries);
 })();

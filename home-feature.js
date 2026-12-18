@@ -17,7 +17,7 @@
   });
 
   // Follow the site's pause control and the OS motion preference. When disabled
-  // the static poster shows the final count and all five series immediately.
+  // the static poster shows the final count and all series immediately.
   function setMotion(enabled) {
     if (enabled) {
       scenes.forEach(scene => observer.observe(scene));
