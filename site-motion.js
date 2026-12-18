@@ -137,7 +137,7 @@
     '.project-overview-heading, .project-overview-copy, .project-journey-heading, ' +
     '.product-resources > *, .for-series-section > .section-header, .for-series-card, ' +
     '.for-flow-list > li, .project-directory-copy, .project-directory-media > *, ' +
-    '.home-showcase-heading, .home-product-copy, .home-product-media > *, .home-news'
+    '.home-showcase-heading h1, .home-product-copy, .home-product-media > *, .home-news'
   )];
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

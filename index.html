@@ -39,11 +39,12 @@
     "description": "会話や振り返りのためのOmoiシリーズを公開する、オープンソースの開発プロジェクトです。"
   }
   </script>
-  <link rel="stylesheet" href="style.css?v=omoi-feature-3">
+  <link rel="stylesheet" href="style.css?v=20261103-header-height-2">
     <link rel="stylesheet" href="omoi-for-screens.css?v=20261017-screens">
     <link rel="stylesheet" href="site-motion.css?v=20261017-footer-1">
     <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
     <link rel="stylesheet" href="site-brand.css?v=20261218">
+    <link rel="stylesheet" href="home-feature.css">
   </head>
   <body class="home-page" data-motion-page>
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -66,56 +67,62 @@
     <main id="main-content" class="site-main" tabindex="-1">
 
       <article class="feature" aria-labelledby="feature-title">
-        <div class="feature-cover">
-          <div class="home-container">
-            <div>
-              <p class="feature-label">特集　／　Omoi と Omoi for</p>
-              <h1 id="feature-title">質問カードが<wbr>切り開く世界</h1>
+        <header class="feature-intro">
+          <div class="feature-frame">
+            <div class="feature-copy">
+              <p class="feature-brand">Omoi <span>/</span> Omoi for</p>
+              <h1 id="feature-title" aria-label="質問カードが切り開く世界"><span>質問カードが</span><span>切り開く世界</span></h1>
+              <p class="feature-lead">ひとりで。ふたりで。教室のみんなで。</p>
             </div>
-            <div class="feature-card">
-              <img src="assets/omoi-for/screenshots/self-care-question.png" width="758" height="1522" alt="Omoi for Self-Care「休みの日に予定をひとつ減らすなら、何を減らしたい？」">
+            <div class="feature-type" aria-hidden="true">
+              <div class="feature-mark">
+                <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
+              </div>
             </div>
           </div>
-        </div>
+          <div class="feature-band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </header>
 
-        <section class="feature-spread home-container">
-          <div>
-            <p class="feature-label">Omoi</p>
-            <h2>バスが一日二本の町で。</h2>
-            <p>病院の予約は朝の九時。始発のバスに乗っても、着くのは十時。近所の人が車で送ってくれるという。お金を払ってお願いしてもいいだろうか。</p>
-            <p>Omoiは、社会の仕組みや価値観について話し合うための質問カードです。ここで取り上げる一枚は、個人の車で人を乗せてお金を受け取るときのルールを問いかけます。</p>
-            <p>「乗せてもらえると助かるよね」<br>「うん。でも、事故が起きたら誰が払うの？」</p>
-            <p>ここで、運転を頼まれた側に回ってみる。どんな保険があれば、自分なら引き受けられるだろう。</p>
-          </div>
-          <figure>
-            <img src="assets/omoi/v3/question-mid.png" width="780" height="1688" loading="lazy" alt="個人の車による有料送迎を、既存のバスやタクシーと同じ安全・補償条件が整うまで制限してよいかを問うOmoiの画面">
-          </figure>
-        </section>
-
-        <section class="feature-friends">
-          <div class="feature-spread home-container">
-            <div>
-              <p class="feature-label">Omoi for Friends</p>
-              <h2>「あのとき、駅で待っててくれたことかな」</h2>
-              <p>「私にしてもらってうれしかった、小さなことはある？」</p>
-              <p>友達にそう聞かれて思い出したのは、初めて行く駅で改札を間違えた日のこと。電話をかけたら、「そこにいて。そっちに行くよ」と言ってくれた。</p>
-              <p>カードをもう一枚めくる。「そのとき、どんな気持ちでしたか？」</p>
-              <p>「遅刻したし、怒ってると思ってた。声を聞いたら、ほっとしたんだよね」</p>
-              <p>Omoi for は、友達、恋人、家族など、話す相手に合わせて問いを選べます。ひとりで考えたい日には、Self-Care もあります。</p>
+        <section class="feature-omoi">
+          <div class="feature-frame">
+            <div class="feature-copy">
+              <h2 class="feature-brand">Omoi</h2>
+              <p class="feature-line"><span>答えが違う。</span><span>だから、話したい。</span></p>
             </div>
-            <figure>
-              <img src="assets/omoi-for/screenshots/friends-question.png" width="758" height="1522" loading="lazy" alt="友達にしてもらってうれしかったことを聞くカード">
-              <img src="assets/omoi-for/screenshots/friends-follow-up.png" width="758" height="1522" loading="lazy" alt="そのときの気持ちを尋ねる次のカード">
-            </figure>
+            <p class="feature-total">
+              <span class="visually-hidden">749問</span>
+              <span aria-hidden="true" class="feature-digits">
+                <b><span>7</span></b><b><span>4</span></b><b><span>9</span></b><small>問</small>
+              </span>
+            </p>
+          </div>
+          <div class="feature-topics" aria-hidden="true">
+            <div><span>人間関係</span><span>学校</span><span>社会</span><span>テクノロジー</span><span>仕事</span><span>お金</span><span>倫理</span><span>家族</span><span>環境</span><span>人生</span></div>
           </div>
         </section>
 
-        <section class="feature-future">
-          <p class="feature-label">質問カードのこれから</p>
-          <h2>あの町の話を、<wbr>教室の外へ。</h2>
-          <p>最初のバスの話には、まだ登場していない人がいます。毎朝その路線を走る運転手さんです。</p>
-          <p>たとえば、授業で同じカードを囲んだ生徒たちが、地元のバス会社を訪ねてみたらどうでしょう。「始発を一時間早くするには、何が必要ですか」と聞いてみる。運転手さんの一日の始まりを知ったあと、もう一度、同じ問いを読む。</p>
-          <p>Omoi Live では今、クラスのみんなが書いた意見を一斉に見せ合えます。見学の前と後で二度、意見を交わしてみる。二度目には、どんな理由が書き添えられるでしょうか。</p>
+        <section class="feature-for">
+          <div class="feature-frame">
+            <h2 class="feature-brand">Omoi for</h2>
+            <ul class="feature-names" lang="en">
+              <li>Couples</li>
+              <li>Family</li>
+              <li>Friends</li>
+              <li>Adults</li>
+              <li>Self-Care</li>
+            </ul>
+            <p class="feature-line"><span>いつもの人と、</span><span>初めての話を。</span></p>
+          </div>
+        </section>
+
+        <section class="feature-live">
+          <div class="feature-frame">
+            <div class="feature-copy">
+              <h2 class="feature-brand">Omoi Live</h2>
+              <p class="feature-line"><span>ひとつの問いに、</span><span>教室じゅうの声。</span></p>
+              <p class="feature-lead">いつか、海の向こうのクラスとも。</p>
+            </div>
+          </div>
         </section>
       </article>
 
@@ -270,6 +277,7 @@
 
     </footer>
 <script src="site-nav.js?v=20261017-ja-1" defer></script>
-<script defer src="site-motion.js?v=20261017-scale-1"></script>
+<script defer src="site-motion.js?v=home-feature-1"></script>
+<script defer src="home-feature.js"></script>
 </body>
 </html>

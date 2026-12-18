@@ -96,3 +96,29 @@ test('the feature flows directly into the existing home showcase', async ({ page
     await expect(page.locator('#home-projects-title')).toBeInViewport();
   }
 });
+
+test('the feature animates as each part comes into view and respects pause', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const feature = page.locator('.feature');
+  const motion = () => feature.evaluate(el => el.getAnimations({ subtree: true }).map(a => a.animationName));
+  await expect.poll(motion).toContain('feature-fan');
+  expect(await motion()).not.toContain('feature-count');
+  await feature.locator('.feature-total').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(motion).toContain('feature-count');
+  await expect.poll(motion).toContain('feature-scroll');
+
+  await page.getByRole('button', { name: 'ページのアニメーションを停止' }).click();
+  await expect.poll(motion).toEqual([]);
+  await expect(feature.getByText('749問', { exact: true }).first()).toBeAttached();
+  await feature.locator('.feature-names').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(motion).toEqual([]);
+  await page.getByRole('button', { name: 'ページのアニメーションを再開' }).click();
+  await expect.poll(motion).toContain('feature-wheel');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(motion).toEqual([]);
+  await expect(feature.locator('.feature-names li')).toHaveCount(5);
+  await expect(feature.locator('img, video')).toHaveCount(0);
+});
