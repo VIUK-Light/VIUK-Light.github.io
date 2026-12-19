@@ -136,7 +136,7 @@ test('the feature distinguishes classroom dialogue from conversation games witho
   await page.close();
 });
 
-test('the product gallery opens the matching v3 preview without sending visitors to an unreleased game', async ({ page }) => {
+test('the product gallery opens the matching series section on the Omoi for page', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -147,18 +147,10 @@ test('the product gallery opens the matching v3 preview without sending visitors
   await gallery.locator('a[href$="#for-series-us"]').click();
   await expect(page).toHaveURL(/omoi-for\.html#for-series-us$/);
   const us = page.locator('#for-series-us');
-  await expect(us.getByRole('heading', { name: 'Us', exact: true })).toBeInViewport();
-  await expect(us).toContainText('開発中');
-  await expect(us.locator('a[href^="http"]')).toHaveCount(0);
-  await expect(page.getByRole('tab')).toHaveCount(keys.length);
-  const tab = page.getByRole('tab', { name: /^Us/ });
-  await expect(tab).toHaveAttribute('aria-selected', 'true');
-  await tab.press('ArrowLeft');
-  await expect(page.locator('#for-series-couples')).toContainText('ふたりクイズ');
-  await expect(us).toBeHidden();
-  await page.getByRole('tab', { name: /^Couples/ }).press('ArrowLeft');
-  await expect(page.locator('#for-series-self-care')).toBeVisible();
-  await expect(page).toHaveURL(/#for-series-self-care$/);
+  await expect(us.getByRole('heading', { name: /^Us/, level: 3 })).toBeInViewport();
+  await expect(us).toContainText('ひとりじめ');
+  await expect(us).toContainText('380問');
+  await expect(page.locator('h1')).toHaveCount(1);
 
   for (const width of [320, 390, 560, 561, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });

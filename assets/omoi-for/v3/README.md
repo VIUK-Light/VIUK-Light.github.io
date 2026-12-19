@@ -1,12 +1,23 @@
 # Omoi for Series v3 の実画面
 
-[Omoi-for-Series の v3 ブランチ、067f5cf](https://github.com/VIUK-Light/Omoi-for-Series/tree/067f5cf9a6c17d279a5801c88382b272e80a1ef6/docs/screenshots) の PNG をそのまま使用しています。開発中の画面です。表示範囲は `omoi-for-screens.css` で指定しています。
+[Omoi-for-Series の v3 ブランチ、44bc7d72](https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72) の `docs/screenshots/` にある PNG をそのまま使用しています。
 
 | ファイル | 画面 |
 | --- | --- |
 | `home-v3.png` | 4シリーズの一覧 |
-| `couples-quiz-guess.png` | Couples のふたりクイズで相手の答えを予想する画面 |
+| `couples-v3-modes.png` | Couples の遊び方選択（各自の端末 / 一つの端末） |
+| `couples-quiz-create.png` | Couples のふたりクイズで本音とおとりを決める画面 |
+| `couples-quiz-guess.png` | Couples のふたりクイズで相手の本音を予想する画面 |
 | `us-v3-menu.png` | Us のゲーム選択 |
 | `us-v3-sync.png` | Us の「ひとりじめ」 |
+| `us-v3-split.png` | Us の「ぴったり半分」（本音役の選択） |
+| `us-v3-split-reveal.png` | Us の「ぴったり半分」（ぴったり分かれた答え合わせ） |
+| `us-v3-predict.png` | Us の「なんて答える？」（遊び方の説明カード） |
+| `us-v3-handoff.png` | Us の「なんて答える？」（スマホの受け渡し） |
+| `us-v3-guess.png` | Us の「なんて答える？」（みんなの予想） |
+| `us-v3-score.png` | Us の「なんて答える？」（答え合わせ） |
+| `us-v3-live.png` | Us の Omoi Live（各自の端末で回答） |
+| `adults-v3-modes.png` | Adults の遊び方選択（18歳以上向け） |
+| `self-care-v3-modes.png` | Self-Care の設定選択（Lite / Deep、通常 / 深掘り） |
 
-公開版のカードは [screenshots](../screenshots/) にあります。
+これまでのシリーズのカード画面は [../screenshots/](../screenshots/) にあります。
