@@ -18,37 +18,18 @@
   height: auto;
   display: block;
 }
+/* The 734px Couples capture starts higher than the other cards. */
+.for-screenshot-couples img { left: -6%; top: -27%; width: 112%; }
 /* The v3 captures start at the app header, without browser chrome. */
 .for-screenshot-v3 img { left: 0; top: 0; width: 100%; }
-.for-cover--screenshot {
-  aspect-ratio: 650 / 890;
-  border: 0;
-  background: #fff;
-  border-radius: 16px;
-}
-.for-cover--screenshot::before { display: none; }
-.for-panel-art--screens { min-height: 460px; }
-.for-shot-gallery {
-  width: 100%;
-  max-width: 560px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  padding: 18px 8px 40px;
-}
-.for-shot { min-width: 0; margin: 0; transform: rotate(-3deg); }
-.for-shot:nth-child(2) { transform: translateY(32px) rotate(3deg); }
-.for-shot .for-screenshot-card { box-shadow: 0 20px 30px -20px #20334448; }
-.for-shot figcaption { margin-top: 16px; text-align: center; font-size: 12px; color: var(--muted); }
-.for-shot a:focus-visible { outline: 3px solid var(--for-deep); outline-offset: 5px; }
 
-/* The v3 directory ends just below the four series. */
+/* Keep all five series in frame, ending above the capture thumbnail. */
 .for-directory-screen {
   display: block;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 390 / 598;
-  width: min(100%, 260px);
+  aspect-ratio: 758 / 1280;
+  width: min(100%, 230px);
   margin-inline: auto;
   background: #fff;
 }
@@ -60,30 +41,4 @@
   width: 100%;
   height: auto;
   max-width: none;
-}
-
-@media (max-width: 1100px) and (min-width: 601px) {
-  .for-panel-art--screens { min-height: 360px; }
-  .for-shot-gallery { gap: 12px; }
-}
-@media (max-width: 600px) {
-  .for-panel-art--screens::before { inset-inline: 0; }
-  .for-panel-art--screens { display: block; min-height: 0; margin-top: 14px; }
-  .for-shot-gallery {
-    max-width: 100%;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(76%, 260px);
-    align-items: start;
-    justify-content: start;
-    gap: 14px;
-    padding: 12px 10px 24px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 10px;
-    overscroll-behavior-x: contain;
-    scrollbar-color: var(--for-deep) transparent;
-  }
-  .for-shot, .for-shot:nth-child(2) { transform: none; scroll-snap-align: start; }
-  .for-shot figcaption { margin-top: 12px; }
 }
