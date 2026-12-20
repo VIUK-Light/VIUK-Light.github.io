@@ -66,10 +66,12 @@
   font-weight: 700;
 }
 
-.school-release {
-  margin: 20px 0 0;
-  color: var(--muted);
-  font-size: .875rem;
+.school-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  gap: 6px;
 }
 
 .school-hero-figure {

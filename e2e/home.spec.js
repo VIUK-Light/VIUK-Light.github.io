@@ -59,10 +59,14 @@ test('the Omoi contents lead to the school guide and school page on mobile', asy
 
   await expect(page).toHaveURL(/\/omoi-school-guide\.html$/);
   await expect(page.getByRole('heading', { name: '学校で使う', level: 1 })).toBeVisible();
+  await expect(page.locator('.docs-hero')).not.toContainText(/開発中|開発版/);
+  await expect(page.getByRole('link', { name: /^Omoiを開く/ })).toHaveAttribute('href', 'https://omoi.viuk-light.org/');
   await page.getByRole('link', { name: /^学校での活用を見る/ }).click();
 
   await expect(page).toHaveURL(/\/omoi-school\.html$/);
   await expect(page.getByRole('heading', { name: '教育現場向けのOmoi', exact: true, level: 1 })).toBeVisible();
+  await expect(page.locator('.school-hero')).not.toContainText(/開発中|開発版/);
+  await expect(page.getByRole('link', { name: /^Omoiを開く/ })).toHaveAttribute('href', 'https://omoi.viuk-light.org/');
 });
 
 test('the school title keeps its Japanese phrase together', async ({ page }) => {
