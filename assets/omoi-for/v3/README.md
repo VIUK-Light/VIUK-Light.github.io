@@ -23,3 +23,7 @@
 | `self-care-v3-modes.png` | Self-Care の設定選択（Lite / Deep、通常 / 深掘り） |
 
 これまでのシリーズのカード画面は [../screenshots/](../screenshots/) にあります。
+
+## 紹介動画
+
+[Omoi for Series v3 の特集](../../../news-omoi-for-v3.html) に掲載する [紹介動画](omoi-for-v3.mp4)（60秒、1920×1080）と [ポスター](omoi-for-v3-poster.webp) です。動画では上記の実画面に、描き下ろしのイラストとオリジナルの音楽を組み合わせています。特集には動画の内容を文章でも掲載しています。
