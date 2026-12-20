@@ -1,6 +1,6 @@
 # Omoi for Series v3 の実画面
 
-Couples、Us のゲーム選択と「なんて答える？」の画面は [Omoi-for-Series の v3、415e2de](https://github.com/VIUK-Light/Omoi-for-Series/tree/415e2de4b84a59c966c86d105f9e870bcf2d015c) をローカルで動かし、Chromium で撮影しました。Omoi Live の画面にはテスト用の参加者と回答を使用しています。その他の PNG は [44bc7d72 の docs/screenshots/](https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72/docs/screenshots) から取得しました。いずれも画像は加工していません。
+Couples、Us のゲーム選択と「なんて答える？」の画面は [Omoi-for-Series の v3、415e2de](https://github.com/VIUK-Light/Omoi-for-Series/tree/415e2de4b84a59c966c86d105f9e870bcf2d015c) をローカルで動かし、Chromium で撮影しました。Omoi Live の画面にはテスト用の参加者と回答を使用しています。その他の PNG は [44bc7d72 の docs/screenshots/](https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72/docs/screenshots) から取得しました。ホーム、Adults、Self-Care も 415e2de の画面です。Adults は公開サイトと同じく、端末を選ばずに始める設定で撮影しました。Couples のメニューは、紹介用にクイズ名の下のバッジだけを非表示にして撮影しました。PNG 自体は加工していません。
 
 | ファイル | 画面 |
 | --- | --- |
@@ -26,4 +26,12 @@ Couples、Us のゲーム選択と「なんて答える？」の画面は [Omoi-
 
 ## 紹介動画
 
-[Omoi for Series v3 の特集](../../../news-omoi-for-v3.html) に掲載する [紹介動画](omoi-for-v3.mp4)（60秒、1920×1080）と [ポスター](omoi-for-v3-poster.webp) です。動画では上記の実画面に、描き下ろしのイラストとオリジナルの音楽を組み合わせています。特集には動画の内容を文章でも掲載しています。
+[製品紹介](../../../omoi-for.html#intro-video) と [v3 の特集](../../../news-omoi-for-v3.html#intro-video) で動画の長さを選べます。特集では動画の内容を文章でも読めます。
+
+| 動画 | 内容 | ポスター |
+| --- | --- | --- |
+| [30秒](omoi-for-v3-30s.mp4) | 雨の日の三択から4つのシリーズを紹介 | [画像](omoi-for-v3-30s-poster.webp) |
+| [1分](omoi-for-v3.mp4) | イラストと実画面でたどる会話ゲーム | [画像](omoi-for-v3-poster.webp) |
+| [2分](omoi-for-v3-120s.mp4) | 実際の操作画面で見る各シリーズと Omoi Live の使い方 | [画像](omoi-for-v3-120s-poster.webp) |
+
+3本とも 1920×1080、30 fps、H.264 / AAC です。2分版では v3 の端末別の表示や、テスト用のルームでの出題・予想・答え合わせも紹介しています。

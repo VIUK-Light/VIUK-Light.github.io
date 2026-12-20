@@ -63,7 +63,7 @@
                     <td>質問カードの表示とUsのゲームの進行はブラウザーで処理します。Usの「なんて答える？」では同じタブのsessionStorageに進行状況を持ちます。</td>
                   </tr>
                   <tr>
-                    <th scope="row">各自の端末で遊ぶ場合</th>
+                    <th scope="row">Omoi Live（Couples・Us）</th>
                     <td>Cloudflare WorkersのAPIとWebSocketを使います。部屋ごとの参加者や進行はDurable Objectsで管理します。</td>
                   </tr>
                   <tr>
@@ -72,7 +72,7 @@
                   </tr>
                 </tbody>
               </table>
-              <p>回答や下書きが消えるタイミングは<a href="omoi-for-safety.html#section-3">安全な使い方</a>に記載しています。</p>
+              <p>回答や得点の扱いは<a href="omoi-for-safety.html#section-3">安全な使い方</a>に記載しています。</p>
             </section>
             <section>
               <h2 id="section-2">ファイルとURL</h2>
@@ -117,7 +117,8 @@
               <h2 id="section-3">質問やお題の選び方</h2>
               <h3>質問カード</h3>
               <p>shared/question-engine.mjsは質問のintensityを優先し、指定がなければLevel 1〜2をLite、3〜4をDeepとして扱います。選んだ範囲から未使用のIDを優先して引き、周回時は可能な限り直前の質問を避けます。</p>
-              <p>CouplesのDeepは「深掘り」に固定します。1台で読むときは相談に付いた3〜4問を順に表示します。各自の端末では賛否と予想を公開してから、共通の問いに続く最大3問を扱います。</p>
+              <p>Couplesの「恋の相談室」（Deep）は「深掘り」に固定します。1台で読むときは相談に付いた3〜4問を順に表示します。Omoi Liveではふたりの意見と予想を公開したあと、共通の問いに続く最大3問を扱います。</p>
+              <p>性的な話題を除く設定では、couples/topic-filter.mjsに登録された20件の相談と、その追加の問いだけを使います。Omoi Liveではホストの設定をふたりに適用します。</p>
               <h3>ふたりクイズ</h3>
               <p>10テーマ、全100問から出題します。5問なら異なる5テーマから、10問なら全テーマから1問ずつ、20問なら2問ずつ引きます。ひとつのお題から候補を5つずつ、ふたりに重複しないように配ります。</p>
               <h3>Us</h3>
@@ -127,16 +128,16 @@
               <h2 id="section-4">データの確認</h2>
               <p>shared/content-policy.mjsが出典やレビュー状態を確認します。CouplesのLiteは個別の追加質問を表示しない場合に共通の補助質問を使います。Deepの相談に付く問いは、Liteの追加質問と別に審査します。</p>
               <p>Usの家族・友人向け316問は元のIDと改稿記録を照合します。「だれとでも」の64問は独立したデータです。</p>
-              <div class="link-list"><a href="omoi-for-levels.html#section-3">シリーズごとの収録数</a><a href="https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72a41a540e50e7962c0120266b7760581c/tools">検証ツールを読む</a></div>
+              <div class="link-list"><a href="omoi-for-levels.html#section-3">シリーズごとの収録数</a><a href="https://github.com/VIUK-Light/Omoi-for-Series/tree/415e2de4b84a59c966c86d105f9e870bcf2d015c/tools">検証ツールを読む</a></div>
             </section>
             <section>
               <h2 id="section-5">ソースと検証手順</h2>
-              <p>この資料では、Omoi for Seriesの<a href="https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72a41a540e50e7962c0120266b7760581c">v3のソース（44bc7d72）</a>を参照しています。アプリのリポジトリで次のコマンドを実行すると、ロジックと質問データを検証できます。</p>
+              <p>この資料では、Omoi for Seriesの<a href="https://github.com/VIUK-Light/Omoi-for-Series/tree/415e2de4b84a59c966c86d105f9e870bcf2d015c">v3のソース（415e2de4）</a>を参照しています。アプリのリポジトリで次のコマンドを実行すると、ロジックと質問データを検証できます。</p>
               <pre class="code-block"><code>npm ci
               npm test
               npm run verify:data</code></pre>
               <p>ルームをローカルで確認するときは、静的サイトとWorkerを別々に起動します。テスト用の端末を同じ信頼できるネットワークにつないでください。LAN内のHTTP通信は暗号化されません。マイクの利用にはHTTPSまたはlocalhostが必要です。</p>
-              <div class="link-list"><a href="https://github.com/VIUK-Light/Omoi-for-Series">Omoi for Seriesのリポジトリ</a><a href="https://github.com/VIUK-Light/Omoi-for-Series/blob/44bc7d72a41a540e50e7962c0120266b7760581c/README.md">ローカルで動かす手順</a><a href="https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72a41a540e50e7962c0120266b7760581c/docs">質問データの管理資料</a></div>
+              <div class="link-list"><a href="https://github.com/VIUK-Light/Omoi-for-Series">Omoi for Seriesのリポジトリ</a><a href="https://github.com/VIUK-Light/Omoi-for-Series/blob/415e2de4b84a59c966c86d105f9e870bcf2d015c/README.md">ローカルで動かす手順</a><a href="https://github.com/VIUK-Light/Omoi-for-Series/tree/415e2de4b84a59c966c86d105f9e870bcf2d015c/docs">質問データの管理資料</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-for-safety.html"><span>前の資料</span><strong>安全な使い方</strong></a><a href="omoi-for-help.html"><span>次の資料</span><strong>ヘルプ</strong></a></nav>

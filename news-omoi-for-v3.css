@@ -32,8 +32,6 @@
 }
 .release-title h1 span { color: var(--us); margin-right: .12em; }
 .release-title p { grid-column: 1 / -1; font-size: clamp(16px, 1.9vw, 20px); line-height: 1.8; text-wrap: balance; }
-.release-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
-.release-film figcaption { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
 .release-film details[open] { flex-basis: 100%; }
 .release-film summary { min-height: 28px; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
 .release-film p { max-width: 46em; margin-block: 12px; font-size: 16px; line-height: 1.9; color: var(--ink); }

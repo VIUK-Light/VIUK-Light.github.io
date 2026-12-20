@@ -4,11 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Omoi for Series — 質問カードと会話ゲーム — VIUK-Light</title>
-    <meta name="description" content="Omoi for Seriesの質問カードと会話ゲーム。Couplesのふたりクイズ、家族や友だちと2〜6人で遊ぶUs、大人のAdults、ひとりで使うSelf-Care。クイズやゲームをこのページで試せます。" />
+    <meta name="description" content="Omoi for Series v3の質問カードと会話ゲーム。Couplesのふたりクイズ、家族や友だちと2〜6人で遊ぶUs、大人のAdults、ひとりで使うSelf-Care。クイズやゲームをこのページで試せます。" />
     <link rel="canonical" href="https://viuk-light.org/omoi-for.html" />
     <link rel="icon" type="image/svg+xml" href="assets/viuk-light-logo.svg" />
     <link rel="stylesheet" href="interior.css?v=20261103-header-height-2" />
     <link rel="stylesheet" href="omoi-for.css?v=20261220-series-v3" />
+    <link rel="stylesheet" href="omoi-for-film.css?v=20261220" />
+    <script src="omoi-for-film.js?v=20261220" defer></script>
     <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1" />
     <link rel="stylesheet" href="site-brand.css?v=20261218" />
   </head>
@@ -44,11 +46,11 @@
           <div class="sample" id="about-title" role="group" aria-label="質問カードの例">
             <div class="sample-card">
               <div id="sample-question" aria-live="polite" aria-atomic="true">
-                <!-- v3の表示文。Couplesは通常の補助質問、Usは答え合わせ後の条件を使う。 -->
+                <!-- v3の表示文。Couplesは深掘りの問い、Usは答え合わせ後の条件を使う。 -->
                 <div data-series="couples">
                   <p>Omoi for <span>Couples</span></p>
                   <p data-front>一緒に行くなら、<br />海・山・街の<br />どれがいい？</p>
-                  <p data-back hidden>そう感じるように<br />なったきっかけは<br />ありますか？</p>
+                  <p data-back hidden>その場所で、<br />ふたりでどんな時間を<br />過ごしてみたい？</p>
                 </div>
                 <div data-series="us" hidden>
                   <p>Omoi for <span>Us</span></p>
@@ -74,6 +76,32 @@
             </button>
           </div>
         </div>
+      </section>
+
+      <section class="for-wrap film-intro" id="intro-video" aria-labelledby="intro-title">
+        <div>
+          <h2 id="intro-title">動画で見る v3</h2>
+          <p id="film-summary-30s" hidden>雨の日のデート。映画館、買い物、水族館。あの人の本音はどれ？　ふたりクイズを入り口に、4つのシリーズを30秒で紹介します。</p>
+          <p id="film-summary">ふたりで本音を当て合うCouplesや、家族や友だちと遊ぶUs。4つのシリーズでどんな話ができるか、1分で紹介します。</p>
+          <p id="film-summary-120s" hidden>1台のスマホを回して遊ぶUsから、Omoi Liveへの参加、ふたりクイズの出題と答え合わせまで。実際の画面に沿って2分で紹介します。</p>
+          <a class="guide-link" href="news-omoi-for-v3.html#intro-video">動画の内容と特集記事を読む</a>
+        </div>
+        <figure class="release-film">
+          <div class="film-versions" role="group" aria-labelledby="film-length">
+            <span id="film-length">動画の長さ</span>
+            <a href="assets/omoi-for/v3/omoi-for-v3-30s.mp4" data-poster="assets/omoi-for/v3/omoi-for-v3-30s-poster.webp" data-summary="film-summary-30s">30秒</a>
+            <a href="assets/omoi-for/v3/omoi-for-v3.mp4?v=2" data-poster="assets/omoi-for/v3/omoi-for-v3-poster.webp" data-summary="film-summary">1分</a>
+            <a href="assets/omoi-for/v3/omoi-for-v3-120s.mp4" data-poster="assets/omoi-for/v3/omoi-for-v3-120s-poster.webp" data-summary="film-summary-120s">2分</a>
+          </div>
+          <video id="film-player" width="1920" height="1080" controls playsinline preload="none"
+                 src="assets/omoi-for/v3/omoi-for-v3.mp4?v=2" poster="assets/omoi-for/v3/omoi-for-v3-poster.webp"
+                 aria-labelledby="film-title" aria-describedby="film-summary">
+            <a href="assets/omoi-for/v3/omoi-for-v3.mp4?v=2">Omoi for Series v3の紹介動画を開く</a>
+          </video>
+          <figcaption>
+            <span id="film-title" aria-live="polite" aria-atomic="true">Omoi for Series v3 紹介動画（<span id="film-duration">1分</span>）</span>
+          </figcaption>
+        </figure>
       </section>
 
       <nav class="chapter-nav" aria-label="シリーズの目次">
@@ -124,7 +152,7 @@
               <div class="for-screens">
                 <figure>
                   <a href="assets/omoi-for/v3/couples-v3-modes.png" aria-label="画像を拡大（遊び方を選ぶ）">
-                    <img src="assets/omoi-for/v3/couples-v3-modes.png" alt="Couplesのゲーム選択画面。「ふたりの話」「恋の相談室」と、Omoi Live限定の「ふたりクイズ」が並ぶ。" width="390" height="844" loading="lazy" decoding="async" />
+                    <img src="assets/omoi-for/v3/couples-v3-modes.png" alt="Couplesのゲーム選択画面。「ふたりの話」「恋の相談室」「ふたりクイズ」が並ぶ。" width="390" height="844" loading="lazy" decoding="async" />
                   </a>
                   <figcaption>遊び方を選ぶ</figcaption>
                 </figure>
@@ -139,7 +167,7 @@
               <p>本音を当てれば自分に2点。相手が自分のおとりを選んだら、さらに1点もらえます。</p>
             </div>
             <div class="try-it">
-              <p class="try-question" id="quiz-example">雨の日のデートで<br />行きたいのは？</p>
+              <p class="try-question" id="quiz-example">雨の日のデート、<br />私ならどう楽しむ？</p>
               <p id="quiz-hint">ユウさんの本音はどれだと思う？</p>
               <div class="try-choices" role="group" aria-labelledby="quiz-example quiz-hint" hidden>
                 <button type="button" data-score="0" data-reply="映画館は、はずれ。ユウさんが行きたいのは水族館でした。">映画館</button>
@@ -188,7 +216,8 @@
               <details>
                 <summary>恋愛相談を一緒に読むには</summary>
                 <p>「恋の相談室」には32件の相談があります。たとえば、結婚して名字を変えたいふたりが、お互いに相手の名字を望んでいたら。自分ならどうするか、話してみてください。</p>
-                <p>「さらに話す」を押すと、相談にまつわる問いが続きます。「前の問いへ」や「出来事に戻る」で読み返すこともできます。</p>
+                <p>「性的な話題を含む質問を排除」をオンにすると、該当する相談と追加の問いが外れ、残りの20件から選ばれます。</p>
+                <p>「さらに話す」を押すと、相談ごとに3〜4問の問いが続きます。「前の問いへ」でひとつ戻り、「相談を読み返す」で元の相談を確認できます。</p>
               </details>
             </div>
             <div class="conversation">
@@ -435,7 +464,7 @@
                 <h3 id="series-adults-title">Adults</h3>
                 <p class="lead">性や身体の話を、ふたりで。</p>
                 <p>Liteにも性に関する直接的な表現があります。始める前に、今日はどこまで話していいか、お互いに確かめてください。</p>
-                <p>ひとつの画面でカードを読むか、それぞれのスマホから答えるかを選べます。Liteは37組、より踏み込んだ内容を含むDeepは66組です。</p>
+                <p>1台のスマホで同じカードを読みながら話します。Liteは37組、より踏み込んだ内容を含むDeepは66組です。</p>
                 <div class="action-row">
                   <a class="button primary external" href="https://omoi-for.viuk-light.org/adults/">Adultsを開く</a>
                   <a href="omoi-for-adults.html">Adultsの使い方</a>
@@ -443,10 +472,10 @@
               </div>
               <div class="for-screens">
                 <figure>
-                  <a href="assets/omoi-for/v3/adults-v3-modes.png" aria-label="画像を拡大（ふたりのスマホで遊ぶか、1台で読むかを選ぶ）">
-                    <img src="assets/omoi-for/v3/adults-v3-modes.png" alt="Adultsの遊び方選択画面。「各自の端末」と「一つの端末」が選べる。" width="390" height="844" loading="lazy" decoding="async" />
+                  <a href="assets/omoi-for/v3/adults-v3-modes.png" aria-label="画像を拡大（レベルと会話のスタイルを選ぶ）">
+                    <img src="assets/omoi-for/v3/adults-v3-modes.png" alt="Adultsの設定画面。レベルはLiteとDeep、会話のスタイルは通常と深掘りから選ぶ。" width="390" height="844" loading="lazy" decoding="async" />
                   </a>
-                  <figcaption>ふたりのスマホで遊ぶか、1台で読むかを選ぶ</figcaption>
+                  <figcaption>レベルと会話のスタイルを選ぶ</figcaption>
                 </figure>
               </div>
             </div>
@@ -455,8 +484,7 @@
             <h4 id="pass-question">答えたくないときは？</h4>
             <div>
               <p>カードを飛ばすのに、理由を伝える必要はありません。途中で終わっても大丈夫です。</p>
-              <p>「各自の端末」では、相手の名前を確認して、ふたりとも「話す」を押してから始まります。答えはふたりが送るまで見えず、公開前なら取り消せます。</p>
-              <p>「パス」を提案し、相手が「パスする」を選ぶと次の質問へ進みます。相手が「この質問を続ける」を選んでも、答える必要はありません。</p>
+              <p>「通常」は表の質問だけを読みます。「深掘り」では「次へ」を押すと裏の質問が出て、もう一度押すと次のカードに進みます。</p>
             </div>
           </section>
         </article>
@@ -476,10 +504,10 @@
               </div>
               <div class="for-screens">
                 <figure>
-                  <a href="assets/omoi-for/v3/self-care-v3-modes.png" aria-label="画像を拡大（質問の踏み込み度と会話のスタイルを選ぶ）">
+                  <a href="assets/omoi-for/v3/self-care-v3-modes.png" aria-label="画像を拡大（レベルと振り返り方を選ぶ）">
                     <img src="assets/omoi-for/v3/self-care-v3-modes.png" alt="Self-Careの設定画面。LiteとDeep、通常と深掘りを選ぶ。" width="390" height="844" loading="lazy" decoding="async" />
                   </a>
-                  <figcaption>質問の踏み込み度と会話のスタイルを選ぶ</figcaption>
+                  <figcaption>レベルと振り返り方を選ぶ</figcaption>
                 </figure>
               </div>
             </div>
@@ -499,11 +527,11 @@
         <div class="for-wrap for-guide">
           <h2 id="online-title">それぞれの<br />スマホで遊ぶには</h2>
           <div>
-            <p>CouplesとUsは「Omoi Live」、Adultsは「各自の端末」を選びます。Couplesの「ふたりクイズ」は選ぶとすぐに部屋を作る画面が開きます。スマホのブラウザーで参加できます。</p>
+            <p>CouplesとUsでは「Omoi Live」を選びます。Couplesの「ふたりクイズ」は、メニューからそのまま部屋を作る画面に進みます。</p>
             <ol class="room-steps">
               <li>
                 <h3>ひとりが部屋を作る</h3>
-                <p>「部屋を作る」を選び、名前を入れます。CouplesとAdultsはふたり、Usは2〜6人で同じ部屋に入れます。</p>
+                <p>名前を入力して部屋を作ります。Couplesはふたり、Usは2〜6人で参加できます。</p>
               </li>
               <li>
                 <h3>招待リンクを送る</h3>
@@ -517,11 +545,12 @@
             <details>
               <summary>Couplesで質問カードを選んだときは？</summary>
               <p>最初に自分の意見を書きます。次に相手がどう答えるかを予想します。ふたりの予想がそろうまで、お互いの答えは見えません。</p>
-              <p>「恋の相談室」では「そう思う」か「そう思わない」を選び、相手の立場を予想します。「今日はここまでにする」を押すと、その日の問いとふたりの答えを振り返れます。</p>
+              <p>「恋の相談室」では「意見を書く」を押し、「そう思う」か「そう思わない」を選んで理由を送ります。ふたりの意見がそろうと、相手の立場を予想できます。</p>
+              <p>話題の除外は部屋を作った人が設定します。「この相談を飛ばす」が出ているときは、どちらかが押すと次の相談に進みます。飛ばした相談は最後の振り返りに残りません。</p>
             </details>
             <details>
               <summary>接続が切れたら？</summary>
-              <p>同じタブを再読み込みしてください。UsとCouplesでは、同じルームコードと名前でも入り直せます。Adultsは名前とコードだけで別の端末から再開できません。</p>
+              <p>同じタブを再読み込みしてください。UsとCouplesでは、同じルームコードと名前でも入り直せます。</p>
             </details>
           </div>
         </div>
@@ -540,8 +569,8 @@
             </details>
             <details>
               <summary>それぞれのスマホから送った答えは？</summary>
-              <p>ルームに送った答えや予想は、部屋を管理するサーバーで扱います。Couplesでは終了時に結果を表示し、保存していた部屋の情報を消します。</p>
-              <p>Adultsの回答はパスが成立したとき、次の問いへ進んだとき、終了時に消えます。部屋は最後の操作から1時間後に削除されます。</p>
+              <p>UsとCouplesの答えや予想は、ルームを管理するサーバーで扱います。Couplesの質問カードでは、ふたりが予想を送るまで相手の答えは見えません。</p>
+              <p>Couplesで「今日はここまで」を押すと、ふたりに公開した問いと答えを振り返れます。</p>
               <a class="guide-link" href="omoi-for-safety.html">回答と下書きの扱いを読む</a>
             </details>
             <details id="difference">
@@ -560,7 +589,7 @@
               <a href="omoi-for-docs.html">使い方</a>
               <a href="omoi-for-help.html">ヘルプ</a>
               <a href="omoi-for-technical.html">技術仕様</a>
-              <a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series">ソースコード</a>
+              <a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/v3">ソースコード</a>
             </div>
           </div>
         </section>

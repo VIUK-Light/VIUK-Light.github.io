@@ -16,12 +16,12 @@ test('the first question can be read, turned and replaced without leaving the pa
   await expect(next).toBeInViewport();
   await expect(prompt).toHaveText(/海・山・街/, { useInnerText: true });
   await flip.press('Enter');
-  await expect(prompt).toHaveText(/きっかけは\s*ありますか/, { useInnerText: true });
+  await expect(prompt).toHaveText(/どんな時間を\s*過ごしてみたい/, { useInnerText: true });
   await sample.getByRole('button', { name: '表に戻る' }).press('Space');
   await expect(prompt).toHaveText(/海・山・街/, { useInnerText: true });
 
   const cards = [
-    ['Couples', '海・山・街', 'きっかけは'],
+    ['Couples', '海・山・街', 'どんな時間を'],
     ['Us', '旅行から帰った', '次に会う日だけは'],
     ['Self-Care', '何を減らしたい', '空いた時間は'],
     ['Self-Care', '天気にたとえると', 'その空の下で'],
@@ -186,5 +186,33 @@ test('the product, individual guides and docs describe only the v3 line-up', asy
     expect(ok, path).toBeTruthy();
     expect(text, path).not.toMatch(/Family|Friends|5つのシリーズ|5シリーズ|611問|開発中|開発プレビュー|次の更新/);
     expect(oldLinks, path).toBe(0);
+  }
+});
+
+test('the three Omoi for Series films switch together with their posters and descriptions', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const path of ['/omoi-for.html', '/news-omoi-for-v3.html']) {
+    await page.goto(path + '#intro-video');
+    const film = page.locator('.release-film');
+    const video = film.locator('video');
+    const selected = film.locator('button[aria-pressed="true"]');
+    await expect(selected).toHaveText('1分');
+    await expect(video).toHaveAttribute('preload', 'none');
+    if (path.startsWith('/news-')) await film.locator('summary').click();
+    for (const [title, suffix] of [['30秒', '-30s'], ['2分', '-120s'], ['1分', '']]) {
+      await film.getByRole('button', { name: title, exact: true }).click();
+      await expect(selected).toHaveText(title);
+      await expect(film.locator('#film-duration')).toHaveText(title);
+      const base = 'assets/omoi-for/v3/omoi-for-v3' + suffix;
+      const url = await video.getAttribute('src');
+      expect(url.split('?')[0]).toBe(base + '.mp4');
+      await expect(video.locator('a')).toHaveJSProperty('href', new URL(url, page.url()).href);
+      await expect(video).toHaveAttribute('poster', base + '-poster.webp');
+      await expect(video).toHaveAttribute('aria-describedby', 'film-summary' + suffix);
+      await expect(page.locator('[id^="film-summary"]:visible')).toHaveCount(1);
+      await expect(page.locator('#film-summary' + suffix)).toBeVisible();
+      expect(await video.evaluate(el => el.paused && !el.autoplay)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    }
   }
 });
