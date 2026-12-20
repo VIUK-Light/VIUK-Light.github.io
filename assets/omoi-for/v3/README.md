@@ -19,7 +19,7 @@
 | `us-v3-score.png` | Us の「なんて答える？」（答え合わせ） |
 | `us-v3-condition.png` | 答え合わせのあとに条件を変えて話すカードの裏面 |
 | `us-v3-live.png` | Us の Omoi Live（各自の端末で回答） |
-| `adults-v3-modes.png` | Adults の遊び方選択（18歳以上向け） |
+| `adults-v3-modes.png` | Adults の遊び方選択（大人向け） |
 | `self-care-v3-modes.png` | Self-Care の設定選択（Lite / Deep、通常 / 深掘り） |
 
 これまでのシリーズのカード画面は [../screenshots/](../screenshots/) にあります。
