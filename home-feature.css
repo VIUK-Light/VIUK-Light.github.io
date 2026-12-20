@@ -100,10 +100,9 @@
 .feature-digits b span { position: relative; display: block; }
 .feature-digits strong { font-size: .64em; align-self: flex-start; margin: .08em 0 0 .05em; }
 .feature-total small {
-  position: absolute;
-  right: 0;
-  bottom: 1em;
-  font: 700 .12em/1 var(--sans);
+  display: block;
+  text-align: right;
+  font: 700 max(14px, .12em)/1.4 var(--sans);
   letter-spacing: .04em;
 }
 .feature-topics {

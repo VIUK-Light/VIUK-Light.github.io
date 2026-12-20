@@ -97,6 +97,20 @@ test('the feature flows directly into the existing home showcase', async ({ page
   }
 });
 
+test('the question count caption stays below the digits', async ({ page }) => {
+  await page.goto('/');
+  const count = page.locator('.feature-total');
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const gap = await count.evaluate(el => {
+      const digits = el.querySelector('.feature-digits').getBoundingClientRect();
+      const caption = el.querySelector('small').getBoundingClientRect();
+      return caption.top - digits.bottom;
+    });
+    expect(gap, `caption gap at ${width}px`).toBeGreaterThanOrEqual(0);
+  }
+});
+
 test('the feature animates as each part comes into view and respects pause', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -112,8 +126,8 @@ test('the feature animates as each part comes into view and respects pause', asy
   await page.getByRole('button', { name: 'ページのアニメーションを停止' }).click();
   await expect.poll(motion).toEqual([]);
   await expect(feature.locator('.feature-digits')).toHaveText('1,000+');
-  await expect(feature.locator('.feature-total small')).toHaveText('目標');
-  await expect(feature.locator('.feature-total .visually-hidden')).toHaveText('質問数の目標は1,000問以上');
+  await expect(feature.locator('.feature-total small')).toHaveText('を超える質問');
+  await expect(feature.locator('.feature-total .visually-hidden')).toHaveText('質問数は1,000問以上');
   await feature.locator('.feature-names').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await expect.poll(motion).toEqual([]);
   await page.getByRole('button', { name: 'ページのアニメーションを再開' }).click();
@@ -125,11 +139,11 @@ test('the feature animates as each part comes into view and respects pause', asy
   await expect(feature.locator('img, video')).toHaveCount(0);
 });
 
-test('the feature distinguishes classroom dialogue from conversation games without JavaScript', async ({ browser }) => {
+test('the feature presents Omoi and Omoi for Series without JavaScript', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
   await page.goto('/');
-  await expect(page.locator('.feature-omoi')).toContainText('重い話も、切り出せる。');
-  await expect(page.locator('.feature-omoi')).toContainText('学校の授業');
+  await expect(page.locator('.feature-omoi')).toContainText('『Omoi』をつたえあおう');
+  await expect(page.locator('.feature-omoi')).toContainText('社会問題などの『重い』話題への想いを話せる');
   await expect(page.locator('.feature-digits')).toHaveText('1,000+');
   await expect(page.locator('.feature-for')).toContainText('遊びながら、想いを伝え合う。');
   await expect(page.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care']);
