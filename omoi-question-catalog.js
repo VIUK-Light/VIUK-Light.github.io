@@ -1,4 +1,4 @@
-const DATA_VERSION = '20261203-Beta-81f03da-catalog-v3';
+const DATA_VERSION = '20261220-Beta-cf00baa-catalog-v3';
 const PAGE_SIZE = 36;
 const DEPTH_LABELS = { 2: "低", 3: "中", 4: "高" };
 const levelName = (level) => state.depthLabels ? `深さ：${DEPTH_LABELS[level] || level}` : `Level ${level}`;
@@ -284,7 +284,7 @@ function renderVersionSource(entry, metadata) {
   const equivalents = catalogVersions.versions.filter((version) => version.commit === entry.commit && version.id !== entry.id);
   if (equivalents.length) notes.push(`${entry.label}と${equivalents.map((version) => version.label).join("・")}は同じコミットの質問データです。`);
   const current = catalogVersions.versions.find((version) => version.id === catalogVersions.default);
-  if (entry.commit !== current.commit) notes.push("過去版を表示しています。質問・分類・補助情報は当時のままです。");
+  if (entry.commit !== current.commit) notes.push("選んだ版の公開時点の質問・分類・補助情報を表示しています。");
   if (metadata.legacy_warnings?.duplicate_ids) notes.push("この版の件数には、当時のデータに含まれるIDの重複も数えています。");
   versionNote.textContent = notes.join(" ");
   versionNote.hidden = notes.length === 0;

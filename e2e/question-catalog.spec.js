@@ -66,8 +66,24 @@ test('v3 summaries display and search both paragraphs and bullets', async ({ pag
 
   await search.clear();
   await page.getByRole('combobox', { name: '深さ', exact: true }).selectOption('2');
-  await expect(page.locator('#questionResultCount')).toHaveText('80件中 36件を表示');
+  await expect(page.locator('#questionResultCount')).toHaveText('351件中 36件を表示');
   await expect(page.getByText('問いの要点', { exact: true })).toHaveCount(0);
+});
+
+test('v3.0.2 adds 271 low-depth questions while the previous release remains searchable', async ({ page }) => {
+  await page.goto('/omoi-question-catalog.html?version=v3.0.2');
+  const count = page.locator('#questionResultCount');
+  await expect(count).toHaveText('1020件中 36件を表示');
+  await page.getByRole('combobox', { name: '深さ', exact: true }).selectOption('2');
+  await expect(count).toHaveText('351件中 36件を表示');
+  const search = page.getByLabel('キーワード', { exact: true });
+  await search.fill('bridge-036');
+  await expect(page.locator('.question-entry h3')).toContainText('話を聞く前にどこまで約束できる？');
+
+  await page.getByLabel('Omoiのバージョン', { exact: true }).selectOption('v3.0.1');
+  await expect(count).toHaveText('0件中 0件を表示');
+  await search.clear();
+  await expect(count).toHaveText('80件中 36件を表示');
 });
 
 test('failed data requests show an error without a partial catalog', async ({ page }) => {
