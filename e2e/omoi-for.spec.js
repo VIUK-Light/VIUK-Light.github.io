@@ -189,30 +189,29 @@ test('the product, individual guides and docs describe only the v3 line-up', asy
   }
 });
 
-test('the three Omoi for Series films switch together with their posters and descriptions', async ({ page }) => {
+test('the product page shows the one-minute film and the news story shows the two-minute film', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
-  for (const path of ['/omoi-for.html', '/news-omoi-for-v3.html']) {
+  for (const [path, suffix, duration, description] of [
+    ['/omoi-for.html', '', '1分', 'クラゲ、見たかったんだ。'],
+    ['/news-omoi-for-v3.html', '-120s', '2分', '6文字のルームコード'],
+  ]) {
     await page.goto(path + '#intro-video');
     const film = page.locator('.release-film');
     const video = film.locator('video');
-    const selected = film.locator('button[aria-pressed="true"]');
-    await expect(selected).toHaveText('1分');
+    const base = 'assets/omoi-for/v3/omoi-for-v3' + suffix;
+    await expect(video).toHaveCount(1);
+    await expect(film.locator('button, .film-versions')).toHaveCount(0);
+    await expect(film).not.toContainText('動画の長さ');
+    await expect(video).toHaveAccessibleName('Omoi for Series v3 紹介動画（' + duration + '）');
     await expect(video).toHaveAttribute('preload', 'none');
-    if (path.startsWith('/news-')) await film.locator('summary').click();
-    for (const [title, suffix] of [['30秒', '-30s'], ['2分', '-120s'], ['1分', '']]) {
-      await film.getByRole('button', { name: title, exact: true }).click();
-      await expect(selected).toHaveText(title);
-      await expect(film.locator('#film-duration')).toHaveText(title);
-      const base = 'assets/omoi-for/v3/omoi-for-v3' + suffix;
-      const url = await video.getAttribute('src');
-      expect(url.split('?')[0]).toBe(base + '.mp4');
-      await expect(video.locator('a')).toHaveJSProperty('href', new URL(url, page.url()).href);
-      await expect(video).toHaveAttribute('poster', base + '-poster.webp');
-      await expect(video).toHaveAttribute('aria-describedby', 'film-summary' + suffix);
-      await expect(page.locator('[id^="film-summary"]:visible')).toHaveCount(1);
-      await expect(page.locator('#film-summary' + suffix)).toBeVisible();
-      expect(await video.evaluate(el => el.paused && !el.autoplay)).toBe(true);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-    }
+    await expect(video).toHaveAttribute('poster', base + '-poster.webp');
+    const url = await video.getAttribute('src');
+    expect(url.split('?')[0]).toBe(base + '.mp4');
+    await expect(video.locator('a')).toHaveAttribute('href', url);
+    expect(await video.evaluate(el => el.controls && el.playsInline && el.paused && !el.autoplay)).toBe(true);
+    await film.locator('summary').click();
+    await expect(film.locator('#film-summary')).toBeVisible();
+    await expect(film.locator('#film-summary')).toContainText(description);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
 });

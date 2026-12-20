@@ -26,7 +26,7 @@ Couples、Us のゲーム選択と「なんて答える？」の画面は [Omoi-
 
 ## 紹介動画
 
-[製品紹介](../../../omoi-for.html#intro-video) と [v3 の特集](../../../news-omoi-for-v3.html#intro-video) で動画の長さを選べます。特集では動画の内容を文章でも読めます。
+[製品紹介](../../../omoi-for.html#intro-video) には1分版、[v3 の特集](../../../news-omoi-for-v3.html#intro-video) には2分版を掲載しています。どちらも動画の内容を文章で読めます。
 
 | 動画 | 内容 | ポスター |
 | --- | --- | --- |
