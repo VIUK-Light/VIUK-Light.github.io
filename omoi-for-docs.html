@@ -5,7 +5,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Omoi for Series Documentation — VIUK-Light</title>
-<meta content="Omoi for Seriesの公開5シリーズ、Lite / Deep、通常 / 深掘り、カード操作、質問件数、データの扱いをまとめたDocumentationです。" name="description"/>
+<meta content="Omoi for Seriesの使い方と資料。質問カードのめくり方、ゲームのルール、招待リンクの送り方、回答がどこに残るかを案内します。" name="description"/>
     <link href="https://viuk-light.org/omoi-for-docs.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/>
@@ -14,7 +14,7 @@
 </head>
   <body class="docs-body" data-product="omoi-for">
 <a class="skip-link" href="#docs-content">本文へ移動</a>
-<header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-for-docs.html"><span>Omoi for Series</span><span class="docs-title-context">/ 資料</span></a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi-for.viuk-light.org/">Omoi forを開く</a></nav>
+<header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-for-docs.html"><span>Omoi for Series</span><span class="docs-title-context">/ 資料</span></a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi-for.viuk-light.org/">アプリを開く</a></nav>
     </header>
     <div class="docs-layout">
       <aside aria-label="Omoi for Seriesドキュメントナビゲーション" class="docs-sidebar">
@@ -26,7 +26,7 @@
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">はじめに</p><a aria-current="page" data-doc-link="" href="omoi-for-docs.html">概要</a><a data-doc-link="" href="omoi-for-details.html">Omoi for Seriesについて</a><a data-doc-link="" href="omoi-for-getting-started.html">Omoi for Seriesをはじめる</a></div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-for-series.html">5つのシリーズ</a><a data-doc-link="" href="omoi-for-levels.html">質問の深さと進め方</a><a data-doc-link="" href="omoi-for-question.html">質問画面</a><a data-doc-link="" href="omoi-for-safety.html">安全な使い方</a></div>
+              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-for-series.html">4つのシリーズ</a><a data-doc-link="" href="omoi-for-levels.html">質問の深さと進め方</a><a data-doc-link="" href="omoi-for-question.html">カードとゲームの操作</a><a data-doc-link="" href="omoi-for-safety.html">安全な使い方</a></div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">開発資料</p><a data-doc-link="" href="omoi-for-technical.html">技術仕様</a></div>
             <div class="docs-group" data-doc-group="">
@@ -39,65 +39,64 @@
           <header class="docs-hero docs-hero--overview">
             <div>
               <h1>使い方と資料</h1>
-              <p class="docs-lead">公開中の5シリーズ、Lite / Deepと通常 / 深掘りの設定、カードの操作とデータの扱いを案内します。</p>
+              <p class="docs-lead">質問カードのめくり方、ゲームのルール、招待リンクの送り方、回答がどこに残るかを案内します。</p>
             </div>
           </header>
         </div>
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">概要</a><a href="#section-2">公開データの概要</a><a href="#section-3">関連リンク</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">資料を探す</a><a href="#section-2">質問とお題の数</a><a href="#section-3">関連リンク</a></nav>
           </details>
         </aside>
         <div class="docs-article">
-          <nav aria-label="目的から資料を選ぶ" class="docs-purpose-list"><a href="omoi-for-getting-started.html"><strong>使う</strong><span>シリーズを選んで始める</span></a><a href="omoi-for-details.html"><strong>理解する</strong><span>目的とOmoiとの違い</span></a><a href="omoi-for-technical.html"><strong>開発する</strong><span>構成と質問データ</span></a></nav>
+          <nav aria-label="目的から資料を選ぶ" class="docs-purpose-list">
+            <a href="omoi-for-getting-started.html"><strong>はじめる</strong><span>人数とスマホの台数から選ぶ</span></a>
+            <a href="omoi-for-question.html"><strong>操作を調べる</strong><span>次の質問やゲームに進む</span></a>
+            <a href="omoi-for-help.html"><strong>困ったとき</strong><span>読み込みや接続を確認する</span></a>
+          </nav>
           <section class="docs-page-content">
             <section>
-              <h2 id="section-1">概要</h2>
-              <p>Omoi for Seriesは、恋人・家族・友だちとの会話や、ひとりでの振り返りを質問カードから始められるWebシリーズです。Couples、Family、Friends、Adults、Self-Careの5つを公開しています。</p>
-              <p>シリーズを選んだら、Lite / Deepで内容を、通常 / 深掘りで追加の問いの表示方法を選びます。CouplesのDeepは相談と追加質問を読む深掘りの形式です。質問は一枚ずつランダムに表示され、「今日はここまで」でいつでも終了できます。</p>
-              <div class="docs-index"><a href="omoi-for-details.html"><strong>Omoi for Seriesについて</strong><span>目的・設計・Omoiとの違い</span></a><a href="omoi-for-getting-started.html"><strong>はじめる</strong><span>URLから最初の質問まで</span></a><a href="omoi-for-series.html"><strong>5つのシリーズ</strong><span>Couples / Family / Friends / Adults / Self-Care</span></a><a href="omoi-for-levels.html"><strong>質問の深さと進め方</strong><span>Lite / Deepと通常 / 深掘り</span></a><a href="omoi-for-question.html"><strong>質問画面</strong><span>カードをめくる・進む・終了する</span></a><a href="omoi-for-safety.html"><strong>安全な使い方</strong><span>相手のペースとデータの扱い</span></a><a href="omoi-for-technical.html"><strong>技術仕様</strong><span>静的サイト・質問データ・公開状態</span></a><a href="omoi-for-help.html"><strong>ヘルプ</strong><span>FAQと問題報告</span></a></div>
+              <h2 id="section-1">資料を探す</h2>
+              <p>スマホ1台をみんなで使うときと、ひとりずつ自分のスマホで遊ぶときで、答え方や得点の計算が変わります。</p>
+              <div class="docs-index">
+                <a href="omoi-for-details.html"><strong>Omoi for Seriesについて</strong><span>ゲームと質問カード、Omoiとの違い</span></a>
+                <a href="omoi-for-getting-started.html"><strong>Omoi for Seriesをはじめる</strong><span>1台で遊ぶ・部屋に招待する</span></a>
+                <a href="omoi-for-series.html"><strong>4つのシリーズ</strong><span>Couples・Us・Adults・Self-Care</span></a>
+                <a href="omoi-for-levels.html"><strong>質問の深さと進め方</strong><span>LiteとDeepの選び方、収録数</span></a>
+                <a href="omoi-for-question.html"><strong>カードとゲームの操作</strong><span>次へ進む・パスする・終わる</span></a>
+                <a href="omoi-for-safety.html"><strong>安全な使い方</strong><span>話したくないとき、答えや得点の扱い</span></a>
+                <a href="omoi-for-technical.html"><strong>技術仕様</strong><span>アプリの構成とデータの確認方法</span></a>
+                <a href="omoi-for-help.html"><strong>ヘルプ</strong><span>途中から再開する・不具合を報告する</span></a>
+              </div>
             </section>
             <section>
-              <h2 id="section-2">公開データの概要</h2>
-              <p>2026年11月8日確認。公開元mainの<a href="https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74">3449535</a>では、5シリーズ合計611問です。追加の深掘りの問いは、この主質問数に含めていません。</p>
+              <h2 id="section-2">質問とお題の数</h2>
               <table class="spec-table">
                 <tbody>
                   <tr>
-                    <th scope="row"><a href="https://omoi-for.viuk-light.org/couples/">Omoi for Couples</a></th>
-                    <td>128問（Lite116問・Deep12件）</td>
+                    <th scope="row"><a href="omoi-for-couples.html">Couples</a></th>
+                    <td>「ふたりの話」は116問、「恋の相談室」は32件。「ふたりクイズ」は10テーマ、全100問です。</td>
                   </tr>
                   <tr>
-                    <th scope="row"><a href="https://omoi-for.viuk-light.org/family/">Omoi for Family</a></th>
-                    <td>166問</td>
+                    <th scope="row"><a href="omoi-for-us.html">Us</a></th>
+                    <td>「なんて答える？」はだれとでも64問、家族166問、友人150問の合計380問。「ひとりじめ」と「ぴったり半分」は各12題。</td>
                   </tr>
                   <tr>
-                    <th scope="row"><a href="https://omoi-for.viuk-light.org/friends/">Omoi for Friends</a></th>
-                    <td>150問</td>
+                    <th scope="row"><a href="omoi-for-adults.html">Adults（大人）</a></th>
+                    <td>Liteは37組、Deepは66組。表と裏の質問を合わせて1組と数えます。</td>
                   </tr>
                   <tr>
-                    <th scope="row"><a href="https://omoi-for.viuk-light.org/adults/">Omoi for Adults</a></th>
-                    <td>103問</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="https://omoi-for.viuk-light.org/self-care/">Omoi for Self-Care</a></th>
-                    <td>64問</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">質問の進め方</th>
-                    <td>枚数を事前に決めず、好きなだけ続けられます</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">回答と進行</th>
-                    <td>回答の入力・送信・保存機能はありません。設定と進行はページ内メモリだけで扱います</td>
+                    <th scope="row"><a href="omoi-for-self-care.html">Self-Care</a></th>
+                    <td>LiteとDeepが32問ずつ、合計64問です。</td>
                   </tr>
                 </tbody>
               </table>
-              <p>Adultsは18歳以上向けで、Deepの開始・再開前には内容の案内を表示します。Self-Careはひとりで使うシリーズで、医療的な診断・治療や心理状態の評価を行いません。</p>
+              <p>裏の質問や、恋愛相談のあとの追加質問は収録数に含めていません。</p>
             </section>
             <section>
               <h2 id="section-3">関連リンク</h2>
-              <div class="link-list"><a href="https://omoi-for.viuk-light.org/">Omoi for Seriesを開く</a><a href="https://omoi-for.viuk-light.org/howto.html">公開版の使い方を見る</a><a href="omoi-for.html">公式サイトの製品紹介を見る</a><a href="https://github.com/VIUK-Light/Omoi-for-Series">Omoi-for-Seriesのソースリポジトリ</a><a href="https://github.com/VIUK-Light/Omoi-for-Series/blob/main/README.md">READMEとデータ方針を読む</a></div>
+              <div class="link-list"><a href="https://omoi-for.viuk-light.org/">Omoi for Seriesを開く</a><a href="https://omoi-for.viuk-light.org/howto.html">アプリの使い方</a><a href="omoi-for.html">質問カードやクイズを試す</a><a href="https://github.com/VIUK-Light/Omoi-for-Series">ソースコード</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><span></span><a href="omoi-for-details.html"><span>次の資料</span><strong>Omoi for Seriesについて</strong></a></nav>

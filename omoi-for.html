@@ -1,212 +1,634 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-
     <meta charset="utf-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Omoi for Series — VIUK-Light</title>
-  <meta name="description" content="Omoi for Seriesは、Couples・Family・Friends・Adults・Self-Careの5シリーズを公開する質問カードです。Lite / Deepと通常 / 深掘りを選び、会話やひとりでの振り返りを始められます。" />
-
+    <title>Omoi for Series — 質問カードと会話ゲーム — VIUK-Light</title>
+    <meta name="description" content="Omoi for Series v3の質問カードと会話ゲーム。Couplesのふたりクイズ、家族や友だちと2〜6人で遊ぶUs、大人のAdults、ひとりで使うSelf-Care。クイズやゲームをこのページで試せます。" />
     <link rel="canonical" href="https://viuk-light.org/omoi-for.html" />
-
     <link rel="icon" type="image/svg+xml" href="assets/viuk-light-logo.svg" />
-
     <link rel="stylesheet" href="interior.css?v=20261103-header-height-2" />
-    <link rel="stylesheet" href="site-motion.css?v=20261016-motion-2">
-    <link rel="stylesheet" href="omoi-for.css?v=20261031-orange-hero-1">
-    <link rel="stylesheet" href="omoi-for-screens.css?v=20261017-screens">
-    <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
-    <link rel="stylesheet" href="site-brand.css?v=20261218">
+    <link rel="stylesheet" href="omoi-for.css?v=20261220-series-v3" />
+    <link rel="stylesheet" href="omoi-for-film.css?v=20261220-2" />
+    <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1" />
+    <link rel="stylesheet" href="site-brand.css?v=20261218" />
   </head>
-  <body data-motion-page class="interior-body product-body omoi-for-page" data-selected-series="couples">
-  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <body class="interior-body for-intro">
+    <a class="skip-link" href="#main-content">本文へ移動</a>
 
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="VIUK-Light ホーム">
-      <img class="brand-logo" src="assets/viuk-light-logo.svg" alt="VIUK-Light公式ロゴ" width="1254" height="1254" />
-      <span>VIUK-Light</span>
-    </a>
-    <nav class="site-nav" aria-label="メインナビゲーション">
-      <a href="about.html">VIUK-Lightについて</a>
-      <a aria-current="page" href="projects.html">プロジェクト</a>
-      <a href="principles.html">大切にしていること</a>
-      <a href="contribute.html">参加する</a>
-      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
-    </nav>
-
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="VIUK-Light ホーム">
+        <img class="brand-logo" src="assets/viuk-light-logo.svg" alt="VIUK-Light公式ロゴ" width="1254" height="1254" />
+        <span>VIUK-Light</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="about.html">VIUK-Lightについて</a>
+        <a aria-current="page" href="projects.html">プロジェクト</a>
+        <a href="principles.html">大切にしていること</a>
+        <a href="contribute.html">参加する</a>
+        <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+      </nav>
     </header>
 
+    <main id="main-content" tabindex="-1">
+      <section class="for-hero" id="about" aria-labelledby="for-v3-title">
+        <div class="for-wrap">
+          <div class="for-copy">
+            <h1 id="for-v3-title">Omoi for <br />Series</h1>
+              <p>ふたりで答えを当て合うクイズ。<br />みんなでスマホを回して遊ぶゲーム。<br />ひとりでめくる質問カードもあります。</p>
+            <div class="action-row">
+              <a class="button primary external" href="https://omoi-for.viuk-light.org/">アプリを開く</a>
+              <a href="#series">シリーズを選ぶ</a>
+            </div>
+          </div>
 
-    <main class="site-main" id="main-content">
-      <section class="project-hero project-hero--split for-hero" aria-labelledby="for-hero-title">
-        <div class="project-hero-copy">
-          <p class="breadcrumb"><a href="projects.html">プロジェクト</a> / Omoi for Series</p>
-          <h1 id="for-hero-title" aria-label="Omoi for Series">Omoi for <br><span>Series</span></h1>
-          <p class="project-catch">「Omoi」を、伝えあおう。</p>
-          <p class="project-intro">恋人、家族、友達、そして自分自身。<br>質問をきっかけに、相手のことも、自分のことも、もっと知る。</p>
-          <div class="action-row"><a class="button primary" href="https://omoi-for.viuk-light.org/">Omoi forを開く<span class="for-arrow" aria-hidden="true">→</span></a><a class="button secondary" href="omoi-for-docs.html">Documentation<span class="for-arrow" aria-hidden="true">→</span></a></div>
+          <div class="sample" id="about-title" role="group" aria-label="質問カードの例">
+            <div class="sample-card">
+              <div id="sample-question" aria-live="polite" aria-atomic="true">
+                <!-- v3の表示文。Couplesは深掘りの問い、Usは答え合わせ後の条件を使う。 -->
+                <div data-series="couples">
+                  <p>Omoi for <span>Couples</span></p>
+                  <p data-front>一緒に行くなら、<br />海・山・街の<br />どれがいい？</p>
+                  <p data-back hidden>その場所で、<br />ふたりでどんな時間を<br />過ごしてみたい？</p>
+                </div>
+                <div data-series="us" hidden>
+                  <p>Omoi for <span>Us</span></p>
+                  <p data-front>旅行から帰った<br />その日に、次の旅行の<br />予定も決めたい</p>
+                  <p data-back hidden>次に会う日だけは、<br />もう決まっていたら？</p>
+                </div>
+                <div data-series="self-care" hidden>
+                  <p>Omoi for <span>Self-Care</span></p>
+                  <p data-front>休みの日に予定を<br />ひとつ減らすなら、<br />何を減らしたい？</p>
+                  <p data-back hidden>空いた時間は、<br />どんなふうに<br />使いたいですか？</p>
+                </div>
+                <div data-series="self-care" hidden>
+                  <p>Omoi for <span>Self-Care</span></p>
+                  <p data-front>今の気持ちを<br />天気にたとえると、<br />どんな空？</p>
+                  <p data-back hidden>その空の下で、<br />自分はどう<br />過ごしたいですか？</p>
+                </div>
+              </div>
+              <button type="button" class="sample-flip" aria-controls="sample-question" hidden>裏を見る</button>
+            </div>
+            <button type="button" class="sample-next" aria-controls="sample-question" hidden>
+              次の質問
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
         </div>
-        <figure class="project-hero-media">
-          <div class="for-card-deck" data-for-deck aria-label="5つのシリーズ"><a href="omoi-for-couples.html" class="for-deck-card for-cover for-cover--screenshot is-selected" data-for-card data-series="couples" data-series-name="Couples" style="--slot:0;--card-z:5;--card-y:0px" aria-label="Couplesの紹介へ"><span class="for-screenshot-card"><img src="assets/omoi-for/screenshots/couples-question.png" width="758" height="1522" alt="" loading="eager" decoding="async"></span></a>
-<a href="omoi-for-family.html" class="for-deck-card for-cover for-cover--screenshot" data-for-card data-series="family" data-series-name="Family" style="--slot:-1;--card-z:4;--card-y:12px" aria-label="Familyの紹介へ"><span class="for-screenshot-card"><img src="assets/omoi-for/screenshots/family-question.png" width="758" height="1522" alt="" loading="eager" decoding="async"></span></a>
-<a href="omoi-for-friends.html" class="for-deck-card for-cover for-cover--screenshot" data-for-card data-series="friends" data-series-name="Friends" style="--slot:1;--card-z:4;--card-y:12px" aria-label="Friendsの紹介へ"><span class="for-screenshot-card"><img src="assets/omoi-for/screenshots/friends-question.png" width="758" height="1522" alt="" loading="eager" decoding="async"></span></a>
-<a href="omoi-for-adults.html" class="for-deck-card for-cover for-cover--screenshot" data-for-card data-series="adults" data-series-name="Adults" style="--slot:-2;--card-z:3;--card-y:24px" aria-label="Adultsの紹介へ（18歳以上向け）"><span class="for-screenshot-card"><img src="assets/omoi-for/screenshots/adults-pace.png" width="758" height="1522" alt="" loading="eager" decoding="async"></span></a>
-<a href="omoi-for-self-care.html" class="for-deck-card for-cover for-cover--screenshot" data-for-card data-series="self-care" data-series-name="Self-Care" style="--slot:2;--card-z:3;--card-y:24px" aria-label="Self-Careの紹介へ"><span class="for-screenshot-card"><img src="assets/omoi-for/screenshots/self-care-question.png" width="758" height="1522" alt="" loading="eager" decoding="async"></span></a></div>
-          <figcaption class="for-deck-caption">気になるシリーズを選ぶ</figcaption>
+      </section>
+
+      <section class="for-wrap film-intro" id="intro-video" aria-labelledby="intro-title">
+        <div>
+          <h2 id="intro-title">動画で見る v3</h2>
+          <p id="film-intro-text">ふたりで本音を当て合うCouplesや、家族や友だちと遊ぶUs。4つのシリーズでどんな話ができるか、1分で紹介します。</p>
+          <a class="guide-link" href="news-omoi-for-v3.html#intro-video">v3の特集記事を読む</a>
+        </div>
+        <figure class="release-film">
+          <video width="1920" height="1080" controls playsinline preload="none"
+                 src="assets/omoi-for/v3/omoi-for-v3.mp4?v=2" poster="assets/omoi-for/v3/omoi-for-v3-poster.webp"
+                 aria-labelledby="film-title" aria-describedby="film-intro-text">
+            <a href="assets/omoi-for/v3/omoi-for-v3.mp4?v=2">Omoi for Series v3の紹介動画を開く</a>
+          </video>
+          <figcaption>
+            <span id="film-title">Omoi for Series v3 紹介動画（1分）</span>
+            <details>
+              <summary>動画の内容を読む</summary>
+              <div id="film-summary">
+                <p>雨の日のデート。あの人なら、どこに行く？　Couplesのメニューで「ふたりクイズ」を選びます。相手の予想はショッピングモール。本音は水族館でした。「クラゲ、見たかったんだ。」</p>
+                <p>家族や友だちと2〜6人で遊ぶUsでは、同じものを選ぶと0点になる「ひとりじめ」、相談せずに海と山に分かれる「ぴったり半分」が登場。「なんて答える？」では、旅行から帰った日に次の旅行も決めたいか、主役の答えを「そう」「ちがう」の二択で予想します。カードを裏返すと「次に会う日だけは、もう決まっていたら？」。</p>
+                <p>大人のふたりで性や身体について話すAdults。ひとりでカードをめくるSelf-Careでは「休みの日に予定をひとつ減らすなら、何を減らしたい？」と問いかけます。最後に、音楽に合わせて4つのシリーズと、omoi-for.viuk-light.orgのアドレスが画面に現れます。</p>
+              </div>
+            </details>
+          </figcaption>
         </figure>
       </section>
-      <nav class="project-subnav" aria-label="Omoi for Seriesプロジェクトナビゲーション"><a aria-current="page" href="omoi-for.html">概要</a><a href="#series">シリーズ</a><a href="#difference">Omoiとの違い</a><a href="omoi-for-docs.html">ドキュメント</a></nav>
 
-      <section class="for-section for-showcase for-series-section" id="series" aria-labelledby="for-series-title">
-        <header class="section-header">
-          <h2 id="for-series-title">あなたに合ったシリーズを選ぶ</h2>
-        </header>
-        <nav class="for-series-picker" data-for-picker aria-label="シリーズを選ぶ"><a href="#for-series-couples" id="for-tab-couples" data-for-tab data-series="couples" class="is-selected"><span>Couples</span><small></small></a>
-<a href="#for-series-family" id="for-tab-family" data-for-tab data-series="family" class=""><span>Family</span><small></small></a>
-<a href="#for-series-friends" id="for-tab-friends" data-for-tab data-series="friends" class=""><span>Friends</span><small></small></a>
-<a href="#for-series-adults" id="for-tab-adults" data-for-tab data-series="adults" class=""><span>Adults</span><small>18歳以上向け</small></a>
-<a href="#for-series-self-care" id="for-tab-self-care" data-for-tab data-series="self-care" class=""><span>Self-Care</span><small></small></a></nav>
-        <div class="for-series-panels" data-for-reveal>
-          <article id="for-series-couples" class="for-series-panel" data-for-panel data-series="couples" tabindex="0">
-            <div class="for-panel-content">
-              <p class="for-panel-brand">Omoi for</p>
-              <h3>Couples</h3>
-              <p class="for-panel-catch">ふたりの距離を、<br>少しずつ近づける。</p>
-              <p class="for-panel-copy">Liteは二人自身のことを、Deepは第三者の恋愛相談をきっかけに話します。</p>
-              <p class="for-panel-count">128問（Lite116問・Deep12件）</p>
-              <div class="action-row"><a class="button primary" href="omoi-for-couples.html">Couplesの紹介を見る<span class="for-arrow" aria-hidden="true">→</span></a><a class="text-link" href="https://omoi-for.viuk-light.org/couples/">質問カードをはじめる<span class="for-arrow" aria-hidden="true">→</span></a></div>
-            </div>
-            <div class="for-panel-art for-panel-art--screens">
-              <div class="for-shot-gallery">
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/couples-question.png" aria-label="Couplesの質問カードを大きく見る"><img src="assets/omoi-for/screenshots/couples-question.png" width="758" height="1522" alt="Couplesの質問画面。恋人との信頼を育てるために、自分から続けたいことを尋ねるカード。" loading="lazy" decoding="async"></a><figcaption>質問カード</figcaption>
-                </figure>
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/couples-follow-up.png" aria-label="Couplesの追加の問いを大きく見る"><img src="assets/omoi-for/screenshots/couples-follow-up.png" width="758" height="1522" alt="Couplesの裏面。そう感じるようになったきっかけを尋ねる追加の問い。" loading="lazy" decoding="async"></a><figcaption>追加の問い</figcaption>
+      <nav class="chapter-nav" aria-label="シリーズの目次">
+        <div class="for-wrap">
+          <a class="chapter-brand" href="#about">Omoi for Series</a>
+          <a href="#for-series-couples">Couples</a>
+          <a href="#for-series-us">Us</a>
+          <a href="#for-series-adults">Adults</a>
+          <a href="#for-series-self-care">Self-Care</a>
+          <a class="chapter-help" href="#resources">使い方と資料</a>
+        </div>
+      </nav>
+
+      <section id="series" aria-labelledby="series-title">
+        <div class="for-wrap spread directory">
+          <div>
+            <h2 id="series-title">誰と遊ぶ？</h2>
+            <ul class="directory-links">
+              <li><a href="#for-series-couples"><strong>Couples</strong><span>恋人やパートナーと</span></a></li>
+              <li><a href="#for-series-us"><strong>Us</strong><span>家族や友だちと、2〜6人で</span></a></li>
+              <li><a href="#for-series-adults"><strong>Adults</strong><span>ふたりとも大人のときに</span></a></li>
+              <li><a href="#for-series-self-care"><strong>Self-Care</strong><span>ひとりで考えたいときに</span></a></li>
+            </ul>
+          </div>
+          <div class="for-screens">
+            <figure>
+              <a href="assets/omoi-for/v3/home-v3.png" aria-label="画像を拡大（シリーズを選ぶ）">
+                <img src="assets/omoi-for/v3/home-v3.png" alt="Omoi for Seriesのホーム。Couples、Us、Adults、Self-Careの4つから選ぶ。" width="390" height="844" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>シリーズを選ぶ</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <article id="for-series-couples" class="chapter couples" aria-labelledby="series-couples-title">
+          <div class="chapter-cover">
+            <div class="for-wrap spread">
+              <div>
+                <h3 id="series-couples-title">Couples</h3>
+                <p class="lead">ふたりの答え、<br />どこまで当たる？</p>
+                <p>雨の日のデート。自分なら映画館だけど、相手もそうかな。ふたりのスマホで、お互いの行きたい場所を当ててみます。</p>
+                <p>スマホが1台なら、同じ質問カードを見ながら話せます。</p>
+                <div class="action-row">
+                  <a class="button primary external" href="https://omoi-for.viuk-light.org/couples/">Couplesを開く</a>
+                  <a href="omoi-for-couples.html">Couplesの遊び方</a>
+                </div>
+              </div>
+              <div class="for-screens">
+                <figure>
+                  <a href="assets/omoi-for/v3/couples-v3-modes.png" aria-label="画像を拡大（遊び方を選ぶ）">
+                    <img src="assets/omoi-for/v3/couples-v3-modes.png" alt="Couplesのゲーム選択画面。「ふたりの話」「恋の相談室」「ふたりクイズ」が並ぶ。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>遊び方を選ぶ</figcaption>
                 </figure>
               </div>
             </div>
-          </article>
-          <article id="for-series-family" class="for-series-panel" data-for-panel data-series="family" tabindex="0">
-            <div class="for-panel-content">
-              <p class="for-panel-brand">Omoi for</p>
-              <h3>Family</h3>
-              <p class="for-panel-catch">家族のことを、<br>あらためて知る。</p>
-              <p class="for-panel-copy">日常や思い出、価値観、これからについて話します。</p>
-              <p class="for-panel-count">166問</p>
-              <div class="action-row"><a class="button primary" href="omoi-for-family.html">Familyの紹介を見る<span class="for-arrow" aria-hidden="true">→</span></a><a class="text-link" href="https://omoi-for.viuk-light.org/family/">質問カードをはじめる<span class="for-arrow" aria-hidden="true">→</span></a></div>
+          </div>
+
+          <section class="for-wrap spread quiz-try" id="couples-quiz" aria-labelledby="quiz-title">
+            <div>
+              <h4 id="quiz-title">ふたりクイズ</h4>
+              <p>お互いに本音、おとり、はずれをひとつずつ用意します。相手に届くのは、順番を入れ替えた三択です。</p>
+              <p>本音を当てれば自分に2点。相手が自分のおとりを選んだら、さらに1点もらえます。</p>
             </div>
-            <div class="for-panel-art for-panel-art--screens">
-              <div class="for-shot-gallery">
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/family-question.png" aria-label="Familyの質問カードを大きく見る"><img src="assets/omoi-for/screenshots/family-question.png" width="758" height="1522" alt="Familyの質問画面。家族とお金の話をするときに気をつけたいことを尋ねるカード。" loading="lazy" decoding="async"></a><figcaption>質問カード</figcaption>
+            <div class="try-it">
+              <p class="try-question" id="quiz-example">雨の日のデート、<br />私ならどう楽しむ？</p>
+              <p id="quiz-hint">ユウさんの本音はどれだと思う？</p>
+              <div class="try-choices" role="group" aria-labelledby="quiz-example quiz-hint" hidden>
+                <button type="button" data-score="0" data-reply="映画館は、はずれ。ユウさんが行きたいのは水族館でした。">映画館</button>
+                <button type="button" data-score="2" data-reply="正解。ユウさんの本音は水族館でした。">水族館</button>
+                <button type="button" data-score="0" data-reply="それはおとり。本音は水族館でした。ユウさんに1点が入ります。">ショッピングモール</button>
+              </div>
+              <p class="try-result" role="status" aria-atomic="true">映画館、水族館、ショッピングモールの三択です。</p>
+            </div>
+          </section>
+
+          <section class="quiz-story">
+            <div class="for-wrap spread reverse">
+              <div>
+                <h4>今度は、<br />あなたが出す番。</h4>
+                <p>Couplesで「ふたりクイズ」を選び、Omoi Liveの部屋を作ります。ふたりが「準備できた」を押すと、同じお題が届きます。</p>
+                <p>自分の候補は5つ。行きつけのお店が候補になければ、店名を自分で書いてもかまいません。相手には別の5つが届いています。</p>
+                <p>お題は10テーマ、全部で100問。5問、10問、20問から選んで、合計点で勝負します。</p>
+                <details>
+                  <summary>おとりとはずれの違い</summary>
+                  <p>おとりは相手に選んでほしい答え。はずれを選んでも、どちらにも点は入りません。はずれの欄は空けておくと自動で埋まります。</p>
+                  <p>練習は「遊び方」から何度でもできます。練習の点は本番に入りません。</p>
+                </details>
+              </div>
+              <div class="for-screens pair">
+                <figure>
+                  <a href="assets/omoi-for/v3/couples-quiz-create.png" aria-label="画像を拡大（出題する人の画面）">
+                    <img src="assets/omoi-for/v3/couples-quiz-create.png" alt="ふたりクイズの出題画面。雨の日のデートで、本音を水族館、おとりをショッピングモール、はずれを映画館にした例。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>出題する人の画面</figcaption>
                 </figure>
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/family-follow-up.png" aria-label="Familyの追加の問いを大きく見る"><img src="assets/omoi-for/screenshots/family-follow-up.png" width="758" height="1522" alt="Familyの裏面。そのことについて、もう少し話したいことを尋ねる追加の問い。" loading="lazy" decoding="async"></a><figcaption>追加の問い</figcaption>
+                <figure>
+                  <a href="assets/omoi-for/v3/couples-quiz-guess.png" aria-label="画像を拡大（予想する人の画面）">
+                    <img src="assets/omoi-for/v3/couples-quiz-guess.png" alt="ふたりクイズで、相手の本音を3択から予想する画面。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>予想する人の画面</figcaption>
                 </figure>
               </div>
             </div>
-          </article>
-          <article id="for-series-friends" class="for-series-panel" data-for-panel data-series="friends" tabindex="0">
-            <div class="for-panel-content">
-              <p class="for-panel-brand">Omoi for</p>
-              <h3>Friends</h3>
-              <p class="for-panel-catch">友達と、<br>まだ知らない話をする。</p>
-              <p class="for-panel-copy">思い出や距離感、価値観について話します。</p>
-              <p class="for-panel-count">150問</p>
-              <div class="action-row"><a class="button primary" href="omoi-for-friends.html">Friendsの紹介を見る<span class="for-arrow" aria-hidden="true">→</span></a><a class="text-link" href="https://omoi-for.viuk-light.org/friends/">質問カードをはじめる<span class="for-arrow" aria-hidden="true">→</span></a></div>
+          </section>
+
+          <section class="for-wrap spread reading" id="howto" aria-labelledby="howto-title">
+            <div>
+              <h4 id="howto-title">スマホ1台で、<br />カードをめくる。</h4>
+              <p>「ふたりの話」を選んで「この端末」を押します。116問のお題は、休日の過ごし方やふたりの習慣について。答えはその場で話します。</p>
+              <p>「深掘り」なら「次へ」でカードの裏にもうひとつ質問が出ます。表だけを読むなら「通常」を選びます。</p>
+              <details>
+                <summary>恋愛相談を一緒に読むには</summary>
+                <p>「恋の相談室」には32件の相談があります。たとえば、結婚して名字を変えたいふたりが、お互いに相手の名字を望んでいたら。自分ならどうするか、話してみてください。</p>
+                <p>「性的な話題を含む質問を排除」をオンにすると、該当する相談と追加の問いが外れ、残りの20件から選ばれます。</p>
+                <p>「さらに話す」を押すと、相談ごとに3〜4問の問いが続きます。「前の問いへ」でひとつ戻り、「相談を読み返す」で元の相談を確認できます。</p>
+              </details>
             </div>
-            <div class="for-panel-art for-panel-art--screens">
-              <div class="for-shot-gallery">
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/friends-question.png" aria-label="Friendsの質問カードを大きく見る"><img src="assets/omoi-for/screenshots/friends-question.png" width="758" height="1522" alt="Friendsの質問画面。してもらってうれしかった、小さなことを尋ねるカード。" loading="lazy" decoding="async"></a><figcaption>質問カード</figcaption>
-                </figure>
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/friends-follow-up.png" aria-label="Friendsの追加の問いを大きく見る"><img src="assets/omoi-for/screenshots/friends-follow-up.png" width="758" height="1522" alt="Friendsの裏面。そのときの気持ちを尋ねる追加の問い。" loading="lazy" decoding="async"></a><figcaption>追加の問い</figcaption>
+            <div class="conversation">
+              <blockquote>「休日に出かけるか、家で休むか。二人の希望が違ったら、どう決めたい？」</blockquote>
+              <p>「土曜は家でのんびりしたいな」</p>
+              <p>「じゃあ、晩ごはんだけ外に食べに行く？」</p>
+            </div>
+          </section>
+        </article>
+
+        <article id="for-series-us" class="chapter us" aria-labelledby="series-us-title">
+          <div id="games" class="chapter-cover">
+            <div class="for-wrap spread reverse">
+              <div>
+                <h3 id="series-us-title">Us</h3>
+                <p id="games-title" class="lead">家族や友だちと、<br />2〜6人で遊ぶゲーム。</p>
+                <p>スマホを1台、隣の人に渡しながら遊ぶなら「この端末」。ひとり1台ずつ持っているなら「Omoi Live」を選びます。</p>
+                <ul class="game-links">
+                  <li><a href="#game-solo">ひとりじめ</a></li>
+                  <li><a href="#game-half">ぴったり半分</a></li>
+                  <li><a href="#game-predict">なんて答える？</a></li>
+                </ul>
+                <div class="action-row">
+                  <a class="button primary external" href="https://omoi-for.viuk-light.org/us/">Usを開く</a>
+                  <a href="omoi-for-us.html">Usの遊び方</a>
+                </div>
+              </div>
+              <div class="for-screens">
+                <figure>
+                  <a href="assets/omoi-for/v3/us-v3-menu.png" aria-label="画像を拡大（Usで遊べる3つのゲーム）">
+                    <img src="assets/omoi-for/v3/us-v3-menu.png" alt="Omoi for Usのゲーム選択。ひとりじめ、ぴったり半分、なんて答える？の3つ。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>Usで遊べる3つのゲーム</figcaption>
                 </figure>
               </div>
             </div>
-          </article>
-          <article id="for-series-adults" class="for-series-panel" data-for-panel data-series="adults" tabindex="0">
-            <div class="for-panel-content">
-              <p class="for-panel-brand">Omoi for</p>
-              <h3>Adults</h3>
-              <p class="for-panel-catch">大人向けの話題を、<br>互いのペースで。</p>
-              <p class="for-panel-copy">18歳以上向けのシリーズです。話す範囲や相手の同意を確かめながら使えます。</p>
-              <p class="for-panel-count">103問</p>
-              <div class="action-row"><a class="button primary" href="omoi-for-adults.html">Adultsの紹介を見る<span class="for-arrow" aria-hidden="true">→</span></a><a class="text-link" href="https://omoi-for.viuk-light.org/adults/">質問カードをはじめる<span class="for-arrow" aria-hidden="true">→</span></a></div>
-            </div>
-            <div class="for-panel-art for-panel-art--screens">
-              <div class="for-shot-gallery">
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/adults-question.png" aria-label="Adultsの質問カードを大きく見る"><img src="assets/omoi-for/screenshots/adults-question.png" width="758" height="1522" alt="AdultsのLiteの質問画面。相手に希望を具体的に伝えた経験を尋ねるカード。" loading="lazy" decoding="async"></a><figcaption>質問カード</figcaption>
-                </figure>
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/adults-follow-up.png" aria-label="Adultsの追加の問いを大きく見る"><img src="assets/omoi-for/screenshots/adults-follow-up.png" width="758" height="1522" alt="AdultsのLiteの裏面。伝えたあとの行動や関係の変化を尋ねる追加の問い。" loading="lazy" decoding="async"></a><figcaption>追加の問い</figcaption>
+          </div>
+
+          <section class="solo" id="game-solo" aria-labelledby="game-solo-title">
+            <div class="for-wrap spread">
+              <div>
+                <h4 id="game-solo-title">ひとりじめ</h4>
+                <p>牛串なら3点。でも、ほかの人も狙っていそう。かぶった人は全員0点です。</p>
+                <p>5回遊んで、合計点のいちばん高い人が勝ちます。</p>
+                <div class="try-it">
+                  <p class="try-question" id="festival">お祭りの屋台で選ぶなら？</p>
+                  <p id="festival-hint">ふたりはもう選びました。あなたはどれにする？</p>
+                  <div class="try-choices" role="group" aria-labelledby="festival festival-hint" hidden>
+                    <button type="button" data-score="0" data-reply="3人とも牛串。全員かぶったので、誰にも点が入りません。">牛串 <span>3点</span></button>
+                    <button type="button" data-score="2" data-reply="ほかのふたりは牛串。たこ焼きを選んだのはあなただけです。">たこ焼き <span>2点</span></button>
+                    <button type="button" data-score="1" data-reply="ほかのふたりは牛串。綿あめをひとりじめできました。">綿あめ <span>1点</span></button>
+                  </div>
+                  <p class="try-result" role="status" aria-atomic="true">牛串を選んだふたりは0点。たこ焼きを選んだひとりだけが2点をもらえます。</p>
+                </div>
+              </div>
+              <div class="for-screens">
+                <figure>
+                  <a href="assets/omoi-for/v3/us-v3-sync.png" aria-label="画像を拡大（自分だけが選んだら得点）">
+                    <img src="assets/omoi-for/v3/us-v3-sync.png" alt="ひとりじめの画面。お祭りの屋台で選ぶなら、牛串3点・たこ焼き2点・綿あめ1点。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>自分だけが選んだら得点</figcaption>
                 </figure>
               </div>
             </div>
-          </article>
-          <article id="for-series-self-care" class="for-series-panel" data-for-panel data-series="self-care" tabindex="0">
-            <div class="for-panel-content">
-              <p class="for-panel-brand">Omoi for</p>
-              <h3>Self-Care</h3>
-              <p class="for-panel-catch">自分の「Omoi」に、<br>耳を傾ける。</p>
-              <p class="for-panel-copy">日々の気持ちを振り返り、自分にとって大切なことを考える、ひとり向けのシリーズです。</p>
-              <p class="for-panel-count">64問</p>
-              <div class="action-row"><a class="button primary" href="omoi-for-self-care.html">Self-Careの紹介を見る<span class="for-arrow" aria-hidden="true">→</span></a><a class="text-link" href="https://omoi-for.viuk-light.org/self-care/">質問カードをはじめる<span class="for-arrow" aria-hidden="true">→</span></a></div>
-            </div>
-            <div class="for-panel-art for-panel-art--screens">
-              <div class="for-shot-gallery">
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/self-care-question.png" aria-label="Self-Careの質問カードを大きく見る"><img src="assets/omoi-for/screenshots/self-care-question.png" width="758" height="1522" alt="Self-Careの質問画面。休みの日の予定をひとつ減らすなら何を減らしたいかを尋ねるカード。" loading="lazy" decoding="async"></a><figcaption>質問カード</figcaption>
+          </section>
+
+          <section class="half" id="game-half" aria-labelledby="game-half-title">
+            <div class="for-wrap spread reverse">
+              <div>
+                <h4 id="game-half-title">ぴったり半分</h4>
+                <p>今度は全員が仲間です。目標は海に1人、山に1人。相談せずに分かれられるでしょうか。</p>
+                <p>「本音役」だけは目標を見ずに行きたい方を選びます。ほかの人は本音役の答えを予想して、目標の人数に合わせます。</p>
+                <p>5回のうち3回成功すれば、みんなの勝ち。4人なら3対1に分かれるお題もあります。</p>
+                <div class="try-it">
+                  <p class="try-question" id="trip">次の旅行先は？</p>
+                  <p id="trip-hint">相手は泳ぐのが大好き。あなたはどっちにする？</p>
+                  <div class="try-choices binary" role="group" aria-labelledby="trip trip-hint" hidden>
+                    <button type="button" data-score="0" data-reply="ふたりとも海。山を選んだ人がいません。">海</button>
+                    <button type="button" data-score="1" data-reply="本音役は海、あなたは山。ひとりずつに分かれました。">山</button>
+                  </div>
+                  <p class="try-result" role="status" aria-atomic="true">本音役が海なら、あなたが山を選ぶと1点です。</p>
+                </div>
+              </div>
+              <div class="for-screens pair">
+                <figure>
+                  <a href="assets/omoi-for/v3/us-v3-split.png" aria-label="画像を拡大（目標は海と山にひとりずつ）">
+                    <img src="assets/omoi-for/v3/us-v3-split.png" alt="ぴったり半分の画面。2番の人が目標「海1人・山1人」を見て、海か山を選ぶ。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>目標は海と山にひとりずつ</figcaption>
                 </figure>
-                <figure class="for-shot"><a class="for-screenshot-card" href="assets/omoi-for/screenshots/self-care-follow-up.png" aria-label="Self-Careの追加の問いを大きく見る"><img src="assets/omoi-for/screenshots/self-care-follow-up.png" width="758" height="1522" alt="Self-Careの裏面。空いた時間をどう使いたいかを尋ねる追加の問い。" loading="lazy" decoding="async"></a><figcaption>追加の問い</figcaption>
+                <figure>
+                  <a href="assets/omoi-for/v3/us-v3-split-reveal.png" aria-label="画像を拡大（ぴったり分かれて1点）">
+                    <img src="assets/omoi-for/v3/us-v3-split-reveal.png" alt="ぴったり半分の答え合わせ画面。「ぴったり！＋1点」と表示され、海1人・山1人に分かれた。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>ぴったり分かれて1点</figcaption>
                 </figure>
               </div>
             </div>
-          </article>
+          </section>
+
+          <section class="predict" id="game-predict" aria-labelledby="game-predict-title">
+            <div class="for-wrap spread">
+              <div>
+                <h4 id="game-predict-title">なんて答える？</h4>
+                <p>「旅行から帰ったその日に、次の旅行の予定も決めたい」</p>
+                <p>今日の主役なら「そう」と答える？　それとも「ちがう」？　主役以外のみんなで答えを予想します。</p>
+                <p>「誰と遊ぶ？」で選べるお題は全部で380問です。</p>
+                <ul class="deck-links" aria-label="お題を選んでUsを開く">
+                  <li><a class="external" href="https://omoi-for.viuk-light.org/us/?deck=everyone">だれとでも <span>64問</span></a></li>
+                  <li><a class="external" href="https://omoi-for.viuk-light.org/us/?deck=family">家族 <span>166問</span></a></li>
+                  <li><a class="external" href="https://omoi-for.viuk-light.org/us/?deck=friends">友人 <span>150問</span></a></li>
+                </ul>
+              </div>
+              <div class="for-screens">
+                <figure>
+                  <a href="assets/omoi-for/v3/us-v3-predict.png" aria-label="画像を拡大（遊び方はいつでも読み返せます）">
+                    <img src="assets/omoi-for/v3/us-v3-predict.png" alt="「なんて答える？」の遊び方。最初の主役はスマホを持っている人です。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption></figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="for-wrap walkthrough" aria-labelledby="pass-title">
+            <div class="walk-heading">
+              <h4 id="pass-title">スマホを渡して、<br />答え合わせ。</h4>
+              <p>友だちと「この端末」で遊んでみます。</p>
+              <p>ひとりずつ主役を交代します。全員が答えたら1周。1周、3周、5周から選び、半分より多く当てればチームの勝ちです。</p>
+              <ol class="walk-index" aria-label="遊び方の手順">
+                <li><a href="#choose">主役が答える</a></li>
+                <li><a href="#handoff">スマホを渡す</a></li>
+                <li><a href="#guess">みんなで予想する</a></li>
+                <li><a href="#score">答えを開く</a></li>
+                <li><a href="#condition">条件を変える</a></li>
+              </ol>
+            </div>
+            <ol class="walk-steps">
+              <li id="choose">
+                <div>
+                  <h5>主役が答える</h5>
+                  <p>最初の主役は、スマホを持っている人。お題が自分にあてはまるなら「そう」、あてはまらないなら「ちがう」をこっそり選びます。</p>
+                  <p>今回は、旅行の帰りにもう次の行き先を調べ始める友だちが主役です。</p>
+                </div>
+                <div class="for-screens">
+                  <figure>
+                    <a href="assets/omoi-for/v3/us-v3-everyone.png" aria-label="画像を拡大（主役だけが見る画面）">
+                      <img src="assets/omoi-for/v3/us-v3-everyone.png" alt="旅行の予定について、主役が「そう」か「ちがう」を選ぶ画面。下に「この問いをパス」がある。" width="390" height="844" loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>主役だけが見る画面</figcaption>
+                  </figure>
+                </div>
+              </li>
+              <li id="handoff">
+                <div>
+                  <h5>スマホを渡す</h5>
+                  <p>「スマホを渡してね」と出たら、答えは隠れています。受け取った人が「予想をはじめる」を押します。</p>
+                  <p>主役が答え直せるのは、みんなの予想が始まるまでです。</p>
+                </div>
+                <div class="for-screens">
+                  <figure>
+                    <a href="assets/omoi-for/v3/us-v3-handoff.png" aria-label="画像を拡大（次の人への受け渡し）">
+                      <img src="assets/omoi-for/v3/us-v3-handoff.png" alt="受け渡し画面。「スマホを渡してね」と表示され、予想をはじめるボタンがある。" width="390" height="844" loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>次の人への受け渡し</figcaption>
+                  </figure>
+                </div>
+              </li>
+              <li id="guess">
+                <div>
+                  <h5>みんなで予想する</h5>
+                  <p>「帰りの電車でもう宿を探してたよね」</p>
+                  <p>「でも、日付を決めるのはいつも直前じゃない？」</p>
+                  <p>主役以外のみんなで相談して、予想をひとつに決めます。</p>
+                </div>
+                <div class="for-screens">
+                  <figure>
+                    <a href="assets/omoi-for/v3/us-v3-guess.png" aria-label="画像を拡大（主役以外の人が見る画面）">
+                      <img src="assets/omoi-for/v3/us-v3-guess.png" alt="予想画面。プレイヤー1の答えを考え、「そうと予想」「ちがうと予想」から選ぶ。" width="390" height="844" loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>主役以外の人が見る画面</figcaption>
+                  </figure>
+                </div>
+              </li>
+              <li id="score">
+                <div>
+                  <h5>答えを開く</h5>
+                  <p>みんなの予想は「そう」。主役の答えも「そう」。これでチームに1点入ります。</p>
+                  <p>「先に日付を決めとかないと、全員の休みが合わなくなるからさ」</p>
+                </div>
+                <div class="for-screens">
+                  <figure>
+                    <a href="assets/omoi-for/v3/us-v3-score.png" aria-label="画像を拡大（答えと予想を並べて確認）">
+                      <img src="assets/omoi-for/v3/us-v3-score.png" alt="答え合わせ画面。プレイヤー1の答えとみんなの予想が「そう」で一致。的中！＋1点。" width="390" height="844" loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>答えと予想を並べて確認</figcaption>
+                  </figure>
+                </div>
+              </li>
+              <li id="condition">
+                <div>
+                  <h5>条件を変える</h5>
+                  <p>「次に会う日だけは、もう決まっていたら？」</p>
+                  <p>裏面は会話のおまけ。ここで意見が変わっても得点はそのままです。「次の人へ」で主役を交代します。</p>
+                </div>
+                <div class="for-screens">
+                  <figure>
+                    <a href="assets/omoi-for/v3/us-v3-condition.png" aria-label="画像を拡大（この条件なら、答えは変わる？）">
+                      <img src="assets/omoi-for/v3/us-v3-condition.png" alt="カードの裏面。次に会う日だけは、もう決まっていたら？　元の問いと主役の答えも表示されている。" width="390" height="844" loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>この条件なら、答えは変わる？</figcaption>
+                  </figure>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="live" id="us-live" aria-labelledby="live-title">
+            <div class="for-wrap spread reverse">
+              <div>
+                <h4 id="live-title">Omoi Live</h4>
+                <p class="lead">ひとりずつ、自分のスマホで。</p>
+                <p>「なんて答える？」では、主役が5つのお題からひとつ選んで、答えと理由を送ります。ほかの人はそれぞれ予想を送るか、パスします。</p>
+                <p>全員が送ったら、主役が答えを公開。3人が当てれば3点です。1周、5周、10周から選び、満点の半分を超えたらみんなの勝ちです。</p>
+                <p>「ひとりじめ」と「ぴったり半分」も、全員が選び終わると一斉に結果が出ます。</p>
+                <a class="guide-link" href="#online">友だちを部屋に招待するには</a>
+              </div>
+              <div class="for-screens">
+                <figure>
+                  <a href="assets/omoi-for/v3/us-v3-live.png" aria-label="画像を拡大（自分のスマホで答えと理由を書く）">
+                    <img src="assets/omoi-for/v3/us-v3-live.png" alt="好きなおかずを最後のひと口に残すかどうか、主役が「そう」か「ちがう」を選び、理由も書く画面。" width="390" height="847" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>自分のスマホで答えと理由を書く</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <article class="chapter adults" id="for-series-adults" aria-labelledby="series-adults-title">
+          <div class="chapter-cover">
+            <div class="for-wrap spread">
+              <div>
+                <h3 id="series-adults-title">Adults</h3>
+                <p class="lead">性や身体の話を、ふたりで。</p>
+                <p>Liteにも性に関する直接的な表現があります。始める前に、今日はどこまで話していいか、お互いに確かめてください。</p>
+                <p>1台のスマホで同じカードを読みながら話します。Liteは37組、より踏み込んだ内容を含むDeepは66組です。</p>
+                <div class="action-row">
+                  <a class="button primary external" href="https://omoi-for.viuk-light.org/adults/">Adultsを開く</a>
+                  <a href="omoi-for-adults.html">Adultsの使い方</a>
+                </div>
+              </div>
+              <div class="for-screens">
+                <figure>
+                  <a href="assets/omoi-for/v3/adults-v3-modes.png" aria-label="画像を拡大（レベルと会話のスタイルを選ぶ）">
+                    <img src="assets/omoi-for/v3/adults-v3-modes.png" alt="Adultsの設定画面。レベルはLiteとDeep、会話のスタイルは通常と深掘りから選ぶ。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>レベルと会話のスタイルを選ぶ</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <section class="for-wrap for-guide" id="adults-online" aria-labelledby="pass-question">
+            <h4 id="pass-question">答えたくないときは？</h4>
+            <div>
+              <p>カードを飛ばすのに、理由を伝える必要はありません。途中で終わっても大丈夫です。</p>
+              <p>「通常」は表の質問だけを読みます。「深掘り」では「次へ」を押すと裏の質問が出て、もう一度押すと次のカードに進みます。</p>
+            </div>
+          </section>
+        </article>
+
+        <article id="for-series-self-care" class="chapter self-care" aria-labelledby="series-self-care-title">
+          <div class="chapter-cover">
+            <div class="for-wrap spread reverse">
+              <div>
+                <h3 id="series-self-care-title">Self-Care</h3>
+                <p class="lead">今日は、ひとりで。</p>
+                <p>今日あったことを振り返るならLite。自分の考え方や、大事にしたいことをじっくり考えるならDeep。それぞれ32問あります。</p>
+                <p>答えを入力する欄はありません。一枚だけ読んで終わるときも「今日はここまで」を押します。</p>
+                <div class="action-row">
+                  <a class="button primary external" href="https://omoi-for.viuk-light.org/self-care/">Self-Careを開く</a>
+                  <a href="omoi-for-self-care.html">Self-Careの使い方</a>
+                </div>
+              </div>
+              <div class="for-screens">
+                <figure>
+                  <a href="assets/omoi-for/v3/self-care-v3-modes.png" aria-label="画像を拡大（レベルと振り返り方を選ぶ）">
+                    <img src="assets/omoi-for/v3/self-care-v3-modes.png" alt="Self-Careの設定画面。LiteとDeep、通常と深掘りを選ぶ。" width="390" height="844" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>レベルと振り返り方を選ぶ</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <section class="for-wrap reflection" aria-labelledby="pause-title">
+            <h4 id="pause-title">家の中で、いちばん<br />落ち着く場所はどこ？</h4>
+            <details>
+              <summary>裏の質問を読む</summary>
+              <p>その場所の何が心地よいですか？</p>
+            </details>
+            <p>Self-CareのLiteから</p>
+          </section>
+        </article>
+      </section>
+
+      <section class="room" id="online" aria-labelledby="online-title">
+        <div class="for-wrap for-guide">
+          <h2 id="online-title">それぞれの<br />スマホで遊ぶには</h2>
+          <div>
+            <p>CouplesとUsでは「Omoi Live」を選びます。Couplesの「ふたりクイズ」は、メニューからそのまま部屋を作る画面に進みます。</p>
+            <ol class="room-steps">
+              <li>
+                <h3>ひとりが部屋を作る</h3>
+                <p>名前を入力して部屋を作ります。Couplesはふたり、Usは2〜6人で参加できます。</p>
+              </li>
+              <li>
+                <h3>招待リンクを送る</h3>
+                <p>「招待リンクを共有」から、一緒に遊ぶ人にだけリンクを送ります。隣にいるなら6文字のルームコードを見せてもかまいません。</p>
+              </li>
+              <li>
+                <h3>名前がそろったら始める</h3>
+                <p>入っている人を確かめて遊び方を決めます。Usでは、遊び終わったあとも「次のゲームを選ぶ」で同じメンバーと続けられます。</p>
+              </li>
+            </ol>
+            <details>
+              <summary>Couplesで質問カードを選んだときは？</summary>
+              <p>最初に自分の意見を書きます。次に相手がどう答えるかを予想します。ふたりの予想がそろうまで、お互いの答えは見えません。</p>
+              <p>「恋の相談室」では「意見を書く」を押し、「そう思う」か「そう思わない」を選んで理由を送ります。ふたりの意見がそろうと、相手の立場を予想できます。</p>
+              <p>話題の除外は部屋を作った人が設定します。「この相談を飛ばす」が出ているときは、どちらかが押すと次の相談に進みます。飛ばした相談は最後の振り返りに残りません。</p>
+            </details>
+            <details>
+              <summary>接続が切れたら？</summary>
+              <p>同じタブを再読み込みしてください。UsとCouplesでは、同じルームコードと名前でも入り直せます。</p>
+            </details>
+          </div>
         </div>
       </section>
 
-      <section class="project-overview for-difference" id="difference">
-        <div class="project-overview-heading">
-          <h2>Omoiとの違い</h2>
+      <div class="for-wrap">
+        <section class="for-guide" id="safety" aria-labelledby="safety-title">
+          <h2 id="safety-title">話す前に</h2>
+          <div>
+            <p>「この質問はやめておこう」と言われたら、別の話題へ。ルームコードや招待リンク、相手が話してくれたことは、ほかの人に見せないでください。</p>
+            <p>Adultsは大人の方が対象です。Self-Careは自分で振り返るためのカードで、医療上の診断や治療、心理状態の評価は行いません。</p>
+            <details>
+              <summary>スマホ1台で遊んだ答えは残る？</summary>
+              <p>一緒に読む質問カードは会話の内容を記録しません。Usの「この端末」では、答えや得点をサーバーに送りません。</p>
+              <p>「ひとりじめ」と「ぴったり半分」はページを離れるか読み直すと得点も選択も消えます。「なんて答える？」は進み具合とチームの得点が同じタブに残ります。</p>
+            </details>
+            <details>
+              <summary>それぞれのスマホから送った答えは？</summary>
+              <p>UsとCouplesの答えや予想は、ルームを管理するサーバーで扱います。Couplesの質問カードでは、ふたりが予想を送るまで相手の答えは見えません。</p>
+              <p>Couplesで「今日はここまで」を押すと、ふたりに公開した問いと答えを振り返れます。</p>
+              <a class="guide-link" href="omoi-for-safety.html">回答と下書きの扱いを読む</a>
+            </details>
+            <details id="difference">
+              <summary id="difference-title">Omoiとの違いは？</summary>
+              <p>Omoi for Seriesでは、自分や身近な人のことを話したり、相手の答えを予想して遊んだりします。</p>
+              <p><a href="omoi.html">Omoi</a>では、社会の仕組みや倫理、人生の選択について考えます。授業での使い方は<a href="omoi-docs.html">Omoiの資料</a>にあります。</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="for-guide" id="resources" aria-labelledby="resources-title">
+          <h2 id="resources-title">使い方と資料</h2>
+          <div>
+            <p>アプリのインストールやアカウント登録は不要です。スマホやパソコンのブラウザーから開けます。</p>
+            <div class="action-row">
+              <a href="omoi-for-docs.html">使い方</a>
+              <a href="omoi-for-help.html">ヘルプ</a>
+              <a href="omoi-for-technical.html">技術仕様</a>
+              <a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/v3">ソースコード</a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="signoff" id="start" aria-labelledby="start-title">
+        <div class="for-wrap">
+          <h2 id="start-title">Omoi for Series</h2>
+          <a class="button primary external" href="https://omoi-for.viuk-light.org/">Omoi for Seriesを開く</a>
         </div>
-        <div class="project-overview-copy">
-          <p class="lead-copy">Omoi for Seriesは、相手との会話やひとりでの振り返りを、質問カードから始めるWebシリーズです。</p>
-        </div>
-      </section>
-
-
-
-      <section class="product-resources">
-        <div>
-          <h2>利用前に確認すること</h2>
-          <p>Adultsは18歳以上向けです。Deepで開始・再開するときは、内容の案内が表示されます。「続ける」で開始し、「戻る」で設定画面へ戻れます。相手との会話では、お互いの境界と同意を尊重してください。</p>
-          <p>Self-Careは医療的な診断・治療や心理状態の評価を行いません。回答の入力・送信・保存機能はなく、設定と進行はページ内で扱います。</p><a class="text-link" href="omoi-for-safety.html">安全な使い方とデータの扱いを見る<span class="for-arrow" aria-hidden="true">→</span></a></div>
-        <nav aria-label="関連資料">
-          <h2>関連資料</h2><a href="omoi-for-docs.html">資料の一覧</a><a href="omoi-for-technical.html">技術仕様</a><a href="omoi-for-help.html">ヘルプ</a><a href="https://github.com/VIUK-Light/Omoi-for-Series">ソースコード</a></nav>
       </section>
     </main>
 
     <footer class="site-footer">
-
       <div>
-      <a class="footer-brand" href="index.html">
-        <img class="brand-logo" src="assets/viuk-light-logo.svg" alt="" width="1254" height="1254" />
-        <span>VIUK-Light</span>
-      </a>
-      <p class="footer-meta">© 2026 VIUK-Light</p>
-
+        <a class="footer-brand" href="index.html">
+          <img class="brand-logo" src="assets/viuk-light-logo.svg" alt="" width="1254" height="1254" />
+          <span>VIUK-Light</span>
+        </a>
+        <p class="footer-meta">© 2026 VIUK-Light</p>
         <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br />VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
-
       </div>
-
       <nav class="footer-nav" aria-label="フッターナビゲーション">
-      <a href="about.html">VIUK-Lightについて</a>
-      <a href="projects.html">プロジェクト</a>
-      <a href="principles.html">大切にしていること</a>
-      <a href="contribute.html">参加する</a>
-      <a href="privacy.html">プライバシー</a>
-      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
-    </nav>
-
+        <a href="about.html">VIUK-Lightについて</a>
+        <a href="projects.html">プロジェクト</a>
+        <a href="principles.html">大切にしていること</a>
+        <a href="contribute.html">参加する</a>
+        <a href="privacy.html">プライバシー</a>
+        <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+      </nav>
     </footer>
-  <script defer src="site-nav.js?v=20261017-ja-1"></script>
-  <script defer src="omoi-for.js?v=20261024-subnav-active-1"></script>
-<script defer src="site-motion.js?v=20261016-motion-2"></script>
-</body>
+
+    <dialog class="for-viewer" id="fv3-lightbox" aria-label="画像の拡大表示" aria-describedby="viewer-caption">
+      <div><img src="assets/omoi-for/v3/us-v3-menu.png" width="390" height="844" alt="" loading="lazy" /></div>
+      <form method="dialog">
+        <p id="viewer-caption"></p>
+        <button autofocus>閉じる</button>
+      </form>
+    </dialog>
+
+    <script defer src="site-nav.js?v=20261017-ja-1"></script>
+    <script defer src="omoi-for.js?v=20261220-series-v3"></script>
+  </body>
 </html>

@@ -5,7 +5,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>データ構造 — Omoi Documentation</title>
-<meta content="Omoiの749件の質問データ、JSONスキーマ、カテゴリ、視点、content_warning、ライセンスを説明します。" name="description"/>
+<meta content="Omoiの1,020件の質問データ、JSONスキーマ、カテゴリ、視点、content_warning、ライセンスを説明します。" name="description"/>
     <link href="https://viuk-light.org/omoi-data.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
@@ -53,7 +53,7 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>データ構造</h1>
-            <p class="docs-lead">749件の質問を管理するJSONの構造と、場面文・会話のヒント・背景・用語の扱いを説明します。</p>
+            <p class="docs-lead">1,020件の質問を管理するJSONの構造と、場面文・会話のヒント・背景・用語の扱いを説明します。</p>
           </header>
         </div>
         <aside class="page-toc">
@@ -66,12 +66,12 @@
           <section class="docs-page-content">
             <section>
               <h2 id="section-1">現在のデータセット</h2>
-              <p>カタログのv3は、2026年12月3日に同期した749問です。Level 2・3・4のJSONは、同じ参照コミットから取得し、ファイルごとの件数とSHA-256を確認しています。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/81f03da1aff20099242f7587449c59c8a74c2ab4">同期元 81f03da</a></p>
+              <p>2026年12月20日公開のOmoi v3.0.2は全1,020問です。Level 2・3・4のJSONは同じ公開コミットから取得し、ファイルごとの件数とSHA-256を確認しています。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/cef78eee0e399f01dcff3265c1d8fe0eb88287c6">同期元 cef78ee</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
                     <th scope="row">Level 2（低）</th>
-                    <td>80件</td>
+                    <td>351件</td>
                   </tr>
                   <tr>
                     <th scope="row">Level 3（中）</th>
@@ -83,7 +83,7 @@
                   </tr>
                   <tr>
                     <th scope="row">合計</th>
-                    <td>749件（80 / 301 / 368）</td>
+                    <td>1,020件（低351 / 中301 / 高368）</td>
                   </tr>
                 </tbody>
               </table>
@@ -210,35 +210,35 @@
                 <tbody>
                   <tr>
                     <th scope="row"><code>self_and_values</code></th>
-                    <td>2件</td>
+                    <td>22件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>relationships_and_communication</code></th>
-                    <td>181件</td>
+                    <td>231件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>family_and_care</code></th>
-                    <td>48件</td>
+                    <td>78件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>school_and_youth</code></th>
-                    <td>120件</td>
+                    <td>170件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>work_and_economy</code></th>
-                    <td>42件</td>
+                    <td>62件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>gender_sexuality_and_identity</code></th>
-                    <td>101件</td>
+                    <td>111件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>health_and_disability</code></th>
-                    <td>33件</td>
+                    <td>53件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>technology_media_and_privacy</code></th>
-                    <td>59件</td>
+                    <td>79件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>justice_safety_and_crime</code></th>
@@ -246,15 +246,15 @@
                   </tr>
                   <tr>
                     <th scope="row"><code>society_public_policy_and_environment</code></th>
-                    <td>77件</td>
+                    <td>87件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>culture_religion_and_history</code></th>
-                    <td>27件</td>
+                    <td>37件</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>ethics_and_decision_making</code></th>
-                    <td>17件</td>
+                    <td>48件</td>
                   </tr>
                 </tbody>
               </table>
@@ -333,7 +333,7 @@
             <section>
               <h2 id="section-7">正本とライセンス</h2>
               <p>Omoiリポジトリの質問JSONを公式カタログへ同期します。質問・解説などのコンテンツはCC BY-SA 4.0です。<a href="omoi-technical.html#section-6">Omoi本体のライセンスを読む</a></p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/資料/QUESTION_DATA_SCHEMA.md">v3のスキーマを読む</a><a href="omoi-question-catalog.html">749問を検索する</a><a href="assets/omoi/data/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/資料/QUESTION_DATA_SCHEMA.md">v3のスキーマを読む</a><a href="omoi-question-catalog.html?version=v3.0.2">1,020問を検索する</a><a href="assets/omoi/data/versions/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question-catalog.html"><span>前の資料</span><strong>質問カタログ</strong></a><a href="omoi-editorial.html"><span>次の資料</span><strong>編集方針</strong></a></nav>

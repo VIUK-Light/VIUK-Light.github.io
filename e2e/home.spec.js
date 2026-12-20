@@ -11,7 +11,7 @@ test('home links to the Omoi projects page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'プロジェクト' })).toBeVisible();
   const publishedProjects = page.getByRole('region', { name: '公開プロジェクト' });
   await expect(publishedProjects.getByRole('link', { name: 'Omoi', exact: true })).toBeVisible();
-  await expect(publishedProjects.getByRole('link', { name: 'Omoi for series', exact: true })).toBeVisible();
+  await expect(publishedProjects.getByRole('link', { name: 'Omoi for Series', exact: true })).toBeVisible();
 });
 
 test('the Omoi Live presentation fits the viewport', async ({ page }) => {
@@ -59,10 +59,14 @@ test('the Omoi contents lead to the school guide and school page on mobile', asy
 
   await expect(page).toHaveURL(/\/omoi-school-guide\.html$/);
   await expect(page.getByRole('heading', { name: '学校で使う', level: 1 })).toBeVisible();
+  await expect(page.locator('.docs-hero')).not.toContainText(/開発中|開発版/);
+  await expect(page.getByRole('link', { name: /^Omoiを開く/ })).toHaveAttribute('href', 'https://omoi.viuk-light.org/');
   await page.getByRole('link', { name: /^学校での活用を見る/ }).click();
 
   await expect(page).toHaveURL(/\/omoi-school\.html$/);
   await expect(page.getByRole('heading', { name: '教育現場向けのOmoi', exact: true, level: 1 })).toBeVisible();
+  await expect(page.locator('.school-hero')).not.toContainText(/開発中|開発版/);
+  await expect(page.getByRole('link', { name: /^Omoiを開く/ })).toHaveAttribute('href', 'https://omoi.viuk-light.org/');
 });
 
 test('the school title keeps its Japanese phrase together', async ({ page }) => {
@@ -79,5 +83,103 @@ test('the school title keeps its Japanese phrase together', async ({ page }) => 
       return element.getClientRects().length === 1 && phraseBounds.right <= headingBounds.right;
     });
     expect(fitsOnOneLine).toBe(true);
+  }
+});
+
+test('the feature flows directly into the existing home showcase', async ({ page }) => {
+  await page.goto('/');
+  const feature = page.getByRole('article', { name: '質問カードが切り開く世界' });
+  await expect(feature).toBeVisible();
+  await expect(feature.locator('a, button')).toHaveCount(0);
+  const showcase = page.locator('.feature + .home-project-showcase');
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await feature.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await showcase.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('#home-projects-title')).toBeInViewport();
+  }
+});
+
+test('the question count caption stays below the digits', async ({ page }) => {
+  await page.goto('/');
+  const count = page.locator('.feature-total');
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const gap = await count.evaluate(el => {
+      const digits = el.querySelector('.feature-digits').getBoundingClientRect();
+      const caption = el.querySelector('small').getBoundingClientRect();
+      return caption.top - digits.bottom;
+    });
+    expect(gap, `caption gap at ${width}px`).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test('the feature animates as each part comes into view and respects pause', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const feature = page.locator('.feature');
+  const motion = () => feature.evaluate(el => el.getAnimations({ subtree: true }).map(a => a.animationName));
+  await expect.poll(motion).toContain('feature-fan');
+  expect(await motion()).not.toContain('feature-count');
+  await feature.locator('.feature-total').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(motion).toContain('feature-count');
+  await expect.poll(motion).toContain('feature-scroll');
+
+  await page.getByRole('button', { name: 'ページのアニメーションを停止' }).click();
+  await expect.poll(motion).toEqual([]);
+  await expect(feature.locator('.feature-digits')).toHaveText('1,000+');
+  await expect(feature.locator('.feature-total small')).toHaveText('を超える質問');
+  await expect(feature.locator('.feature-total .visually-hidden')).toHaveText('質問数は1,000問以上');
+  await feature.locator('.feature-names').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(motion).toEqual([]);
+  await page.getByRole('button', { name: 'ページのアニメーションを再開' }).click();
+  await expect.poll(motion).toContain('feature-wheel');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(motion).toEqual([]);
+  await expect(feature.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care']);
+  await expect(feature.locator('img, video')).toHaveCount(0);
+});
+
+test('the feature presents Omoi and Omoi for Series without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+  await page.goto('/');
+  await expect(page.locator('.feature-omoi')).toContainText('『Omoi』をつたえあおう');
+  await expect(page.locator('.feature-omoi')).toContainText('社会問題などの『重い』話題への想いを話せる');
+  await expect(page.locator('.feature-digits')).toHaveText('1,000+');
+  await expect(page.locator('.feature-for')).toContainText('遊びながら、想いを伝え合う。');
+  await expect(page.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care']);
+  await page.close();
+});
+
+test('the product gallery opens the matching series section on the Omoi for page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const gallery = page.locator('.home-product-media-gallery--omoi-for');
+  const keys = ['couples', 'us', 'adults', 'self-care'];
+  expect(await gallery.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href'))))
+    .toEqual(keys.map(key => 'omoi-for.html#for-series-' + key));
+  await gallery.locator('a[href$="#for-series-us"]').click();
+  await expect(page).toHaveURL(/omoi-for\.html#for-series-us$/);
+  const us = page.locator('#for-series-us');
+  await expect(us.getByRole('heading', { name: /^Us/, level: 3 })).toBeInViewport();
+  await expect(us).toContainText('ひとりじめ');
+  await expect(us).toContainText('380問');
+  await expect(page.locator('h1')).toHaveCount(1);
+
+  for (const width of [320, 390, 560, 561, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('links to the former Family and Friends panels lead to Us', async ({ page }) => {
+  for (const key of ['family', 'friends']) {
+    await page.goto('/omoi-for.html#for-series-' + key);
+    await expect(page).toHaveURL(/#for-series-us$/);
+    await expect(page.locator('#for-series-us')).toBeVisible();
   }
 });

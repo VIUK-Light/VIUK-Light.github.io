@@ -1,281 +1,189 @@
 (() => {
-  const page = document.querySelector('.omoi-for-page');
+  const page = document.querySelector('.for-intro');
   if (!page) return;
-  const subnav = page.querySelector('.project-subnav');
-  if (subnav) {
-    const sections = [...subnav.querySelectorAll('a')].flatMap(link => {
-      const href = link.getAttribute('href');
-      const target = href === 'omoi-for.html' ? page.querySelector('.for-hero')
-        : href?.startsWith('#') ? page.querySelector(href) : null;
-      return target ? [{ link, target }] : [];
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const running = new Set();
+
+  function animate(element, frames, duration, delay = 0) {
+    if (reduced.matches || !element.animate) return;
+    const motion = element.animate(frames, {
+      duration, delay, fill: 'backwards', easing: 'cubic-bezier(.2,.78,.22,1)',
     });
-    const updateSubnav = () => {
-      const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 0;
-      const navHeight = subnav.getBoundingClientRect().height;
-      const marker = headerHeight + navHeight + 24;
-      let active = sections[0];
-      sections.forEach(section => {
-        if (section.target.getBoundingClientRect().top <= marker) active = section;
-      });
-      sections.forEach(section => {
-        if (section === active) section.link.setAttribute('aria-current', 'location');
-        else section.link.removeAttribute('aria-current');
-      });
-    };
-    window.addEventListener('scroll', updateSubnav, { passive: true });
-    window.addEventListener('resize', updateSubnav);
-    updateSubnav();
+    running.add(motion);
+    const remove = () => running.delete(motion);
+    motion.onfinish = remove;
+    motion.oncancel = remove;
+    return motion;
   }
-  const cards = [...page.querySelectorAll('[data-for-card]')];
-  const tabs = [...page.querySelectorAll('[data-for-tab]')];
-  const panels = [...page.querySelectorAll('[data-for-panel]')];
-  const picker = page.querySelector('[data-for-picker]');
-  const hero = page.querySelector('.for-hero');
-  const demo = page.querySelector('[data-for-demo-card]');
-  const flipButton = page.querySelector('[data-for-flip]');
-  if (!tabs.length || tabs.length !== panels.length || !picker) return;
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) running.forEach(motion => motion.cancel());
+  });
 
-  const root = document.documentElement;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const series = panels.map(panel => ({ key: panel.dataset.series, name: panel.dataset.series }));
-  const visualOrder = ['friends', 'family', 'couples', 'adults', 'self-care'];
-  const animations = new Set();
-  const state = { series: 'couples', intensity: 'lite', style: 'deep', flipped: false };
-  const seriesFromHash = () => {
-    const key = window.location.hash.startsWith('#for-series-')
-      ? window.location.hash.slice('#for-series-'.length) : null;
-    return series.some(item => item.key === key) ? key : null;
+  // Old links to the two decks and the comparison now lead into the current page.
+  const bookmarks = {
+    'for-series-family': 'for-series-us',
+    'for-series-friends': 'for-series-us',
+    'series-family': 'for-series-us',
+    'series-friends': 'for-series-us',
+    'series-family-title': 'for-series-us',
+    'series-friends-title': 'for-series-us',
+    changes: 'series',
+    'changes-title': 'series',
   };
-  const replaceSeriesHash = key => {
-    window.history.replaceState(window.history.state, '', '#for-series-' + key);
-  };
-  let manualSelection = false;
-  let heroInView = false;
-  let timer;
+  function followSection() {
+    const id = location.hash.slice(1);
+    const alias = Object.hasOwn(bookmarks, id) && bookmarks[id];
+    const target = document.getElementById(alias || id);
+    if (!target) return;
+    if (alias) history.replaceState(history.state, '', '#' + alias);
+    const details = target.closest('details');
+    if (details) details.open = true;
+    if (details || alias) target.scrollIntoView({ behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', followSection);
 
-  const motionEnabled = () => !document.hidden && !reducedMotion.matches &&
-    root.dataset.motionPaused !== 'true';
-  const cancelAnimations = () => {
-    animations.forEach(animation => animation.cancel());
-    animations.clear();
-  };
-  const animate = (element, frames, duration = 700, delay = 0) => {
-    if (!motionEnabled() || element.contains(document.activeElement) ||
-        typeof element.animate !== 'function') return;
-    const animation = element.animate(frames, {
-      duration, delay, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards'
-    });
-    animations.add(animation);
-    animation.addEventListener('finish', () => animations.delete(animation), { once: true });
-    animation.addEventListener('cancel', () => animations.delete(animation), { once: true });
-  };
-  const clearCycle = () => { window.clearTimeout(timer); timer = undefined; };
-  const canCycle = () => {
-    const active = document.activeElement;
-    const noReadingFocus = !active || active === document.body ||
-      active.closest('.site-motion-control');
-    return motionEnabled() && !manualSelection && heroInView && noReadingFocus;
-  };
-  const scheduleCycle = () => {
-    clearCycle();
-    if (!canCycle()) return;
-    timer = window.setTimeout(() => {
-      if (!canCycle()) return;
-      const index = series.findIndex(item => item.key === state.series);
-      selectSeries(series[(index + 1) % series.length].key, false);
-      scheduleCycle();
-    }, 4800);
-  };
-  const markManual = () => {
-    manualSelection = true;
-    clearCycle();
-    cancelAnimations();
-  };
+  function installSample(sample) {
+    const cards = sample.querySelectorAll('#sample-question [data-series]');
+    const flip = sample.querySelector('.sample-flip');
+    const next = sample.querySelector('.sample-next');
+    let current = 0;
 
-  const renderDemo = () => {
-    if (!demo || !flipButton) return;
-    const selected = series.find(item => item.key === state.series);
-    const intensityName = state.intensity === 'lite' ? 'Lite' : 'Deep';
-    const styleName = state.style === 'normal' ? '通常' : '深掘り';
-    page.querySelectorAll('[data-for-current-name]').forEach(node => { node.textContent = selected.name; });
-    page.querySelectorAll('[data-for-intensity]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.forIntensity === state.intensity));
-    });
-    page.querySelectorAll('[data-for-style]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.forStyle === state.style));
-    });
-    if (state.style === 'normal') state.flipped = false;
-    demo.classList.toggle('is-flipped', state.flipped);
-    flipButton.hidden = state.style === 'normal';
-    flipButton.setAttribute('aria-pressed', String(state.flipped));
-    page.querySelector('[data-for-flip-label]').textContent =
-      state.flipped ? '表に戻す' : 'カードをめくる';
-    page.querySelector('[data-for-demo-intensity-label]').textContent =
-      intensityName + (state.series === 'adults' ? ' · 18歳以上向け' : '');
-    page.querySelector('[data-for-demo-status]').textContent =
-      intensityName + '・' + styleName + ' / ' + (state.flipped ? '裏面' : '表面');
-    page.querySelector('[data-for-demo-help]').textContent = state.style === 'normal'
-      ? (state.intensity === 'lite' ? '気軽な話題を、一枚ずつ。' : '気持ちや価値観に、一枚ずつ向き合う。')
-      : (state.intensity === 'lite' ? '気軽な問いにも、もう一つの視点を。' : '深い話にも、もう一つの視点を。');
-    page.dataset.demoIntensity = state.intensity;
-    page.dataset.demoStyle = state.style;
-    page.dataset.demoSide = state.flipped ? 'back' : 'front';
-  };
+    // The live region updates immediately. Only the departing face is decorative.
+    function turn(deal) {
+      const old = cards[current];
+      const back = !deal && old.querySelector('[data-back]').hidden;
+      const deck = old.closest('.sample-card');
+      deck.querySelector('[inert]')?.remove();
+      const leaving = !reduced.matches && old.animate ? old.cloneNode(true) : null;
+      if (deal) {
+        old.hidden = true;
+        current = (current + 1) % cards.length;
+      }
+      const card = cards[current];
+      card.querySelector('[data-front]').hidden = back;
+      card.querySelector('[data-back]').hidden = !back;
+      card.hidden = false;
+      flip.textContent = back ? '表に戻る' : '裏を見る';
+      if (!leaving) return;
+      leaving.inert = true;
+      leaving.setAttribute('aria-hidden', 'true');
+      deck.append(leaving);
+      const direction = back ? 1 : -1;
+      const out = deal
+        ? [{ transform: 'none' }, { transform: 'translate(-27%, -7%) rotate(-13deg)', opacity: 0 }]
+        : [{ transform: 'perspective(900px) rotateY(0)' },
+           { transform: 'perspective(900px) rotateY(' + (direction * -90) + 'deg)' }];
+      const arrival = deal
+        ? [{ transform: 'translateY(10px) rotate(4deg) scale(.94)' }, { transform: 'none' }]
+        : [{ transform: 'perspective(900px) rotateY(' + (direction * 90) + 'deg)' },
+           { transform: 'perspective(900px) rotateY(0)' }];
+      const departure = animate(leaving, out, deal ? 300 : 150);
+      const removeFace = () => leaving.remove();
+      departure.finished.then(removeFace, removeFace);
+      animate(card, arrival, deal ? 420 : 260, deal ? 0 : 150);
+      animate(flip, [{ opacity: 0 }, { opacity: 1 }], 180, 160);
+    }
+    flip.addEventListener('click', () => turn(false));
+    next.addEventListener('click', () => turn(true));
+    flip.hidden = next.hidden = false;
+  }
+  const sample = page.querySelector('.sample');
+  if (sample) installSample(sample);
 
-  function selectSeries(key, shouldAnimate = true) {
-    if (!series.some(item => item.key === key)) return;
-    state.series = key;
-    page.dataset.selectedSeries = key;
-    const selectedPosition = visualOrder.indexOf(key);
-    cards.forEach(card => {
-      let slot = visualOrder.indexOf(card.dataset.series) - selectedPosition;
-      if (slot > 2) slot -= 5;
-      if (slot < -2) slot += 5;
-      card.style.setProperty('--slot', String(slot));
-      card.style.setProperty('--card-z', String(5 - Math.abs(slot)));
-      card.style.setProperty('--card-y', Math.abs(slot) * 12 + 'px');
-      card.classList.toggle('is-selected', card.dataset.series === key);
+  page.querySelectorAll('.try-it').forEach(round => {
+    const choices = round.querySelector('.try-choices');
+    const result = round.querySelector('.try-result');
+    const buttons = choices.querySelectorAll('button');
+    result.textContent = '';
+    buttons.forEach(button => {
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        const score = document.createElement('strong');
+        score.textContent = button.dataset.score + '点';
+        result.replaceChildren(score, button.dataset.reply);
+        if (result.getBoundingClientRect().bottom > window.innerHeight) {
+          result.scrollIntoView({ block: 'nearest' });
+        }
+        animate(score, [
+          { opacity: 0, transform: 'translateY(10px) scale(.8)' },
+          { transform: 'translateY(-3px) scale(1.08)', offset: .65 },
+          { opacity: 1, transform: 'none' },
+        ], 420);
+      });
     });
-    tabs.forEach(tab => {
-      const selected = tab.dataset.series === key;
-      tab.classList.toggle('is-selected', selected);
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    });
-    panels.forEach(panel => { panel.hidden = panel.dataset.series !== key; });
-    state.flipped = false;
-    renderDemo();
-    const panel = panels.find(item => item.dataset.series === key);
-    const bounds = panel.getBoundingClientRect();
-    if (shouldAnimate && bounds.top < window.innerHeight && bounds.bottom > 0) {
-      animate(panel, [
-        { opacity: 0, transform: 'translateY(16px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ]);
+    choices.hidden = false;
+  });
+  followSection();
+
+  // The sticky index follows both scrolling and jumps, without changing history.
+  const menus = ['.chapter-nav a[href^="#for-series-"]', '.walk-index a'].map(selector =>
+    Array.from(page.querySelectorAll(selector), link => ({
+      link, section: document.getElementById(link.hash.slice(1)),
+    }))
+  );
+  let queued = false;
+  function markPosition() {
+    queued = false;
+    const line = window.innerHeight * .42;
+    for (const menu of menus) {
+      for (const { link, section } of menu) {
+        const bounds = section.getBoundingClientRect();
+        const current = bounds.top <= line && bounds.bottom > line;
+        if (current === link.hasAttribute('aria-current')) continue;
+        if (current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
     }
   }
-
-  picker.setAttribute('role', 'tablist');
-  tabs.forEach(tab => {
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', 'for-series-' + tab.dataset.series);
-    tab.addEventListener('click', event => {
-      event.preventDefault();
-      markManual();
-      selectSeries(tab.dataset.series);
-      replaceSeriesHash(tab.dataset.series);
-    });
-  });
-  panels.forEach(panel => {
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', 'for-tab-' + panel.dataset.series);
-  });
-  picker.addEventListener('keydown', event => {
-    const tab = event.target.closest('[data-for-tab]');
-    if (!tab) return;
-    let index = tabs.indexOf(tab);
-    if (event.key === 'ArrowRight') index = (index + 1) % tabs.length;
-    else if (event.key === 'ArrowLeft') index = (index - 1 + tabs.length) % tabs.length;
-    else if (event.key === 'Home') index = 0;
-    else if (event.key === 'End') index = tabs.length - 1;
-    else return;
-    event.preventDefault();
-    markManual();
-    selectSeries(tabs[index].dataset.series);
-    replaceSeriesHash(tabs[index].dataset.series);
-    tabs[index].focus({ preventScroll: true });
-    // Keep keyboard selection visible inside the mobile strip without moving the page.
-    const track = picker.getBoundingClientRect();
-    const target = tabs[index].getBoundingClientRect();
-    if (target.left < track.left) picker.scrollLeft -= track.left - target.left + 8;
-    else if (target.right > track.right) picker.scrollLeft += target.right - track.right + 8;
-  });
-  page.querySelectorAll('.for-shot-gallery').forEach(gallery => {
-    gallery.addEventListener('focusin', event => {
-      const link = event.target.closest('a');
-      if (!link || !gallery.contains(link)) return;
-      const track = gallery.getBoundingClientRect();
-      const target = link.getBoundingClientRect();
-      // Keep the focused screenshot and its outline inside the horizontal gallery.
-      if (target.left < track.left + 10) gallery.scrollLeft -= track.left + 10 - target.left;
-      else if (target.right > track.right - 10) gallery.scrollLeft += target.right - track.right + 10;
-    });
-  });
-  cards.forEach(card => card.addEventListener('click', () => {
-    markManual();
-    selectSeries(card.dataset.series);
-  }));
-  page.querySelectorAll('[data-for-intensity]').forEach(button => {
-    button.addEventListener('click', () => {
-      markManual();
-      state.intensity = button.dataset.forIntensity;
-      state.flipped = false;
-      renderDemo();
-    });
-  });
-  page.querySelectorAll('[data-for-style]').forEach(button => {
-    button.addEventListener('click', () => {
-      markManual();
-      state.style = button.dataset.forStyle;
-      state.flipped = false;
-      renderDemo();
-    });
-  });
-  flipButton?.addEventListener('click', () => {
-    if (state.style !== 'deep') return;
-    markManual();
-    state.flipped = !state.flipped;
-    renderDemo();
-  });
-  page.addEventListener('focusin', event => {
-    animations.forEach(animation => {
-      if (animation.effect?.target?.contains(event.target)) animation.cancel();
-    });
-    if (event.target.closest('.for-hero, .for-showcase, .for-experience')) markManual();
-  });
-
-  page.classList.add('for-enhanced');
-  const initialSeries = seriesFromHash();
-  if (initialSeries) manualSelection = true;
-  selectSeries(initialSeries || 'couples', false);
-  // Read the final card poses before starting any of the entrance animations.
-  const poses = cards.map(card => getComputedStyle(card).transform);
-  cards.forEach((card, i) => animate(card, [
-    { opacity: 0, transform: 'translate(-50%, -35%) rotate(0) scale(.86)' },
-    { opacity: 1, transform: poses[i] }
-  ], 1200, i * 70));
-
-  if (hero && 'IntersectionObserver' in window) {
-    const heroObserver = new IntersectionObserver(entries => {
-      const entry = entries.find(item => item.target === hero);
-      if (!entry) return;
-      heroInView = entry.isIntersecting && entry.intersectionRatio >= .35;
-      scheduleCycle();
-    }, { threshold: [0, .35] });
-    heroObserver.observe(hero);
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        revealObserver.unobserve(entry.target);
-        animate(entry.target, [
-          { opacity: 0, transform: 'translateY(24px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], 900);
-      });
-    }, { threshold: .1 });
-    page.querySelectorAll('[data-for-reveal]').forEach(node => revealObserver.observe(node));
+  function queuePosition() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(markPosition);
   }
-  const updatePolicy = () => {
-    if (!motionEnabled()) cancelAnimations();
-    scheduleCycle();
-  };
-  document.addEventListener('site-motion-change', updatePolicy);
-  document.addEventListener('visibilitychange', updatePolicy);
-  reducedMotion.addEventListener('change', updatePolicy);
-  window.addEventListener('hashchange', () => {
-    const key = seriesFromHash();
-    if (!key || key === state.series) return;
-    markManual();
-    selectSeries(key, false);
+  if (menus.some(menu => menu.length)) {
+    window.addEventListener('scroll', queuePosition, { passive: true });
+    window.addEventListener('resize', queuePosition);
+    page.addEventListener('toggle', queuePosition, true);
+    markPosition();
+  }
+
+  // Screens enter once. No content depends on the observer to become visible.
+  if ('IntersectionObserver' in window) {
+    const appear = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        appear.unobserve(target);
+        if (target.matches(':focus-within')) continue;
+        const second = target.matches('.pair figure + figure');
+        const start = target.matches('h3') ? 'translateY(26px)' :
+          'translateY(34px) rotate(' + (second ? 3 : -3) + 'deg) scale(.96)';
+        animate(target, [{ transform: start, opacity: .25 }, { transform: 'none', opacity: 1 }],
+          650, second ? 110 : 0);
+      }
+    }, { threshold: .08 });
+    page.querySelectorAll('.chapter-cover :is(h1,h3), .for-screens figure').forEach(el => appear.observe(el));
+  }
+
+  // Browsers without modal dialog support can still open each linked PNG.
+  const viewer = page.querySelector('.for-viewer');
+  if (!viewer?.showModal) return;
+  const preview = viewer.querySelector('img');
+  const caption = viewer.querySelector('p');
+  page.querySelectorAll('.for-screens a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview.src = link.href;
+      preview.alt = link.querySelector('img').alt;
+      caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+      viewer.showModal();
+      preview.parentElement.scrollTop = 0;
+      animate(preview, [{ transform: 'scale(.93)', opacity: .5 }, { transform: 'scale(1)', opacity: 1 }], 240);
+    });
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
   });
 })();
