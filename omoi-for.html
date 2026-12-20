@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Omoi for Series v3 — 今日は何話す？ — VIUK-Light</title>
-    <meta name="description" content="Omoi for Series v3は、Couples・Us・Adults・Self-Careの4シリーズで身近な人との会話とひとりの振り返りを楽しむ質問カード＆会話ゲームです。ふたりクイズ、Usの3ゲーム、各自の端末で遊ぶOmoi Liveも紹介します。" />
+    <title>Omoi for Series v3（開発中） — 質問カードと会話ゲーム — VIUK-Light</title>
+    <meta name="description" content="Omoi forは、恋人や家族、友だちと話したり、ひとりで一日を振り返ったりするための質問カードです。開発中のv3では、ふたりで答えを当て合う「ふたりクイズ」と、2〜6人で遊ぶ「Us」が加わります。" />
     <link rel="canonical" href="https://viuk-light.org/omoi-for.html" />
     <link rel="icon" type="image/svg+xml" href="assets/viuk-light-logo.svg" />
     <link rel="stylesheet" href="interior.css?v=20261103-header-height-2" />
@@ -70,6 +70,7 @@
       }
       .for-v3-page .project-catch .fv3-highlight { background: linear-gradient(transparent 64%, #ffd9c4 64%); padding-inline: 2px; }
       .for-v3-page .project-intro { margin-top: 16px; color: #3b3532; font-size: 17px; line-height: 1.95; }
+      .for-v3-page .project-intro span { white-space: nowrap; }
       .for-v3-page .button.primary {
         background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 700;
         transition: background .2s ease, transform .2s ease;
@@ -119,7 +120,7 @@
       }
       .for-v3-page .fv3-section h2 {
         margin: 0; color: var(--ink);
-        font-size: clamp(28px, 3.6vw, 42px); line-height: 1.3; letter-spacing: -.035em;
+        font-size: clamp(28px, 3.6vw, 42px); line-height: 1.3; letter-spacing: -.035em; text-wrap: balance;
       }
       .for-v3-page .fv3-section h3 {
         margin: 34px 0 12px; color: var(--ink);
@@ -145,26 +146,14 @@
         max-width: 920px; margin: 26px 0; padding: 20px 24px;
         border-left: 4px solid var(--accent); border-radius: 0 16px 16px 0; background: #fbf3ec;
       }
-      .for-v3-page .fv3-quote p { margin: 0 !important; color: var(--ink) !important; font-size: 19px !important; font-weight: 650; line-height: 1.85 !important; }
+      .for-v3-page .fv3-quote p { margin: 0 !important; color: var(--ink) !important; font-size: 19px !important; font-weight: 650; line-height: 1.85 !important; text-wrap: balance; }
       .for-v3-page .fv3-quote figcaption { margin-top: 10px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
       .for-v3-page code {
         padding: 2px 6px; border-radius: 5px; background: rgba(31, 28, 26, .06);
         color: var(--ink); font: .88em/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere;
       }
 
-      /* Tables */
-      .for-v3-page .spec-table {
-        width: 100%; margin: 20px 0 24px; border: 1px solid var(--line);
-        border-radius: 16px; border-collapse: separate; border-spacing: 0;
-        overflow: hidden; background: #ffffff; font-size: 14.5px; line-height: 1.85;
-      }
-      .for-v3-page .spec-table th,
-      .for-v3-page .spec-table td { padding: 13px 16px; border: 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-      .for-v3-page .spec-table tr:last-child th,
-      .for-v3-page .spec-table tr:last-child td { border-bottom: 0; }
-      .for-v3-page .spec-table th { width: 26%; background: #faf5ef; color: var(--ink); font-weight: 650; }
-      .for-v3-page .spec-table td { color: #3b3532; }
-
+      /* Version comparison */
       .for-v3-page .fv3-compare-wrap { margin: 20px 0 24px; }
       .for-v3-page .fv3-compare {
         width: 100%; border: 1px solid var(--line); border-collapse: separate; border-spacing: 0;
@@ -257,7 +246,7 @@
       .for-v3-page .fv3-game ul, .for-v3-page .fv3-game ol { max-width: none; }
       .for-v3-page .fv3-game li { font-size: 15.5px; line-height: 1.85; margin-bottom: 6px; }
       .for-v3-page .fv3-game li::marker { color: var(--g-deep); }
-      .for-v3-page .fv3-game-quote { margin: 16px 0 0; padding: 14px 16px; border-left: 3px solid var(--g); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .72); }
+      .for-v3-page .fv3-game-quote { margin: 16px 0; padding: 14px 16px; border-left: 3px solid var(--g); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .72); }
       .for-v3-page .fv3-game-quote p { margin: 0; color: var(--ink); font-size: 14px !important; line-height: 1.85 !important; }
       .for-v3-page .fv3-game-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; align-items: start; }
       .for-v3-page .fv3-game-shots .fv3-shot { max-width: none; }
@@ -279,7 +268,6 @@
       }
       .for-v3-page .fv3-online-panel h3 { margin-top: 30px; }
       .for-v3-page .fv3-online-panel h3:first-child { margin-top: 0; }
-      .for-v3-page .fv3-online-panel .spec-table th { background: #ffffff; }
       .for-v3-page .fv3-online-panel .fv3-flow li::before { background: var(--fv-us-deep); }
 
       /* Flow */
@@ -290,6 +278,8 @@
         position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%;
         background: var(--accent); color: #ffffff; font-size: 13px; font-weight: 700; line-height: 28px; text-align: center;
       }
+      .for-v3-page details summary { cursor: pointer; font-weight: 650; }
+      .for-v3-page details[open] summary { margin-bottom: 14px; }
       .for-v3-page .fv3-code {
         max-width: 760px; margin: 16px 0 18px; padding: 18px 20px; border-radius: 16px;
         background: #241f1c; color: #fff7f0;
@@ -326,7 +316,7 @@
         .for-v3-page .fv3-series, .for-v3-page .fv3-game { grid-template-columns: 1fr; gap: 24px; }
         .for-v3-page .fv3-series-shots { order: -1; }
         .for-v3-page .fv3-game-shots { max-width: 460px; margin-inline: auto; width: 100%; }
-        .for-v3-page .fv3-compare tbody th { white-space: normal; }
+        .for-v3-page .fv3-compare tbody th { width: auto; }
       }
       @media (max-width: 640px) {
         .for-v3-page .fv3-compare thead { display: none; }
@@ -357,9 +347,6 @@
         .for-v3-page .product-resources { padding: 22px 18px; }
         .for-v3-page .fv3-section p, .for-v3-page .fv3-section li { font-size: 15.5px; }
         .for-v3-page .fv3-lead { font-size: 17px !important; }
-        .for-v3-page .spec-table { font-size: 13.5px; }
-        .for-v3-page .spec-table th, .for-v3-page .spec-table td { padding: 10px 10px; }
-        .for-v3-page .spec-table th { width: 31%; }
         .for-v3-page .fv3-series p, .for-v3-page .fv3-game p { font-size: 15px; }
         .for-v3-page .fv3-series-links { gap: 10px 14px; }
       }
@@ -389,13 +376,13 @@
       <section class="project-hero project-hero--split" aria-labelledby="for-v3-title">
         <div class="project-hero-copy">
           <p class="breadcrumb"><a href="projects.html">プロジェクト</a> / Omoi for Series</p>
-          <p class="fv3-overline">Omoi for Series ・ v3</p>
+          <p class="fv3-overline">開発中</p>
           <h1 id="for-v3-title">Omoi for <span class="fv3-badge">v3</span></h1>
-          <p class="project-catch"><span class="fv3-highlight">今日は、何話す？</span></p>
-          <p class="project-intro">「今日は何話す？」って、けっこう困るよね。Omoi for は、そんなときにサッと差し出せる質問カードと会話ゲームのシリーズ。v3 では Couples・Us・Adults・Self-Care の4シリーズに整理して、恋人と答えを当て合う「ふたりクイズ」や、家族・友だちと2〜6人で遊べるゲームも仲間入りした。気軽に話したい日も、ちょっと踏み込みたい日も、ひとりでゆっくりしたい日も、これひとつでOK。</p>
+          <p class="project-catch"><span class="fv3-highlight">今日は何話す？</span></p>
+          <p class="project-intro">Omoi forは、恋人や家族、友だちと話すための質問カードです。ひとりで一日を振り返るカードもあります。<br />v3では、答えを当て合う<span>「ふたりクイズ」</span>と、<span>2〜6人</span>で遊ぶ「Us」が加わります。</p>
           <div class="action-row">
-            <a class="button primary external" href="https://omoi-for.viuk-light.org/">Omoi for を開く</a>
-            <a class="button secondary" href="#about">v3の内容を見る</a>
+            <a class="button primary external" href="https://omoi-for.viuk-light.org/">公開版を開く</a>
+            <a class="button secondary" href="#about">質問の例を見る</a>
             <a class="text-link external" href="https://github.com/VIUK-Light/Omoi-for-Series">ソースコードを見る</a>
           </div>
         </div>
@@ -405,103 +392,60 @@
             <img class="fv3-phone--main" src="assets/omoi-for/v3/home-v3.png" width="390" height="844" alt="Omoi for Series v3のホーム。Couples、Us、Adults、Self-Careの4シリーズが並ぶ。" loading="eager" decoding="async" />
             <img class="fv3-phone--side" src="assets/omoi-for/v3/us-v3-menu.png" width="390" height="844" alt="Omoi for Usのゲーム選択。ひとりじめ、ぴったり半分、なんて答える？の3つ。" loading="eager" decoding="async" />
           </div>
-          <figcaption>左から、ふたりクイズ・4シリーズのホーム・Us のゲーム選択（v3）</figcaption>
+          <figcaption>Omoi for v3のシリーズ選択画面</figcaption>
         </figure>
       </section>
 
       <nav class="project-subnav" aria-label="このページの目次">
         <a aria-current="page" href="omoi-for.html">概要</a>
-        <a href="#about">Omoi forって？</a>
-        <a href="#series">4シリーズ</a>
+        <a href="#about">質問カード</a>
+        <a href="#series">4つのシリーズ</a>
         <a href="#games">Usのゲーム</a>
-        <a href="#online">ふたりクイズ・オンライン</a>
-        <a href="#changes">v3で変わったこと</a>
+        <a href="#couples-quiz">ふたりクイズ</a>
+        <a href="#online">各自の端末で遊ぶ</a>
+        <a href="#changes">v3の変更点</a>
         <a href="#howto">はじめ方</a>
         <a href="#difference">Omoiとの違い</a>
-        <a href="#safety">安全・データ</a>
-        <a href="omoi-for-docs.html">資料</a>
+        <a href="#safety">安全とデータ</a>
+        <a href="omoi-for-docs.html">公開版の使い方</a>
       </nav>
 
       <section class="fv3-section" id="about" aria-labelledby="about-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">01</span>
-          <h2 id="about-title">Omoi for ってなに？</h2>
+          <h2 id="about-title">質問カードの例</h2>
         </div>
-        <p class="fv3-lead">Omoi for は、「身近な人と話す」「ひとりで振り返る」ための質問カード＆会話ゲームのシリーズ。むずかしいルールも正解もなくて、カードに書いてある問いをひとつ読んで、思ったことを話すだけ。それだけでけっこう盛り上がるし、お互いのことが少しわかったりする。</p>
-        <p>名前が似ているけど、<a href="omoi.html">Omoi</a> と Omoi for は別のプロダクト。Omoi が社会や価値観みたいなちょっと重いテーマを立ち止まって考えるためのものなら、Omoi for はもっと身近で、恋人・家族・友だち・自分自身との会話を気軽に始めるためのものだ。</p>
-        <p>v3 のいちばん大きな変化は、これまで5つあったシリーズを4つに整理したこと。Family と Friends は Us の中の「家族」「友人」デッキに生まれ変わって、家族や友だちと遊べるゲームも増えた。カードをめくるだけだったところに、クイズや心理戦、協力ゲームが加わったイメージだ。</p>
-
-        <h3>こんなとき、使ってみて</h3>
-        <ul>
-          <li><strong>恋人と、普段は照れくさくて聞けないことを話したい。</strong> 重すぎない問いから、少しずつ。</li>
-          <li><strong>家族や友だちが集まったけど、話題が尽きた。</strong> いつもの話ばかりになっているなら、ゲームから始めるのもあり。</li>
-          <li><strong>飲み会や二次会で、初対面の人がいる。</strong> Us の「なんて答える？」は「だれとでも」デッキで盛り上がれる。</li>
-          <li><strong>18歳以上同士で、性や身体のことをちゃんと話したい。</strong> Adults なら、お互いのペースで踏み込める。</li>
-          <li><strong>ひとりで、今日の気持ちや大切なことを整理したい。</strong> そんな日は Self-Care を。</li>
-        </ul>
-
-        <h3>v3 の4シリーズ早見表</h3>
-        <table class="spec-table">
-          <tbody>
-            <tr>
-              <th scope="row">Couples</th>
-              <td>恋人・パートナーとふたりで。Lite 116問・Deep 12件の全128問。「各自の端末」では「ふたりクイズ」も遊べる。</td>
-            </tr>
-            <tr>
-              <th scope="row">Us</th>
-              <td>家族や友だちと2〜6人で遊ぶ3つの会話ゲーム。「なんて答える？」のデッキは、だれとでも64問・家族166問・友人150問の全380問。</td>
-            </tr>
-            <tr>
-              <th scope="row">Adults</th>
-              <td>18歳以上向け。Lite 37組・Deep 66組の全103組。ひとつの端末でも、「各自の端末」でも遊べる。</td>
-            </tr>
-            <tr>
-              <th scope="row">Self-Care</th>
-              <td>ひとりで使う質問カード。Lite 32問・Deep 32問の全64問。</td>
-            </tr>
-          </tbody>
-        </table>
-
         <figure class="fv3-quote">
           <p>「休日に出かけるか、家で休むか。二人の希望が違ったら、どう決めたい？」</p>
-          <figcaption>Couples の Lite から。決めるためというより、お互いの考え方を聞くための問い。</figcaption>
+          <figcaption>Couplesの質問カード（Lite）</figcaption>
         </figure>
-
-        <h3>覚えておきたい共通ルール</h3>
-        <ul>
-          <li><strong>カードは一枚ずつ。</strong> 「次へ」で次のカードへ進む。Couples の Deep のように、前の問いや出来事に戻れる画面もある。</li>
-          <li><strong>答えたくない問いは、飛ばしていい。</strong> 理由を書く必要もない。Adults の各自の端末では「パス」を提案できて、相手が同意したら次の問いへ進む。</li>
-          <li><strong>終わりたいときは「今日はここまで」。</strong> Us のゲーム中はメニューの「ここで終える」から。各自の端末で遊ぶときは、ホストが終了する。</li>
-          <li><strong>Lite / Deep と 通常 / 深掘り。</strong> Lite / Deep は話題の種類や踏み込み度、通常 / 深掘りは追加の問いを出すかどうかの設定。Couples の Deep は、もともと深掘りの形式だ。</li>
-          <li><strong>ひとつの端末で遊ぶ質問カードは、入力・送信・保存なし。</strong> ブラウザだけで動いて、アプリのインストールもアカウント登録もいらない。</li>
-          <li><strong>Us の「この端末」も、選んだ内容や得点をサーバーに送らない。</strong> 1台のスマホだけで完結する。</li>
-        </ul>
-        <p class="fv3-note"><strong>どれを選べばいい？</strong> 迷ったら、今日の相手で選ぶのがいちばん。恋人なら Couples、家族や友だちとワイワイやりたいなら Us、18歳以上で踏み込みたいなら Adults、ひとりなら Self-Care。くわしくは次のセクションで紹介する。</p>
+        <p class="fv3-lead">「じゃあ、晩ごはんだけ一緒に食べる？」</p>
+        <p>こんなふうに、ふたりで一枚のカードを見ながら話します。答えを入力する必要はありません。</p>
+        <p>「深掘り」を選んでカードをめくると、「一緒の予定と別々の予定を、どんなふうに組み合わせたい？」と続きます。話したくない質問は飛ばせます。</p>
       </section>
 
       <section class="fv3-section" id="series" aria-labelledby="series-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">02</span>
-          <h2 id="series-title">4つのシリーズ、どれで遊ぶ？</h2>
+          <h2 id="series-title">v3の4シリーズ</h2>
         </div>
-        <p class="fv3-lead">v3 のシリーズは Couples・Us・Adults・Self-Care の4つ。どれも「話したくないことは話さなくていい」が共通の空気として流れている。今日の相手と気分に合わせて、好きなところから始めてみて。</p>
+        <p class="fv3-lead">恋人となら<a href="#for-series-couples">Couples</a>、家族や友だちとなら<a href="#for-series-us">Us</a>。性や身体の話をする<a href="#for-series-adults">Adults</a>（18歳以上）と、ひとりで使う<a href="#for-series-self-care">Self-Care</a>もあります。</p>
 
         <article class="fv3-series fv3-series--couples" id="for-series-couples" aria-labelledby="series-couples-title">
           <div class="fv3-series-copy">
             <p class="fv3-series-kicker">Omoi for</p>
             <h3 id="series-couples-title">Couples <span class="fv3-series-tag">ふたりで</span></h3>
-            <p class="fv3-series-catch">ふたりの距離を、少しずつ近づける。</p>
-            <p>恋人やパートナーと、普段はなかなか聞けないことを話すシリーズ。Lite は二人自身のことを、Deep は恋人同士の相談をきっかけに、第三者の出来事を自分のこととして考える。Lite は116問、Deep は12件で、合わせて128問。</p>
-            <p>Deep はちょっとおもしろくて、「さらに話す」で場面をめくったあと、「あなたはどう考える？」に答えてから、続く2〜3問を話す流れ。前の問いにも戻れるし、出来事に戻って読み返すこともできる。</p>
+            <p class="fv3-series-catch">恋人やパートナーと</p>
+            <p>Liteでは「恋人とは毎日連絡したい？ 必要な時に連絡したい？」など、ふたりのことを話します。Deepでは、ほかのカップルの恋愛相談を読んで、自分ならどうするかを考えます。</p>
+            <p>「ふたりクイズ」では、お互いのスマホに同じお題が届きます。相手の本当の答えを三択で当てるゲームです。</p>
             <ul class="fv3-facts">
-              <li>Lite 116問 / Deep 12件（全128問）</li>
-              <li>Lite は通常・深掘りを選べる。Deep は深掘りの形式</li>
-              <li>「各自の端末」で「ふたりクイズ」も（10テーマ・100問）</li>
+              <li>質問カードは全128問（Lite 116問、Deep 12件）</li>
+              <li>ふたりクイズは10テーマ、全100問</li>
             </ul>
             <div class="fv3-series-links">
-              <a class="button secondary" href="omoi-for-couples.html">Couplesの紹介を見る</a>
-              <a class="text-link external" href="https://omoi-for.viuk-light.org/couples/">Couplesを開く</a>
-              <a class="text-link" href="#couples-quiz">ふたりクイズへ</a>
+              <a class="button secondary" href="#couples-quiz">ふたりクイズの遊び方</a>
+              <a class="text-link" href="omoi-for-couples.html">質問カードの使い方</a>
+              <a class="text-link external" href="https://omoi-for.viuk-light.org/couples/">Couplesを開く（公開版）</a>
             </div>
           </div>
           <div class="fv3-series-shots">
@@ -509,7 +453,7 @@
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="Couplesの遊び方選択画面を拡大表示">
                 <img src="assets/omoi-for/v3/couples-v3-modes.png" width="390" height="844" alt="Couplesの遊び方選択画面。「各自の端末」と「一つの端末」から選ぶ。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>「各自の端末」か「一つの端末」かを選ぶ<span>クリックで拡大</span></figcaption>
+              <figcaption>Couplesの遊び方を選ぶ画面<span>クリックで拡大</span></figcaption>
             </figure>
           </div>
         </article>
@@ -518,18 +462,16 @@
           <div class="fv3-series-copy">
             <p class="fv3-series-kicker">Omoi for</p>
             <h3 id="series-us-title">Us <span class="fv3-series-tag">2〜6人</span></h3>
-            <p class="fv3-series-catch">このメンバーだと、こうなるんだ。</p>
-            <p>家族や友だちと2〜6人で遊ぶ会話ゲーム。v3 で Family と Friends がここに合流して、3つのゲームが遊べるようになった。1台のスマホを順番に回す「この端末」でも、各自のスマホから同じ部屋に集まる「Omoi Live」でもOK。</p>
-            <p>ゲームは「ひとりじめ」「ぴったり半分」「なんて答える？」の3つ。どれもルールはシンプルで、遊び終わったあとに「なんでそう選んだの？」を聞きたくなるように作られている。</p>
+            <p class="fv3-series-catch">家族や友だちと</p>
+            <p>スマホ1台を順番に回すか、「Omoi Live」でそれぞれのスマホから参加します。</p>
             <ul class="fv3-facts">
-              <li>3つのゲーム：ひとりじめ / ぴったり半分 / なんて答える？</li>
-              <li>2〜6人で遊べる。「この端末」か「Omoi Live」</li>
-              <li>「なんて答える？」は だれとでも64問・家族166問・友人150問の全380問</li>
-              <li>Omoi Live は同じWi-Fiにつながった端末どうしで遊ぶ</li>
+              <li>「<a href="#game-solo">ひとりじめ</a>」は、答えがかぶると0点。</li>
+              <li>「<a href="#game-half">ぴったり半分</a>」では、相談せずに指定の人数に分かれます。</li>
+              <li>「<a href="#game-predict">なんて答える？</a>」は、ひとりの答えをみんなで予想するゲームです。お題は全380問。</li>
             </ul>
             <div class="fv3-series-links">
-              <a class="button secondary" href="#games">Usのゲームを見る</a>
-              <a class="text-link" href="#online">Omoi Liveの話へ</a>
+              <a class="button secondary" href="#games">3つのゲームの遊び方</a>
+              <a class="text-link" href="#us-live">Omoi Liveの使い方</a>
             </div>
           </div>
           <div class="fv3-series-shots">
@@ -552,18 +494,16 @@
           <div class="fv3-series-copy">
             <p class="fv3-series-kicker">Omoi for</p>
             <h3 id="series-adults-title">Adults <span class="fv3-series-tag">18歳以上</span></h3>
-            <p class="fv3-series-catch">大人の話を、ふたりのペースで。</p>
-            <p>性の好みや誘い方、性癖や妄想、嫉妬とか。普段は聞きにくい本音を、ふたりで話すための大人向けシリーズ。Lite にも性や身体についての直接的な表現があるし、Deep はさらに踏み込む。お互いが同意した範囲で話すのが大前提だ。</p>
-            <p>ひとつの端末なら、同じカードを見ながら「次へ」。深掘りではもう一度「次へ」を押すと、裏の追加の問いが開く。経験がないことは、想像で答えてもかまわない。</p>
+            <p class="fv3-series-catch">性や身体のことを話すときに</p>
+            <p>始める前に、ふたりとも18歳以上であることと、どこまで話してよいかを確かめ合ってください。Liteにも性や身体についての直接的な表現があります。Deepでは、開始時と再開時に内容の案内が出ます。</p>
+            <p>同じ画面を見ながら話すことも、それぞれの端末で答えてから一緒に読むこともできます。</p>
             <ul class="fv3-facts">
-              <li>Lite 37組 / Deep 66組（全103組）</li>
-              <li>18歳以上向け。使う前に、お互いの年齢と話したい範囲を確認してね</li>
-              <li>「各自の端末」では、二択＋詳細（任意）または自由記入（200文字まで）で送り合える</li>
+              <li>全103組（Lite 37組、Deep 66組）</li>
             </ul>
             <div class="fv3-series-links">
-              <a class="button secondary" href="omoi-for-adults.html">Adultsの紹介を見る</a>
-              <a class="text-link external" href="https://omoi-for.viuk-light.org/adults/">Adultsを開く</a>
-              <a class="text-link" href="#online">各自の端末の話へ</a>
+              <a class="button secondary" href="omoi-for-adults.html">Adultsの使い方</a>
+              <a class="text-link external" href="https://omoi-for.viuk-light.org/adults/">Adultsを開く（公開版）</a>
+              <a class="text-link" href="#adults-online">各自の端末で答える</a>
             </div>
           </div>
           <div class="fv3-series-shots">
@@ -571,7 +511,7 @@
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="Adultsの遊び方選択画面を拡大表示">
                 <img src="assets/omoi-for/v3/adults-v3-modes.png" width="390" height="844" alt="Adultsの遊び方選択画面。「各自の端末」と「一つの端末」が選べる。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>「一つの端末」でも「各自の端末」でも<span>クリックで拡大</span></figcaption>
+              <figcaption>Adultsの遊び方を選ぶ画面<span>クリックで拡大</span></figcaption>
             </figure>
           </div>
         </article>
@@ -580,17 +520,16 @@
           <div class="fv3-series-copy">
             <p class="fv3-series-kicker">Omoi for</p>
             <h3 id="series-self-care-title">Self-Care <span class="fv3-series-tag">ひとりで</span></h3>
-            <p class="fv3-series-catch">自分の「Omoi」に、耳を傾ける。</p>
-            <p>ひとりで、今日の気持ちや自分にとって大切なことをゆっくり振り返る質問カード。Lite は日常を、Deep は気持ちや価値観を振り返る。どちらも32問ずつで、全部で64問。</p>
-            <p>回答の入力は不要。声に出すほどでもない日は、頭の中で考えるだけでもいい。深掘りでは、1回目の「次へ」で追加の質問、2回目の「次へ」で次のカードが表示される。</p>
+            <p class="fv3-series-catch">「休みの日に予定をひとつ減らすなら、何を減らしたい？」</p>
+            <p>Liteでは日々の過ごし方を、Deepでは自分の気持ちや大切にしていることを振り返ります。答えを書く欄はありません。</p>
+            <p>このカードの裏には「空いた時間は、どんなふうに使いたいですか？」と書かれています。</p>
             <ul class="fv3-facts">
-              <li>Lite 32問 / Deep 32問（全64問）</li>
-              <li>回答の入力・送信・保存は不要</li>
-              <li>医療的な診断・治療や心理状態の評価は行わない</li>
+              <li>全64問（Lite 32問、Deep 32問）</li>
+              <li>医療上の診断や治療、心理状態の評価は行いません。</li>
             </ul>
             <div class="fv3-series-links">
-              <a class="button secondary" href="omoi-for-self-care.html">Self-Careの紹介を見る</a>
-              <a class="text-link external" href="https://omoi-for.viuk-light.org/self-care/">Self-Careを開く</a>
+              <a class="button secondary" href="omoi-for-self-care.html">Self-Careの使い方</a>
+              <a class="text-link external" href="https://omoi-for.viuk-light.org/self-care/">Self-Careを開く（公開版）</a>
             </div>
           </div>
           <div class="fv3-series-shots">
@@ -598,45 +537,40 @@
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="Self-Careの設定画面を拡大表示">
                 <img src="assets/omoi-for/v3/self-care-v3-modes.png" width="390" height="844" alt="Self-Careの設定画面。LiteとDeep、通常と深掘りを選ぶ。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>Lite / Deep と 通常 / 深掘りを選ぶ<span>クリックで拡大</span></figcaption>
+              <figcaption>質問の内容と進め方を選ぶ画面<span>クリックで拡大</span></figcaption>
             </figure>
           </div>
         </article>
 
-        <p class="fv3-note"><strong>Family と Friends は Us へ。</strong> これまでの Family と Friends の質問カードは、v3 では Us の「家族」「友人」デッキとして生まれ変わった。それぞれの紹介ページも残しているので、元のシリーズの雰囲気を見たいときは<a href="omoi-for-family.html">Familyの紹介</a>・<a href="omoi-for-friends.html">Friendsの紹介</a>へ。</p>
+        <p class="fv3-note">公開版の<a href="omoi-for-family.html">Family</a>と<a href="omoi-for-friends.html">Friends</a>の質問は、v3ではUsの「なんて答える？」で遊べます。「誰と遊ぶ？」で「家族」か「友人」を選んでください。</p>
       </section>
 
       <section class="fv3-section" id="games" aria-labelledby="games-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">03</span>
-          <h2 id="games-title">Us の3つのゲーム</h2>
+          <h2 id="games-title">Usの3つのゲーム</h2>
         </div>
-        <p class="fv3-lead">Us は、ただ質問に答えるだけじゃなくて、ゲームとして遊べるのがおもしろいところ。どれもルールはシンプルで、勝ち負けよりも「なんでそう選んだの？」って聞きたくなるようにできている。</p>
-        <p class="fv3-note"><strong>ゲームを始めると、最初に遊び方の説明カードが3枚出る。</strong> 読み終えたら「説明をスキップ」で閉じてもいいし、遊んでいる途中でも右上の「遊び方」から何度でも読み返せる。右上の「…」からは進み具合や得点の確認、「表示設定」で文字サイズ（標準 / 大きめ）の切り替え、「ここで終える」が選べる。</p>
+        <p class="fv3-lead">スマホ1台で遊ぶときは「この端末」を選び、ゲームと人数を決めます。自分の番が来たら、ほかの人に画面を見せずに答えて、次の人に渡します。</p>
+        <p>最初に遊び方が3枚のカードで表示されます。途中でも右上の「遊び方」から読み返せます。</p>
 
         <article class="fv3-game fv3-game--solo" id="game-solo" aria-labelledby="game-solo-title">
           <div class="fv3-game-copy">
             <span class="fv3-game-tag">心理戦</span>
             <h3 id="game-solo-title">ひとりじめ</h3>
-            <p class="fv3-game-catch">かぶったら0点。読めそうで読めない。</p>
-            <p>お題は「お祭りの屋台で選ぶなら？」みたいな3択。3点・2点・1点の候補から、自分が選ぶならこれ！というのをひとつ選ぶ。</p>
-            <p>自分だけが選んだ候補なら、そのまま得点ゲット。でも、ほかの人と同じ候補を選んでしまうと、その回は0点になっちゃう。</p>
-            <ul>
-              <li>3点・2点・1点の候補から、ひとつだけ選ぶ</li>
-              <li>自分だけが選んだ候補なら、その点数をもらえる。同じ候補を選んだ人は全員0点</li>
-              <li>5回の合計点で勝負。最高点が同じなら同率優勝、全員が同じ点なら引き分け</li>
-            </ul>
+            <p class="fv3-game-catch">ほかの人とかぶったら0点</p>
+            <p>お祭りの屋台で選ぶなら、牛串（3点）、たこ焼き（2点）、綿あめ（1点）のどれにしますか？</p>
+            <p>選んだのが自分だけなら、その点数が入ります。みんなが牛串を狙いそうなら、あえて綿あめを選ぶ手もあります。</p>
             <figure class="fv3-game-quote">
-              <p>たとえば、3点の海鮮丼にふたり、2点のトーストにひとり。海鮮丼のふたりは0点で、トーストのひとりだけ2点をもらえる。</p>
+              <p>たとえば3人で遊んで、2人が牛串、1人がたこ焼きを選ぶと、牛串を選んだ2人は0点。たこ焼きを選んだ人だけに2点が入ります。</p>
             </figure>
-            <p>1台で遊ぶときは、最初にスマホを持った人が1番。時計回りに番号を決めて、自分の番号が出たら受け取って、自分だけで画面を見る。選んだら確定して次の人へ渡し、全員が選び終わったら公開だ。</p>
+            <p>5回の合計点がいちばん高い人の勝ちです。トップが複数なら同率優勝、全員が同点なら引き分けです。</p>
           </div>
           <div class="fv3-game-shots">
             <figure class="fv3-shot is-wide">
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="ひとりじめの選択画面を拡大表示">
                 <img src="assets/omoi-for/v3/us-v3-sync.png" width="390" height="844" alt="ひとりじめの選択画面。1番の人だけが画面を見て、牛串3点・たこ焼き2点・綿あめ1点から選ぶ。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>1番の人だけが画面を見て、こっそり選ぶ<span>クリックで拡大</span></figcaption>
+              <figcaption>1番の人だけが画面を見て選ぶ<span>クリックで拡大</span></figcaption>
             </figure>
           </div>
         </article>
@@ -645,15 +579,10 @@
           <div class="fv3-game-copy">
             <span class="fv3-game-tag">協力戦</span>
             <h3 id="game-half-title">ぴったり半分</h3>
-            <p class="fv3-game-catch">相談なしで、息を合わせられるか。</p>
-            <p>毎回ひとりが「本音役」。本音役だけは目標の人数を見られないので、好きな方を選ぶ。ほかの人は「海1人・山1人」みたいな目標を見て、本音役や仲間がどっちを選びそうかを予想しながら、相談せずに分かれる。</p>
-            <p>全員の選択が目標の人数とぴったり一致したら1点。5回中3点取れたら、チーム全員の勝ち！</p>
-            <ul>
-              <li>毎回ひとりが本音役。目標は見えず、好みで選ぶ</li>
-              <li>ほかの人は目標の人数を確認して、相談せずに選ぶ</li>
-              <li>ぴったり合えば1点。5回中3点でチームの勝ち</li>
-              <li>半分ずつのお題のほか、3人と1人に分かれるお題もある。1台で遊ぶときは本音役から順に回す</li>
-            </ul>
+            <p class="fv3-game-catch">相談せずに、指定の人数に分かれる</p>
+            <p>たとえば、次の旅行先を海と山から選びます。目標は「海に1人、山に1人」です。</p>
+            <p>毎回ひとりが「本音役」になり、目標を見ずに行きたい方を選びます。もうひとりは相手の答えを予想します。相手が海を選びそうなら、自分は山です。</p>
+            <p>目標どおりに分かれたら1点。5回のうち3回成功すれば全員の勝ちです。4人で遊ぶと、3人と1人に分かれるお題もあります。</p>
           </div>
           <div class="fv3-game-shots">
             <figure class="fv3-shot">
@@ -666,7 +595,7 @@
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="ぴったり半分の答え合わせ画面を拡大表示">
                 <img src="assets/omoi-for/v3/us-v3-split-reveal.png" width="390" height="844" alt="ぴったり半分の答え合わせ画面。「ぴったり！＋1点」と表示され、海1人・山1人に分かれた。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>ぴったり！ ＋1点<span>クリックで拡大</span></figcaption>
+              <figcaption>海と山にひとりずつで1点<span>クリックで拡大</span></figcaption>
             </figure>
           </div>
         </article>
@@ -675,27 +604,24 @@
           <div class="fv3-game-copy">
             <span class="fv3-game-tag">理解度</span>
             <h3 id="game-predict-title">なんて答える？</h3>
-            <p class="fv3-game-catch">あの人の答え、当たるかな？</p>
-            <p>主役の答えを、みんなで2択から予想するゲーム。主役だけが画面を見て「賛成」か「反対」を選び、答えを隠してスマホを渡す。受け取った人は「予想をはじめる」を押してから、みんなで相談して予想をひとつに決める。</p>
-            <p>「賛成と予想」「反対と予想」のどちらかを押すと答え合わせ。当たっていたら1点ゲットで、全問の半分より多く当てたらチームの勝ち！ 答えが当たっても、理由は思っていたのと違うかもしれない。答え合わせのあとは「なんでそう思ったの？」を聞いてみよう。</p>
-            <ul>
-              <li>主役だけが画面を見て、賛成か反対を選ぶ</li>
-              <li>主役以外で相談して、予想をひとつ決める。予想は変更できない</li>
-              <li>「賛成と予想」「反対と予想」で答え合わせ。的中なら1点</li>
-              <li>全問の半分より多く当てたらチームの勝ち</li>
-              <li>裏面の「この条件ならどう？（おまけ）」を開くと、話がふくらむ。追加の入力は不要</li>
-            </ul>
-            <p>使うデッキは3つ。「だれとでも」64問、「家族」166問、「友人」150問で、合わせて380問。「だれとでも」は 食事・休日・旅・時間の使い方・小さな冒険・人への気遣い・思い出・未来 の8テーマから8問ずつで、初対面の人とも遊びやすい。家族と友人のデッキも、日常や価値観、思い出、境界線みたいな話題に分かれている。</p>
+            <p class="fv3-game-catch">主役の答えをみんなで予想する</p>
+            <p>「旅行から帰ったその日に、次の旅行の予定も決めたい」<br />このお題に、主役は賛成するでしょうか。</p>
             <ol>
-              <li>「誰と遊ぶ？」でデッキを選び、人数、周回数（1・3・5周）を選んで「はじめる」。</li>
-              <li>主役が賛成か反対を選ぶ → スマホを渡す → みんなで予想 → 答え合わせ → 次の人へ。</li>
-              <li>全員が1回ずつ主役になったら1周。終わったあとは「残りの問いでもう1周」で続けられる。公開前に「この問いをパス」を押すと、同じ主役が別の問いを引く。</li>
+              <li>主役が「賛成」か「反対」を選びます。答えが隠れたら、スマホをほかの人に渡します。</li>
+              <li>受け取った人が「予想をはじめる」を押します。主役以外のみんなで相談し、予想を一つに決めます。</li>
+              <li>「賛成と予想」か「反対と予想」を押すと、主役の答えがわかります。当たれば1点です。</li>
             </ol>
+            <p>全員が一度ずつ主役になったら1周です。全問の半分より多く当てるとチームの勝ちです。</p>
+            <p>答えを開く前なら「この問いをパス」で、主役を替えずに別のお題を引けます。</p>
+            <figure class="fv3-game-quote">
+              <p>答え合わせのあとに「この条件ならどう？（おまけ）」を開くと、同じお題にもう一つ条件がつきます。旅行の話なら「次に会う日だけは、もう決まっていたら？」と続きます。</p>
+            </figure>
+            <p>「誰と遊ぶ？」でお題を選べます。「だれとでも」は食事や休日、旅行などの64問、「家族」は166問、「友人」は150問です。</p>
           </div>
           <div class="fv3-game-shots">
             <figure class="fv3-shot">
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="なんて答える？の遊び方カードを拡大表示">
-                <img src="assets/omoi-for/v3/us-v3-predict.png" width="390" height="844" alt="なんて答える？の遊び方カード。主役がこっそり答える、の説明。" loading="lazy" decoding="async" />
+                <img src="assets/omoi-for/v3/us-v3-predict.png" width="390" height="844" alt="「なんて答える？」の遊び方。最初の主役はスマホを持っている人です。" loading="lazy" decoding="async" />
               </button>
               <figcaption>遊び方の説明カード（全3枚）<span>クリックで拡大</span></figcaption>
             </figure>
@@ -720,266 +646,153 @@
           </div>
         </article>
 
-        <h3>1台で遊ぶ？ それとも各自の端末で？</h3>
+        <h3>「なんて答える？」の予想と得点</h3>
         <div class="fv3-choice-grid">
           <div class="fv3-choice">
-            <h4>この端末（1台）<span>手軽にサッと</span></h4>
-            <p>スマホ1台を順番に回して遊ぶスタイル。ゲームを選んで人数を決めたらスタート。ひとりじめ・ぴったり半分は、ひとりずつ端末を渡してこっそり選び、全員が選び終わると公開する。選択と得点はサーバーに送らず、端末にも保存されないので、再読み込みすると消える。なんて答える？は同じタブで再開でき、答えと予想は問いを終えると消えるけど、進行とチームの得点はタブ内に残る（普通に開き直したときは「前のゲームへ戻る」から）。結果画面の「次のゲームを選ぶ」で、人数を引き継いだまま別のゲームへ移れる。</p>
+            <h4>この端末<span>スマホを1台使うとき</span></h4>
+            <p>みんなで一つの予想を出し、当たれば1点です。1・3・5周から選べます。最後まで遊んだら「残りの問いでもう1周」で続けられます。</p>
           </div>
           <div class="fv3-choice">
-            <h4>Omoi Live（各自の端末）<span>同じWi-Fiで集まる</span></h4>
-            <p>ひとりが部屋を作って、招待リンクかルームコードでみんなを招く。全員がそろったら、ホストがゲームを選んでスタート。ひとりじめ・ぴったり半分は、全員が選び終わると一斉に公開する。なんて答える？では、ホストがデッキと長さ（1・5・10周）を決め、主役が候補5問から1問を選んで答えと理由を送り、ほかの人が予想かパスを送ると公開できる。的中1人につき1点、パスは0点で、満点の半分を超えたら勝ち。結果画面でホストが「次のゲームを選ぶ」を押すと、ルームコードを入れ直さずに同じメンバーで待機画面へ戻れる。退出するときは「ルームを出る」を押そう。</p>
+            <h4>Omoi Live<span>それぞれのスマホを使うとき</span></h4>
+            <p>主役は5問の中から1問を選び、答えと理由を送ります。ほかの人はそれぞれ予想を送るか、パスします。当てた人の数が得点になり、満点の半分を超えるとチームの勝ちです。1・5・10周から選べます。</p>
           </div>
         </div>
+        <p class="fv3-note">どのゲームも、結果画面で「次のゲームを選ぶ」を押すと、同じメンバーで別のゲームに移れます。途中で終わるときは、右上の「…」から「ここで終える」を選びます。Omoi Liveでは部屋を作った人が操作します。</p>
       </section>
 
       <section class="fv3-section" id="online" aria-labelledby="online-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">04</span>
-          <h2 id="online-title">ふたりクイズと、オンラインのいま</h2>
+          <h2 id="online-title">各自の端末で遊ぶ</h2>
         </div>
-        <p class="fv3-lead">v3 でもうひとつ大きいのが、「各自の端末」で遊べるオンライン対応。同じWi-Fiにつながった端末どうしで部屋を作って、ゲームをしたり答えを送り合ったりできる。ここでは何ができて、どこに注意すればいいのかをまとめておく。</p>
-        <p class="fv3-note"><strong>オンラインのルームは、同じWi-Fi（プライベートLAN）内の端末どうしでつながる。</strong> ルームのAPIとWebSocketは Cloudflare Worker が担当する。LAN内のHTTPは暗号化されないので、信頼できるネットワークでだけ使ってね。</p>
+        <p class="fv3-lead">CouplesとAdultsでは「各自の端末」、Usでは「Omoi Live」を選びます。ひとりが部屋を作ったら、ほかの人は招待リンクを開くか、6文字のルームコードを入力して参加します。</p>
+        <p class="fv3-note"><strong>開発版では、同じWi-Fiにつながった端末同士でのみ遊べます。</strong> HTTP通信は暗号化されないため、信頼できるネットワークでお試しください。</p>
 
         <div class="fv3-online-panel">
-          <h3 id="couples-quiz">Couples の「ふたりクイズ」</h3>
-          <p>「各自の端末」で部屋を作って選べる、恋人同士のクイズゲーム。10テーマ・全100問で、テーマは「いつものふたり」「出会ったころ」「もしもの話」「ひそかな本音」「次のデート」「ごはんとおやつ」「子どものころ」「ふたり旅」「ふたりの会話」「未来のふたり」。</p>
+          <h3 id="couples-quiz">Couplesの「ふたりクイズ」</h3>
+          <p>「雨の日のデートで行きたいのは？」<br />映画館、水族館、ショッピングモール。相手が本当に行きたいのはどこでしょうか。</p>
           <ol class="fv3-flow">
-            <li>ホストが「何問遊ぶ？」で5問・10問・20問を選ぶ（最初は10問）。ふたりが「準備できた」を押すとスタート。5問なら5テーマから1問ずつ、10問なら各テーマ1問ずつ、20問なら各2問ずつ出題される。同じ部屋では、まだ出ていないお題を優先する。</li>
-            <li>毎回、同じお題がふたりに届く。自分の「本音」と、相手が選びそうな「おとり」を、重ならない5つずつの候補から選ぶか自分で書く（各40文字まで）。空欄の「はずれ」は自動で入る。「まとめて入力」なら、好きな欄だけ書いて残りを候補から選べる。</li>
-            <li>送る前なら、どの答えも変更・交換できる。長さや口調をそろえると、本音を見抜かれにくくなる。</li>
-            <li>相手の画面には、順番を混ぜた3択だけが届く。相手の本音を当てたら自分に2点、自分のおとりを相手が選んだら1点、はずれは0点。1問で両方成功すれば3点。</li>
-            <li>ふたりの予想がそろうと答え合わせ。最後まで終えたら、公開済みの問題の合計点が高いほうの勝ちで、同点なら引き分け。途中で終えるときは「終了」を押すと、公開済みの問題だけ振り返れる。もう一度遊ぶなら「もう一度遊ぶ」で同じ問題数、「問題数や種類を変える」で選び直せる。</li>
+            <li>部屋を作った人が5問、10問、20問から選びます。ふたりが「準備できた」を押すと、同じお題が届きます。</li>
+            <li>自分の本当の答えと、相手を迷わせる「おとり」「はずれ」を用意します。候補から選んでも、自分で書いてもかまいません（各40文字まで）。「はずれ」は空欄にしておくと自動で決まります。</li>
+            <li>相手が用意した三択から、本当の答えを予想します。ふたりの予想がそろったら答え合わせです。</li>
           </ol>
-          <p>遊び方の練習は3ステップ。自動で開くのは、同じタブ・同じ部屋で各自1回だけ。部屋を作る前に練習した人には、入室時に出し直さない。プレイ中も画面の「遊び方」からいつでも練習できる（練習は得点に入らない）。</p>
+          <p>相手の本音を当てたら2点、自分のおとりを相手が選んだら1点。両方うまくいけば、1問で3点取れます。合計点が高い人の勝ちで、同点なら引き分けです。</p>
+          <p>「遊び方」から何度でも練習できます。練習中の得点は勝敗に影響しません。</p>
           <div class="fv3-shots">
             <figure class="fv3-shot">
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="ふたりクイズの入力画面を拡大表示">
-                <img src="assets/omoi-for/v3/couples-quiz-create.png" width="390" height="844" alt="ふたりクイズの入力画面。「雨の日のデートで行きたいのは？」に、本音と相手が惑わされそうな答えを2つ選ぶ。" loading="lazy" decoding="async" />
+                <img src="assets/omoi-for/v3/couples-quiz-create.png" width="390" height="844" alt="ふたりクイズの出題画面。雨の日のデートで行きたい場所に水族館を選び、映画館とショッピングモールを加えて三択にした例。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>本音と、相手が選びそうな「おとり」を決める<span>クリックで拡大</span></figcaption>
+              <figcaption>本当の答えは水族館<span>クリックで拡大</span></figcaption>
             </figure>
             <figure class="fv3-shot">
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="ふたりクイズの予想画面を拡大表示">
                 <img src="assets/omoi-for/v3/couples-quiz-guess.png" width="390" height="844" alt="ふたりクイズの予想画面。「雨の日のデートで行きたいのは？」の3択から、相手の本音を予想する。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>順番を混ぜた3択から、相手の本音を予想<span>クリックで拡大</span></figcaption>
+              <figcaption>相手はショッピングモールと予想<span>クリックで拡大</span></figcaption>
             </figure>
           </div>
 
-          <h3>Couples / Adults の「各自の端末」</h3>
-          <p><strong>Couples の質問カード</strong>も、「各自の端末」で遊べる。Lite と Deep のどちらも、まず自分の意見を書いて、次に相手の考えを予想する。意見は公開まで相手に見えず、ふたりの予想がそろったら、意見と予想をまとめて公開する。Deep の出来事の問いでは「この出来事に賛成？反対？」の立場を選んで予想し、公開時には的中も表示。そのあと深い問い（最大3問）を1問ずつ記入して、ふたりぶん揃うたびに公開する。問いの本文は各端末が自分のデータから描画して、サーバーは問いのIDだけを扱う。終わるときは「今日はここまでにする」を押すと、今日の問いとふたりの答えを振り返る結果画面が出て、最初の画面へ戻る。</p>
-          <p><strong>Adults</strong> は、ひとりが部屋を作って Lite / Deep と 通常 / 深掘り を選び、6文字のルームコードか招待リンクで相手を招く。相手の名前を確認して、ふたりが「話す」を押すと最初の質問が開く。二択の質問はひとつ選ぶだけで送れるし、詳細は任意。自由記入の質問もある。詳細・自由記入はどちらも200文字まで。ふたりが送るまで相手には表示されず、公開前なら送信を取り消せる。答えたくない問いは「パス」を提案して、相手が「パスする」を選ぶと次の質問へ進む。提案を取り消したり、相手が「この質問を続ける」を選んだりしたら、その問いはそのまま残る。</p>
+          <h3>Couplesの質問カード</h3>
+          <p>まず自分の答えを書き、次に相手がどう答えるかを予想します。ふたりの予想がそろうまで、お互いの答えは見えません。Deepでは、相談に出てくる出来事に賛成か反対かを選び、相手の立場を予想します。そのあと、追加の質問に一問ずつ答えます。</p>
+          <p>「今日はここまでにする」を押すと、その日に読んだ質問とふたりの答えを振り返れます。</p>
+
+          <h3 id="adults-online">Adultsの質問カード</h3>
+          <p>相手の名前を確認し、ふたりが「話す」を押すと始まります。二択の質問では、選んだ答えに補足を書き添えられます。補足も自由記入の回答も200文字までです。</p>
+          <p>ふたりが送信するまで、答えは相手に表示されません。それまでは送信を取り消せます。</p>
+          <p>質問を飛ばしたいときは「パス」を提案します。相手が「パスする」を選ぶと次の質問に進みます。「この質問を続ける」を選ぶと今の質問が残りますが、答える必要はありません。</p>
+
+          <h3 id="us-live">Usの「Omoi Live」</h3>
           <div class="fv3-inline-figure">
             <figure class="fv3-shot">
               <button class="fv3-zoom-link" type="button" data-zoom aria-label="Omoi Liveで回答する画面を拡大表示">
                 <img src="assets/omoi-for/v3/us-v3-live.png" width="390" height="847" alt="Omoi Liveで「なんて答える？」に答える画面。賛成か反対かを選び、理由を書いて送る。" loading="lazy" decoding="async" />
               </button>
-              <figcaption>Omoi Live の回答画面<span>クリックで拡大</span></figcaption>
+              <figcaption>主役が答えと理由を書く画面<span>クリックで拡大</span></figcaption>
             </figure>
-            <p class="fv3-inline-copy"><strong>Omoi Live では、各自の端末から同じルームへ。</strong> ひとりが部屋を作り、ほかの人は招待リンクかルームコードで合流する。全員がそろったら、ホストがゲームを選んでスタート。「なんて答える？」では、主役が候補5問から1問を選んで答えと理由を送り、ほかの人は答えと理由を予想して送る。公開まではほかの人に内容が届かない。Us のひとりじめ・ぴったり半分も、全員が選び終わると一斉に公開される。</p>
+            <p class="fv3-inline-copy"><strong>「お弁当でいちばん好きなおかずは、最後のひと口に残したい」</strong><br />「なんて答える？」では、ほかの人全員が予想を送るかパスすると、主役が答えと理由を公開できます。</p>
           </div>
+          <p>「ひとりじめ」と「ぴったり半分」では、全員が選び終わると一斉に結果が出ます。ゲームが終わっても部屋にはつながっているので、退出するときは「ルームを出る」を押してください。</p>
 
-          <h3>オンライン機能のしくみ</h3>
-          <table class="spec-table">
-            <tbody>
-              <tr>
-                <th scope="row">部屋への入り方</th>
-                <td>ホストが部屋を作り、招待リンク（<code>?room=コード</code>）か6文字のルームコードで合流する。つながるのは同じWi-Fi（プライベートLAN）内の端末どうし。</td>
-              </tr>
-              <tr>
-                <th scope="row">Couples ふたりクイズ</th>
-                <td>5問・10問・20問。10テーマ100問。各自の端末限定。</td>
-              </tr>
-              <tr>
-                <th scope="row">Couples 質問カード</th>
-                <td>意見 → 相手の予想 → 公開。Deep は立場と的中表示、深い問い最大3問。</td>
-              </tr>
-              <tr>
-                <th scope="row">Adults</th>
-                <td>Lite 37組 / Deep 66組。二択＋詳細（任意）、または自由記入（各200文字まで）。パスは相手の同意で成立。</td>
-              </tr>
-              <tr>
-                <th scope="row">Us Omoi Live</th>
-                <td>3ゲーム。次のゲームへは、ルームと参加者を維持したまま待機画面へ戻る。ゲームが終わっても接続は続くので、退出するときは「ルームを出る」を押す。</td>
-              </tr>
-              <tr>
-                <th scope="row">再接続</th>
-                <td>同じタブで再読み込みすれば自動で復帰する。接続が切れても、Us と Couples は同じルームコードと同じ名前で合流すれば続きから再開できる。Adults は名前とコードだけでは別の端末から座席を引き継げない。</td>
-              </tr>
-              <tr>
-                <th scope="row">データ</th>
-                <td>ルームの状態は Cloudflare Worker のメモリとストレージで扱う。Adults は最後の操作から1時間で部屋を削除する。Couples は終了時に結果画面を出して、保存済みのルーム情報を消す。</td>
-              </tr>
-              <tr>
-                <th scope="row">bot 対策</th>
-                <td>部屋の作成・参加時に Cloudflare Turnstile で bot 検出を行う（開発環境ではスキップ）。</td>
-              </tr>
-              <tr>
-                <th scope="row">音声</th>
-                <td>予想の音声録音は <code>localhost</code> または HTTPS のマイク API が必要。LAN内の HTTP ではテキストで遊べる。</td>
-              </tr>
-              <tr>
-                <th scope="row">つながる範囲</th>
-                <td>同じWi-Fi（プライベートLAN）内の端末どうし。インターネット越しにはつながらない。</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="fv3-note">普通にページを移動したり、ブックマークから開き直したりしたときは、前回の続きは自動では再開しない。同じタブでの再読み込みだけは自動で戻れるので、続きから遊びたいときはタブを閉じずにいてね。</p>
+          <h3>接続が切れたら</h3>
+          <p>同じタブでページを再読み込みすると、自動で部屋に戻ります。UsとCouplesなら、同じルームコードと名前でも入り直せます。Adultsは、名前とコードだけで別の端末から再開することはできません。</p>
         </div>
       </section>
 
       <section class="fv3-section" id="changes" aria-labelledby="changes-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">05</span>
-          <h2 id="changes-title">v3 で変わったこと</h2>
+          <h2 id="changes-title">公開版とv3の違い</h2>
         </div>
-        <p class="fv3-lead">v2 までとの違いをひとことで言うと、「質問カードのシリーズ」から「会話を始めるための遊び道具ぜんたい」に広がった感じ。細かい変更点を並べておく。</p>
+        <p class="fv3-lead">公開版の質問カードは5シリーズ、全611問です。Usとふたりクイズ、各自の端末で遊ぶ機能は開発中です。</p>
         <div class="fv3-compare-wrap">
           <table class="fv3-compare">
             <thead>
               <tr>
-                <th scope="col">項目</th>
-                <th scope="col">これまで</th>
-                <th scope="col">v3</th>
+                <th scope="col">シリーズ</th>
+                <th scope="col">公開版</th>
+                <th scope="col">v3（開発中）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">シリーズ構成</th>
-                <td data-label="これまで">Couples / Family / Friends / Adults / Self-Care の5シリーズ</td>
-                <td data-label="v3"><strong>Couples / Us / Adults / Self-Care の4シリーズ</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">Family / Friends</th>
-                <td data-label="これまで">それぞれ独立した質問カード</td>
-                <td data-label="v3">Us の「家族」（166問）「友人」（150問）デッキへ。旧URLには Us への案内を残している</td>
-              </tr>
-              <tr>
                 <th scope="row">Couples</th>
-                <td data-label="これまで">質問カード（Lite / Deep）</td>
-                <td data-label="v3">質問カードに加えて<strong>「ふたりクイズ」</strong>（10テーマ100問、5・10・20問）</td>
+                <td data-label="公開版">ふたりで読む質問カード128問</td>
+                <td data-label="v3（開発中）">各自の端末でも質問に答えられる。「ふたりクイズ」が加わる</td>
               </tr>
               <tr>
-                <th scope="row">Us</th>
-                <td data-label="これまで">なし</td>
-                <td data-label="v3">2〜6人で遊ぶ3ゲーム（ひとりじめ / ぴったり半分 / なんて答える？）。1台か Omoi Live で遊べる</td>
+                <th scope="row">Family・Friends</th>
+                <td data-label="公開版">家族向け166問、友だち向け150問</td>
+                <td data-label="v3（開発中）">Usのゲームで遊べるように316問を二択に書き直し、「だれとでも」の64問を追加</td>
               </tr>
               <tr>
-                <th scope="row">Adults</th>
-                <td data-label="これまで">質問カード（ひとつの端末）</td>
-                <td data-label="v3">表示文を全103組で改稿。二択＋詳細、自由記入200文字、パス提案、各自の端末ルーム</td>
+                <th scope="row">Adults（18歳以上）</th>
+                <td data-label="公開版">質問と追加の質問、全103組</td>
+                <td data-label="v3（開発中）">全103組の文面を見直し、各自の端末でも答えられるように変更</td>
               </tr>
               <tr>
                 <th scope="row">Self-Care</th>
-                <td data-label="これまで">Lite 32問・Deep 32問（全64問）</td>
-                <td data-label="v3">引き続き同じ64問。Lite / Deep と 通常 / 深掘りでひとりで振り返る</td>
-              </tr>
-              <tr>
-                <th scope="row">オンライン</th>
-                <td data-label="これまで">なし</td>
-                <td data-label="v3">Us / Couples / Adults に「各自の端末」ルーム</td>
-              </tr>
-              <tr>
-                <th scope="row">収録量</th>
-                <td data-label="これまで">5シリーズ合計611問</td>
-                <td data-label="v3">Couples 128問＋ふたりクイズ100問、Us 380問、Adults 103組、Self-Care 64問</td>
+                <td data-label="公開版">ひとり用の64問</td>
+                <td data-label="v3（開発中）">質問も使い方も公開版と同じ</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <h3>データの引っ越しと改稿</h3>
-        <ul>
-          <li><strong>Us の「家族」「友人」デッキ</strong>は、元の Family 166問・Friends 150問、合わせて316問を、2択＋追加条件の形式に改稿したもの。元の質問や深掘り、表示文もリポジトリに残っていて、旧版は <code>archive/family-friends-before-us-v3</code> タグに保存されている。改稿記録は、保存時点の元データと本文ハッシュで対応を検証できる。</li>
-          <li><strong>「だれとでも」64問</strong>は新作。食事・休日・旅・時間の使い方・小さな冒険・人への気遣い・思い出・未来の8テーマから8問ずつで、改稿の再生成で上書きされない。</li>
-          <li><strong>Adults の表示文</strong>は全103組の本文と深掘りを改稿して、二択の選択肢と詳細・自由記入に対応した。元の質問データのIDや出典、承認記録はそのまま残している。</li>
-          <li><strong>Couples の質問カード</strong>は問題文を既存のまま使っていて、「ふたりクイズ」が新しく加わった。Couples、Adults、Self-Care のデータと承認状態は維持している。</li>
-          <li><strong>Us の3つのゲーム</strong>は、ゲームごとに色とキャラクターが続く。端末を渡す間はキャラクターが目を閉じて、次の人に答えが見えないようになっている。</li>
-          <li><strong>Omoi 本体とは別プロダクト。</strong> Omoi の Level 定義や質問データは共用していない。</li>
-        </ul>
-        <p class="fv3-note"><strong>これから増えるかも？</strong> Us は「これからもゲームを追加していきます」というスタンス。オンライン機能も、まずは同じWi-Fi内の端末どうしで遊べる形からスタート。これからも遊びが増えていく予定だ。</p>
       </section>
 
       <section class="fv3-section" id="howto" aria-labelledby="howto-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">06</span>
-          <h2 id="howto-title">はじめ方</h2>
+          <h2 id="howto-title">公開版のはじめ方</h2>
         </div>
-        <p class="fv3-lead">遊びはじめるのはかんたん。ブラウザで開いて、シリーズと遊び方を選ぶだけ。ソースから動かしたい人向けの手順もまとめておく。</p>
-        <h3>ブラウザではじめる</h3>
+        <p class="fv3-lead">スマホやパソコンのブラウザーで使えます。アプリのインストールやアカウント登録は不要です。</p>
         <ol class="fv3-flow">
-          <li><a class="external" href="https://omoi-for.viuk-light.org/">Omoi for を開く</a>。アプリのインストールもアカウント登録も不要。</li>
-          <li>今日の相手や気分に合わせて、Couples / Us / Adults / Self-Care からシリーズを選ぶ。</li>
-          <li>Lite / Deep と 通常 / 深掘り を選んで「はじめる」。Lite が最初に選ばれていて、通常 / 深掘りは深掘りが最初から選ばれている。Couples の Deep は深掘りに固定で、通常 / 深掘りの選択欄は出ない。</li>
-          <li>カードを読んで話す。「次へ」で進み、「今日はここまで」でいつでも終了できる。</li>
-          <li>Adults は18歳以上向け。Deep を始めるときと再開するときは内容の案内が出るので、「続ける」で開始、「戻る」で設定に戻ろう。</li>
+          <li><a class="external" href="https://omoi-for.viuk-light.org/">Omoi forの公開版</a>を開き、使いたいシリーズを選びます。</li>
+          <li>質問の内容は「Lite」と「Deep」から、進め方は「通常」と「深掘り」から選びます。最初は「Lite」と、裏面の質問も読める「深掘り」が選ばれています。</li>
+          <li>「質問カードをはじめる」を押します。「次へ」でカードをめくり、終わるときは「今日はここまで」を押します。</li>
         </ol>
-        <h3>リポジトリから動かす（開発者向け）</h3>
-        <p>ソースから動かしたいときや、オンライン機能を同じWi-Fi内で試したいときは、Node.js と npm、それに同じWi-Fiにつながった端末を用意して、リポジトリのルートで次のコマンドを実行する。</p>
-        <pre class="fv3-code"><code>npm ci
+        <p class="fv3-note">CouplesのDeepは「深掘り」だけです。恋愛相談を読んだら「さらに話す」を押します。相談ごとに3〜4問あり、「次の問いへ」で進みます。「前の問いへ」や「出来事に戻る」で読み返せます。</p>
+        <p><a href="omoi-for-getting-started.html">公開版の詳しい手順を読む</a></p>
+
+        <details>
+          <summary>開発中のv3を手元で試すには</summary>
+          <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72a41a540e50e7962c0120266b7760581c">Omoi for Seriesの開発版</a>を用意し、リポジトリのルートで次のコマンドを実行します。Node.jsとnpmが必要です。</p>
+          <pre class="fv3-code"><code>npm ci
 npm run dev
 # 別のターミナルで
 node e2e/static-server.mjs 4174 0.0.0.0</code></pre>
-        <p>開発マシンなら <code>http://127.0.0.1:4174/</code>、同じWi-FiのスマホやPCなら <code>http://&lt;開発マシンのIP&gt;:4174/</code> を開く。Us は <code>/us/</code>、Omoi Live の入口は <code>/online/</code>、Couples は <code>/couples/</code>、Adults は <code>/adults/</code>、Self-Care は <code>/self-care/</code> で直接開ける。別の端末を招くときは、部屋を作る側も開発マシンの LAN 内 IP アドレスから開こう。</p>
-        <p class="fv3-note"><code>file://</code> で開くと JavaScript モジュールや JSON を読み込めないので、必ず HTTP 経由で開こう。LAN内の HTTP は暗号化されないので、信頼できるネットワークでだけ試してね。くわしい手順やデータの検証方法は <a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series">リポジトリの README</a> にある。</p>
-        <h3>遊ぶときのちょっとしたコツ</h3>
-        <ul class="fv3-dev-list">
-          <li><strong>最初は誰かひとりが進行役をやるとスムーズ。</strong> 特に1台で遊ぶときは、スマホを渡す順番を決めておくと迷わない。</li>
-          <li><strong>「答えを当てる」より「理由を聞く」ほうがおもしろい。</strong> 当たっても外れても、「なんでそう思ったの？」を聞いてみて。</li>
-          <li><strong>話したくない空気になったら、遠慮なく飛ばす。</strong> パスや「今日はここまで」を使っていい。盛り上げることより、居心地のいい時間のほうが大事。</li>
-        </ul>
+          <p>同じパソコンで試すときは <code>http://127.0.0.1:4174/</code> を開きます。ほかの端末も使うときは、部屋を作る人も含め、全員が同じWi-Fiから <code>http://&lt;パソコンのLAN内IPアドレス&gt;:4174/</code> を開いてください。</p>
+          <p>LAN内のHTTP通信は暗号化されません。信頼できるネットワークでのみお試しください。起動方法と質問データの検証手順は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/44bc7d72a41a540e50e7962c0120266b7760581c/README.md">開発版のREADME</a>にあります。</p>
+        </details>
       </section>
 
       <section class="fv3-section" id="difference" aria-labelledby="difference-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">07</span>
-          <h2 id="difference-title">Omoi との違い</h2>
+          <h2 id="difference-title">Omoiとの違い</h2>
         </div>
-        <p class="fv3-lead">名前が似ているからよく聞かれるけど、Omoi と Omoi for は別のプロダクト。ざっくり分けると、Omoi は「ちょっと重いテーマを、立ち止まって考える」、Omoi for は「身近な人と、気軽に話しはじめる」だ。</p>
-        <div class="fv3-compare-wrap">
-          <table class="fv3-compare">
-            <thead>
-              <tr>
-                <th scope="col">項目</th>
-                <th scope="col">Omoi</th>
-                <th scope="col">Omoi for（v3）</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">目的</th>
-                <td data-label="Omoi">正解のない問いを通じて、違う考えを知る</td>
-                <td data-label="Omoi for（v3）">恋人・家族・友だち・自分自身との会話や振り返りを楽しむ</td>
-              </tr>
-              <tr>
-                <th scope="row">話題</th>
-                <td data-label="Omoi">社会・倫理・人生の選択など、少し重いテーマ</td>
-                <td data-label="Omoi for（v3）">日常、恋愛、家族、友だち、大人の話、自分の気持ち</td>
-              </tr>
-              <tr>
-                <th scope="row">収録</th>
-                <td data-label="Omoi">749問。話の深さは低・中・高の3段階</td>
-                <td data-label="Omoi for（v3）">Couples 128問＋ふたりクイズ100問、Us 380問、Adults 103組、Self-Care 64問</td>
-              </tr>
-              <tr>
-                <th scope="row">遊び方</th>
-                <td data-label="Omoi">カードを一枚読んで話す。要点・ヒント・背景の補助や授業モードも</td>
-                <td data-label="Omoi for（v3）">カードをめくるほか、クイズ・心理戦・協力戦のゲームも</td>
-              </tr>
-              <tr>
-                <th scope="row">オンライン</th>
-                <td data-label="Omoi">なし（ひとりの端末のブラウザで使う）</td>
-                <td data-label="Omoi for（v3）">Us の Omoi Live、Couples / Adults の各自の端末ルーム</td>
-              </tr>
-              <tr>
-                <th scope="row">データ</th>
-                <td data-label="Omoi">Level 定義・質問データ・実装は Omoi 独自</td>
-                <td data-label="Omoi for（v3）">別プロダクト。Omoi の Level 定義や質問データを共用しない</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>使い分けは自由。「今日はちょっと肩の力を抜いて話したい」なら Omoi for、「大事なことをじっくり考えたい」なら Omoi、みたいな感じ。どちらもブラウザだけで動いて、アカウント登録もいらない。</p>
+        <p><strong>Omoi</strong>は、社会の仕組みや倫理、人生の選択について考える質問カードです。学校の授業では、同じ問いを教室に映したり、Omoi Liveでクラスの意見を集めたりできます。</p>
+        <p><strong>Omoi for</strong>では、休日の過ごし方や連絡の頻度など、自分や身近な人のことを話します。ひとりで使うSelf-Careや、開発中の会話ゲームもこちらです。</p>
         <div class="action-row">
           <a class="button secondary" href="omoi.html">Omoiの紹介を見る</a>
           <a class="text-link" href="omoi-docs.html">Omoiの資料を見る</a>
@@ -989,65 +802,49 @@ node e2e/static-server.mjs 4174 0.0.0.0</code></pre>
       <section class="fv3-section" id="safety" aria-labelledby="safety-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">08</span>
-          <h2 id="safety-title">安全に使うために知っておいてほしいこと</h2>
+          <h2 id="safety-title">話す範囲と回答の扱い</h2>
         </div>
-        <p class="fv3-lead">楽しく話すための道具だからこそ、境界線とデータのことは最初に知っておいてほしい。むずかしい話じゃないので、さらっと読んでみて。</p>
+        <p class="fv3-lead">答えたくないときは、理由を説明する必要はありません。相手が「この質問はやめておこう」と言ったときも、別の話題に移ってください。</p>
+        <p>Adultsは18歳以上の方が対象です。お互いが同意した範囲で使ってください。Self-Careは医療上の診断や治療、心理状態の評価を行いません。</p>
 
-        <h3>話したくないことは、話さなくていい</h3>
+        <h3>1台の端末で使うとき</h3>
+        <p>1台で読む質問カードには回答欄がありません。ページや質問を読み込むために通信しますが、会話を記録したり送信したりすることはありません。</p>
+        <p>Usの「この端末」では、答えや得点をサーバーに送りません。</p>
         <ul>
-          <li>どのシリーズも、答えたくない問いは飛ばせる。理由を書く必要もない。</li>
-          <li>相手の答えを責める材料にしたり、関係の正解を決めたりするためのものじゃない。カードの答えを採点したり、関係を診断したりするものでもない。</li>
-          <li>Adults は18歳以上向け。使う前に、お互いの年齢と話したい範囲を確認しよう。Lite にも性や身体についての直接的な表現がある。Deep は開始・再開のたびに案内が出る。</li>
-          <li>Adults の各自の端末では、パスは相手の同意があって成立する。片方が「この質問を続ける」を選べば、その問いはそのまま残る。</li>
-          <li>Self-Care は医療的な診断・治療や心理状態の評価はしない。つらいときは無理せず、必要なら専門の窓口を頼ってね。</li>
+          <li><strong>「ひとりじめ」と「ぴったり半分」</strong>の答えと得点は、ページを離れるか再読み込みすると消えます。</li>
+          <li><strong>「なんて答える？」</strong>の答えと予想は一問ごとに消えます。進み具合とチームの得点は同じタブに残り、続きから遊べます。</li>
         </ul>
 
-        <h3>ひとつの端末で遊ぶときのデータの扱い</h3>
+        <h3>各自の端末で参加するとき（開発版）</h3>
+        <p>各自の端末から送った回答や予想は、部屋を管理するサーバー（Cloudflare Worker）で扱います。</p>
         <ul>
-          <li>ひとつの端末で遊ぶ質問カード（Couples / Adults / Self-Care）は、回答の入力・送信・保存機能がない。設定と進行はページ内で扱う。</li>
-          <li>アカウント登録は不要。ページや質問データを読み込むための通信は発生する。</li>
-          <li>Us の「この端末」も、選んだ内容や得点をサーバーに送らない。ひとりじめ・ぴったり半分の選択と得点は端末に保存されず、再読み込みやページを離れると消える。なんて答える？は同じタブで再開でき、答えと予想は問いを終えると消える（進行とチームの得点はタブ内に保持）。会話の内容そのものは記録しない。</li>
-        </ul>
-
-        <h3>オンライン機能のデータの扱い</h3>
-        <ul>
-          <li>各自の端末から送った回答や予想は、ルームのサーバー（Cloudflare Worker のメモリとストレージ）で扱う。回答はルームの進行のために一時的にサーバーへ届く。</li>
-          <li>Adults は、パスが成立したとき、次の質問に進んだとき、終了したときに今の答えを消す。部屋は最後の操作から1時間で削除される。同じタブで再読み込みすれば再接続でき、未送信の二択や入力内容はタブの <code>sessionStorage</code> に一時保存して、送信の確定・パス成立・終了で消す。</li>
-          <li>Couples は終了時に結果画面を出して、保存済みのルーム情報を消す。質問カードの本文は各端末が自分の <code>couples.json</code> から描画して、サーバーは問いIDだけを扱う。</li>
-          <li>部屋を作る・参加するときは、Cloudflare Turnstile で bot 検出をする（開発環境ではスキップ）。</li>
-          <li>LAN 内の HTTP は暗号化されない。信頼できるネットワークでだけ試してね。予想の音声録音は <code>localhost</code> または HTTPS のマイク API が必要で、LAN内の HTTP ではテキストで遊べる。</li>
-        </ul>
-
-        <h3>質問データと検証</h3>
-        <ul>
-          <li>Us の「家族」166問と「友人」150問は、元の Family / Friends の316問を2択＋追加条件の形式に改稿したもの。改稿記録は、保存時点の元データと本文ハッシュで対応を検証できる。</li>
-          <li>「だれとでも」64問は新作で、8テーマ×8問。改稿の再生成で上書きされない。</li>
-          <li>Adults は全103組の本文と深掘りを表示文で改稿し、元の質問データのID・出典・承認記録を保持している。Couples、Adults、Self-Care のデータと承認状態は維持している。</li>
-          <li>質問の読み込みやデータの詳細は <a href="omoi-for-technical.html">技術仕様</a> や <a href="omoi-for-safety.html">安全な使い方</a> にまとめてある。</li>
+          <li><strong>Couples</strong>の質問カードでは、各端末が本文を読み込み、サーバーは質問をIDで識別します。終了時に結果を表示し、保存していた部屋の情報を消します。</li>
+          <li><strong>Adults</strong>の回答は、次の質問に進んだ時点で消えます。送信前の選択や下書きは、送信が確定するまでそのタブに一時保存されます。パスが成立したときや終了したときには、回答も下書きも消えます。部屋は最後の操作から1時間後に削除されます。</li>
+          <li><strong>Us</strong>で予想を録音するには、マイクが使えるHTTPSまたは<code>localhost</code>の環境が必要です。LAN内のHTTPでは文字で予想を送れます。</li>
         </ul>
       </section>
 
       <section class="fv3-section fv3-cta" id="start" aria-labelledby="start-title">
         <div class="fv3-heading">
           <span class="fv3-num" aria-hidden="true">09</span>
-          <h2 id="start-title">で、今日は何話す？</h2>
+          <h2 id="start-title">公開版でカードを引く</h2>
         </div>
-        <p>恋人と、家族と、友だちと。あるいは、ひとりの夜に。Omoi for は、会話のきっかけをそっと差し出すための道具。今日の相手や気分に合わせて、気になるシリーズをのぞいてみて。</p>
+        <p>公開版では、Couples、Family、Friends、Adults（18歳以上）、Self-Careの質問カードを使えます。</p>
         <div class="action-row">
-          <a class="button primary external" href="https://omoi-for.viuk-light.org/">Omoi for を開く</a>
-          <a class="button secondary" href="omoi-for-docs.html">使い方・資料を見る</a>
+          <a class="button primary external" href="https://omoi-for.viuk-light.org/">公開版を開く</a>
+          <a class="button secondary" href="omoi-for-docs.html">公開版の使い方</a>
           <a class="text-link external" href="https://github.com/VIUK-Light/Omoi-for-Series">GitHubで開発を見る</a>
         </div>
       </section>
 
       <section class="product-resources" id="resources" aria-labelledby="resources-title">
         <div>
-          <h2 id="resources-title">使う前に確認すること</h2>
-          <p>Adults は18歳以上向けです。相手との会話では、お互いの境界と同意を尊重してください。Self-Care は医療的な診断・治療や心理状態の評価を行いません。</p>
+          <h2 id="resources-title">公開版の資料</h2>
+          <p>シリーズごとの質問例や、カードの設定、回答の扱いを確認できます。</p>
           <a class="text-link has-arrow" href="omoi-for-safety.html">安全な使い方とデータの扱いを見る</a>
         </div>
         <nav aria-label="関連資料">
-          <h2>関連資料</h2>
+          <h2>使い方と仕様</h2>
           <a href="omoi-for-docs.html">資料の一覧</a>
           <a href="omoi-for-couples.html">Couplesの紹介</a>
           <a href="omoi-for-adults.html">Adultsの紹介</a>
