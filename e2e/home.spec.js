@@ -11,7 +11,7 @@ test('home links to the Omoi projects page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'プロジェクト' })).toBeVisible();
   const publishedProjects = page.getByRole('region', { name: '公開プロジェクト' });
   await expect(publishedProjects.getByRole('link', { name: 'Omoi', exact: true })).toBeVisible();
-  await expect(publishedProjects.getByRole('link', { name: 'Omoi for series', exact: true })).toBeVisible();
+  await expect(publishedProjects.getByRole('link', { name: 'Omoi for Series', exact: true })).toBeVisible();
 });
 
 test('the Omoi Live presentation fits the viewport', async ({ page }) => {

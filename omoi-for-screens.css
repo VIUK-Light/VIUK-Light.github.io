@@ -1,42 +1,17 @@
-/* The supplied screenshots are preserved as original files.
-   Show the card area (x55 y300 w650 h890) inside the product presentation. */
-.for-screenshot-card {
-  position: relative;
+/* On Home and Projects only the unused bottom of each v3 screen is cropped. */
+.for-screenshot-card, .for-directory-screen {
   display: block;
-  width: 100%;
-  aspect-ratio: 650 / 890;
-  overflow: hidden;
-  border-radius: 12px;
   background: #fff;
+  overflow: hidden;
+  aspect-ratio: 390 / 646;
 }
-.for-screenshot-card img {
-  position: absolute;
-  left: -8.461538%;
-  top: -33.707865%;
-  width: 116.615385%;
-  max-width: none;
-  height: auto;
-  display: block;
-}
-/* The 734px Couples capture starts higher than the other cards. */
-.for-screenshot-couples img { left: -6%; top: -27%; width: 112%; }
-/* The v3 captures start at the app header, without browser chrome. */
-.for-screenshot-v3 img { left: 0; top: 0; width: 100%; }
-
-/* Keep all five series in frame, ending above the capture thumbnail. */
+.for-screenshot-card { border-radius: 8px; }
 .for-directory-screen {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 758 / 1280;
-  width: min(100%, 230px);
+  width: min(100%, 260px);
+  aspect-ratio: 390 / 598;
   margin-inline: auto;
-  background: #fff;
 }
-.project-directory-media .for-directory-screen img {
-  position: absolute;
-  left: 0;
-  top: 0;
+.for-screenshot-card img, .project-directory-media .for-directory-screen img {
   display: block;
   width: 100%;
   height: auto;

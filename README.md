@@ -11,7 +11,7 @@ VIUK-Lightは、**法人ではない独立したオープンソース開発組�
 | --- | --- | --- | --- |
 | SafeSearch 4 — X-filtering system | **Published** | Microsoft Edge向けのローカルWebフィルタリング拡張機能 | [公式ページ](https://viuk-light.org/x-filtering-system.html) · [Repository](https://github.com/VIUK-Light/X-filtering-system) |
 | Omoi | **Active development** | 社会・倫理・価値観・人生について話すための質問カード | [公式ページ](https://viuk-light.org/omoi.html) · [Repository](https://github.com/VIUK-Light/Omoi) |
-| Omoi for series | **Active development** | Couples・Family・Friends・Adults・Self-Careから、対話や振り返りの入口を選ぶWebシリーズ | [公式ページ](https://viuk-light.org/omoi-for.html) · [Open](https://omoi-for.viuk-light.org/) |
+| Omoi for Series | **v3** | ふたりで遊ぶCouples、家族や友だちと遊ぶUs、18歳以上向けのAdults、ひとりで振り返るSelf-Care | [公式ページ](https://viuk-light.org/omoi-for.html) · [Open](https://omoi-for.viuk-light.org/) |
 | Kizuna | **Maintenance** | AIキャラクターとの会話・関係・物語を、利用者のペースで育てるiOS / macOSアプリ。新機能開発は最小限とし、主に重大な不具合やセキュリティ上の問題に対応します。 | [公式ページ](https://viuk-light.org/kizuna.html) · [Repository](https://github.com/VIUK-Light/Kizuna) |
 
 ## Principles
@@ -63,7 +63,7 @@ python3 tools/sync-omoi-data.py --check
 
 Omoi v3の操作と同梱データは、2026年12月3日に開発ブランチBetaの`81f03da`で確認しました。質問JSONは同コミットの3ファイルとSHA-256が一致します。[Omoi v3の参照実装](https://github.com/VIUK-Light/Omoi/tree/81f03da1aff20099242f7587449c59c8a74c2ab4)
 
-Omoi for Seriesの611問は`3449535`を参照しています。[Omoi for Seriesの参照コミット](https://github.com/VIUK-Light/Omoi-for-Series/tree/3449535067632f20b312fa00fb9ba292c29e7f74)
+Omoi for Seriesの紹介・使い方・画面写真は、[v3のソースと実画面（44bc7d72）](https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72a41a540e50e7962c0120266b7760581c)を参照しています。Usの「なんて答える？」は380問です。ほかのゲームの収録数は[シリーズごとの収録数](omoi-for-levels.html#section-3)を参照してください。
 
 ## Contributing
 

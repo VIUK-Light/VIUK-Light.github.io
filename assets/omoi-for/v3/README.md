@@ -13,9 +13,11 @@
 | `us-v3-split.png` | Us の「ぴったり半分」（本音役の選択） |
 | `us-v3-split-reveal.png` | Us の「ぴったり半分」（ぴったり分かれた答え合わせ） |
 | `us-v3-predict.png` | Us の「なんて答える？」（遊び方の説明カード） |
+| `us-v3-everyone.png` | 主役が旅行のお題に賛成か反対かを選ぶ画面 |
 | `us-v3-handoff.png` | Us の「なんて答える？」（スマホの受け渡し） |
 | `us-v3-guess.png` | Us の「なんて答える？」（みんなの予想） |
 | `us-v3-score.png` | Us の「なんて答える？」（答え合わせ） |
+| `us-v3-condition.png` | 答え合わせのあとに条件を変えて話すカードの裏面 |
 | `us-v3-live.png` | Us の Omoi Live（各自の端末で回答） |
 | `adults-v3-modes.png` | Adults の遊び方選択（18歳以上向け） |
 | `self-care-v3-modes.png` | Self-Care の設定選択（Lite / Deep、通常 / 深掘り） |
