@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サービスの稼働状況 | VIUK-Light</title>
+  <meta name="description" content="VIUK-Light公式サイト、Omoi、Omoi for Seriesの公開サービスの稼働状況をご確認いただけます。">
+  <link rel="canonical" href="https://viuk-light.org/status.html">
+  <link rel="icon" href="assets/viuk-light-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="interior.css?v=20261103-header-height-2">
+  <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
+  <link rel="stylesheet" href="site-brand.css?v=20261218">
+  <link rel="stylesheet" href="status.css">
+  <script src="site-nav.js?v=20261017-ja-1" defer></script>
+  <script src="status.js" defer></script>
+</head>
+<body class="interior-body">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <a aria-label="VIUK-Light ホーム" class="brand" href="index.html">
+      <img alt="" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254">
+      <span>VIUK-Light</span>
+    </a>
+    <nav aria-label="メインナビゲーション" class="site-nav">
+      <a href="about.html">VIUK-Lightについて</a>
+      <a href="projects.html">プロジェクト</a>
+      <a href="principles.html">大切にしていること</a>
+      <a href="contribute.html">参加する</a>
+      <a href="status.html" aria-current="page">ステータス</a>
+      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+    </nav>
+  </header>
+  <main id="main-content" class="site-main status-main" tabindex="-1">
+    <header class="status-intro">
+      <p class="breadcrumb"><a href="index.html">VIUK-Light</a> / ステータス</p>
+      <h1>サービスの稼働状況</h1>
+      <p>VIUK-Lightの公開サービスを、項目ごとに確認できます。</p>
+    </header>
+    <div class="status-summary" role="status" aria-atomic="true">
+      <p><span class="status-badge" id="status-summary" data-state="unknown">未計測</span></p>
+      <p id="status-description">最新の確認結果を表示できていません。</p>
+      <p id="status-timestamp" hidden>最終確認：<time id="status-checked-at"></time>（日本時間）</p>
+    </div>
+    <div class="status-cards">
+      <section class="status-card" aria-labelledby="service-0">
+        <header class="status-card-head">
+          <div><h2 id="service-0">VIUK-Light公式サイト</h2><p>公開ページへの接続</p></div>
+          <a href="index.html">公式サイトを開く<span aria-hidden="true"> →</span></a>
+        </header>
+        <dl class="status-checks">
+          <div><dt>公開ページ</dt><dd><span class="status-badge" data-status-check="website" data-state="unknown">未計測</span></dd></div>
+        </dl>
+      </section>
+      <section class="status-card" aria-labelledby="service-1">
+        <header class="status-card-head">
+          <div><h2 id="service-1">Omoi</h2><p>質問カードとオンライン対話</p></div>
+          <a href="https://omoi.viuk-light.org/">Omoiを開く<span aria-hidden="true"> →</span></a>
+        </header>
+        <dl class="status-checks">
+          <div><dt>サイト表示</dt><dd><span class="status-badge" data-status-check="omoi" data-state="unknown">未計測</span></dd></div>
+          <div><dt>質問データ</dt><dd><span class="status-badge" data-status-check="omoiData" data-state="unknown">未計測</span></dd></div>
+          <div><dt>Live API</dt><dd><span class="status-badge" data-status-check="omoiLive" data-state="unknown">未計測</span></dd></div>
+        </dl>
+      </section>
+      <section class="status-card" aria-labelledby="service-2">
+        <header class="status-card-head">
+          <div><h2 id="service-2">Omoi for Series</h2><p>各シリーズの質問カードとオンライン対話</p></div>
+          <a href="https://omoi-for.viuk-light.org/">Omoi for Seriesを開く<span aria-hidden="true"> →</span></a>
+        </header>
+        <dl class="status-checks">
+          <div><dt>サイト表示</dt><dd><span class="status-badge" data-status-check="omoiFor" data-state="unknown">未計測</span></dd></div>
+          <div><dt>シリーズ情報</dt><dd><span class="status-badge" data-status-check="omoiForData" data-state="unknown">未計測</span></dd></div>
+          <div><dt>Live API</dt><dd><span class="status-badge" data-status-check="omoiForLive" data-state="unknown">未計測</span></dd></div>
+        </dl>
+      </section>
+    </div>
+    <section class="status-note" aria-labelledby="status-note-title">
+      <h2 id="status-note-title">表示について</h2>
+      <p>公開ページやデータ、Live APIの応答を定期的に確認しています。Liveの入室や回答など、個別の機能が使えることまでは確認していません。確認結果が取得できない場合や古い場合は、障害とは区別して「未計測」と表示します。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <a class="footer-brand" href="index.html"><img alt="" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"><span>VIUK-Light</span></a>
+      <p class="footer-meta">© 2026 VIUK-Light</p>
+      <p class="footer-legal">VIUK-Light is an independent organization and is not incorporated.<br>VIUK-Lightは独立した組織であり、法人ではありません。</p>
+    </div>
+    <nav aria-label="フッターナビゲーション" class="footer-nav">
+      <a href="about.html">VIUK-Lightについて</a>
+      <a href="projects.html">プロジェクト</a>
+      <a href="principles.html">大切にしていること</a>
+      <a href="contribute.html">参加する</a>
+      <a href="privacy.html">プライバシー</a>
+      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+    </nav>
+  </footer>
+</body>
+</html>

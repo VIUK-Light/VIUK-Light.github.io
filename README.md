@@ -72,3 +72,14 @@ Omoi for Seriesの紹介・使い方・画面写真は、[v3のソースと実�
 ## License
 
 Source code is available under the MIT License.
+
+## 公開ステータス
+
+`status.html` には公開サイト・公開データ・Live の公開 API に対する確認結果だけを掲載します。利用者の回答、部屋、内部ダッシュボード、API の生レスポンスは扱いません。Live の入室や授業進行まで確認するものではありません。
+
+`Public status refresh` は main で30分おきに実行を予定し、時刻と判定だけを `status-data` ブランチの `status-data.json` に更新します。GitHub Actions の実行が遅れたり、まだ一度も測っていなかったりした場合は、ステータスページで未計測と表示します。サイト本体の公開設定は変更不要です。
+
+```sh
+python3 tools/test-public-status.py
+python3 tools/check-public-status.py
+```
