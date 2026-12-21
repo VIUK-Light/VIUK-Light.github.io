@@ -122,6 +122,11 @@
         ? 'operational'
         : 'unknown';
   const keysFor = () => [...new Set(groups.flatMap((g) => g[2]))];
+  let clear = false;
+  document.addEventListener('incidents-loaded', (event) => {
+    clear = event.detail;
+    if ($('.status-summary').dataset.state === 'operational') overview();
+  });
   function overview(message) {
     const keys = keysFor();
     const overall = state(keys);
@@ -129,17 +134,26 @@
     $('.status-summary').dataset.state = overall;
     $('#status-summary').textContent =
       overall === 'operational'
-        ? keys.length + '項目すべて正常です'
+        ? clear
+          ? '完全に稼働中です'
+          : '自動計測では異常はありません'
         : overall === 'degraded'
-          ? count('degraded') + '項目で異常を確認しました'
+          ? '現在問題が発生しています'
           : count('operational')
             ? '一部未計測'
             : '未計測';
     $('#status-description').textContent =
       message ||
       (overall === 'operational'
-        ? ''
-        : '正常 ' + count('operational') + '件　未計測 ' + count('unknown') + '件');
+        ? clear
+          ? 'システムに問題があるとは把握していません。'
+          : ''
+        : overall === 'degraded'
+          ? keys
+              .filter((k) => current[k] === 'degraded')
+              .map((k) => names[k])
+              .join('、')
+          : '正常 ' + count('operational') + '件　未計測 ' + count('unknown') + '件');
   }
   function intervalStats(now) {
     const count = days === 1 ? 48 : 30;

@@ -58,16 +58,17 @@ test('mobile header is keyboard navigable and status fits 320 pixels', async ({ 
   await expect(navLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/status\.html$/);
-  await expect(page.locator('#status-summary')).toHaveText('7項目すべて正常です');
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 test('fresh status renders all checks and one timestamp with one request', async ({ page }) => {
   const requestCount = await serveSnapshot(page);
   await page.goto('/status.html');
-  await expect(page.locator('#status-summary')).toHaveText('7項目すべて正常です');
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
   await expect(page.locator('[data-status-check][data-state=operational]')).toHaveCount(7);
   await expect(page.locator('#status-checked-at')).toBeVisible();
+  await expect(page.locator('#status-description')).toHaveText('システムに問題があるとは把握していません。');
   expect(requestCount()).toBe(1);
 });
 
@@ -75,7 +76,7 @@ test('degraded, unknown and operational checks stay distinct', async ({ page }) 
   const { omoiForData, ...rest } = allNormal;
   await serveSnapshot(page, { ...rest, omoiLive: 'degraded' });
   await page.goto('/status.html');
-  await expect(page.locator('#status-summary')).toHaveText('1項目で異常を確認しました');
+  await expect(page.locator('#status-summary')).toHaveText('現在問題が発生しています');
   await expect(page.locator('[data-status-check=omoiLive]')).toHaveText('応答を確認できず');
   await expect(page.locator('[data-status-check=omoiForData]')).toHaveText('未計測');
   await expect(page.locator('[data-status-check=omoiForLive]')).toHaveText('正常');
@@ -108,7 +109,7 @@ test('an open tab expires stale status without fetching again', async ({ page })
     new Date(now.getTime() - 89 * 60 * 1000).toISOString(),
   );
   await page.goto('/status.html');
-  await expect(page.locator('#status-summary')).toHaveText('7項目すべて正常です');
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
   await page.clock.fastForward(65_000);
   await expect(page.locator('#status-summary')).toHaveText('未計測');
   await expect(page.locator('[data-status-check][data-state=unknown]')).toHaveCount(7);
@@ -137,7 +138,7 @@ test('product history separates classroom checks, questions, incomplete periods 
     }),
   );
   await page.goto('/status.html');
-  await expect(page.locator('#status-summary')).toHaveText('30項目すべて正常です');
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
   await expect(page.locator('.product')).toHaveCount(6);
   const omoi = page.locator('.product').first();
   await omoi.locator('button').click();
@@ -171,4 +172,78 @@ test('narrow dark layout keeps the status visible and expands the affected servi
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole('button', { name: 'すべて閉じる' }).click();
   await expect(page.locator('[data-status-check=omoiLive]')).toBeHidden();
+});
+
+const publicFeed = 'https://viuk-light-dashboard.omoi-live.workers.dev/public/incidents';
+const cors = { 'access-control-allow-origin': '*' };
+let live;
+test.beforeEach(async ({ page }) => {
+  live = undefined;
+  await page.route(publicFeed + '*', (r) => r.fulfill({ headers: cors, json: [] }));
+  await page.routeWebSocket(publicFeed.replace('https:', 'wss:'), (ws) => {
+    live = ws;
+  });
+});
+
+test('automatic notices are updated live, archived, paged and withdrawn', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 790 });
+  await serveSnapshot(page);
+  const at = Date.now() - 3600000;
+  const initial = {
+    id: 'new',
+    title: '授業モードでの遅延',
+    affected: ['omoi'],
+    impact: 'unconfirmed',
+    updates: [{ at, stage: 'detected', message: 'システムが異常を発見しました。30分以内に対応します。' }],
+  };
+  let data = [initial];
+  await page.route(publicFeed + '*', (r) => {
+    const before = Number(new URL(r.request().url()).searchParams.get('before'));
+    return r.fulfill({
+      headers: cors,
+      json: data.filter((d) => !before || d.updates[0].at < before).slice(0, 10),
+    });
+  });
+  await page.goto('/status.html');
+  const open = page.locator('#open-list');
+  const history = page.locator('#past-list');
+  await expect(open).toContainText('自動検知・確認待ち');
+  await expect(page.locator('#response-summary')).toHaveText('現在問題が発生しています');
+  await expect(open).toContainText('システムが異常を発見しました。30分以内に対応します。');
+  await expect(page.locator('#status-summary')).toBeHidden();
+  await expect(page.locator('#response-summary')).toBeVisible();
+  await expect.poll(() => !!live).toBeTruthy();
+  initial.updates.unshift({ at: at + 2000, stage: 'identified', message: '復旧作業中です。' });
+  live.send('changed');
+  await expect(open).toContainText('原因特定');
+  initial.updates.unshift({ at: at + 5000, stage: 'resolved', message: '復旧しました。' });
+  data.push(
+    ...Array.from({ length: 10 }, (_, i) => ({
+      ...initial,
+      id: String(i),
+      title: '過去の障害 ' + i,
+      updates: [{ at: at - i, stage: 'resolved', message: '終了' }],
+    })),
+  );
+  live.send('changed');
+  await expect(page.locator('#open-incidents')).toBeHidden();
+  await expect(page.locator('#status-summary')).toBeVisible();
+  await expect(history.locator('summary')).toHaveCount(10);
+  await history.locator('summary').first().click();
+  await expect(history.locator('details[open] li')).toHaveCount(3);
+  await page.locator('#older').click();
+  await expect(history.locator('summary')).toHaveCount(11);
+  await expect(history.locator('details[open]')).toContainText('復旧しました。');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  data = [];
+  live.send('changed');
+  await expect(history).toHaveText('解決済みの障害はありません。');
+});
+test('missing publication feed is distinct from an empty history', async ({ page }) => {
+  await serveSnapshot(page);
+  await page.route(publicFeed, (r) => r.fulfill({ status: 503, headers: cors }));
+  await page.goto('/status.html');
+  await expect(page.locator('#notice-error')).toBeVisible();
+  await expect(page.locator('#past-list')).toHaveText('履歴を取得できませんでした。');
+  await expect(page.locator('#status-summary')).toHaveText('自動計測では異常はありません');
 });

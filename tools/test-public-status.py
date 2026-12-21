@@ -4,6 +4,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 import unittest
+from unittest.mock import patch
 
 spec = spec_from_file_location("status", Path(__file__).with_name("check-public-status.py"))
 status = module_from_spec(spec)
@@ -34,6 +35,14 @@ class Response:
 
 
 class PublicStatus(unittest.TestCase):
+    def test_recheck_only_failed_probes(self):
+        for states in (["operational"], ["unknown"], ["degraded", "operational"],
+                       ["degraded", "degraded", "operational"], ["degraded"] * 3):
+            with patch.object(status, "probe", side_effect=states) as probe, patch.object(status, "sleep") as sleep:
+                self.assertEqual(status.timed_probe()[0], states[-1])
+                self.assertEqual(probe.call_count, len(states))
+                self.assertEqual([call.args[0] for call in sleep.call_args_list], [2, 5][:len(states)-1])
+
     def probe(self, value):
         def opener(*_, **__):
             if isinstance(value, Exception):

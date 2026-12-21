@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="status.css?v=3">
   <script src="site-nav.js?v=20261017-ja-1" defer></script>
   <script src="status.js?v=3" defer></script>
+  <script src="incidents.js?v=1" defer></script>
 </head>
 <body class="interior-body">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -34,16 +35,22 @@
     <header class="status-intro">
       <h1>サービスの稼働状況</h1>
       <div class="current">
+        <a href="#open-incidents" id="response-summary" hidden></a>
         <div class="status-summary" role="status" aria-atomic="true" data-state="unknown">
           <strong id="status-summary">未計測</strong>
           <span id="status-description"></span>
         </div>
         <div class="last-check">
-          <span id="status-timestamp" hidden>最終確認 <time id="status-checked-at"></time>（日本時間）</span>
+          <span id="status-timestamp" hidden>最終計測 <time id="status-checked-at"></time>（日本時間）</span>
           <button id="refresh" type="button" hidden>再読み込み</button>
         </div>
       </div>
     </header>
+    <p id="notice-error" role="status" hidden></p>
+    <section id="open-incidents" aria-labelledby="open-heading" hidden>
+      <h2 id="open-heading">現在の対応状況</h2>
+      <div id="open-list" aria-live="polite"></div>
+    </section>
     <noscript>稼働状況の表示にはJavaScriptが必要です。</noscript>
     <section class="panel" aria-labelledby="products-title" hidden>
       <div class="panel-head">
@@ -55,7 +62,7 @@
       </div>
       <div class="column-head">
         <span class="service-label">サービス<button id="expand">すべて開く</button></span>
-        <span class="state-label">現在の状態</span>
+        <span class="state-label">計測結果</span>
         <div class="axis"><span>24時間前</span><span>12時間前</span><span>現在</span></div>
         <span class="rate-label">稼働率</span>
       </div>
@@ -67,13 +74,21 @@
         <span class="unknown">未計測</span>
       </div>
     </section>
+    <section id="past-incidents" class="log" aria-labelledby="past-heading">
+      <h2 id="past-heading">過去の障害</h2>
+      <div>
+        <div id="past-list">読み込み中…</div>
+        <button id="older" type="button" hidden>以前の障害を見る</button>
+      </div>
+    </section>
     <section class="panel log" hidden>
-      <h2>障害の記録</h2>
+      <h2>自動計測の記録</h2>
       <div id="history"></div>
     </section>
     <details class="status-note">
       <summary>計測方法とグラフの見方</summary>
-      <p>約30分ごとにサイトや質問データを読み込み、内容を確認します。Omoiではボット対策とアクセス制限、Omoi for SeriesではLiveの通信設定も確認します。</p>
+      <p>監視システムはエラーが出た項目を2秒後、さらに5秒後に再確認します。3回連続で失敗すると初報を自動で掲載します。影響の有無を担当者が確認し、経過を追記します。「過去の障害」の日時は初報の掲載時刻です。</p>
+      <p>稼働履歴の計測では、約30分ごとにサイトや質問データを読み込み、内容を確認します。Omoiではボット対策とアクセス制限、Omoi for SeriesではLiveの通信設定も確認します。</p>
       <p>授業・対話モードで確認するのは、画面やプログラムが読み込めるかどうかです。入室や授業の進行、回答の送受信、音声通話は試していません。</p>
       <p>グラフの棒を選ぶと、その時間帯の計測結果が分かります。灰色は記録がないか、一部の項目を計測できなかった期間です。最終確認から90分経つと、現在の状態も「未計測」になります。</p>
       <p>稼働率は、結果を判定できた回数のうち正常だった割合です。サービスごとに各項目の稼働率を平均します。期間中に一度も判定できなかった項目があれば「—」と表示します。</p>

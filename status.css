@@ -234,3 +234,36 @@
   .check-count { font-size: 11px; }
   .state.degraded { max-width: 5.5em; }
 }
+
+/* Incident updates are independent of the scheduled availability measurements. */
+#response-summary, #notice-error { color: var(--fault); font-weight: bold; }
+#response-summary { font-size: 19px; text-underline-offset: 4px; }
+#response-summary:not([hidden]) + .status-summary { display: none; }
+#open-incidents { margin: 28px 0; }
+#open-heading { font-size: 22px; }
+#notice-error { margin: 14px 0; }
+#open-list article {
+  margin-top: 18px;
+  border-left: 3px solid var(--fault);
+  padding-left: clamp(14px, 3vw, 28px);
+  overflow-wrap: anywhere;
+}
+#open-list [data-impact=maintenance] { border-color: var(--accent); }
+#open-list h3 { font-size: 19px; }
+#past-incidents h2 { font-size: 22px; }
+#past-list summary { cursor: pointer; }
+#past-list details { overflow-wrap: anywhere; }
+#past-list details+details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+#past-list time,#open-list time { font-size: 14px; color: var(--muted); }
+.status-main [data-notice] > p { margin: 4px 0 12px; font-size: 14px; color: var(--muted); }
+.status-main [data-notice] ol { padding: 0; margin: 0; list-style: none; }
+.status-main [data-notice] li { margin-top: 14px; }
+.status-main [data-notice] li p { margin: 2px 0; white-space: pre-wrap; }
+#older { text-decoration: underline; text-underline-offset: 4px; }
+.log+.log { border-top: 0; }
+@media (max-width:760px) {
+  #open-heading,#past-incidents h2 { font-size: 19px; }
+  #open-list h3 { font-size: 17px; }
+  #past-list { margin-top: 10px; }
+  #past-list summary time { display: inline-block; width: calc(100% - 30px); }
+}
