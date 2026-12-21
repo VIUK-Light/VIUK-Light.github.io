@@ -68,5 +68,24 @@ class PublicStatus(unittest.TestCase):
         self.assertFalse(status.omoi_questions([]))
 
 
+    def test_history_is_bounded_and_only_preserves_public_verdicts(self):
+        now = 1800000000
+        previous = {"checkedAt": "2027-01-15T07:59:00Z", "checks": {"level2": "degraded",
+                    "other": "operational", "level3": "unknown"},
+                    "history": [[now - 32*86400, {"level2": "+"}],
+                                [now - 1800, {"level2": "+", "other": "+", "level3": "invalid"}]]}
+        self.assertEqual(status.history(previous, ["level2", "level3"], now),
+                         [(now - 1800, {"level2": "+"}), (now - 60, {"level2": "-"})])
+
+    def test_question_and_classroom_data(self):
+        self.assertTrue(status.question_file("couples")([{"text": "Example"}]))
+        self.assertFalse(status.question_file("us")({"series": "us", "questions": []}))
+        self.assertTrue(status.pickup({"levels": {k: ["x"] for k in "234"}}))
+        self.assertFalse(status.pickup({"levels": {"2": ["x"]}}))
+        files = dict(status.resources())
+        self.assertTrue(files["dashboard"][2](b"export function createTeacherDashboard() {}"))
+        self.assertFalse(files["dashboard"][2](b"<!doctype html>"))
+
+
 if __name__ == "__main__":
     unittest.main()

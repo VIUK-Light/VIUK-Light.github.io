@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="interior.css?v=20261103-header-height-2">
   <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
   <link rel="stylesheet" href="site-brand.css?v=20261218">
-  <link rel="stylesheet" href="status.css">
+  <link rel="stylesheet" href="status.css?v=2">
   <script src="site-nav.js?v=20261017-ja-1" defer></script>
-  <script src="status.js" defer></script>
+  <script src="status.js?v=2" defer></script>
 </head>
 <body class="interior-body">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -31,53 +31,54 @@
     </nav>
   </header>
   <main id="main-content" class="site-main status-main" tabindex="-1">
-    <header class="status-intro">
-      <p class="breadcrumb"><a href="index.html">VIUK-Light</a> / ステータス</p>
+    <div class="status-intro">
       <h1>サービスの稼働状況</h1>
-      <p>VIUK-Lightの公開サービスを、項目ごとに確認できます。</p>
-    </header>
-    <div class="status-summary" role="status" aria-atomic="true">
-      <p><span class="status-badge" id="status-summary" data-state="unknown">未計測</span></p>
-      <p id="status-description">最新の確認結果を表示できていません。</p>
-      <p id="status-timestamp" hidden>最終確認：<time id="status-checked-at"></time>（日本時間）</p>
+      <div class="last-check">
+        <span id="status-timestamp" hidden>最終確認 <time id="status-checked-at"></time> JST</span>
+        <button id="refresh" type="button" aria-label="最新の計測結果を再取得" title="最新の計測結果を再取得" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="status-cards">
-      <section class="status-card" aria-labelledby="service-0">
-        <header class="status-card-head">
-          <div><h2 id="service-0">VIUK-Light公式サイト</h2><p>公開ページへの接続</p></div>
-          <a href="index.html">公式サイトを開く<span aria-hidden="true"> →</span></a>
-        </header>
-        <dl class="status-checks">
-          <div><dt>公開ページ</dt><dd><span class="status-badge" data-status-check="website" data-state="unknown">未計測</span></dd></div>
-        </dl>
-      </section>
-      <section class="status-card" aria-labelledby="service-1">
-        <header class="status-card-head">
-          <div><h2 id="service-1">Omoi</h2><p>質問カードとオンライン対話</p></div>
-          <a href="https://omoi.viuk-light.org/">Omoiを開く<span aria-hidden="true"> →</span></a>
-        </header>
-        <dl class="status-checks">
-          <div><dt>サイト表示</dt><dd><span class="status-badge" data-status-check="omoi" data-state="unknown">未計測</span></dd></div>
-          <div><dt>質問データ</dt><dd><span class="status-badge" data-status-check="omoiData" data-state="unknown">未計測</span></dd></div>
-          <div><dt>内部システム（Live API）</dt><dd><span class="status-badge" data-status-check="omoiLive" data-state="unknown">未計測</span></dd></div>
-        </dl>
-      </section>
-      <section class="status-card" aria-labelledby="service-2">
-        <header class="status-card-head">
-          <div><h2 id="service-2">Omoi for Series</h2><p>各シリーズの質問カードとオンライン対話</p></div>
-          <a href="https://omoi-for.viuk-light.org/">Omoi for Seriesを開く<span aria-hidden="true"> →</span></a>
-        </header>
-        <dl class="status-checks">
-          <div><dt>サイト表示</dt><dd><span class="status-badge" data-status-check="omoiFor" data-state="unknown">未計測</span></dd></div>
-          <div><dt>シリーズ情報</dt><dd><span class="status-badge" data-status-check="omoiForData" data-state="unknown">未計測</span></dd></div>
-          <div><dt>Live 設定 API</dt><dd><span class="status-badge" data-status-check="omoiForLive" data-state="unknown">未計測</span></dd></div>
-        </dl>
-      </section>
+    <div class="status-summary" role="status" aria-atomic="true" data-state="unknown">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path id="symbol" d="M16 9v8m0 5v.2"/></svg>
+      <div>
+        <strong id="status-summary">未計測</strong>
+        <p id="status-description">最新の確認結果を表示できていません。</p>
+      </div>
+      <dl id="counts"></dl>
     </div>
-    <section class="status-note" aria-labelledby="status-note-title">
-      <h2 id="status-note-title">表示について</h2>
-      <p>約30分ごとに公開ページとデータを確認します。Omoiではボット対策の設定とアクセス制限の動作、Omoi for SeriesではLiveの通信設定を確認します。Liveの入室や回答など、個別の機能が使えることまでは確認していません。確認結果が取得できない場合や古い場合は、障害とは区別して「未計測」と表示します。</p>
+    <noscript>稼働状況の表示にはJavaScriptが必要です。</noscript>
+    <section class="panel" aria-labelledby="products-title" hidden>
+      <div class="panel-head">
+        <h2 id="products-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>製品別の稼働率</h2>
+        <div class="period" role="group" aria-label="表示期間">
+          <button aria-pressed="true" data-days="1">24時間</button>
+          <button aria-pressed="false" data-days="30">30日間</button>
+        </div>
+      </div>
+      <div class="column-head">
+        <button id="expand">すべて展開</button>
+        <div class="axis"><span>24時間前</span><span>12時間前</span><span>現在</span></div>
+        <span>稼働率</span>
+      </div>
+      <div id="products"></div>
+      <div class="key">
+        <span class="dot operational">正常</span><span class="dot partial">一部異常</span>
+        <span class="dot degraded">異常</span><span class="dot unknown">未計測</span>
+        <small>グラフを選ぶと時間帯別の結果を確認できます。</small>
+      </div>
     </section>
+    <section class="panel log" hidden>
+      <h2>異常の記録</h2>
+      <div id="history"></div>
+    </section>
+    <details class="status-note">
+      <summary>計測方法と稼働率について</summary>
+      <p>約30分ごとに公開サイト、質問データ、Live APIを確認します。Omoiではボット対策の設定とアクセス制限の動作、シリーズではLiveの通信設定を確認します。授業・対話モードは画面とスクリプトの配信を確認します。実際の入室、授業進行、回答の送受信、音声通話は対象外です。</p>
+      <p>各項目の稼働率は、判定できた回数に対する正常な回数の割合です。製品ごとに各項目の稼働率を平均します。期間内に一度も判定できない項目がある製品は「—」と表示します。共通項目は複数の製品に含まれますが、上部の件数では一度だけ数えます。</p>
+      <p>灰色は未計測または一部の記録がない期間です。最終確認から90分を過ぎると現在の状態を未計測に戻します。応答時間は計測元でのデータ取得と検証にかかった時間です。時刻はすべて日本時間です。</p>
+    </details>
   </main>
   <footer class="site-footer">
     <div>
