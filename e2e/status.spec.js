@@ -100,7 +100,8 @@ test('snapshot failure is not displayed as an outage', async ({ page }) => {
   await page.goto('/status.html');
   await expect(page.locator('#status-description')).toContainText('取得できませんでした');
   await expect(page.locator('#status-checked-at')).toBeHidden();
-  await expect(page.locator('#products .product')).toHaveCount(6);
+  await expect(page.locator('.product-name strong')).toHaveText(['Omoi', 'Omoi for Series', '公式サイト']);
+  await expect(page.locator('#details-series .component')).toHaveCount(8);
   await expect(page.locator('[data-status-check]:not([data-state=unknown])')).toHaveCount(0);
 });
 
@@ -149,7 +150,9 @@ test('product history separates classroom checks, questions, incomplete periods 
   );
   await page.goto('/status.html');
   await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
-  await expect(page.locator('.product')).toHaveCount(6);
+  await expect(page.locator('.product-name strong')).toHaveText(['Omoi', 'Omoi for Series', '公式サイト']);
+  await expect(page.locator('.check-count')).toHaveText(['21項目', '8項目', '1項目']);
+  await expect(page.locator('[data-status-check]')).toHaveCount(30);
   const omoi = page.locator('.product').first();
   await omoi.locator('button').click();
   await expect(omoi.locator('.component')).toHaveCount(21);
@@ -164,7 +167,7 @@ test('product history separates classroom checks, questions, incomplete periods 
   await expect(teacher.locator('.chart i')).toHaveCount(288);
   await expect(teacher.locator('.chart i.degraded')).toHaveCount(1);
   await expect(teacher.locator('.chart i.unknown')).toHaveCount(286);
-  await expect(page.locator('#history')).toContainText('授業モード');
+  await expect(page.locator('#history')).toContainText('Omoi（授業モード · 進行画面の配信）');
   await page.getByRole('button', { name: '30日間' }).click();
   await expect(teacher.locator('.chart i')).toHaveCount(30);
   await teacher.getByRole('slider').press('Home');
@@ -173,12 +176,52 @@ test('product history separates classroom checks, questions, incomplete periods 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('Omoi for Series groups four editions and counts each shared check once', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  const checks = {
+    ...allNormal,
+    omoiFor: 'degraded',
+    couples: 'operational',
+    us: 'operational',
+    usEveryone: 'operational',
+    adults: 'operational',
+    selfCare: 'operational',
+  };
+  await page.route(snapshotUrl, (route) =>
+    route.fulfill({ headers: cors, json: { schemaVersion: 2, checkedAt: new Date().toISOString(), checks } }),
+  );
+  await page.goto('/status.html');
+  const product = page.locator('.product').filter({ hasText: 'Omoi for Series' });
+  const details = product.locator('.components');
+  await expect(product.locator('.product-row .state')).toHaveText('異常');
+  await expect(product.locator('.product-row .rate')).toHaveText('87.50%');
+  await expect(page.locator('#status-description')).toHaveText('Omoi for Series（共通トップページ）');
+  await expect(page.locator('#history')).toContainText('Omoi for Series（共通トップページ）');
+  await expect(details).toBeHidden();
+  await product.getByRole('button').press('Enter');
+  await expect(details.getByRole('heading')).toHaveText(['共通機能', 'Couples', 'Us', 'Adults', 'Self-Care']);
+  await expect(details.locator('[data-status-check=omoiFor]')).toHaveCount(1);
+  await expect(details.locator('[data-status-check=usEveryone]')).toBeVisible();
+  await expect(details.locator('.component')).toHaveCount(8);
+  await expect(page.locator('#details-omoi')).toBeHidden();
+  await page.getByRole('button', { name: '30日間' }).click();
+  await expect(product.locator('.product-row .chart i')).toHaveCount(30);
+  await expect(details).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole('button', { name: 'すべて開く' }).click();
+  await expect(page.locator('.component:visible')).toHaveCount(30);
+  await page.getByRole('button', { name: 'すべて閉じる' }).click();
+  await expect(details).toBeHidden();
+});
+
 test('narrow dark layout keeps the status visible and expands the affected service', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.setViewportSize({ width: 320, height: 740 });
   await serveSnapshot(page, { ...allNormal, omoiLive: 'degraded' });
   await page.goto('/status.html');
   await expect(page.locator('.product-row .state').first()).toHaveText('異常');
+  await expect(page.locator('.product-name strong')).toHaveText(['Omoi', 'Omoi for Series', '公式サイト']);
+  await expect(page.locator('#details-series .component')).toHaveCount(3);
   const expand = page.getByRole('button', { name: 'すべて開く' });
   await expand.click();
   await expect(page.locator('[data-status-check=omoiLive]')).toBeVisible();
@@ -253,6 +296,25 @@ test('automatic notices are updated live, archived, paged and withdrawn', async 
   data = [];
   live.send('changed');
   await expect(history).toHaveText('解決済みの障害はありません。');
+});
+test('affected editions stay under Omoi for Series in ongoing and past incidents', async ({ page }) => {
+  await serveSnapshot(page);
+  const at = Date.now();
+  const item = {
+    id: 'series',
+    title: '接続の遅延',
+    affected: ['omoi', 'couples', 'us'],
+    impact: 'degraded',
+    updates: [{ at, stage: 'investigating', message: '調査中です。' }],
+  };
+  await page.route(publicFeed, (r) => r.fulfill({ headers: cors, json: [item] }));
+  await page.goto('/status.html');
+  const affected = 'Omoi、Omoi for Series（Couples、Us）';
+  await expect(page.locator('#open-list')).toContainText(affected);
+  item.updates.unshift({ at: at + 1000, stage: 'resolved', message: '復旧しました。' });
+  await page.getByRole('button', { name: '再読み込み' }).click();
+  await page.locator('#past-list summary').click();
+  await expect(page.locator('#past-list details[open]')).toContainText(affected);
 });
 test('missing publication feed is distinct from an empty history', async ({ page }) => {
   await serveSnapshot(page);

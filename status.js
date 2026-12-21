@@ -9,7 +9,7 @@
   const labels = { operational: '正常', degraded: '応答を確認できず', unknown: '未計測' };
   const names = {
     website: '公式サイト表示',
-    omoi: 'Omoi サイト表示',
+    omoi: 'サイト表示',
     omoiLive: '内部システム（Live API）',
     omoiData: '質問データ',
     level2: '質問データ · 低',
@@ -35,14 +35,13 @@
     omoiFor: '共通トップページ',
     omoiForData: 'シリーズ公開情報',
     omoiForLive: 'Live 設定 API（共通）',
-    couples: 'Couples 質問データ',
-    us: 'Us 質問データ',
-    usEveryone: 'Us みんな向け質問データ',
-    adults: 'Adults 質問データ',
-    selfCare: 'Self-Care 質問データ',
+    couples: 'Couples · 質問データ',
+    us: 'Us · 質問データ',
+    usEveryone: 'Us · みんな向け質問データ',
+    adults: 'Adults · 質問データ',
+    selfCare: 'Self-Care · 質問データ',
   };
-  const common = ['omoiFor', 'omoiForData'];
-  const live = [...common, 'omoiForLive'];
+  const seriesCommon = ['omoiFor', 'omoiForData', 'omoiForLive'];
   const official = ['website', '公式サイト', ['website']];
   const products = [
     [
@@ -72,16 +71,13 @@
         'exportAnswers',
       ],
     ],
-    ['couples', 'Couples', [...live, 'couples']],
-    ['us', 'Us', [...live, 'us', 'usEveryone']],
-    ['adults', 'Adults', [...live, 'adults']],
-    ['selfCare', 'Self-Care', [...common, 'selfCare']],
+    ['series', 'Omoi for Series', [...seriesCommon, 'couples', 'us', 'usEveryone', 'adults', 'selfCare']],
     official,
   ];
   // Earlier snapshots only included an aggregate for the series and Omoi questions.
   const legacy = [
     ['omoi', 'Omoi', ['omoi', 'omoiLive', 'omoiData']],
-    ['us', 'Omoi for Series', live],
+    ['series', 'Omoi for Series', seriesCommon],
     official,
   ];
   let groups = products;
@@ -122,6 +118,15 @@
         ? 'operational'
         : 'unknown';
   const keysFor = () => [...new Set(groups.flatMap((g) => g[2]))];
+  function failedChecks(isFailed) {
+    return groups
+      .flatMap(([id, name, keys]) => {
+        const failed = keys.filter(isFailed).map((key) => names[key]);
+        if (!failed.length || id === 'website') return failed;
+        return name + '（' + failed.join('、') + '）';
+      })
+      .join('、');
+  }
   let clear = false;
   document.addEventListener('incidents-loaded', (event) => {
     clear = event.detail;
@@ -149,10 +154,7 @@
           ? '現在、確認されている障害はありません。'
           : ''
         : overall === 'degraded'
-          ? keys
-              .filter((k) => current[k] === 'degraded')
-              .map((k) => names[k])
-              .join('、')
+          ? failedChecks((k) => current[k] === 'degraded')
           : '正常 ' + count('operational') + '件　未計測 ' + count('unknown') + '件');
   }
   function intervalStats(now) {
@@ -302,13 +304,18 @@
       school: '学校・若者向け',
       entry: 'Omoi Live',
       dashboard: '授業モード',
+      omoiFor: '共通機能',
+      couples: 'Couples',
+      us: 'Us',
+      adults: 'Adults',
+      selfCare: 'Self-Care',
     };
     for (const key of keys) {
-      if (id === 'omoi' && groups === products && headings[key])
+      if (groups === products && headings[key])
         details.append(element('h3', 'category', headings[key]));
       const row = element('div', 'component');
       // Keep the full name in the incident log, where the section heading is absent.
-      const shortName = names[key].replace(/^(質問データ|授業モード|Omoi Live) · /, '');
+      const shortName = names[key].split(' · ').at(-1);
       const label = element('div', 'title', shortName);
       const badge = element('span', 'state ' + current[key], labels[current[key]]);
       badge.dataset.statusCheck = key;
@@ -340,14 +347,10 @@
     history.replaceChildren();
     for (const [time, values] of observations.slice().reverse()) {
       if (time < buckets[0].at || time > now) continue;
-      const keys = keysFor();
-      const failed = keys.filter((k) => values[k] === '-');
-      if (!failed.length) continue;
+      const failed = failedChecks((k) => values[k] === '-');
+      if (!failed) continue;
       const row = element('div', 'incident');
-      row.append(
-        element('time', '', format.format(time)),
-        element('span', '', failed.map((k) => names[k]).join('、')),
-      );
+      row.append(element('time', '', format.format(time)), element('span', '', failed));
       history.append(row);
     }
     $('#products').closest('.panel').hidden = false;

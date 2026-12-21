@@ -14,14 +14,22 @@
     major: 'サービス停止',
     maintenance: 'メンテナンス',
   };
-  const names = {
-    omoi: 'Omoi',
+  const seriesNames = {
     couples: 'Couples',
     us: 'Us',
     adults: 'Adults',
     selfCare: 'Self-Care',
-    website: '公式サイト',
   };
+  function affectedProducts(ids) {
+    const series = ids.filter((id) => Object.hasOwn(seriesNames, id)).map((id) => seriesNames[id]);
+    return [
+      ids.includes('omoi') && 'Omoi',
+      series.length && 'Omoi for Series（' + series.join('、') + '）',
+      ids.includes('website') && '公式サイト',
+    ]
+      .filter(Boolean)
+      .join('、');
+  }
   const $ = (id) => document.getElementById(id);
   const format = new Intl.DateTimeFormat('ja-JP', {
     year: 'numeric',
@@ -52,7 +60,7 @@
       el.open = expanded.has(item.id);
     }
     heading.append(node('strong', item.title));
-    const affected = item.affected.map((k) => names[k]).join('、');
+    const affected = affectedProducts(item.affected);
     el.append(heading, node('p', past ? affected : affected + '　' + impacts[item.impact]));
     const list = node('ol');
     for (const change of item.updates) {

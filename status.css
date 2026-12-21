@@ -180,11 +180,12 @@
   .status-main { --good: #64cfa6; --fault: #ff998e; --missing: #48545e; }
 }
 @media (max-width: 960px) {
-  .status-main { --gap: 14px; --columns: 215px 95px minmax(0,1fr) 75px; }
+  .status-main { --gap: 14px; --columns: 215px 95px minmax(0,1fr) 85px; }
   .status-intro { gap: 24px; }
   .current { padding-left: 24px; }
   .chart { gap: 2px; }
   .product-name, .rate { font-size: 16px; }
+  .product-name { gap: 8px; }
   .last-check { font-size: 13px; gap: 0 8px; }
 }
 @media (max-width: 760px) {
@@ -230,6 +231,15 @@
   .product-name, .rate, .component .rate { font-size: 14px; }
   .check-count { font-size: 11px; }
   .state.degraded { max-width: 5.5em; }
+}
+@media (max-width: 365px) {
+  .product-name {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    gap: 0 4px;
+  }
+  .product-name::before { grid-row: span 2; }
 }
 
 /* Incident updates are independent of the scheduled availability measurements. */
