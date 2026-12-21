@@ -10,6 +10,7 @@
   const freshness = 2 * interval;
   const $ = (selector) => document.querySelector(selector);
   const labels = { operational: '正常', degraded: '応答を確認できず', unknown: '未計測' };
+  const historyLabels = { ...labels, resolved: '解決済み' };
   const names = {
     website: '公式サイト表示',
     omoi: 'サイト表示',
@@ -87,6 +88,7 @@
   let days = 1;
   let picked = null;
   let observations = [];
+  let resolved = {};
   let columns = {};
   // Keep long histories packed. Older snapshots supplied objects keyed by check.
   const verdict = (values, key) => typeof values === 'string' ? values[columns[key]] : values[key];
@@ -118,12 +120,28 @@
     if (text != null) el.textContent = text;
     return el;
   };
-  const state = (keys, readings = current) =>
-    keys.some((k) => readings[k] === 'degraded')
-      ? 'degraded'
-      : keys.every((k) => readings[k] === 'operational')
-        ? 'operational'
-        : 'unknown';
+  function state(keys, readings = current) {
+    if (keys.some((k) => readings[k] === 'degraded')) return 'degraded';
+    if (keys.some((k) => readings[k] === 'resolved')) return 'resolved';
+    return keys.every((k) => readings[k] === 'operational') ? 'operational' : 'unknown';
+  }
+  function dayResult(key, buckets) {
+    const windows = Array.isArray(resolved[key])
+      ? resolved[key].filter((w) => Array.isArray(w) && Number.isFinite(w[0]) && Number.isFinite(w[1]))
+      : [];
+    let result = 'unknown';
+    for (const { at, samples } of buckets) {
+      for (const values of samples) {
+        const code = verdict(values, key);
+        if (code === '+' && result === 'unknown') result = 'operational';
+        if (code !== '-') continue;
+        // Every failure must belong to a published resolution, including any later recurrence.
+        if (!windows.some(([start, end]) => start <= at && at < end)) return 'degraded';
+        result = 'resolved';
+      }
+    }
+    return result;
+  }
   const keysFor = () => [...new Set(groups.flatMap((g) => g[2]))];
   function failedChecks(isFailed) {
     return groups
@@ -307,7 +325,7 @@
     open(expanded.has(id));
     line.append(
       toggle,
-      element('span', 'state ' + status, status === 'degraded' ? '異常' : labels[status]),
+      element('span', 'state ' + status, status === 'degraded' ? '異常' : historyLabels[status]),
       ...graph(name, keys, buckets, '稼働率'),
     );
     product.append(line, details);
@@ -332,7 +350,7 @@
       const shortName = names[key].split(' · ').at(-1);
       const label = element('div', 'title', shortName);
       const badge = element('span', 'state ' + readings[key],
-        readings !== current && readings[key] === 'degraded' ? '異常あり' : labels[readings[key]]);
+        readings !== current && readings[key] === 'degraded' ? '異常あり' : historyLabels[readings[key]]);
       badge.dataset.statusCheck = key;
       badge.dataset.state = readings[key];
       const meta = element('span', 'meta');
@@ -377,13 +395,9 @@
     axis[2].textContent = days === 1 ? '24:00' : '今日';
     let readings = current;
     if (days === 1 && selected < today) {
-      const samples = buckets.flatMap((b) => b.samples);
-      readings = Object.fromEntries(keysFor().map((key) => [
-        key, samples.some((v) => verdict(v, key) === '-') ? 'degraded'
-          : samples.some((v) => verdict(v, key) === '+') ? 'operational' : 'unknown',
-      ]));
+      readings = Object.fromEntries(keysFor().map((key) => [key, dayResult(key, buckets)]));
     }
-    $('.state-label').textContent = readings === current ? '現在の状態' : '当日の結果';
+    $('.state-label').textContent = readings === current ? '現在の状態' : (today - selected) / day + '日前の結果';
     $('#products').replaceChildren(...groups.map((g) => product(g, buckets, readings)));
     updateExpand();
     const history = $('#history');
@@ -454,6 +468,7 @@
           latest[key] = value === 'operational' ? '+' : '-';
       }
       observations = [];
+      resolved = data.resolved ?? {};
       columns = Array.isArray(data.columns) ? Object.fromEntries(data.columns.map((key, i) => [key, i])) : {};
       if (Array.isArray(data.history))
         for (const row of data.history) {
