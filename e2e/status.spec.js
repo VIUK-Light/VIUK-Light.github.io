@@ -145,7 +145,11 @@ test('product history separates classroom checks, questions, incomplete periods 
   const omoi = page.locator('.product').first();
   await omoi.locator('button').click();
   await expect(omoi.locator('.component')).toHaveCount(21);
-  await expect(omoi.locator('.component').filter({ hasText: 'Level 3' })).toContainText('155 ms');
+  for (const depth of ['低', '中', '高']) {
+    await expect(omoi.getByText(depth, { exact: true })).toBeVisible();
+  }
+  await expect(omoi).not.toContainText('Level ');
+  await expect(omoi.locator('.component').filter({ hasText: '中' })).toContainText('155 ms');
   await expect(omoi.getByRole('heading', { name: '授業モード' })).toBeVisible();
   const teacher = omoi.locator('.component').filter({ hasText: '進行画面の配信' });
   await expect(teacher.locator('.rate')).toHaveText('50.00%');
