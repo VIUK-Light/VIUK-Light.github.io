@@ -1,0 +1,42 @@
+name: Public status refresh
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-status-refresh
+  cancel-in-progress: false
+
+jobs:
+  publish-snapshot:
+    if: github.repository == 'VIUK-Light/VIUK-Light.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test status classification
+        run: python3 tools/test-public-status.py
+      - name: Check public read-only endpoints
+        run: python3 tools/check-public-status.py > "$RUNNER_TEMP/status-data.json"
+      - name: Update snapshot branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/status-data
+          existing=$(git ls-remote --heads origin "$ref")
+          parent=()
+          if [[ -n "$existing" ]]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/status-data.json")
+          tree=$(printf '100644 blob %s\tstatus-data.json\n' "$blob" | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          next=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh public status snapshot")
+          git push origin "$next:$ref"
