@@ -75,9 +75,9 @@ Source code is available under the MIT License.
 
 ## 公開ステータス
 
-`status.html` には公開サイト・公開データ・Live の公開 API に対する確認結果だけを掲載します。利用者の回答、部屋、内部ダッシュボード、API の生レスポンスは扱いません。Live の入室や授業進行まで確認するものではありません。
+`status.html` には公開サイト・質問データ・授業と対話の画面やスクリプト・Live の公開 API に対する確認結果だけを掲載します。利用者の回答、部屋、内部ダッシュボード、API の生レスポンスは扱いません。Live の入室や授業進行まで確認するものではありません。
 
-`Public status refresh` は main で30分おきに実行を予定し、時刻と判定だけを `status-data` ブランチの `status-data.json` に更新します。GitHub Actions の実行が遅れたり、まだ一度も測っていなかったりした場合は、ステータスページで未計測と表示します。サイト本体の公開設定は変更不要です。
+`Public status refresh` は main で30分おきに実行を予定し、6製品の計30項目について直近の確認時刻・判定・所要時間と過去30日分の時刻・判定を `status-data` ブランチの `status-data.json` に更新します。GitHub Actions の実行が遅れたり、まだ一度も測っていなかったりした場合は、ステータスページで未計測と表示します。過去24時間は30分単位、30日間は日本時間の日別に集計し、記録のない時間を正常扱いしません。
 
 ```sh
 python3 tools/test-public-status.py

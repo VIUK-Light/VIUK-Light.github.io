@@ -2,6 +2,9 @@
 """Sample only public, read-only VIUK-Light URLs; output a sanitized JSON snapshot."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from pathlib import Path
+from time import monotonic
+import sys
 from html.parser import HTMLParser
 import json
 from urllib.error import HTTPError, URLError
@@ -57,7 +60,7 @@ def series_manifest(data):
     entries = data.get("series", {})
     return data.get("schemaVersion") == 1 and all(
         entries.get(key, {}).get("status") == "published"
-        and isinstance(entries[key].get("questionFile"), str)
+        and entries[key].get("questionFile") == key + ".json"
         for key in ("couples", "us", "adults", "self-care")
     )
 
@@ -70,7 +73,8 @@ def probe(url, media, validator, origin=None, opener=urlopen):
         with opener(Request(url, headers=headers), timeout=10) as response:
             if response.geturl() != url:
                 return "degraded"
-            if response.status != 200 or response.headers.get_content_type() != media:
+            accepted = ("text/javascript", "application/javascript") if media == "text/javascript" else (media,)
+            if response.status != 200 or response.headers.get_content_type() not in accepted:
                 return "degraded"
             body = response.read(MAX_BYTES + 1)
             if len(body) > MAX_BYTES:
@@ -93,8 +97,79 @@ def combined(results):
     return "unknown"
 
 
-def snapshot():
+def question_file(series):
+    def valid(data):
+        if series == "couples":
+            questions = data
+        else:
+            if data.get("series") != series or data.get("publicationStatus") != "published":
+                return False
+            questions = data.get("questions")
+        key = "prompt" if series == "us" else "text"
+        return isinstance(questions, list) and bool(questions) and all(
+            isinstance(row, dict) and isinstance(row.get(key), str) and row[key].strip()
+            for row in questions
+        )
+    return valid
+
+
+def pickup(data):
+    levels = data.get("levels", {})
+    return all(isinstance(levels.get(n), list) and levels[n] and
+               all(isinstance(q, str) and q.strip() for q in levels[n]) for n in ("2", "3", "4"))
+
+
+def resources():
+    # Only fixed, public assets. No room codes, credentials or participant data.
+    files = {
+        "catalog": ("画面/データベース/database.html", "database.js"),
+        "custom": ("画面/選択/custom-select.html", "custom-select.js"),
+        "cards": ("画面/対話/question.html", "question.js"),
+        "worksheet": ("画面/対話/worksheet.html", "worksheet.js"),
+        "printCards": ("画面/印刷/print-cards.html", "print-cards.js"),
+        "school": ("画面/選択/student-select.html", "student-select.js"),
+        "teacher": ("画面/選択/teacher-dashboard.html", "purpose=live"),
+        "preview": ("画面/選択/student-preview.html", "student-preview.js"),
+        "entry": ("/", "roomCodeForm"),
+        "room": ("/room.js", "new WebSocket("),
+        "dashboard": ("/teacher-dashboard.js", "export function createTeacherDashboard"),
+        "classTools": ("/classroom-tools.js", "export function createClassroomTools"),
+        "groups": ("/group-discussion.js", "export function createGroupDiscussion"),
+        "present": ("/presentation.js", "presentationQuestion"),
+        "exportAnswers": ("/classroom-export.js", "export function downloadClassroomAnswers"),
+    }
+    for key, (path, marker) in files.items():
+        url = "https://omoi-live.omoi-live.workers.dev" + path if path.startswith("/") else OMOI + quote(path)
+        media = "text/javascript" if path.endswith(".js") else "text/html"
+        yield key, (url, media, lambda body, expected=marker.encode(): expected in body)
+
+
+def timed_probe(*args):
+    start = monotonic()
+    state = probe(*args)
+    return state, round((monotonic() - start) * 1000)
+
+
+def history(previous, keys, now):
+    # Compact, fixed-key time series. Only carry over timestamp and verdict.
+    rows = {}
+    cutoff = now - 30 * 86400
+    for stamp, states in previous.get("history", []):
+        if type(stamp) is int and cutoff < stamp < now and isinstance(states, dict):
+            rows[stamp] = {k: states[k] for k in keys if states.get(k) in ("+", "-")}
+    if previous.get("checkedAt"):
+        stamp = int(datetime.fromisoformat(previous["checkedAt"].replace("Z", "+00:00")).timestamp())
+        if cutoff < stamp < now:
+            codes = {"operational": "+", "degraded": "-"}
+            checks = previous["checks"]
+            rows[stamp] = {k: codes[checks[k]] for k in keys if checks.get(k) in codes}
+    return sorted(rows.items())
+
+
+def snapshot(previous=None):
     endpoints = {
+        **dict(resources()),
+        "pickup": (OMOI + quote("データ/ピックアップ/questions.json"), "application/json", json_matches(pickup)),
         "website": (SITE, "text/html", page_named("VIUK-Light")),
         "omoi": (OMOI, "text/html", page_named("Omoi")),
         "omoiFor": (SERIES, "text/html", page_named("Omoi for Series")),
@@ -104,19 +179,27 @@ def snapshot():
                                   and x.get("turnstileConfigured") is True and x.get("rateLimiterOk") is True)),
         "omoiForLive": ("https://omoi-for-us-online.omoi-live.workers.dev/api/config", "application/json",
                         json_matches(lambda x: x.get("liveProtocol") == 3 and x.get("turnstileEnabled") is True), SERIES.rstrip("/")),
+        **{key: (SERIES + "shared/questions/" + name + ".json", "application/json",
+                 json_matches(question_file("us" if key == "usEveryone" else name)))
+           for key, name in (("couples", "couples"), ("us", "us"), ("usEveryone", "us-everyone"),
+                             ("adults", "adults"), ("selfCare", "self-care"))},
         **{f"level{level}": (OMOI + quote(f"データ/質問/level{level}.json"), "application/json",
                             json_matches(omoi_questions)) for level in (2, 3, 4)},
     }
     with ThreadPoolExecutor(max_workers=8) as pool:
-        jobs = {key: pool.submit(probe, *args) for key, args in endpoints.items()}
-        checks = {key: job.result() for key, job in jobs.items()}
-    checks["omoiData"] = combined([checks.pop(f"level{i}") for i in (2, 3, 4)])
+        jobs = {key: pool.submit(timed_probe, *args) for key, args in endpoints.items()}
+        results = {key: job.result() for key, job in jobs.items()}
+    checks = {key: result[0] for key, result in results.items()}
+    now = datetime.now(timezone.utc).replace(microsecond=0)
     return {
-        "schemaVersion": 1,
-        "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "schemaVersion": 2,
+        "checkedAt": now.isoformat().replace("+00:00", "Z"),
         "checks": checks,
+        "elapsedMs": {k: ms for k, (state, ms) in results.items() if state != "unknown"},
+        "history": history(previous or {}, checks, int(now.timestamp())),
     }
 
 
 if __name__ == "__main__":
-    print(json.dumps(snapshot(), indent=2))
+    previous = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else None
+    print(json.dumps(snapshot(previous), separators=(",", ":")))
