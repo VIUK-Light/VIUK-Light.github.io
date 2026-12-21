@@ -100,9 +100,10 @@ def snapshot():
         "omoiFor": (SERIES, "text/html", page_named("Omoi for Series")),
         "omoiForData": (SERIES + "shared/series-manifest.json", "application/json", json_matches(series_manifest)),
         "omoiLive": ("https://omoi-live.omoi-live.workers.dev/api/health", "application/json",
-                     json_matches(lambda x: x.get("ok") is True and x.get("testMode") is False)),
+                     json_matches(lambda x: x.get("ok") is True and x.get("testMode") is False
+                                  and x.get("turnstileConfigured") is True and x.get("rateLimiterOk") is True)),
         "omoiForLive": ("https://omoi-for-us-online.omoi-live.workers.dev/api/config", "application/json",
-                        json_matches(lambda x: x.get("liveProtocol") == 3), SERIES.rstrip("/")),
+                        json_matches(lambda x: x.get("liveProtocol") == 3 and x.get("turnstileEnabled") is True), SERIES.rstrip("/")),
         **{f"level{level}": (OMOI + quote(f"データ/質問/level{level}.json"), "application/json",
                             json_matches(omoi_questions)) for level in (2, 3, 4)},
     }
