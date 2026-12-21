@@ -4,6 +4,9 @@
   const day = 1440 * minute;
   const jst = 540 * minute;
   const interval = 5 * minute;
+  const historyDays = 90;
+  const midnight = (time) => Math.floor((time + jst) / day) * day - jst;
+  const dateValue = (time) => new Date(time + jst).toISOString().slice(0, 10);
   const freshness = 2 * interval;
   const $ = (selector) => document.querySelector(selector);
   const labels = { operational: '正常', degraded: '応答を確認できず', unknown: '未計測' };
@@ -82,7 +85,11 @@
   ];
   let groups = products;
   let days = 1;
+  let picked = null;
   let observations = [];
+  let columns = {};
+  // Keep long histories packed. Older snapshots supplied objects keyed by check.
+  const verdict = (values, key) => typeof values === 'string' ? values[columns[key]] : values[key];
   let current = {};
   let durations = {};
   let expiry;
@@ -111,10 +118,10 @@
     if (text != null) el.textContent = text;
     return el;
   };
-  const state = (keys) =>
-    keys.some((k) => current[k] === 'degraded')
+  const state = (keys, readings = current) =>
+    keys.some((k) => readings[k] === 'degraded')
       ? 'degraded'
-      : keys.every((k) => current[k] === 'operational')
+      : keys.every((k) => readings[k] === 'operational')
         ? 'operational'
         : 'unknown';
   const keysFor = () => [...new Set(groups.flatMap((g) => g[2]))];
@@ -157,17 +164,13 @@
           ? failedChecks((k) => current[k] === 'degraded')
           : '正常 ' + count('operational') + '件　未計測 ' + count('unknown') + '件');
   }
-  function intervalStats(now) {
-    const count = days === 1 ? day / interval : 30;
+  function intervalStats(start, now) {
+    const count = days === 1 ? day / interval : historyDays;
     const width = days === 1 ? interval : day;
-    const start =
-      days === 1
-        ? Math.floor(now / interval) * interval + interval - day
-        : Math.floor((now + jst) / day) * day - jst - 29 * day;
     const buckets = Array.from({ length: count }, (_, i) => ({ at: start + i * width, samples: [] }));
     for (const [time, values] of observations) {
-      if (time < start || time > now) continue;
-      buckets[Math.min(count - 1, Math.floor((time - start) / width))].samples.push(values);
+      if (time < start || time >= start + days * day || time > now) continue;
+      buckets[Math.floor((time - start) / width)].samples.push(values);
     }
     return buckets;
   }
@@ -180,12 +183,13 @@
       keys.forEach((k, i) => {
         let seen = false;
         for (const values of samples) {
-          if (values[k] === '+') {
+          const code = verdict(values, k);
+          if (code === '+') {
             pass++;
             totals[i][0]++;
             seen = true;
           }
-          if (values[k] === '-') {
+          if (code === '-') {
             fail++;
             totals[i][1]++;
             seen = true;
@@ -210,8 +214,10 @@
     chart.setAttribute('aria-label', name + 'の計測履歴');
     chart.setAttribute('aria-valuemin', 1);
     chart.setAttribute('aria-valuemax', bars.length);
-    let index = bars.length - 1;
-    for (const { color } of bars) chart.append(element('i', color));
+    const now = Date.now();
+    let index = bars.findLastIndex(({ at }) => at <= now);
+    if (index < 0) index = 0;
+    for (const { at, color } of bars) chart.append(element('i', color + (at > now ? ' future' : '')));
     chart.append(hint);
     function select(i, visible = true) {
       chart.children[index].classList.remove('picked');
@@ -221,10 +227,7 @@
         days === 1
           ? format.format(at) +
             ' 〜 ' +
-            format
-              .format(at + interval)
-              .split(' ')
-              .pop()
+            (index === bars.length - 1 ? '24:00' : format.format(at + interval).split(' ').pop())
           : date.format(at);
       const result =
         pass + fail
@@ -247,13 +250,22 @@
       select(Math.floor(((e.clientX - box.left) * bars.length) / box.width));
     }
     chart.onpointermove = point;
-    chart.onclick = point;
+    chart.onclick = (e) => {
+      point(e);
+      if (days > 1) chooseDay(bars[index].at);
+    };
     chart.onfocus = () => select(index);
     chart.onblur = () => select(index, false);
     chart.onpointerleave = (e) => {
       if (e.pointerType === 'mouse') select(index, false);
     };
     chart.onkeydown = (e) => {
+      if (days > 1 && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        chooseDay(bars[index].at);
+        $('#status-date').focus();
+        return;
+      }
       const next = {
         ArrowLeft: index - 1,
         ArrowRight: index + 1,
@@ -275,11 +287,11 @@
   function updateExpand() {
     $('#expand').textContent = groups.every(([id]) => expanded.has(id)) ? 'すべて閉じる' : 'すべて開く';
   }
-  function product([id, name, keys], buckets) {
+  function product([id, name, keys], buckets, readings) {
     const product = element('div', 'product');
     const line = element('div', 'product-row');
     const toggle = element('button', 'product-name');
-    const status = state(keys);
+    const status = state(keys, readings);
     toggle.append(element('strong', '', name), element('span', 'check-count', keys.length + '項目'));
     const details = element('div', 'components');
     details.id = 'details-' + id;
@@ -319,12 +331,13 @@
       // Keep the full name in the incident log, where the section heading is absent.
       const shortName = names[key].split(' · ').at(-1);
       const label = element('div', 'title', shortName);
-      const badge = element('span', 'state ' + current[key], labels[current[key]]);
+      const badge = element('span', 'state ' + readings[key],
+        readings !== current && readings[key] === 'degraded' ? '異常あり' : labels[readings[key]]);
       badge.dataset.statusCheck = key;
-      badge.dataset.state = current[key];
+      badge.dataset.state = readings[key];
       const meta = element('span', 'meta');
       meta.append(badge);
-      if (current[key] !== 'unknown' && Number.isSafeInteger(durations[key]) && durations[key] >= 0)
+      if (readings === current && current[key] !== 'unknown' && Number.isSafeInteger(durations[key]) && durations[key] >= 0)
         meta.append(element('span', 'duration', durations[key] + ' ms'));
       row.append(label, meta, ...graph(name + ' ' + names[key], [key], buckets, '成功率'));
       details.append(row);
@@ -338,18 +351,47 @@
   }
   function render() {
     const now = Math.max(Date.now(), observations.at(-1)?.[0] || 0);
-    const buckets = intervalStats(now);
+    const today = midnight(now);
+    const earliest = today - (historyDays - 1) * day;
+    if (picked !== null && picked < earliest) picked = earliest;
+    const selected = picked ?? today;
+    const start = days === 1 ? selected : earliest;
+    const buckets = intervalStats(start, now);
+    const picker = $('#status-date');
+    picker.min = dateValue(earliest);
+    picker.max = dateValue(today);
+    picker.value = dateValue(selected);
+    $('.day-picker').hidden = days !== 1;
+    $('#previous-day').disabled = selected <= earliest;
+    $('#next-day').disabled = $('#today').disabled = selected >= today;
+    document.querySelectorAll('.period button').forEach((b) =>
+      b.setAttribute('aria-pressed', String(Number(b.dataset.days) === days)));
+    const note = $('#date-note');
+    note.textContent = days !== 1
+      ? '日付の棒を選ぶと、その日の記録を表示します。'
+      : buckets.some((b) => b.samples.length) ? '' : 'この日の計測記録はありません。';
+    note.hidden = !note.textContent;
     const axis = $('.axis').children;
-    axis[0].textContent = days === 1 ? '24時間前' : date.format(buckets[0].at);
-    axis[1].textContent = days === 1 ? '12時間前' : date.format(buckets[15].at);
-    axis[2].textContent = days === 1 ? '現在' : '今日';
-    $('#products').replaceChildren(...groups.map((g) => product(g, buckets)));
+    axis[0].textContent = days === 1 ? '0:00' : date.format(earliest);
+    axis[1].textContent = days === 1 ? '12:00' : date.format(buckets[Math.floor(historyDays / 2)].at);
+    axis[2].textContent = days === 1 ? '24:00' : '今日';
+    let readings = current;
+    if (days === 1 && selected < today) {
+      const samples = buckets.flatMap((b) => b.samples);
+      readings = Object.fromEntries(keysFor().map((key) => [
+        key, samples.some((v) => verdict(v, key) === '-') ? 'degraded'
+          : samples.some((v) => verdict(v, key) === '+') ? 'operational' : 'unknown',
+      ]));
+    }
+    $('.state-label').textContent = readings === current ? '現在の状態' : '当日の結果';
+    $('#products').replaceChildren(...groups.map((g) => product(g, buckets, readings)));
     updateExpand();
     const history = $('#history');
     history.replaceChildren();
     for (const [time, values] of observations.slice().reverse()) {
-      if (time < buckets[0].at || time > now) continue;
-      const failed = failedChecks((k) => values[k] === '-');
+      if (time < start || time >= start + days * day || time > now) continue;
+      if (typeof values === 'string' && !values.includes('-')) continue;
+      const failed = failedChecks((k) => verdict(values, k) === '-');
       if (!failed) continue;
       const row = element('div', 'incident');
       row.append(element('time', '', format.format(time)), element('span', '', failed));
@@ -412,18 +454,13 @@
           latest[key] = value === 'operational' ? '+' : '-';
       }
       observations = [];
+      columns = Array.isArray(data.columns) ? Object.fromEntries(data.columns.map((key, i) => [key, i])) : {};
       if (Array.isArray(data.history))
         for (const row of data.history) {
           if (!Array.isArray(row) || !Number.isInteger(row[0]) || row[0] * 1000 >= at || !row[1]) continue;
-          let values = row[1];
-          if (typeof values === 'string' && Array.isArray(data.columns)) {
-            const packed = values;
-            values = Object.create(null);
-            data.columns.forEach((key, index) => {
-              if (packed[index] === '+' || packed[index] === '-') values[key] = packed[index];
-            });
-          }
-          if (typeof values === 'object') observations.push([row[0] * 1000, values]);
+          const values = row[1];
+          if (typeof values === 'object' || (typeof values === 'string' && Array.isArray(data.columns)))
+            observations.push([row[0] * 1000, values]);
         }
       observations.push([at, latest]);
       clearTimeout(expiry);
@@ -448,16 +485,32 @@
       }
     }
   }
-  document.querySelectorAll('.period button').forEach(
-    (button) =>
-      (button.onclick = () => {
-        days = Number(button.dataset.days);
-        document
-          .querySelectorAll('.period button')
-          .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        render();
-      }),
-  );
+  function chooseDay(time) {
+    const today = midnight(Date.now());
+    if (Number.isFinite(time) && time >= today - (historyDays - 1) * day && time <= today) {
+      picked = time === today ? null : time;
+      days = 1;
+    }
+    render();
+  }
+  $('#previous-day').onclick = () => chooseDay((picked ?? midnight(Date.now())) - day);
+  $('#next-day').onclick = () => chooseDay((picked ?? midnight(Date.now())) + day);
+  $('#today').onclick = () => chooseDay(midnight(Date.now()));
+  $('#status-date').onchange = (e) => chooseDay(Date.parse(e.target.value + 'T00:00:00+09:00'));
+  document.querySelectorAll('.period button').forEach((button) => {
+    button.onclick = () => {
+      days = Number(button.dataset.days);
+      render();
+    };
+  });
+  function atMidnight() {
+    const now = Date.now();
+    setTimeout(() => {
+      render();
+      atMidnight();
+    }, midnight(now) + day - now);
+  }
+  atMidnight();
   $('#expand').onclick = () => {
     if (groups.every(([id]) => expanded.has(id))) expanded.clear();
     else groups.forEach(([id]) => expanded.add(id));

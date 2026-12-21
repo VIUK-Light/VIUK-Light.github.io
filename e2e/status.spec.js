@@ -58,9 +58,8 @@ test('mobile header is keyboard navigable and status fits 320 pixels', async ({ 
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/status\.html$/);
   await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
-  const lastBar = page.locator('.product-row .chart i:last-of-type').first();
-  await expect(lastBar).toHaveClass('operational');
-  await expect(lastBar).toHaveCSS('box-shadow', 'none');
+  await expect(page.locator('.product-row .chart').first().locator('i.operational')).toHaveCount(1);
+  await expect(page.locator('.axis span')).toHaveText(['0:00', '12:00', '24:00']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
@@ -129,7 +128,8 @@ test('product history separates classroom checks, questions, incomplete periods 
       ' ',
     );
   const checks = Object.fromEntries(keys.map((k) => [k, 'operational']));
-  const at = Date.now();
+  const at = Date.parse('2026-12-21T12:00:00+09:00');
+  await page.clock.setFixedTime(new Date(at));
   await page.route(snapshotUrl, (route) =>
     route.fulfill({
       headers: { 'access-control-allow-origin': '*' },
@@ -168,12 +168,84 @@ test('product history separates classroom checks, questions, incomplete periods 
   await expect(teacher.locator('.chart i.degraded')).toHaveCount(1);
   await expect(teacher.locator('.chart i.unknown')).toHaveCount(286);
   await expect(page.locator('#history')).toContainText('Omoi（授業モード · 進行画面の配信）');
-  await page.getByRole('button', { name: '30日間' }).click();
-  await expect(teacher.locator('.chart i')).toHaveCount(30);
+  await page.getByRole('button', { name: '90日間' }).click();
+  await expect(teacher.locator('.chart i')).toHaveCount(90);
   await teacher.getByRole('slider').press('Home');
   await expect(teacher.locator('.hint')).toContainText('未計測');
   await page.setViewportSize({ width: 320, height: 740 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('JST date selection isolates each day, covers 90 dates and excludes future slots', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const midnight = Date.parse('2026-12-21T00:00:00+09:00');
+  const day = 86400000;
+  await page.clock.setFixedTime(new Date(midnight + 60000));
+  const codes = Object.fromEntries(Object.keys(allNormal).map((k) => [k, '+']));
+  await page.route(snapshotUrl, (route) => route.fulfill({
+    headers: cors, json: {
+      schemaVersion: 1, checkedAt: new Date(midnight).toISOString(), checks: allNormal, elapsedMs: {website: 19},
+      history: [
+        [(midnight - 90 * day) / 1000, {website: '-'}],
+        [(midnight - 89 * day) / 1000, codes],
+        [(midnight - day) / 1000, codes],
+        [(midnight - 300000) / 1000, {...codes, website: '-'}],
+      ],
+    },
+  }));
+  await page.goto('/status.html');
+  const picker = page.getByLabel('表示日', {exact: true});
+  const row = page.locator('.product-row').last();
+  const bars = row.locator('.chart i');
+  await expect(picker).toHaveValue('2026-12-21');
+  await expect(picker).toHaveAttribute('min', '2026-09-23');
+  await expect(picker).toHaveAttribute('max', '2026-12-21');
+  await expect(page.getByRole('button', {name:'翌日'})).toBeDisabled();
+  await expect(bars).toHaveCount(288);
+  await expect(bars.first()).toHaveClass('operational');
+  await expect(row.locator('.rate')).toHaveText('100.00%');
+  await expect(page.locator('#history')).toBeEmpty();
+  await page.getByRole('button', {name:'前日'}).click();
+  await expect(picker).toHaveValue('2026-12-20');
+  await expect(row.locator('.rate')).toHaveText('50.00%');
+  await expect(bars.last()).toHaveClass('degraded');
+  await expect(row.locator('.state')).toHaveText('異常');
+  await expect(page.locator('#history .incident')).toHaveCount(1);
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
+  await expect(page.locator('.duration')).toHaveCount(0);
+  await page.getByRole('button', {name:'再読み込み'}).click();
+  await expect(picker).toHaveValue('2026-12-20');
+  await page.getByRole('button', {name:'翌日'}).click();
+  await expect(picker).toHaveValue('2026-12-21');
+  await picker.fill('2026-11-02');
+  await expect(row.locator('.rate')).toHaveText('—');
+  await expect(row.locator('.state')).toHaveText('未計測');
+  await expect(page.locator('#date-note')).toContainText('計測記録はありません');
+  await page.getByRole('button', { name: '90日間' }).click();
+  await expect(bars).toHaveCount(90);
+  await expect(row.locator('.rate')).toHaveText('75.00%');
+  await expect(bars.first()).toHaveClass('operational');
+  const slider = row.getByRole('slider');
+  await slider.press('Home');
+  await slider.press('Enter');
+  await expect(picker).toHaveValue('2026-09-23');
+  await expect(page.getByRole('button', {name:'前日'})).toBeDisabled();
+  await page.getByRole('button', { name: '今日' }).click();
+  await expect(picker).toHaveValue('2026-12-21');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('an open daily view rolls over at midnight in Japan', async ({page}) => {
+  const before = new Date('2026-12-31T14:59:58Z');
+  await page.clock.install({time:before});
+  await serveSnapshot(page, allNormal, before.toISOString());
+  await page.goto('/status.html');
+  await expect(page.locator('#status-date')).toHaveValue('2026-12-31');
+  await page.clock.fastForward(3000);
+  await expect(page.locator('#status-date')).toHaveValue('2027-01-01');
+  await expect(page.locator('.product-row .rate').first()).toHaveText('—');
+  await page.getByRole('button',{name:'前日'}).click();
+  await expect(page.locator('.product-row .rate').first()).toHaveText('100.00%');
 });
 
 test('Omoi for Series groups four editions and counts each shared check once', async ({ page }) => {
@@ -207,8 +279,8 @@ test('Omoi for Series groups four editions and counts each shared check once', a
   await expect(details.locator('.component')).toHaveCount(8);
   await expect(details.locator('.component .metric-label:visible')).toHaveText(Array(8).fill('成功率'));
   await expect(page.locator('#details-omoi')).toBeHidden();
-  await page.getByRole('button', { name: '30日間' }).click();
-  await expect(product.locator('.product-row .chart i')).toHaveCount(30);
+  await page.getByRole('button', { name: '90日間' }).click();
+  await expect(product.locator('.product-row .chart i')).toHaveCount(90);
   await expect(details).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.getByRole('button', { name: 'すべて開く' }).click();
@@ -228,7 +300,7 @@ test('narrow dark layout keeps the status visible and expands the affected servi
   const expand = page.getByRole('button', { name: 'すべて開く' });
   await expand.click();
   await expect(page.locator('[data-status-check=omoiLive]')).toBeVisible();
-  await page.getByRole('button', { name: '30日間' }).click();
+  await page.getByRole('button', { name: '90日間' }).click();
   await expect(page.locator('[data-status-check=omoiLive]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole('button', { name: 'すべて閉じる' }).click();
