@@ -81,7 +81,9 @@ Source code is available under the MIT License.
 
 `status.html` の稼働履歴には公開サイト・質問データ・授業と対話の画面やスクリプト・Live の公開 API に対する確認結果だけを掲載します。利用者の回答、部屋、内部ダッシュボード、API の生レスポンスは扱いません。Live の入室や授業進行まで確認するものではありません。
 
-VIUK-Workspace の Cloudflare Workers が5分ごとに計測します。公開用の `/public/status` は6製品の30項目について直近の判定・所要時間と過去30日分の稼働履歴を返します。24時間のグラフは5分ごとに288本、30日間のグラフは日本時間の日別に集計します。計測がない時間は正常として数えません。ページを開いている間は WebSocket の更新通知で再取得し、5分ごとの再取得とタブ復帰時の再取得も行います。
+稼働履歴は Omoi（21項目）、Omoi for Series（8項目）の2製品と公式サイト（1項目）に分けて表示します。Omoi for Series を開くと、共通機能と Couples、Us、Adults、Self-Care の内訳を確認できます。製品の稼働率には共通の計測項目を一度ずつ含めます。
+
+VIUK-Workspace の Cloudflare Workers が5分ごとに計測します。公開用の `/public/status` は全30項目について直近の判定・所要時間と過去30日分の稼働履歴を返します。24時間のグラフは5分ごとに288本、30日間のグラフは日本時間の日別に集計します。計測がない時間は正常として数えません。ページを開いている間は WebSocket の更新通知で再取得し、5分ごとの再取得とタブ復帰時の再取得も行います。
 
 旧 GitHub Actions の `Public status refresh` は手動実行用です。公開グラフは新しい計測結果を Cloudflare から取得します。
 
