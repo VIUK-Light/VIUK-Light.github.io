@@ -264,3 +264,9 @@
   #past-list { margin-top: 10px; }
   #past-list summary time { display: inline-block; width: calc(100% - 30px); }
 }
+
+/* Each day contains 288 samples. Separate hours without shrinking the five-minute hit areas. */
+.chart.five-minute { gap: 0; }
+.chart.five-minute i:nth-child(12n) { box-shadow: inset -1px 0 var(--bg); }
+.chart.five-minute i.degraded, .chart.five-minute i.partial { box-shadow: none; }
+.chart.five-minute i.picked { position: relative; z-index: 1; }

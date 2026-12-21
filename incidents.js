@@ -150,7 +150,10 @@
     try {
       socket = new WebSocket(feed.replace('https:', 'wss:'));
       socket.onopen = load;
-      socket.onmessage = load;
+      socket.onmessage = ({ data }) => {
+        if (data === 'sample') document.dispatchEvent(new Event('sample-ready'));
+        else void load();
+      };
       socket.onclose = () => {
         socket = null;
         if (!stopped && !document.hidden) reconnect = setTimeout(connect, 15000);
