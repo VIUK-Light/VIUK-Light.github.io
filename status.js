@@ -1,10 +1,10 @@
 (() => {
-  const url =
-    'https://raw.githubusercontent.com/VIUK-Light/VIUK-Light.github.io/status-data/status-data.json';
+  const url = 'https://viuk-light-dashboard.omoi-live.workers.dev/public/status';
   const minute = 60000;
   const day = 1440 * minute;
   const jst = 540 * minute;
-  const freshness = 90 * minute;
+  const interval = 5 * minute;
+  const freshness = 2 * interval;
   const $ = (selector) => document.querySelector(selector);
   const labels = { operational: '正常', degraded: '応答を確認できず', unknown: '未計測' };
   const names = {
@@ -146,7 +146,7 @@
       message ||
       (overall === 'operational'
         ? clear
-          ? 'システムに問題があるとは把握していません。'
+          ? '現在、確認されている障害はありません。'
           : ''
         : overall === 'degraded'
           ? keys
@@ -156,9 +156,12 @@
           : '正常 ' + count('operational') + '件　未計測 ' + count('unknown') + '件');
   }
   function intervalStats(now) {
-    const count = days === 1 ? 48 : 30;
-    const width = days === 1 ? 30 * minute : day;
-    const start = days === 1 ? now - day : Math.floor((now + jst) / day) * day - jst - 29 * day;
+    const count = days === 1 ? day / interval : 30;
+    const width = days === 1 ? interval : day;
+    const start =
+      days === 1
+        ? Math.floor(now / interval) * interval + interval - day
+        : Math.floor((now + jst) / day) * day - jst - 29 * day;
     const buckets = Array.from({ length: count }, (_, i) => ({ at: start + i * width, samples: [] }));
     for (const [time, values] of observations) {
       if (time < start || time > now) continue;
@@ -197,6 +200,7 @@
   function graph(name, keys, buckets) {
     const { bars, rate } = series(keys, buckets);
     const chart = element('div', 'chart');
+    if (days === 1) chart.classList.add('five-minute');
     const hint = element('span', 'hint');
     hint.hidden = true;
     chart.tabIndex = 0;
@@ -216,7 +220,7 @@
           ? format.format(at) +
             ' 〜 ' +
             format
-              .format(at + 30 * minute)
+              .format(at + interval)
               .split(' ')
               .pop()
           : date.format(at);
@@ -354,7 +358,14 @@
     overview(message);
     render();
   }
+  let loading = false,
+    queued = false;
   async function refresh() {
+    if (loading) {
+      queued = true;
+      return;
+    }
+    loading = true;
     const refreshButton = $('#refresh');
     refreshButton.hidden = false;
     refreshButton.disabled = true;
@@ -362,7 +373,12 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
-      const res = await fetch(url, { credentials: 'omit', cache: 'no-store', signal: controller.signal });
+      const res = await fetch(url, {
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
       if (!res.ok) throw Error();
       const data = await res.json();
       const at = Date.parse(data?.checkedAt);
@@ -393,15 +409,16 @@
       observations = [];
       if (Array.isArray(data.history))
         for (const row of data.history) {
-          if (
-            !Array.isArray(row) ||
-            !Number.isInteger(row[0]) ||
-            row[0] * 1000 >= at ||
-            !row[1] ||
-            typeof row[1] !== 'object'
-          )
-            continue;
-          observations.push([row[0] * 1000, row[1]]);
+          if (!Array.isArray(row) || !Number.isInteger(row[0]) || row[0] * 1000 >= at || !row[1]) continue;
+          let values = row[1];
+          if (typeof values === 'string' && Array.isArray(data.columns)) {
+            const packed = values;
+            values = Object.create(null);
+            data.columns.forEach((key, index) => {
+              if (packed[index] === '+' || packed[index] === '-') values[key] = packed[index];
+            });
+          }
+          if (typeof values === 'object') observations.push([row[0] * 1000, values]);
         }
       observations.push([at, latest]);
       clearTimeout(expiry);
@@ -419,6 +436,11 @@
       clearTimeout(timer);
       refreshButton.disabled = false;
       refreshButton.textContent = '再読み込み';
+      loading = false;
+      if (queued) {
+        queued = false;
+        void refresh();
+      }
     }
   }
   document.querySelectorAll('.period button').forEach(
@@ -436,6 +458,16 @@
     else groups.forEach(([id]) => expanded.add(id));
     render();
   };
+  // A scheduled sample invalidates the graph. Poll as a fallback for missed notifications.
+  const refreshVisible = () => {
+    if (!document.hidden) void refresh();
+  };
+  document.addEventListener('sample-ready', refreshVisible);
+  document.addEventListener('visibilitychange', refreshVisible);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) refreshVisible();
+  });
+  setInterval(refreshVisible, interval);
   $('#refresh').onclick = refresh;
   $('#status-description').textContent = '最新の確認結果を取得しています。';
   refresh();

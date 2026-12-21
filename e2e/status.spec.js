@@ -1,6 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const snapshotUrl =
-  'https://raw.githubusercontent.com/VIUK-Light/VIUK-Light.github.io/status-data/status-data.json';
+const snapshotUrl = 'https://viuk-light-dashboard.omoi-live.workers.dev/public/status';
 const allNormal = {
   website: 'operational',
   omoi: 'operational',
@@ -68,7 +67,7 @@ test('fresh status renders all checks and one timestamp with one request', async
   await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
   await expect(page.locator('[data-status-check][data-state=operational]')).toHaveCount(7);
   await expect(page.locator('#status-checked-at')).toBeVisible();
-  await expect(page.locator('#status-description')).toHaveText('システムに問題があるとは把握していません。');
+  await expect(page.locator('#status-description')).toHaveText('現在、確認されている障害はありません。');
   await expect(page.locator('#history')).toBeHidden();
   await expect(page.locator('main')).not.toContainText('計測方法とグラフの見方');
   expect(requestCount()).toBe(1);
@@ -85,7 +84,7 @@ test('degraded, unknown and operational checks stay distinct', async ({ page }) 
 });
 
 test('stale status displays the last observation without carrying forward green checks', async ({ page }) => {
-  await serveSnapshot(page, allNormal, new Date(Date.now() - 91 * 60 * 1000).toISOString());
+  await serveSnapshot(page, allNormal, new Date(Date.now() - 11 * 60 * 1000).toISOString());
   await page.goto('/status.html');
   await expect(page.locator('#status-summary')).toHaveText('未計測');
   await expect(page.locator('#status-description')).toContainText('最新の稼働状況を確認できません');
@@ -108,7 +107,7 @@ test('an open tab expires stale status without fetching again', async ({ page })
   const getRequestCount = await serveSnapshot(
     page,
     allNormal,
-    new Date(now.getTime() - 89 * 60 * 1000).toISOString(),
+    new Date(now.getTime() - 9 * 60 * 1000).toISOString(),
   );
   await page.goto('/status.html');
   await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
@@ -135,7 +134,13 @@ test('product history separates classroom checks, questions, incomplete periods 
         checkedAt: new Date(at).toISOString(),
         checks,
         elapsedMs: { level3: 155 },
-        history: [[Math.floor(at / 1000) - 3600, { dashboard: '-', level3: '+' }]],
+        columns: keys,
+        history: [
+          [
+            Math.floor(at / 1000) - 3600,
+            keys.map((k) => (k === 'dashboard' ? '-' : k === 'level3' ? '+' : '.')).join(''),
+          ],
+        ],
       },
     }),
   );
@@ -153,8 +158,9 @@ test('product history separates classroom checks, questions, incomplete periods 
   await expect(omoi.getByRole('heading', { name: '授業モード' })).toBeVisible();
   const teacher = omoi.locator('.component').filter({ hasText: '進行画面の配信' });
   await expect(teacher.locator('.rate')).toHaveText('50.00%');
+  await expect(teacher.locator('.chart i')).toHaveCount(288);
   await expect(teacher.locator('.chart i.degraded')).toHaveCount(1);
-  await expect(teacher.locator('.chart i.unknown')).toHaveCount(46);
+  await expect(teacher.locator('.chart i.unknown')).toHaveCount(286);
   await expect(page.locator('#history')).toContainText('授業モード');
   await page.getByRole('button', { name: '30日間' }).click();
   await expect(teacher.locator('.chart i')).toHaveCount(30);
@@ -252,4 +258,31 @@ test('missing publication feed is distinct from an empty history', async ({ page
   await expect(page.locator('#notice-error')).toBeVisible();
   await expect(page.locator('#past-list')).toHaveText('履歴を取得できませんでした。');
   await expect(page.locator('#status-summary')).toHaveText('自動計測では異常はありません');
+});
+
+test('an open graph picks up measurements on push and after five minutes', async ({ page }) => {
+  const now = new Date('2026-12-21T12:00:00Z');
+  await page.clock.install({ time: now });
+  let requests = 0;
+  await page.route(snapshotUrl, (r) => {
+    requests++;
+    return r.fulfill({
+      headers: cors,
+      json: {
+        schemaVersion: 1,
+        checkedAt: now.toISOString(),
+        checks: { ...allNormal, omoi: requests === 2 ? 'degraded' : 'operational' },
+      },
+    });
+  });
+  await page.goto('/status.html');
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
+  await expect.poll(() => !!live).toBeTruthy();
+  await page.locator('.product-name').first().click();
+  live.send('sample');
+  await expect(page.locator('#status-summary')).toHaveText('現在問題が発生しています');
+  await expect(page.locator('#details-omoi')).toBeVisible();
+  await page.clock.fastForward(5 * 60000);
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
+  expect(requests).toBe(3);
 });
