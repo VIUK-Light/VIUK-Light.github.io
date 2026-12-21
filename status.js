@@ -41,17 +41,9 @@
     adults: 'Adults 質問データ',
     selfCare: 'Self-Care 質問データ',
   };
-  const icons = {
-    omoi: 'M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-1l-5 3 1-6a8 8 0 0 1-1-4 9 8 0 0 1 18 0ZM8 10h8m-8 4h4',
-    couples: 'M12 21 4 13C-2 6 6 0 12 6 18 0 26 6 20 13Z',
-    us: 'M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M9 10a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm7-7a3.5 3.5 0 0 1 0 7m1 3q4 1 4 5v2',
-    adults: 'M21 14A9 9 0 0 1 10 3 9 9 0 1 0 21 14ZM17 3v6m-3-3h6',
-    selfCare: 'M4 20 15 9M6 18C0 5 14 7 20 3c1 13-4 19-14 15Z',
-    website: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3q-8 9 0 18 8-9 0-18Z',
-  };
   const common = ['omoiFor', 'omoiForData'];
   const live = [...common, 'omoiForLive'];
-  const official = ['website', 'VIUK-Light 公式サイト', ['website']];
+  const official = ['website', '公式サイト', ['website']];
   const products = [
     [
       'omoi',
@@ -108,6 +100,14 @@
     minute: '2-digit',
     hourCycle: 'h23',
   });
+  const lastChecked = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  });
   const date = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric' });
   const element = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -122,35 +122,38 @@
         ? 'operational'
         : 'unknown';
   const keysFor = () => [...new Set(groups.flatMap((g) => g[2]))];
+  let clear = false;
+  document.addEventListener('incidents-loaded', (event) => {
+    clear = event.detail;
+    if ($('.status-summary').dataset.state === 'operational') overview();
+  });
   function overview(message) {
     const keys = keysFor();
-    const counts = $('#counts');
-    counts.replaceChildren();
-    for (const [value, label] of [
-      ['operational', '正常'],
-      ['degraded', '異常'],
-      ['unknown', '未計測'],
-    ]) {
-      const pair = element('div');
-      pair.append(
-        element('dt', 'dot ' + value, label),
-        element('dd', '', keys.filter((k) => current[k] === value).length),
-      );
-      counts.append(pair);
-    }
     const overall = state(keys);
+    const count = (value) => keys.filter((k) => current[k] === value).length;
     $('.status-summary').dataset.state = overall;
-    $('#symbol').setAttribute('d', overall === 'operational' ? 'M9 16l5 5 10-11' : 'M16 9v8m0 5v.2');
     $('#status-summary').textContent =
       overall === 'operational'
-        ? '確認項目はすべて正常'
+        ? clear
+          ? '完全に稼働中です'
+          : '自動計測では異常はありません'
         : overall === 'degraded'
-          ? '一部の応答を確認できず'
-          : keys.some((k) => current[k] === 'operational')
+          ? '現在問題が発生しています'
+          : count('operational')
             ? '一部未計測'
             : '未計測';
     $('#status-description').textContent =
-      message || groups.length + '製品・' + keys.length + '項目を約30分ごとに確認';
+      message ||
+      (overall === 'operational'
+        ? clear
+          ? 'システムに問題があるとは把握していません。'
+          : ''
+        : overall === 'degraded'
+          ? keys
+              .filter((k) => current[k] === 'degraded')
+              .map((k) => names[k])
+              .join('、')
+          : '正常 ' + count('operational') + '件　未計測 ' + count('unknown') + '件');
   }
   function intervalStats(now) {
     const count = days === 1 ? 48 : 30;
@@ -262,27 +265,14 @@
     return [chart, element('span', 'rate', rate)];
   }
   function updateExpand() {
-    $('#expand').textContent = groups.every(([id]) => expanded.has(id)) ? 'すべて閉じる' : 'すべて展開';
+    $('#expand').textContent = groups.every(([id]) => expanded.has(id)) ? 'すべて閉じる' : 'すべて開く';
   }
   function product([id, name, keys], buckets) {
     const product = element('div', 'product');
     const line = element('div', 'product-row');
     const toggle = element('button', 'product-name');
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const path = document.createElementNS(svg.namespaceURI, 'path');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.classList.add('icon', id);
-    path.setAttribute('d', icons[id]);
-    svg.append(path);
-    toggle.append(svg);
-    const title = element('span', 'title');
     const status = state(keys);
-    title.append(
-      element('strong', '', name),
-      element('span', 'dot ' + status, labels[status] + ' · ' + keys.length + '項目'),
-    );
-    toggle.append(title);
+    toggle.append(element('strong', '', name), element('span', 'check-count', keys.length + '項目'));
     const details = element('div', 'components');
     details.id = 'details-' + id;
     toggle.setAttribute('aria-controls', details.id);
@@ -295,7 +285,11 @@
     }
     toggle.onclick = () => open(details.hidden);
     open(expanded.has(id));
-    line.append(toggle, ...graph(name, keys, buckets));
+    line.append(
+      toggle,
+      element('span', 'state ' + status, status === 'degraded' ? '異常' : labels[status]),
+      ...graph(name, keys, buckets),
+    );
     product.append(line, details);
     const headings = {
       omoi: '基本サービス',
@@ -309,16 +303,17 @@
       if (id === 'omoi' && groups === products && headings[key])
         details.append(element('h3', 'category', headings[key]));
       const row = element('div', 'component');
-      const label = element('div', 'title');
-      const badge = element('span', 'dot ' + current[key], labels[current[key]]);
+      // Keep the full name in the incident log, where the section heading is absent.
+      const shortName = names[key].replace(/^(質問データ|授業モード|Omoi Live) · /, '');
+      const label = element('div', 'title', shortName);
+      const badge = element('span', 'state ' + current[key], labels[current[key]]);
       badge.dataset.statusCheck = key;
       badge.dataset.state = current[key];
       const meta = element('span', 'meta');
       meta.append(badge);
       if (current[key] !== 'unknown' && Number.isSafeInteger(durations[key]) && durations[key] >= 0)
-        meta.append(' · ' + durations[key] + ' ms');
-      label.append(element('strong', '', names[key]), meta);
-      row.append(label, ...graph(name + ' ' + names[key], [key], buckets));
+        meta.append(element('span', 'duration', durations[key] + ' ms'));
+      row.append(label, meta, ...graph(name + ' ' + names[key], [key], buckets));
       details.append(row);
     }
     const domain =
@@ -355,7 +350,7 @@
     }
     if (!history.children.length)
       history.textContent = measured
-        ? 'この期間に計測した項目で異常はありません。'
+        ? (days === 1 ? '過去24時間' : '過去30日間') + 'の計測で異常はありません。'
         : 'この期間の計測記録はありません。';
     document.querySelectorAll('.panel').forEach((p) => (p.hidden = false));
   }
@@ -368,6 +363,7 @@
     const refreshButton = $('#refresh');
     refreshButton.hidden = false;
     refreshButton.disabled = true;
+    refreshButton.textContent = '読込中…';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
@@ -389,7 +385,7 @@
 
       $('#status-timestamp').hidden = false;
       $('#status-checked-at').dateTime = data.checkedAt;
-      $('#status-checked-at').textContent = format.format(at);
+      $('#status-checked-at').textContent = lastChecked.format(at);
       durations = data.elapsedMs || {};
       current = {};
       const latest = {};
@@ -414,7 +410,7 @@
         }
       observations.push([at, latest]);
       clearTimeout(expiry);
-      const expire = () => unknown('最終確認から90分を超えています。現在の稼働状況は未計測です。');
+      const expire = () => unknown('最終確認から90分以上経っています。');
       if (at + freshness <= Date.now()) {
         expire();
         return;
@@ -423,10 +419,11 @@
       overview();
       render();
     } catch {
-      unknown('最新の確認結果を取得できませんでした。現在の状態は未計測です。');
+      unknown('最新の結果を取得できませんでした。');
     } finally {
       clearTimeout(timer);
       refreshButton.disabled = false;
+      refreshButton.textContent = '再読み込み';
     }
   }
   document.querySelectorAll('.period button').forEach(

@@ -3,7 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from time import monotonic
+from time import monotonic, sleep
 import sys
 from html.parser import HTMLParser
 import json
@@ -145,9 +145,16 @@ def resources():
 
 
 def timed_probe(*args):
-    start = monotonic()
-    state = probe(*args)
-    return state, round((monotonic() - start) * 1000)
+    # Record one verdict per slot and only the final attempt's response time.
+    for delay in (0, 2, 5):
+        if delay:
+            sleep(delay)
+        start = monotonic()
+        state = probe(*args)
+        elapsed = round((monotonic() - start) * 1000)
+        if state != "degraded":
+            break
+    return state, elapsed
 
 
 def history(previous, keys, now):
