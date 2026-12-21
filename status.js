@@ -334,11 +334,9 @@
     updateExpand();
     const history = $('#history');
     history.replaceChildren();
-    let measured = false;
     for (const [time, values] of observations.slice().reverse()) {
       if (time < buckets[0].at || time > now) continue;
       const keys = keysFor();
-      if (keys.some((k) => values[k] === '+' || values[k] === '-')) measured = true;
       const failed = keys.filter((k) => values[k] === '-');
       if (!failed.length) continue;
       const row = element('div', 'incident');
@@ -348,11 +346,8 @@
       );
       history.append(row);
     }
-    if (!history.children.length)
-      history.textContent = measured
-        ? (days === 1 ? '過去24時間' : '過去30日間') + 'の計測で異常はありません。'
-        : 'この期間の計測記録はありません。';
-    document.querySelectorAll('.panel').forEach((p) => (p.hidden = false));
+    $('#products').closest('.panel').hidden = false;
+    history.closest('.panel').hidden = !history.children.length;
   }
   function unknown(message) {
     current = Object.fromEntries(keysFor().map((k) => [k, 'unknown']));
@@ -410,7 +405,7 @@
         }
       observations.push([at, latest]);
       clearTimeout(expiry);
-      const expire = () => unknown('最終確認から90分以上経っています。');
+      const expire = () => unknown('最新の稼働状況を確認できません。');
       if (at + freshness <= Date.now()) {
         expire();
         return;

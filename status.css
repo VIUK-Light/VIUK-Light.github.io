@@ -15,7 +15,7 @@
   min-height: 40px;
 }
 .status-main button:disabled { cursor: wait; color: var(--muted); }
-.status-main button:hover, .status-note summary:hover {
+.status-main button:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -176,9 +176,6 @@
 .incident { display: flex; gap: 24px; }
 .incident + .incident { margin-top: 12px; }
 .incident time { white-space: nowrap; color: var(--muted); }
-.status-note { margin-top: 22px; font-size: 15px; }
-.status-note summary { width: fit-content; cursor: pointer; color: var(--accent); }
-.status-note p { max-width: 54em; margin: 16px 0 0; }
 @media (prefers-color-scheme: dark) {
   .status-main { --good: #64cfa6; --fault: #ff998e; --missing: #48545e; }
 }

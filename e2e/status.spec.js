@@ -69,6 +69,8 @@ test('fresh status renders all checks and one timestamp with one request', async
   await expect(page.locator('[data-status-check][data-state=operational]')).toHaveCount(7);
   await expect(page.locator('#status-checked-at')).toBeVisible();
   await expect(page.locator('#status-description')).toHaveText('システムに問題があるとは把握していません。');
+  await expect(page.locator('#history')).toBeHidden();
+  await expect(page.locator('main')).not.toContainText('計測方法とグラフの見方');
   expect(requestCount()).toBe(1);
 });
 
@@ -86,7 +88,7 @@ test('stale status displays the last observation without carrying forward green 
   await serveSnapshot(page, allNormal, new Date(Date.now() - 91 * 60 * 1000).toISOString());
   await page.goto('/status.html');
   await expect(page.locator('#status-summary')).toHaveText('未計測');
-  await expect(page.locator('#status-description')).toContainText('90分');
+  await expect(page.locator('#status-description')).toContainText('最新の稼働状況を確認できません');
   await expect(page.locator('#status-checked-at')).toBeVisible();
   await expect(page.locator('[data-status-check][data-state=unknown]')).toHaveCount(7);
 });
