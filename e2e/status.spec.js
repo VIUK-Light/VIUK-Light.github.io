@@ -58,6 +58,9 @@ test('mobile header is keyboard navigable and status fits 320 pixels', async ({ 
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/status\.html$/);
   await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
+  const lastBar = page.locator('.product-row .chart i:last-of-type').first();
+  await expect(lastBar).toHaveClass('operational');
+  await expect(lastBar).toHaveCSS('box-shadow', 'none');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
