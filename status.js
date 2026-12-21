@@ -199,7 +199,7 @@
     const rate = totals.reduce((sum, [ok, bad]) => sum + ok / (ok + bad), 0) / keys.length;
     return { bars, rate: Number.isFinite(rate) ? (100 * rate).toFixed(2) + '%' : '—' };
   }
-  function graph(name, keys, buckets) {
+  function graph(name, keys, buckets, rateLabel) {
     const { bars, rate } = series(keys, buckets);
     const chart = element('div', 'chart');
     if (days === 1) chart.classList.add('five-minute');
@@ -268,7 +268,9 @@
         select(next[e.key]);
       }
     };
-    return [chart, element('span', 'rate', rate)];
+    const metric = element('span', 'metric');
+    metric.append(element('span', 'metric-label', rateLabel), element('span', 'rate', rate));
+    return [chart, metric];
   }
   function updateExpand() {
     $('#expand').textContent = groups.every(([id]) => expanded.has(id)) ? 'すべて閉じる' : 'すべて開く';
@@ -294,7 +296,7 @@
     line.append(
       toggle,
       element('span', 'state ' + status, status === 'degraded' ? '異常' : labels[status]),
-      ...graph(name, keys, buckets),
+      ...graph(name, keys, buckets, '稼働率'),
     );
     product.append(line, details);
     const headings = {
@@ -324,7 +326,7 @@
       meta.append(badge);
       if (current[key] !== 'unknown' && Number.isSafeInteger(durations[key]) && durations[key] >= 0)
         meta.append(element('span', 'duration', durations[key] + ' ms'));
-      row.append(label, meta, ...graph(name + ' ' + names[key], [key], buckets));
+      row.append(label, meta, ...graph(name + ' ' + names[key], [key], buckets, '成功率'));
       details.append(row);
     }
     const domain =

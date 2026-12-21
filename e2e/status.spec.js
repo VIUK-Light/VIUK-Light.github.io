@@ -194,6 +194,8 @@ test('Omoi for Series groups four editions and counts each shared check once', a
   const product = page.locator('.product').filter({ hasText: 'Omoi for Series' });
   const details = product.locator('.components');
   await expect(product.locator('.product-row .state')).toHaveText('異常');
+  await expect(product.locator('.product-row .metric-label')).toBeVisible();
+  await expect(page.locator('.product-row .metric-label')).toHaveText(['稼働率', '稼働率', '稼働率']);
   await expect(product.locator('.product-row .rate')).toHaveText('87.50%');
   await expect(page.locator('#status-description')).toHaveText('Omoi for Series（共通トップページ）');
   await expect(page.locator('#history')).toContainText('Omoi for Series（共通トップページ）');
@@ -203,6 +205,7 @@ test('Omoi for Series groups four editions and counts each shared check once', a
   await expect(details.locator('[data-status-check=omoiFor]')).toHaveCount(1);
   await expect(details.locator('[data-status-check=usEveryone]')).toBeVisible();
   await expect(details.locator('.component')).toHaveCount(8);
+  await expect(details.locator('.component .metric-label:visible')).toHaveText(Array(8).fill('成功率'));
   await expect(page.locator('#details-omoi')).toBeHidden();
   await page.getByRole('button', { name: '30日間' }).click();
   await expect(product.locator('.product-row .chart i')).toHaveCount(30);

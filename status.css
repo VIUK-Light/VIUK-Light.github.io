@@ -81,7 +81,8 @@
 }
 .service-label { gap: 20px; }
 #expand { font-size: 13px; }
-.rate-label, .rate { text-align: right; }
+.rate-label, .metric { text-align: right; }
+.metric-label { display: none; }
 .product { border-bottom: 1px solid var(--line); }
 .product-name {
   text-align: left;
@@ -211,7 +212,15 @@
   .chart { grid-column: 1/-1; height: 32px; }
   .chart i { height: 19px; }
   .chart i.unknown { height: 10px; }
-  .rate { grid-column: 3; grid-row: 1; }
+  .metric {
+    grid-column: 3;
+    grid-row: 1;
+    display: grid;
+    justify-items: end;
+    line-height: 1.4;
+    gap: 2px;
+  }
+  .metric-label { display: block; color: var(--muted); font-size: 12px; }
   .state, .check-count { font-size: 12px; gap: 5px; }
   .state.degraded { max-width: 7em; }
   .duration { margin: 0; font-size: 12px; }
