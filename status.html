@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="interior.css?v=20261103-header-height-2">
   <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
   <link rel="stylesheet" href="site-brand.css?v=20261218">
-  <link rel="stylesheet" href="status.css?v=3">
+  <link rel="stylesheet" href="status.css?v=4">
   <script src="site-nav.js?v=20261017-ja-1" defer></script>
-  <script src="status.js?v=3" defer></script>
+  <script src="status.js?v=4" defer></script>
   <script src="incidents.js?v=1" defer></script>
 </head>
 <body class="interior-body">
@@ -85,15 +85,6 @@
       <h2>自動計測の記録</h2>
       <div id="history"></div>
     </section>
-    <details class="status-note">
-      <summary>計測方法とグラフの見方</summary>
-      <p>監視システムはエラーが出た項目を2秒後、さらに5秒後に再確認します。3回連続で失敗すると初報を自動で掲載します。影響の有無を担当者が確認し、経過を追記します。「過去の障害」の日時は初報の掲載時刻です。</p>
-      <p>稼働履歴の計測では、約30分ごとにサイトや質問データを読み込み、内容を確認します。Omoiではボット対策とアクセス制限、Omoi for SeriesではLiveの通信設定も確認します。</p>
-      <p>授業・対話モードで確認するのは、画面やプログラムが読み込めるかどうかです。入室や授業の進行、回答の送受信、音声通話は試していません。</p>
-      <p>グラフの棒を選ぶと、その時間帯の計測結果が分かります。灰色は記録がないか、一部の項目を計測できなかった期間です。最終確認から90分経つと、現在の状態も「未計測」になります。</p>
-      <p>稼働率は、結果を判定できた回数のうち正常だった割合です。サービスごとに各項目の稼働率を平均します。期間中に一度も判定できなかった項目があれば「—」と表示します。</p>
-      <p>応答時間は計測元でのデータ取得と検証にかかった時間です。時刻はすべて日本時間です。</p>
-    </details>
   </main>
   <footer class="site-footer">
     <div>
