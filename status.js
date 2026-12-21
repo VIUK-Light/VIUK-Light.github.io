@@ -130,13 +130,13 @@
       ? resolved[key].filter((w) => Array.isArray(w) && Number.isFinite(w[0]) && Number.isFinite(w[1]))
       : [];
     let result = 'unknown';
-    for (const { at, samples } of buckets) {
-      for (const values of samples) {
+    for (const { samples } of buckets) {
+      for (const [time, values] of samples) {
         const code = verdict(values, key);
         if (code === '+' && result === 'unknown') result = 'operational';
         if (code !== '-') continue;
         // Every failure must belong to a published resolution, including any later recurrence.
-        if (!windows.some(([start, end]) => start <= at && at < end)) return 'degraded';
+        if (!windows.some(([start, end]) => start <= time && time < end)) return 'degraded';
         result = 'resolved';
       }
     }
@@ -186,9 +186,10 @@
     const count = days === 1 ? day / interval : historyDays;
     const width = days === 1 ? interval : day;
     const buckets = Array.from({ length: count }, (_, i) => ({ at: start + i * width, samples: [] }));
-    for (const [time, values] of observations) {
+    for (const sample of observations) {
+      const [time] = sample;
       if (time < start || time >= start + days * day || time > now) continue;
-      buckets[Math.floor((time - start) / width)].samples.push(values);
+      buckets[Math.floor((time - start) / width)].samples.push(sample);
     }
     return buckets;
   }
@@ -200,7 +201,7 @@
         missing = false;
       keys.forEach((k, i) => {
         let seen = false;
-        for (const values of samples) {
+        for (const [, values] of samples) {
           const code = verdict(values, k);
           if (code === '+') {
             pass++;

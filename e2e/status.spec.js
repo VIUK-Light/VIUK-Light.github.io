@@ -262,6 +262,15 @@ test('a past resolution applies to the failed check and product without erasing 
   await expect(page.locator('.component').filter({has: low}).locator('.rate')).toHaveText('50.00%');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await expect.poll(() => !!live).toBeTruthy();
+  // A recurrence after the resolution can fall within the very same chart bar.
+  history.splice(1, 0, [failed / 1000 + 280, '+-+']);
+  live.send('sample');
+  await expect(low).toHaveText('異常あり');
+  await expect(product.locator('.state')).toHaveText('異常');
+  resolved.level2.push([failed + 280000, failed + 299000]);
+  live.send('changed');
+  await expect(low).toHaveText('解決済み');
+  await expect(product.locator('.state')).toHaveText('解決済み');
   history.push([failed / 1000 + 600, '++-']);
   live.send('sample');
   await expect(product.locator('.state')).toHaveText('異常');
