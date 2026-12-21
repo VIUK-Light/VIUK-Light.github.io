@@ -81,10 +81,11 @@ class PublicStatus(unittest.TestCase):
         now = 1800000000
         previous = {"checkedAt": "2027-01-15T07:59:00Z", "checks": {"level2": "degraded",
                     "other": "operational", "level3": "unknown"},
-                    "history": [[now - 32*86400, {"level2": "+"}],
+                    "history": [[now - 90*86400, {"level2": "+"}],
+                                [now - 89*86400, {"level2": "-"}],
                                 [now - 1800, {"level2": "+", "other": "+", "level3": "invalid"}]]}
         self.assertEqual(status.history(previous, ["level2", "level3"], now),
-                         [(now - 1800, {"level2": "+"}), (now - 60, {"level2": "-"})])
+                         [(now - 89*86400, {"level2": "-"}), (now - 1800, {"level2": "+"}), (now - 60, {"level2": "-"})])
 
     def test_question_and_classroom_data(self):
         self.assertTrue(status.question_file("couples")([{"text": "Example"}]))

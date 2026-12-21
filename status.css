@@ -60,6 +60,41 @@
 .panel-head { margin: 37px 0 16px; }
 .panel h2 { font-size: 24px; }
 .period { gap: 26px; }
+.day-picker:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 14px;
+}
+.day-picker input, .day-picker button {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--bg);
+  font: inherit;
+  font-size: 15px;
+}
+.day-picker input {
+  min-width: 0;
+  width: 158px;
+  padding: 0 5px;
+  font-family: system-ui, sans-serif;
+  letter-spacing: normal;
+  color-scheme: light dark;
+}
+.day-picker button {
+  min-width: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.day-picker button:disabled { cursor: default; text-decoration: none; }
+.day-picker button:disabled svg { opacity: .5; }
+.day-picker button:enabled:hover { background: var(--canvas); text-decoration: none; }
+.day-picker svg { fill: none; stroke: currentColor; stroke-width: 1.6; width: 18px; height: 18px; }
+#today { padding-inline: 10px; margin-left: 3px; font-size: 14px; }
+#date-note { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
 .period button { color: var(--muted); font-size: 16px; }
 .period button[aria-pressed=true] {
   color: var(--ink);
@@ -122,6 +157,8 @@
 }
 .chart i { flex: 1; height: 22px; background: var(--mark); }
 .chart i.unknown { height: 12px; }
+.chart:not(.five-minute) { gap: 1px; cursor: pointer; }
+.chart i.future { opacity: .45; }
 .chart .picked { outline: 2px solid var(--ink); outline-offset: 1px; }
 .hint {
   position: absolute;
@@ -198,6 +235,8 @@
   .panel h2 { font-size: 19px; }
   .period { gap: 19px; }
   .period button { font-size: 14px; }
+  .day-picker:not([hidden]) { margin: 10px 0 4px; }
+  .day-picker input { flex: 1; max-width: 172px; font-size: 16px; }
   .column-head { display: flex; flex-direction: column; align-items: stretch; gap: 0; font-size: 12px; }
   .service-label { justify-content: space-between; }
   .axis { margin-top: 2px; }
@@ -242,6 +281,8 @@
   .state.degraded { max-width: 5.5em; }
 }
 @media (max-width: 365px) {
+  .day-picker:not([hidden]) { gap: 3px; }
+  #today { padding-inline: 7px; }
   .product-name {
     display: grid;
     grid-template-columns: auto 1fr;

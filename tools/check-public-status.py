@@ -160,13 +160,13 @@ def timed_probe(*args):
 def history(previous, keys, now):
     # Compact, fixed-key time series. Only carry over timestamp and verdict.
     rows = {}
-    cutoff = now - 30 * 86400
+    cutoff = ((now + 9 * 3600) // 86400 - 89) * 86400 - 9 * 3600
     for stamp, states in previous.get("history", []):
-        if type(stamp) is int and cutoff < stamp < now and isinstance(states, dict):
+        if type(stamp) is int and cutoff <= stamp < now and isinstance(states, dict):
             rows[stamp] = {k: states[k] for k in keys if states.get(k) in ("+", "-")}
     if previous.get("checkedAt"):
         stamp = int(datetime.fromisoformat(previous["checkedAt"].replace("Z", "+00:00")).timestamp())
-        if cutoff < stamp < now:
+        if cutoff <= stamp < now:
             codes = {"operational": "+", "degraded": "-"}
             checks = previous["checks"]
             rows[stamp] = {k: codes[checks[k]] for k in keys if checks.get(k) in codes}

@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="interior.css?v=20261103-header-height-2">
   <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
   <link rel="stylesheet" href="site-brand.css?v=20261218">
-  <link rel="stylesheet" href="status.css?v=7">
+  <link rel="stylesheet" href="status.css?v=8">
   <script src="site-nav.js?v=20261017-ja-1" defer></script>
-  <script src="status.js?v=7" defer></script>
+  <script src="status.js?v=8" defer></script>
   <script src="incidents.js?v=3" defer></script>
 </head>
 <body class="interior-body">
@@ -56,14 +56,21 @@
       <div class="panel-head">
         <h2 id="products-title">稼働履歴</h2>
         <div class="period" role="group" aria-label="表示期間">
-          <button aria-pressed="true" data-days="1">24時間</button>
-          <button aria-pressed="false" data-days="30">30日間</button>
+          <button aria-pressed="true" data-days="1">1日</button>
+          <button aria-pressed="false" data-days="90">90日間</button>
         </div>
       </div>
+      <div class="day-picker" role="group" aria-label="表示日（日本時間）">
+        <button id="previous-day" aria-label="前日"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg></button>
+        <input type="date" id="status-date" aria-label="表示日">
+        <button id="next-day" aria-label="翌日"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+        <button id="today">今日</button>
+      </div>
+      <p id="date-note" role="status" hidden></p>
       <div class="column-head">
         <span class="service-label">サービス<button id="expand">すべて開く</button></span>
         <span class="state-label">計測結果</span>
-        <div class="axis"><span>24時間前</span><span>12時間前</span><span>現在</span></div>
+        <div class="axis"><span>0:00</span><span>12:00</span><span>24:00</span></div>
         <span class="rate-label">稼働率</span>
       </div>
       <div id="products"></div>
