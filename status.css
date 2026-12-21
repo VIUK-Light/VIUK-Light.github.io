@@ -43,7 +43,7 @@
   background: var(--mark, var(--missing));
 }
 .status-summary strong::before { width: 11px; height: 11px; }
-.operational, .status-summary[data-state=operational] { --mark: var(--good); }
+.operational, .state.resolved, .status-summary[data-state=operational] { --mark: var(--good); }
 .degraded, .status-summary[data-state=degraded] { --mark: var(--fault); }
 .partial { --mark: #cb8215; }
 .unknown { --mark: var(--missing); }

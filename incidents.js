@@ -159,8 +159,9 @@
       socket = new WebSocket(feed.replace('https:', 'wss:'));
       socket.onopen = load;
       socket.onmessage = ({ data }) => {
-        if (data === 'sample') document.dispatchEvent(new Event('sample-ready'));
-        else void load();
+        if (data !== 'sample') void load();
+        // Publication changes can also resolve or reopen a failure in the history.
+        if (data === 'sample' || data === 'changed') document.dispatchEvent(new Event('sample-ready'));
       };
       socket.onclose = () => {
         socket = null;

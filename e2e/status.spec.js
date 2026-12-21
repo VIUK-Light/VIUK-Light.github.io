@@ -235,6 +235,54 @@ test('JST date selection isolates each day, covers 90 dates and excludes future 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('a past resolution applies to the failed check and product without erasing the outage', async ({page}) => {
+  const now = Date.parse('2026-12-22T07:30:00+09:00');
+  const failed = Date.parse('2026-12-21T21:50:00+09:00');
+  await page.clock.setFixedTime(new Date(now));
+  const columns = ['omoi', 'level2', 'level3'];
+  const checks = Object.fromEntries(columns.map((k) => [k, 'operational']));
+  const history = [[failed / 1000, '+-+'], [failed / 1000 + 300, '+++']];
+  let resolved = { level2: [[failed, failed + 278415]] };
+  await page.route(snapshotUrl, (r) => r.fulfill({
+    headers: cors, json: { schemaVersion: 2, checkedAt: new Date(now).toISOString(), checks, columns, history, resolved },
+  }));
+  await page.goto('/status.html');
+  await page.getByRole('button', {name: '前日'}).click();
+  await expect(page.locator('.state-label')).toHaveText('1日前の結果');
+  const product = page.locator('.product-row').first();
+  const low = page.locator('[data-status-check=level2]');
+  await product.locator('button').click();
+  await expect(product.locator('.state')).toHaveText('解決済み');
+  await expect(low).toHaveText('解決済み');
+  await expect(page.locator('[data-status-check=level3]')).toHaveText('正常');
+  await expect(product.locator('.chart i.partial')).toHaveCount(1);
+  await expect(page.locator('#history .incident')).toHaveCount(1);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expect(low).toBeVisible();
+  await expect(page.locator('.component').filter({has: low}).locator('.rate')).toHaveText('50.00%');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect.poll(() => !!live).toBeTruthy();
+  // A recurrence after the resolution can fall within the very same chart bar.
+  history.splice(1, 0, [failed / 1000 + 280, '+-+']);
+  live.send('sample');
+  await expect(low).toHaveText('異常あり');
+  await expect(product.locator('.state')).toHaveText('異常');
+  resolved.level2.push([failed + 280000, failed + 299000]);
+  live.send('changed');
+  await expect(low).toHaveText('解決済み');
+  await expect(product.locator('.state')).toHaveText('解決済み');
+  history.push([failed / 1000 + 600, '++-']);
+  live.send('sample');
+  await expect(product.locator('.state')).toHaveText('異常');
+  await expect(low).toHaveText('解決済み');
+  await expect(page.locator('[data-status-check=level3]')).toHaveText('異常あり');
+  resolved = {};
+  live.send('changed');
+  await expect(low).toHaveText('異常あり');
+  await page.getByRole('button', {name:'今日'}).click();
+  await expect(low).toHaveText('正常');
+});
+
 test('an open daily view rolls over at midnight in Japan', async ({page}) => {
   const before = new Date('2026-12-31T14:59:58Z');
   await page.clock.install({time:before});
