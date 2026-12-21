@@ -268,12 +268,14 @@
     const product = element('div', 'product');
     const line = element('div', 'product-row');
     const toggle = element('button', 'product-name');
-    toggle.innerHTML =
-      '<svg aria-hidden="true" class="icon ' +
-      id +
-      '" viewBox="0 0 24 24"><path d="' +
-      icons[id] +
-      '"/></svg>';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.classList.add('icon', id);
+    path.setAttribute('d', icons[id]);
+    svg.append(path);
+    toggle.append(svg);
     const title = element('span', 'title');
     const status = state(keys);
     title.append(
@@ -319,12 +321,10 @@
       row.append(label, ...graph(name + ' ' + names[key], [key], buckets));
       details.append(row);
     }
-    const target = element(
-      'a',
-      'target',
-      id === 'website' ? 'viuk-light.org' : id === 'omoi' ? 'omoi.viuk-light.org' : 'omoi-for.viuk-light.org',
-    );
-    target.href = 'https://' + target.textContent + '/';
+    const domain =
+      id === 'website' ? 'viuk-light.org' : id === 'omoi' ? 'omoi.viuk-light.org' : 'omoi-for.viuk-light.org';
+    const target = element('a', 'target', domain);
+    target.href = 'https://' + domain + '/';
     details.append(target);
     return product;
   }
