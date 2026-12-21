@@ -1,13 +1,1 @@
-{
-  "schemaVersion": 1,
-  "checkedAt": "2026-12-21T11:39:36Z",
-  "checks": {
-    "website": "operational",
-    "omoi": "operational",
-    "omoiFor": "operational",
-    "omoiForData": "operational",
-    "omoiLive": "operational",
-    "omoiForLive": "operational",
-    "omoiData": "operational"
-  }
-}
+{"schemaVersion":2,"checkedAt":"2026-12-21T11:53:27Z","checks":{"catalog":"operational","custom":"operational","cards":"operational","worksheet":"operational","printCards":"operational","school":"operational","teacher":"operational","preview":"operational","entry":"operational","room":"operational","dashboard":"operational","classTools":"operational","groups":"operational","present":"operational","exportAnswers":"operational","pickup":"operational","website":"operational","omoi":"operational","omoiFor":"operational","omoiForData":"operational","omoiLive":"operational","omoiForLive":"operational","couples":"operational","us":"operational","usEveryone":"operational","adults":"operational","selfCare":"operational","level2":"operational","level3":"operational","level4":"operational"},"elapsedMs":{"catalog":315,"custom":275,"cards":272,"worksheet":273,"printCards":274,"school":314,"teacher":295,"preview":272,"entry":251,"room":225,"dashboard":234,"classTools":232,"groups":224,"present":215,"exportAnswers":199,"pickup":142,"website":257,"omoi":103,"omoiFor":270,"omoiForData":253,"omoiLive":311,"omoiForLive":77,"couples":266,"us":280,"usEveryone":166,"adults":194,"selfCare":116,"level2":133,"level3":193,"level4":172},"history":[[1797853176,{"website":"+","omoi":"+","omoiFor":"+","omoiForData":"+","omoiLive":"+","omoiForLive":"+"}]]}
