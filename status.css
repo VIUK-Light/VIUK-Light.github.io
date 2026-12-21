@@ -1,0 +1,72 @@
+.status-main {
+  width: min(100% - 48px, 920px);
+  margin-inline: auto;
+  padding-block: clamp(40px, 7vw, 86px);
+}
+.status-intro { margin-block-end: 32px; }
+.status-intro h1 { font-size: clamp(29px, 5vw, 56px); margin-block-end: 10px; }
+.status-intro > p:last-child { color: var(--muted); }
+.status-summary, .status-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.status-summary {
+  border-inline-start: 4px solid var(--accent);
+  padding: 20px clamp(16px, 4vw, 28px);
+  margin-block-end: 24px;
+}
+.status-summary p { margin: 0; }
+.status-summary p + p { margin-block-start: 7px; }
+#status-timestamp { color: var(--muted); font-size: .875rem; }
+.status-cards { display: grid; gap: 16px; }
+.status-card { padding: clamp(16px, 4vw, 26px); }
+.status-card-head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  justify-content: space-between;
+  margin-block-end: 14px;
+}
+.status-card-head h2 { font-size: clamp(18px, 3vw, 24px); }
+.status-card-head p, .status-note p { color: var(--muted); margin: 0; }
+.status-card-head p, .status-card-head a { font-size: .875rem; }
+.status-card-head a { display: inline-block; padding-block: 5px; }
+.status-checks { margin: 0; }
+.status-checks > div {
+  align-items: center;
+  border-block-start: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: space-between;
+  padding-block: 9px;
+}
+.status-checks dt, .status-checks dd { margin: 0; }
+.status-badge {
+  align-items: center;
+  background: var(--selected);
+  border-radius: 6px;
+  color: var(--ink);
+  display: inline-flex;
+  font-size: .875rem;
+  font-weight: 700;
+  gap: 7px;
+  max-width: 100%;
+  padding: 2px 9px;
+}
+.status-badge::before {
+  inline-size: 7px;
+  block-size: 7px;
+  flex-shrink: 0;
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+}
+.status-badge[data-state="operational"] { color: #14523a; background: #e5f4ec; }
+.status-badge[data-state="degraded"] { color: #7a350c; background: #fff0db; }
+.status-note { margin-block-start: 32px; }
+.status-note h2 { font-size: 1.05rem; margin-block-end: 7px; }
+.status-note p { font-size: .9rem; }
+@media (max-width: 480px) { .status-main { width: calc(100% - 32px); } }

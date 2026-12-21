@@ -17,6 +17,9 @@ class Page(HTMLParser):
         self.doc_links = []
         self.title_links = []
         self.in_main = False
+        self.has_site_nav = False
+        self.in_site_nav = False
+        self.status_links = []
         self.product = None
         self.feed(path.read_text())
 
@@ -24,6 +27,11 @@ class Page(HTMLParser):
         attrs = dict(values)
         if tag == 'main':
             self.in_main = True
+        if tag == 'nav' and 'site-nav' in attrs.get('class', '').split():
+            self.has_site_nav = True
+            self.in_site_nav = True
+        if tag == 'a' and self.in_site_nav and attrs.get('href') == 'status.html':
+            self.status_links.append(attrs.get('aria-current'))
         if tag == 'body':
             self.product = attrs.get('data-product')
         if 'id' in attrs:
@@ -41,10 +49,14 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'main':
             self.in_main = False
+        if tag == 'nav':
+            self.in_site_nav = False
 
 pages = {p.name: Page(p) for p in ROOT.glob('*.html')}
 errors = []
 for name, page in pages.items():
+    if page.has_site_nav and page.status_links != (['page'] if name == 'status.html' else [None]):
+        errors.append(f'{name}: incorrect status link in main navigation')
     for ident, count in Counter(page.ids).items():
         if count > 1:
             errors.append(f'{name}: duplicate id {ident}')
