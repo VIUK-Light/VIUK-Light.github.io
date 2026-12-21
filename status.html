@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="interior.css?v=20261103-header-height-2">
   <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
   <link rel="stylesheet" href="site-brand.css?v=20261218">
-  <link rel="stylesheet" href="status.css?v=2">
+  <link rel="stylesheet" href="status.css?v=3">
   <script src="site-nav.js?v=20261017-ja-1" defer></script>
-  <script src="status.js?v=2" defer></script>
+  <script src="status.js?v=3" defer></script>
 </head>
 <body class="interior-body">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -31,53 +31,53 @@
     </nav>
   </header>
   <main id="main-content" class="site-main status-main" tabindex="-1">
-    <div class="status-intro">
+    <header class="status-intro">
       <h1>サービスの稼働状況</h1>
-      <div class="last-check">
-        <span id="status-timestamp" hidden>最終確認 <time id="status-checked-at"></time> JST</span>
-        <button id="refresh" type="button" aria-label="最新の計測結果を再取得" title="最新の計測結果を再取得" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
-        </button>
+      <div class="current">
+        <div class="status-summary" role="status" aria-atomic="true" data-state="unknown">
+          <strong id="status-summary">未計測</strong>
+          <span id="status-description"></span>
+        </div>
+        <div class="last-check">
+          <span id="status-timestamp" hidden>最終確認 <time id="status-checked-at"></time>（日本時間）</span>
+          <button id="refresh" type="button" hidden>再読み込み</button>
+        </div>
       </div>
-    </div>
-    <div class="status-summary" role="status" aria-atomic="true" data-state="unknown">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path id="symbol" d="M16 9v8m0 5v.2"/></svg>
-      <div>
-        <strong id="status-summary">未計測</strong>
-        <p id="status-description">最新の確認結果を表示できていません。</p>
-      </div>
-      <dl id="counts"></dl>
-    </div>
+    </header>
     <noscript>稼働状況の表示にはJavaScriptが必要です。</noscript>
     <section class="panel" aria-labelledby="products-title" hidden>
       <div class="panel-head">
-        <h2 id="products-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>製品別の稼働率</h2>
+        <h2 id="products-title">稼働履歴</h2>
         <div class="period" role="group" aria-label="表示期間">
           <button aria-pressed="true" data-days="1">24時間</button>
           <button aria-pressed="false" data-days="30">30日間</button>
         </div>
       </div>
       <div class="column-head">
-        <button id="expand">すべて展開</button>
+        <span class="service-label">サービス<button id="expand">すべて開く</button></span>
+        <span class="state-label">現在の状態</span>
         <div class="axis"><span>24時間前</span><span>12時間前</span><span>現在</span></div>
-        <span>稼働率</span>
+        <span class="rate-label">稼働率</span>
       </div>
       <div id="products"></div>
       <div class="key">
-        <span class="dot operational">正常</span><span class="dot partial">一部異常</span>
-        <span class="dot degraded">異常</span><span class="dot unknown">未計測</span>
-        <small>グラフを選ぶと時間帯別の結果を確認できます。</small>
+        <span class="operational">正常</span>
+        <span class="partial">一部異常</span>
+        <span class="degraded">異常</span>
+        <span class="unknown">未計測</span>
       </div>
     </section>
     <section class="panel log" hidden>
-      <h2>異常の記録</h2>
+      <h2>障害の記録</h2>
       <div id="history"></div>
     </section>
     <details class="status-note">
-      <summary>計測方法と稼働率について</summary>
-      <p>約30分ごとに公開サイト、質問データ、Live APIを確認します。Omoiではボット対策の設定とアクセス制限の動作、シリーズではLiveの通信設定を確認します。授業・対話モードは画面とスクリプトの配信を確認します。実際の入室、授業進行、回答の送受信、音声通話は対象外です。</p>
-      <p>各項目の稼働率は、判定できた回数に対する正常な回数の割合です。製品ごとに各項目の稼働率を平均します。期間内に一度も判定できない項目がある製品は「—」と表示します。共通項目は複数の製品に含まれますが、上部の件数では一度だけ数えます。</p>
-      <p>灰色は未計測または一部の記録がない期間です。最終確認から90分を過ぎると現在の状態を未計測に戻します。応答時間は計測元でのデータ取得と検証にかかった時間です。時刻はすべて日本時間です。</p>
+      <summary>計測方法とグラフの見方</summary>
+      <p>約30分ごとにサイトや質問データを読み込み、内容を確認します。Omoiではボット対策とアクセス制限、Omoi for SeriesではLiveの通信設定も確認します。</p>
+      <p>授業・対話モードで確認するのは、画面やプログラムが読み込めるかどうかです。入室や授業の進行、回答の送受信、音声通話は試していません。</p>
+      <p>グラフの棒を選ぶと、その時間帯の計測結果が分かります。灰色は記録がないか、一部の項目を計測できなかった期間です。最終確認から90分経つと、現在の状態も「未計測」になります。</p>
+      <p>稼働率は、結果を判定できた回数のうち正常だった割合です。サービスごとに各項目の稼働率を平均します。期間中に一度も判定できなかった項目があれば「—」と表示します。</p>
+      <p>応答時間は計測元でのデータ取得と検証にかかった時間です。時刻はすべて日本時間です。</p>
     </details>
   </main>
   <footer class="site-footer">

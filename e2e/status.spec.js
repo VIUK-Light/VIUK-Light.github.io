@@ -58,14 +58,14 @@ test('mobile header is keyboard navigable and status fits 320 pixels', async ({ 
   await expect(navLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/status\.html$/);
-  await expect(page.locator('#status-summary')).toHaveText('確認項目はすべて正常');
+  await expect(page.locator('#status-summary')).toHaveText('7項目すべて正常です');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 test('fresh status renders all checks and one timestamp with one request', async ({ page }) => {
   const requestCount = await serveSnapshot(page);
   await page.goto('/status.html');
-  await expect(page.locator('#status-summary')).toHaveText('確認項目はすべて正常');
+  await expect(page.locator('#status-summary')).toHaveText('7項目すべて正常です');
   await expect(page.locator('[data-status-check][data-state=operational]')).toHaveCount(7);
   await expect(page.locator('#status-checked-at')).toBeVisible();
   expect(requestCount()).toBe(1);
@@ -75,7 +75,7 @@ test('degraded, unknown and operational checks stay distinct', async ({ page }) 
   const { omoiForData, ...rest } = allNormal;
   await serveSnapshot(page, { ...rest, omoiLive: 'degraded' });
   await page.goto('/status.html');
-  await expect(page.locator('#status-summary')).toHaveText('一部の応答を確認できず');
+  await expect(page.locator('#status-summary')).toHaveText('1項目で異常を確認しました');
   await expect(page.locator('[data-status-check=omoiLive]')).toHaveText('応答を確認できず');
   await expect(page.locator('[data-status-check=omoiForData]')).toHaveText('未計測');
   await expect(page.locator('[data-status-check=omoiForLive]')).toHaveText('正常');
@@ -108,7 +108,7 @@ test('an open tab expires stale status without fetching again', async ({ page })
     new Date(now.getTime() - 89 * 60 * 1000).toISOString(),
   );
   await page.goto('/status.html');
-  await expect(page.locator('#status-summary')).toHaveText('確認項目はすべて正常');
+  await expect(page.locator('#status-summary')).toHaveText('7項目すべて正常です');
   await page.clock.fastForward(65_000);
   await expect(page.locator('#status-summary')).toHaveText('未計測');
   await expect(page.locator('[data-status-check][data-state=unknown]')).toHaveCount(7);
@@ -137,13 +137,14 @@ test('product history separates classroom checks, questions, incomplete periods 
     }),
   );
   await page.goto('/status.html');
-  await expect(page.locator('#counts dd').first()).toHaveText('30');
+  await expect(page.locator('#status-summary')).toHaveText('30項目すべて正常です');
   await expect(page.locator('.product')).toHaveCount(6);
   const omoi = page.locator('.product').first();
   await omoi.locator('button').click();
   await expect(omoi.locator('.component')).toHaveCount(21);
   await expect(omoi.locator('.component').filter({ hasText: 'Level 3' })).toContainText('155 ms');
-  const teacher = omoi.locator('.component').filter({ hasText: '授業モード · 進行画面の配信' });
+  await expect(omoi.getByRole('heading', { name: '授業モード' })).toBeVisible();
+  const teacher = omoi.locator('.component').filter({ hasText: '進行画面の配信' });
   await expect(teacher.locator('.rate')).toHaveText('50.00%');
   await expect(teacher.locator('.chart i.degraded')).toHaveCount(1);
   await expect(teacher.locator('.chart i.unknown')).toHaveCount(46);
@@ -154,4 +155,20 @@ test('product history separates classroom checks, questions, incomplete periods 
   await expect(teacher.locator('.hint')).toContainText('未計測');
   await page.setViewportSize({ width: 320, height: 740 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('narrow dark layout keeps the status visible and expands the affected service', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.setViewportSize({ width: 320, height: 740 });
+  await serveSnapshot(page, { ...allNormal, omoiLive: 'degraded' });
+  await page.goto('/status.html');
+  await expect(page.locator('.product-row .state').first()).toHaveText('異常');
+  const expand = page.getByRole('button', { name: 'すべて開く' });
+  await expand.click();
+  await expect(page.locator('[data-status-check=omoiLive]')).toBeVisible();
+  await page.getByRole('button', { name: '30日間' }).click();
+  await expect(page.locator('[data-status-check=omoiLive]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole('button', { name: 'すべて閉じる' }).click();
+  await expect(page.locator('[data-status-check=omoiLive]')).toBeHidden();
 });
