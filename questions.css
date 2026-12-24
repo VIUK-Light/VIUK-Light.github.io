@@ -1,0 +1,40 @@
+/* 質問一覧の案内。淡い下地に白いカードを置き、相手や場面から選べるようにする。 */
+.questions-page {
+  --page: #f3f3f2;
+  --card: #fff;
+  --edge: #00000014;
+  --ink: #1b1b1a;
+  --muted: #5c5a57;
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+.questions-wrap { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; padding-bottom: 72px; }
+.questions-page main :is(h1, h2, p, strong, q) { line-break: strict; text-wrap: pretty; word-break: auto-phrase; }
+.questions-page main a { color: inherit; }
+.questions-page main a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.questions-top { padding: clamp(36px, 6vw, 76px) 0 clamp(28px, 4vw, 48px); }
+.questions-top h1 { font-size: clamp(30px, 4.4vw, 52px); letter-spacing: -.035em; line-height: 1.4; }
+.questions-top p { max-width: 38em; margin: 16px 0 0; font-size: 17px; }
+.questions-top nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.questions-top nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); font-size: 16px; text-decoration: none; }
+.questions-wrap section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px 40px; padding-block: 28px; }
+.questions-wrap section h2 { font-size: 24px; letter-spacing: -.02em; }
+.questions-wrap section header p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.questions-wrap ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.questions-wrap li:only-child { grid-column: 1 / -1; }
+.questions-wrap li a { display: flex; flex-direction: column; height: 100%; padding: 22px 24px; border: 1px solid var(--edge); border-radius: 16px; background: var(--card); text-decoration: none; }
+.questions-wrap li strong { font-size: 19px; line-height: 1.55; }
+.questions-wrap li span { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.questions-wrap li q { margin-top: auto; padding-top: 16px; font-size: 16px; line-height: 1.7; }
+.questions-about { max-width: 44em; margin: 28px 0 0; color: var(--muted); font-size: 15px; }
+@media (hover: hover) { .questions-page :is(li a, .questions-top nav a):hover { border-color: var(--ink); } }
+@media (prefers-color-scheme: dark) {
+  .questions-page { --page: #0f1113; --card: #1a1c1f; --edge: #ffffff1c; --ink: #f0f0ee; --muted: #b9b9b5; }
+}
+@media (max-width: 860px) { .questions-wrap section { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .questions-wrap { width: calc(100% - 32px); }
+  .questions-wrap ul { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .questions-wrap li a { padding: 18px; }
+}
