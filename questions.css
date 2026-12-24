@@ -5,6 +5,7 @@
   --edge: #00000014;
   --ink: #1b1b1a;
   --muted: #5c5a57;
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
   background: var(--page);
   color: var(--ink);
 }
