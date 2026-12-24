@@ -23,6 +23,7 @@ Issueでは、会話内容、APIキー、アクセストークン、個人情報
 | 公式ナビゲーション | `site-nav.js`、`site-nav.css`（日本語メニューとモバイル表示） |
 | 共通ブランド・PC表示倍率 | `site-brand.css`。1024px以上は全体を85%表示し、スマートフォン・タブレットの倍率は変えません |
 | Omoi for Seriesの実画面 | [v3の実画面と出典](assets/omoi-for/v3/README.md)。PNGは加工せず、紹介は `omoi-for.css`、Homeとプロジェクト一覧は `omoi-for-screens.css` で表示範囲を調整 |
+| 質問一覧の案内 | `questions.html`、`questions.css`。各製品サイトにある質問一覧ページへ、相手や場面から案内 |
 | Omoi for Seriesの紹介 | `omoi-for.html`、`omoi-for.css`、`omoi-for.js`。カードカバー・シリーズ選択・体験デモ |
 | 製品紹介・Homeの動き | `site-motion.css`、`site-motion.js`。`data-motion-page`のあるページへ適用 |
 | Documentationの検索・モバイルメニュー・補助表示 | `docs.js` |

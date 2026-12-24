@@ -19,6 +19,23 @@ Current development focus: Omoi series.
 Data checked on 2026-12-03: Omoi v3 is sourced from the Beta branch commit 81f03da1aff20099242f7587449c59c8a74c2ab4 with 749 questions (level2 80 / level3 301 / level4 368). The catalog supports v3 (Beta), v2.1 and v2.01 (906 records, same commit), v2.0.0 (906 records), v1.0.0 (643 records) and v0.1.0 (365 records, including historical duplicate IDs). Share a selected version with ?version=v3. Catalog: https://viuk-light.org/omoi-question-catalog.html
 Omoi for Series v3 (commit 44bc7d72, checked 2026-12-20) has 116 Couples Lite questions, 12 Couples Deep stories and 100 two-player quiz questions. In Us, なんて答える？ has 380 prompts (everyone 64, family 166, friends 150). ひとりじめ and ぴったり半分 each draw 5 rounds from 12 prompts. Adults has 103 sets and Self-Care has 64 questions.
 
+## Question lists (readable without opening the apps)
+
+Index by situation: https://viuk-light.org/questions.html
+
+- カップルで盛り上がる質問20選: https://omoi-for.viuk-light.org/couples/questions/
+- 遠距離恋愛の通話で使える質問20選: https://omoi-for.viuk-light.org/couples/long-distance/
+- 彼女と話すことがないときの話題20選: https://omoi-for.viuk-light.org/couples/topics/
+- カップルの本音クイズ20選: https://omoi-for.viuk-light.org/couples/quiz/
+- 家族で話したい質問20選: https://omoi-for.viuk-light.org/us/family/
+- 友達と話したい質問20選: https://omoi-for.viuk-light.org/us/friends/
+- 友達や家族と遊べる質問型ゲーム: https://omoi-for.viuk-light.org/us/party-games/
+- 離れた友達や家族とも遊べる質問型ゲーム: https://omoi-for.viuk-light.org/us/discord/
+- 社会問題を話し合うディスカッションテーマ20選: https://omoi.viuk-light.org/topics/social-issues/
+- 哲学対話のお題20選: https://omoi.viuk-light.org/topics/philosophy/
+- 道徳の授業で使える問いと15分の話し合い例: https://omoi.viuk-light.org/education/
+- 自分を知る質問20選: https://omoi-for.viuk-light.org/self-care/questions/
+
 ## Official reference pages
 
 - About: https://viuk-light.org/about.html
