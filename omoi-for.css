@@ -477,3 +477,5 @@ html:has(.for-viewer[open]) { overflow: hidden; }
 .for-compare tbody td:first-of-type { color: var(--muted); }
 .for-compare thead th:last-child { background: #ae3f13; color: #fff; }
 .for-compare tbody td:last-child { background: #fbe9e0; color: #ae3f13; }
+#compare > * { max-width: 760px; margin-inline: auto; }
+.for-compare table { margin-inline: auto; }
