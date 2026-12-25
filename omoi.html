@@ -85,6 +85,8 @@
       .omoi-v3-page .v3-section ul, .omoi-v3-page .v3-section ol { color: #333333; }
       .omoi-v3-page .project-overview-copy { max-width: 100%; margin-inline: auto; }
       .omoi-v3-page .v3-lead { max-width: 920px; font-size: 18px !important; margin-inline: auto; }
+      .omoi-v3-page #mission h2 span { display: inline-block; }
+      .omoi-v3-page #mission .v3-lead { margin-inline: 0; }
       .omoi-v3-page .v3-pullquote { margin: 30px 0; padding: 20px 24px; border-left: 3px solid var(--ink); background: #f7f7f7; }
       .omoi-v3-page .v3-pullquote p { margin: 0 !important; color: var(--ink) !important; font-size: 18px !important; font-weight: 600; line-height: 1.8 !important; }
       .omoi-v3-page .v3-pullquote figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; }
@@ -215,6 +217,21 @@
           </video>
           <figcaption>Omoi v3 紹介動画（1分31秒）</figcaption>
         </figure>
+      </section>
+
+<section class="v3-section" id="mission" aria-labelledby="mission-title">
+        <div class="project-overview-heading"><h2 id="mission-title"><span>隠れた社会問題について</span><span>考え、明るくしていく</span></h2></div>
+        <div class="project-overview-copy">
+          <p class="lead-copy v3-lead">話題にしにくい問題は、身近にあっても見えないまま残りがちです。Omoiは、それを一枚の問いにして、目の前の人と考えられるようにします。一度に解決できなくても、話せることを少しずつ増やし、社会を明るくしていく。それがOmoiの目標です。</p>
+          <h3>作って終わりにせず、アップデートを続ける</h3>
+          <p>社会は変わり、問題の見え方も変わります。だからOmoiは、新しい問いを加えるだけでなく、すでにある問いも見直します。</p>
+          <ul>
+            <li><strong>問いを増やす。</strong> 2026年12月20日のv3.0.2で271問を追加し、1,020問になりました。</li>
+            <li><strong>問いを直す。</strong> v3の初版では、749問のうち648問で質問文や場面文、補助情報などを見直しました。</li>
+            <li><strong>声を受け取る。</strong> 分かりにくい問いや偏りは、<a href="#report">アプリ内から報告</a>できます。</li>
+          </ul>
+          <p><a href="news.html">これまでの更新を見る</a></p>
+        </div>
       </section>
 
 <section class="v3-section" id="about" aria-labelledby="about-title">
@@ -523,7 +540,7 @@
           <p>ルームは Cloudflare Workers と Durable Objects で動いています。回答は公開範囲に応じて表示するためにサーバーに一時保存され、ルーム終了時または3時間無操作後に削除されます。授業モードでは、次の問いに進むと、前の回答は児童・生徒の画面と投影画面に表示されなくなります。授業中は教師だけが前の回答を履歴で確認できます。グループ内のメッセージは問いが変わると削除されます。教師が保存したCSVや参加者が撮ったスクリーンショットは、ルームの削除後も端末に残ります。入室にアカウントは不要です。対話モードではニックネームを、授業モードでは授業で使う名前と、教師が指定した場合は名簿番号を入力します。ルームの作成には、bot 対策（Cloudflare Turnstile）とレート制限を備えています。</p>
           <h3>データと検証</h3>
           <p>質問データは1,020問を JSON で管理し、表示用のふりがなデータを別に持ちます。ピックアップ30問は月ごとに手で選び、件数・重複・level の一致を検証するツールで確認しています。中・高669問については、採用・省略の理由と確認した文面の指紋をレビュー記録に残しています。文面を変えたときは、もう一度読み直してから反映します。</p>
-          <h3>問いの報告</h3>
+          <h3 id="report">問いの報告</h3>
           <p>分かりにくい問い、偏り、事実関係、出典、表示や操作の問題は、アプリ内の報告機能や <a class="external" href="https://github.com/VIUK-Light/Omoi">GitHub</a> から伝えられます。報告機能には悪用を防ぐ仕組みがあります。<strong>会話で話した回答や個人情報は、報告に書かないでください。</strong></p>
           <figure class="v3-shot v3-shot--wide" style="max-width: 460px">
             <img src="assets/omoi/v3/report-screen-production.jpg" width="592" height="605" alt="公開版Omoiの質問報告画面。理由の選択肢、補足欄、利用規約への同意欄が表示されている。" loading="lazy" decoding="async">
