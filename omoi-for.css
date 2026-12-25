@@ -466,3 +466,16 @@ html:has(.for-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html:has(.for-intro) { scroll-behavior: auto; }
 }
+
+.for-compare { padding-block: 56px; }
+.for-compare table { width: 100%; max-width: 760px; margin: 24px 0 8px; border-collapse: collapse; font-size: .95rem; }
+.for-compare th, .for-compare td { padding: 12px 8px; border-bottom: 1px solid currentColor; text-align: left; vertical-align: top; }
+.for-compare tbody td:last-child, .for-compare thead th:last-child { font-weight: 700; }
+.for-compare .compare-note { font-size: .8rem; margin-bottom: 32px; }
+.for-compare h2 { color: #ae3f13; }
+.for-compare th, .for-compare td { border-bottom-color: var(--line); }
+.for-compare tbody td:first-of-type { color: var(--muted); }
+.for-compare thead th:last-child { background: #ae3f13; color: #fff; }
+.for-compare tbody td:last-child { background: #fbe9e0; color: #ae3f13; }
+#compare > * { max-width: 760px; margin-inline: auto; }
+.for-compare table { margin-inline: auto; }
