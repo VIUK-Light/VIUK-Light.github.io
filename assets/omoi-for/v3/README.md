@@ -26,12 +26,13 @@ Couples、Us のゲーム選択と「なんて答える？」の画面は [Omoi-
 
 2026年12月26日に[公開元main（959a9b9）](https://github.com/VIUK-Light/Omoi-for-Series/tree/959a9b940118671631386c636dd5c27739de7098)をローカルで開き、Chromiumの390 × 844の画面で撮影しました。`entry-couples.png`、`entry-us.png`、`entry-adults.png`、`entry-self-care.png`は各シリーズの開始画面です。`live-adults.png`は部屋を作るか合流するかを選ぶ画面です。Adultsの質問や回答は表示していません。
 
-同じ版でローカルのLiveサーバーを立ち上げ、別々のブラウザーから同じ部屋に入りました。以下の名前、コード、意見、予想はすべて説明用です。画像は幅390pxでページ全体を撮影しました。
+以下のCouplesの画面は、同日に[公開元main（1225192）](https://github.com/VIUK-Light/Omoi-for-Series/tree/12251929c03a1cb3128f2a033745c861e95669e3)のLiveサーバーをローカルで立ち上げ、2つのブラウザーから同じ部屋に入って撮影しました。以下の名前、コード、意見、予想はすべて説明用です。画像は幅390pxでページ全体を撮影しました。
 
 | ファイル | 画面 |
 | --- | --- |
 | `couples-invite.png`、`couples-join.png` | 招待する人の待機画面と、リンクを開いた人の合流画面 |
-| `couples-ready.png`、`couples-write.png` | 合流後のホストの画面と「ふたりの話」の意見欄 |
+| `couples-confirm.png`、`couples-ready.png` | 招待された人が設定を確認する画面と、確認後にホストが問いを選ぶ画面 |
+| `couples-write.png` | 「ふたりの話」の意見を送る前の画面 |
 | `couples-predict.png`、`couples-reveal.png` | 相手の意見が伏せられた予想画面と、ふたりの意見が開いた画面 |
 | `couples-recap.png` | 1問を終えたあとの振り返り |
 

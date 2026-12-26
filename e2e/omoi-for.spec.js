@@ -165,7 +165,7 @@ test('former deck URLs land on the corresponding Us deck even without scripts', 
   await page.close();
 });
 
-test('the product, individual guides and docs describe only the v3 line-up', async ({ page }) => {
+test('the product and guides describe the v3 line-up outside the version history', async ({ page }) => {
   await page.goto('/omoi-for.html');
   const paths = await page.evaluate(async () => {
     const docs = await fetch('omoi-for-docs.html').then(r => r.text());
@@ -177,8 +177,15 @@ test('the product, individual guides and docs describe only the v3 line-up', asy
   const pages = await page.evaluate(async paths => Promise.all(paths.map(async path => {
     const res = await fetch(path);
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    // Only the original line-up and the transition to Us name the former series.
+    const current = doc.body.cloneNode(true);
+    if (path === 'omoi-for-version-history.html') {
+      for (const id of ['v1.00', 'v3.0.0']) {
+        current.querySelector(`.version-history section > h2[id="${id}"]`).parentElement.remove();
+      }
+    }
     return {
-      path, ok: res.ok, text: doc.body.textContent + doc.querySelector('meta[name="description"]').content,
+      path, ok: res.ok, text: current.textContent + doc.querySelector('meta[name="description"]').content,
       // /us/family/ and /us/friends/ are current reading guides. Only the old
       // standalone series have a top-level /family/ or /friends/ path.
       oldLinks: [...doc.querySelectorAll('a[href]')].filter(link =>

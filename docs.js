@@ -57,15 +57,33 @@
   const sections = tocLinks.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
   if (sections.length && 'IntersectionObserver' in window) {
     const visible = new Set();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
-      const first = sections.find((section) => visible.has(section.id));
-      if (!first) return;
+    const footer = document.querySelector('.docs-footer');
+    const updateCurrent = () => {
+      // At the end, several links can land at the same scroll position. Keep
+      // the selected heading while it fits and the footer is still in view.
+      const nearEnd = location.hash && footer && footer.getBoundingClientRect().top <= window.innerHeight;
+      const target = nearEnd ? sections.find((section) => section.matches(':target')) : null;
+      const bounds = target?.getBoundingClientRect();
+      const current = bounds && bounds.top >= 0 && bounds.bottom <= window.innerHeight
+        ? target
+        : sections.find((section) => visible.has(section.id));
+      if (!current) return;
       tocLinks.forEach((link) => {
-        if (decodeURIComponent(link.hash.slice(1)) === first.id) link.setAttribute('aria-current', 'location');
+        if (decodeURIComponent(link.hash.slice(1)) === current.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
+      updateCurrent();
     }, { rootMargin: '-8% 0px -45% 0px' });
     sections.forEach((section) => observer.observe(section));
+    if (footer) {
+      // Layout shifts can move the footer or clip a heading without any scroll.
+      const viewport = new IntersectionObserver(updateCurrent, { threshold: [0, 1] });
+      viewport.observe(footer);
+      sections.forEach((section) => viewport.observe(section));
+      window.addEventListener('hashchange', updateCurrent);
+    }
   }
 })();

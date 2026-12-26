@@ -51,6 +51,7 @@
               <a data-doc-link="" href="omoi-for-getting-started.html">はじめる</a>
               <a data-doc-link="" href="omoi-for-series.html">4つのシリーズ</a>
               <a data-doc-link="" data-doc-keywords="質問集 話題 お題 一覧 読む" href="omoi-for-question-catalog.html">質問とお題を探す</a>
+              <a data-doc-link="" data-doc-keywords="更新履歴 変更履歴 リリース アップデート 旧版 タグ v3.0.1 v3.0.0 v2.1.1 v2.1.0 v2.0.0 v1.00" href="omoi-for-version-history.html">バージョン履歴</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">使い方</p>
@@ -125,7 +126,7 @@
           <section class="docs-page-content">
             <section>
               <h2 id="local">手元で1台の画面を開く</h2>
-              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/959a9b940118671631386c636dd5c27739de7098">Omoi for Seriesのソース</a>を用意し、リポジトリのルートで実行します。静的サイトにはビルドが不要です。JavaScriptモジュールと質問データを読み込むため、HTTP経由で開きます。</p>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/12251929c03a1cb3128f2a033745c861e95669e3">Omoi for Seriesのソース</a>を用意し、リポジトリのルートで実行します。静的サイトにはビルドが不要です。JavaScriptモジュールと質問データを読み込むため、HTTP経由で開きます。</p>
               <pre class="code-block"><code>node e2e/static-server.mjs 4174</code></pre>
               <p><code>http://127.0.0.1:4174/</code> でシリーズ一覧を開きます。カードの表と裏だけを確認したいときは、別のターミナルで次のコマンドを実行し、<code>http://127.0.0.1:4176/preview/</code> を開きます。</p>
               <pre class="code-block"><code>node tools/card-preview.mjs</code></pre>
@@ -154,11 +155,12 @@ node tools/sync-reading.mjs --require-all</code></pre>
               <p>Workerの開発にはNode.js 22.12.0以上を使います。ブラウザーテストは専用のサーバーとWorkerを起動します。手動で立ち上げたサーバーや開発用Workerは先に止めておきます。</p>
               <pre class="code-block"><code>npx playwright install chromium
 npm run test:e2e</code></pre>
+              <p><code>npm run test:health</code> では、Couples・Us・Adultsの入室と最初の問いの同期をローカルで確認できます。本番の部屋は作成しません。</p>
               <h3>2つの画面で手動確認する</h3>
               <p>静的サーバーを再度起動し、別のターミナルで <code>npm run dev</code> を実行します。開発時は同じホストのポート8790でAPIに接続します。テスト用の名前でふたつのブラウザーから同じ部屋に入ります。</p>
               <table class="spec-table">
                 <tbody>
-                  <tr><th scope="row">Couples</th><td>片方だけが意見を送った時点では本文が相手に見えず、ふたりが予想を送ってから開くこと。クイズの得点が両方の画面で一致すること。</td></tr>
+                  <tr><th scope="row">Couples</th><td>質問と相談は、招待された人が設定を確認してからホストが開始できること。ふたりの予想がそろうまで相手の意見が見えないこと。クイズの得点が両方の画面で一致すること。</td></tr>
                   <tr><th scope="row">Us</th><td>本音役に目標が見えないこと。結果から次のゲームを選ぶと、同じ部屋に全員が残り、前のゲームの回答が出ないこと。</td></tr>
                   <tr><th scope="row">Adults</th><td>公開前に送信を取り消せること。パスの確認が相手に届き、同意して次へ移ると前の答えが残らないこと。</td></tr>
                 </tbody>
@@ -167,9 +169,9 @@ npm run test:e2e</code></pre>
             </section>
             <section>
               <h2 id="release">公開時の確認</h2>
-              <p>静的サイトとWorkerは別に配信されます。両方が関係する変更では、<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/959a9b940118671631386c636dd5c27739de7098/README.md#公開構成">公開元の手順</a>で反映の順序を確認します。たとえばAdultsのLiveを初めて有効にするときは、Workerの反映が先です。</p>
-              <p>公式サイトの接続先で <code>liveProtocol</code> が3、<code>turnstileEnabled</code> がtrueでも、シリーズごとの参加可否までは分かりません。Couples・Us・Adultsそれぞれで部屋の作成、招待、合流、回答、同じタブからの復帰までを確かめます。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/959a9b940118671631386c636dd5c27739de7098/.github/workflows/playwright.yml">自動テストの構成</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/959a9b940118671631386c636dd5c27739de7098/tools/series-contracts.mjs">データの件数・承認記録</a><a href="omoi-for-technical.html">技術仕様</a></div>
+              <p>静的サイトとWorkerは別に配信されます。通信仕様を変更するときは、<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/README.md#公開構成">公開元の手順</a>に沿ってWorkerを先に更新し、続けて静的サイトを公開します。</p>
+              <p>本番APIの <code>liveProtocol</code> が<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/shared/live-spec.mjs">通信仕様</a>の <code>LIVE_PROTOCOL</code>（この版では4）と一致し、<code>turnstileEnabled</code> が <code>true</code> であることを確認します。Couples・Us・Adultsそれぞれで部屋の作成、招待、合流、回答、同じタブからの復帰までを確かめます。</p>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/.github/workflows/playwright.yml">自動テストの構成</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/tools/series-contracts.mjs">データの件数・承認記録</a><a href="omoi-for-technical.html">技術仕様</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination">

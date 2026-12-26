@@ -858,6 +858,33 @@ section[id],h2[id],h3[id] {
 .docs-page-content li {
   margin:6px 0;
 }
+.version-history section + section {
+  padding-top:32px;
+  margin-top:32px;
+  border-top:1px solid var(--line);
+}
+.version-history h2 {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 16px;
+  align-items:baseline;
+  font-variant-numeric:tabular-nums;
+}
+.version-history h2 time {
+  color:var(--muted);
+  font-size:14px;
+  font-weight:400;
+}
+.version-history p a {
+  display:inline-block;
+  max-width:100%;
+}
+.version-source {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  font-size:14px;
+}
 .docs-purpose-list {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));

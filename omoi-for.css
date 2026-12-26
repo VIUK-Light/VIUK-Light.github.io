@@ -228,12 +228,6 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .conversation blockquote { font-size: clamp(24px, 2.45vw, 32px); line-height: 1.7; font-weight: 700; margin: 0 0 42px -.48em; }
 .conversation p { font-size: 20px; }
 .conversation p:last-child { text-align: right; }
-.reflection { text-align: center; padding-block: calc(1.3 * var(--space)); }
-.for-intro .reflection h4 { font-size: clamp(38px, 4.8vw, 66px); line-height: 1.6; }
-.reflection details { max-width: 35em; margin: 36px auto 0; }
-.reflection summary { justify-content: center; }
-.reflection details p { font-size: 1.35em; }
-.for-intro .reflection > p { font-size: 14px; margin-top: 28px; color: var(--muted); }
 .room-steps li { margin-top: 32px; }
 .signoff .for-wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-block: var(--space); }
 .for-intro .signoff h2 { margin: 0; font: 700 clamp(50px, 7vw, 100px)/1 var(--display); letter-spacing: -.06em; }
@@ -429,8 +423,6 @@ html:has(.for-viewer[open]) { overflow: hidden; }
   .walk-steps .for-screens { width: min(100%, 178px); }
   .walk-steps .for-screens figcaption { font-size: 12px; }
   .for-intro main .walk-steps h5 { font-size: 18px; }
-  .for-intro .reflection h4 { font-size: clamp(23px, 6.4vw, 34px); }
-  .reflection details p { font-size: 1.1em; }
   .signoff .for-wrap { flex-direction: column; align-items: flex-start; }
   .for-intro .signoff h2 { font-size: clamp(36px, 12vw, 64px); }
 }
