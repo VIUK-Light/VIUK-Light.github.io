@@ -51,7 +51,7 @@
               <a data-doc-link="" href="omoi-for-getting-started.html">はじめる</a>
               <a data-doc-link="" href="omoi-for-series.html">4つのシリーズ</a>
               <a data-doc-link="" data-doc-keywords="質問集 話題 お題 一覧 読む" href="omoi-for-question-catalog.html">質問とお題を探す</a>
-              <a data-doc-link="" data-doc-keywords="更新履歴 変更履歴 リリース アップデート 旧版 タグ v3.0.1 v3.0.0 v2.1.1 v2.1.0 v2.0.0 v1.00" href="omoi-for-version-history.html">バージョン履歴</a>
+              <a data-doc-link="" data-doc-keywords="更新履歴 変更履歴 リリース アップデート 旧版 タグ v3.0.2 v3.0.1 v3.0.0 v2.1.1 v2.1.0 v2.0.0 v1.00" href="omoi-for-version-history.html">バージョン履歴</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">使い方</p>
@@ -135,7 +135,7 @@
                 </tbody>
               </table>
               <p>たとえばUsの心理戦と協力戦は、同じ12題からそれぞれ5題を出します。ゲームが2つあっても、お題は計12題です。質問集で読める20問も、アプリの収録分から選んでいます。</p>
-              <p>対象は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/12251929c03a1cb3128f2a033745c861e95669e3">2026年12月26日に確認した公開元</a>です。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/shared/series-manifest.json">シリーズの公開設定</a>には、現在公開している4シリーズのほか、Usへ移った旧版の記録もあります。旧版の件数は足しません。</p>
+              <p>対象は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/v3.0.2">2026年12月26日公開のv3.0.2</a>です。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/shared/series-manifest.json">シリーズの公開設定</a>には、現在公開している4シリーズのほか、Usへ移った旧版の記録もあります。旧版の件数は足しません。</p>
             </section>
             <section>
               <h2 id="cards">質問カードと追加の問い</h2>
@@ -143,7 +143,7 @@
                 <tbody>
                   <tr><th scope="row">Couples</th><td><code>shared/questions/couples.json</code> は148件の配列です。<code>id</code> で <code>shared/followups/couples.json</code> の追加の問いと対応させます。</td></tr>
                   <tr><th scope="row">Adults・Self-Care</th><td>各ファイルの <code>questions</code> 配列を数えます。1件の中に <code>text</code> と <code>followUp</code> があり、<code>intensity</code> がLiteとDeepの区分です。</td></tr>
-                  <tr><th scope="row">ふたりクイズ</th><td>カードとは別に<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/src/couples-quiz-deck.mjs">テーマと候補の組</a>を使います。候補が複数あっても、お題は1問です。</td></tr>
+                  <tr><th scope="row">ふたりクイズ</th><td>カードとは別に<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/src/couples-quiz-deck.mjs">テーマと候補の組</a>を使います。候補が複数あっても、お題は1問です。</td></tr>
                 </tbody>
               </table>
               <p>「恋の相談室」は相談ごとに複数の問いが続きます。共通の最初の問いと、その相談に固有の問いを分けて管理します。「ふたりの話」は116問すべてに個別の続きがあります。</p>
@@ -157,14 +157,14 @@
               <h3>だれとでもの64問</h3>
               <p>食事や休日など8つの話題から各8問を収録しています。<code>shared/questions/us-everyone.json</code> を独立して管理し、先の316問の出典や承認は引き継ぎません。</p>
               <h3>ひとりじめ・ぴったり半分の12題</h3>
-              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/shared/us-sync-cards.mjs">共通のお題</a>ごとに心理戦の三択と協力戦の二択があります。1台でもLiveでも<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/shared/us-sync-round.mjs">同じ判定処理</a>で得点を計算します。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/docs/us-v3.md">Usのデータと進行</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/tools/us-edits/source-contract.json">元データの照合情報</a></div>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/shared/us-sync-cards.mjs">共通のお題</a>ごとに心理戦の三択と協力戦の二択があります。1台でもLiveでも<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/shared/us-sync-round.mjs">同じ判定処理</a>で得点を計算します。</p>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/docs/us-v3.md">Usのデータと進行</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/tools/us-edits/source-contract.json">元データの照合情報</a></div>
             </section>
             <section>
               <h2 id="display">原文と表示文の照合</h2>
               <p>カードの表示文は <code>shared/display-copy/</code> で原文と分けて管理します。質問IDと <code>sourceSha256</code> を使い、どの原文に対する表示文かを確かめます。</p>
               <p>たとえばスマホでだけ行が長いときは、まず <code>mobile</code> と <code>desktop</code> から改行を取り除いて比較します。語句は同じままにし、幅に合わせて改行を調整します。Usの改行指定はゲームの保存やLiveで照合する文には反映しません。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/shared/display-copy.mjs">表示文の検査</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/12251929c03a1cb3128f2a033745c861e95669e3/shared/display-copy/us.mjs">Usの改行指定</a><a href="omoi-for-editorial.html">編集方針</a><a href="omoi-for-validation.html#data">件数と出典を検証する</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/shared/display-copy.mjs">表示文の検査</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/shared/display-copy/us.mjs">Usの改行指定</a><a href="omoi-for-editorial.html">編集方針</a><a href="omoi-for-validation.html#data">件数と出典を検証する</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination">
