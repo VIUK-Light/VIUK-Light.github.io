@@ -116,7 +116,7 @@ def read_snapshot(directory, strict=False):
 
 def version(metadata):
     branch = metadata.get('branch', 'main')
-    return f"{metadata['synced_at'].replace('-', '')}-{branch}-{metadata['commit'][:7]}-catalog-v3"
+    return f"{metadata['synced_at'].replace('-', '')}-{branch}-{metadata['commit'][:7]}-catalog-v4"
 
 
 def replace_once(pattern, replacement, text):
@@ -263,7 +263,7 @@ def sync():
               f'<a class="external" href="https://github.com/{REPOSITORY}/tree/{beta_head}">{beta_head[:7]}</a>'
               f" / 質問件数: {beta_metadata['total']}件 / コンテンツライセンス：CC BY-SA 4.0</p>")
     html = replace_once(r'<p id="questionVersionSource">反映日：[^<]*<a[^>]*>[^<]*</a>[^<]*</p>', notice, html)
-    option = f'<select id="questionVersion" disabled=""><option value="{escape(current["id"], quote=True)}">{escape(current["label"])}（最新）</option></select>'
+    option = f'<select id="questionVersion" disabled=""><option value="{escape(current["id"], quote=True)}">{escape(current["label"])}（Beta）</option></select>'
     html = replace_once(r'<select id="questionVersion"[^>]*>.*?</select>', option, html)
     # All network reads, validations and catalog markers are checked before writes.
     for commit, (metadata, files) in snapshots.items():

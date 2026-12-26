@@ -1,0 +1,158 @@
+const { test, expect } = require('@playwright/test');
+
+test('the Omoi and Series indexes, contents and page links follow the same reading order', async ({ page }) => {
+  for (const product of ['omoi', 'omoi-for']) {
+    const overview = product + '-docs.html';
+    await page.goto('/' + overview);
+    const links = await page.locator('[data-doc-overview-index] a').evaluateAll(items =>
+      items.map(link => link.getAttribute('href')));
+    const order = [overview, ...links];
+    const pages = await page.evaluate(async paths => Promise.all(paths.map(async path => {
+      const html = await fetch(path).then(response => response.text());
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const hrefs = selector => [...doc.querySelectorAll(selector)].map(a => a.getAttribute('href'));
+      return {
+        contents: hrefs('[data-doc-link]:not([href*="#"])'),
+        neighbors: hrefs('.document-pagination a'),
+      };
+    })), order);
+    for (const [index, { contents, neighbors }] of pages.entries()) {
+      expect(contents, order[index]).toEqual(order);
+      expect(neighbors, order[index]).toEqual([order[index - 1], order[index + 1]].filter(Boolean));
+    }
+  }
+});
+
+test('Series reading guides filter on mobile by series and multiple terms without changing the URL', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/omoi-for-docs.html');
+  await page.locator('.docs-hero').getByRole('link', { name: /質問とお題を探す/ }).click();
+  const filter = page.getByRole('search', { name: /質問集/ });
+  const series = filter.getByLabel('シリーズ');
+  const topic = filter.getByLabel('話題・場面');
+  const results = page.locator('#reading-list [data-series]:visible > a');
+  await expect(results).toHaveCount(10);
+  await topic.fill('クイズ　おやつ');
+  await expect(results).toHaveCount(1);
+  const subject = page.locator('#reading-list [data-match]');
+  await expect(subject).toBeVisible();
+  await expect(subject).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/couples/quiz/#group-6');
+  await topic.fill('通話');
+  await expect(results).toHaveCount(2);
+  await series.selectOption('us');
+  await expect(results).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/us/discord/');
+  await topic.fill('通話　遠距離');
+  await expect(results).toHaveCount(0);
+  await expect(filter.getByRole('status')).toContainText('該当する質問集がありません');
+  await series.selectOption('couples');
+  await expect(results).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/couples/long-distance/');
+  await topic.press('Enter');
+  await expect(page).toHaveURL(/\/omoi-for-question-catalog\.html$/);
+  await filter.getByRole('button', { name: '条件をクリア' }).click();
+  await expect(results).toHaveCount(10);
+  await topic.fill('友達');
+  await expect(results).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/us/friends/');
+  await topic.fill('Ｄｉｓｃｏｒｄ');
+  await expect(results).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/us/discord/');
+});
+
+test('the Live guide shows the host and guest screens and leads to the reveal', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/omoi-for-docs.html');
+  await page.getByRole('link', { name: /^招待する/ }).click();
+  await expect(page.locator('#join ~ .docs-media-grid img')).toHaveCount(2);
+  const example = page.locator('#start ~ details');
+  await example.locator('summary').press('Enter');
+  await expect(example.locator('img').first()).toBeVisible();
+  await page.getByRole('link', { name: 'ふたりの話・恋の相談室' }).click();
+  await expect(page.locator('#together')).toBeInViewport();
+  await expect(page.locator('#together ~ .docs-media-grid img')).toHaveCount(2);
+  await expect(page.locator('#quiz + p')).toHaveText(/部屋を作り.*待機画面.*何問遊ぶ？.*5問・10問・20問/);
+  await page.locator('#recap ~ details summary').click();
+  await expect(page.locator('#recap ~ details img')).toBeVisible();
+});
+
+test('Us shows the winning threshold for every group size and round setting', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/omoi-for-docs.html');
+  await page.keyboard.press('/');
+  await page.getByLabel('目次を検索').fill('得点 計算');
+  await page.getByRole('link', { name: 'なんて答える？の勝ち方' }).click();
+  await expect(page).toHaveURL(/omoi-for-us-guide\.html#score$/);
+  const calculator = page.locator('#us-score');
+  await expect(calculator).toBeInViewport();
+  // A single shared guess scores once per turn. Live scores each other player's guess.
+  for (const [size, device, live] of [
+    [2, [2, 4, 6], [2, 6, 11]],
+    [3, [2, 5, 8], [4, 16, 31]],
+    [4, [3, 7, 11], [7, 31, 61]],
+    [5, [3, 8, 13], [11, 51, 101]],
+    [6, [4, 10, 16], [16, 76, 151]],
+  ]) {
+    await calculator.getByLabel('遊ぶ人数').selectOption(String(size));
+    for (let i = 0; i < 3; i++) {
+      await calculator.getByLabel('1台の周回数').selectOption({ index: i });
+      await calculator.getByLabel('Liveの周回数').selectOption({ index: i });
+      await expect(calculator.locator('[data-points="device"]')).toContainText('、' + device[i] + '点以上で勝ち');
+      await expect(calculator.locator('[data-points="live"]')).toContainText('、' + live[i] + '点以上で勝ち');
+    }
+  }
+  await expect(calculator.getByRole('status')).toContainText('全60問・300点満点');
+});
+
+test('the complete reading list and a worked example remain available without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/omoi-for-question-catalog.html');
+  await expect(page.locator('#reading-filter')).toBeHidden();
+  await expect(page.locator('#reading-list').getByRole('link')).toHaveCount(10);
+  await expect(page.locator('#reading-list li a')).toHaveCount(40);
+  await page.locator('#reading-list [data-series="self-care"] summary').click();
+  await expect(page.locator('#reading-list').getByRole('link', { name: /自分に合うペース/ })).toBeVisible();
+  await page.locator('[data-doc-link][href$="#score"]').click();
+  await expect(page.locator('#us-score')).toBeHidden();
+  await expect(page.getByRole('heading', { name: '4人で1周する例' })).toBeVisible();
+  await expect(page.getByText(/12点満点。7点で勝ち/)).toBeVisible();
+  await page.close();
+});
+
+test('Omoi explains how to report a question without requiring knowledge of the internal tools', async ({ page }) => {
+  await page.goto('/omoi-docs.html');
+  const filter = page.getByLabel('目次を検索');
+  await filter.fill('誤字');
+  const report = page.locator('[data-doc-link][href="omoi-contributing.html#section-2"]');
+  await expect(report).toBeVisible();
+  await expect(report).toHaveText('問いを報告');
+  for (const term of ['ワークスペース', 'Ｗｏｒｋｓｐａｃｅ']) {
+    await filter.fill(term);
+    await expect(page.locator('[data-doc-link]:visible')).toHaveCount(2);
+  }
+  await page.locator('[data-doc-link][href="omoi-data.html#workspace"]').click();
+  await expect(page.locator('#workspace')).toBeInViewport();
+  const changes = page.locator('section:has(> #workspace)');
+  await expect(changes.getByRole('link', { name: /現在の公開差分/ }))
+    .toHaveAttribute('href', 'https://omoi.viuk-light.org/データ/質問/workspace.json');
+  await expect(changes.getByRole('link', { name: /確認した版/ }))
+    .toHaveAttribute('href', /^https:\/\/github\.com\/VIUK-Light\/Omoi\/blob\/[a-f0-9]{40}\/データ\/質問\/workspace\.json$/);
+  await page.getByRole('link', { name: '非公開の質問報告', exact: true }).click();
+  await expect(page).toHaveURL(/omoi-contributing\.html#section-2$/);
+  const instructions = page.locator('section:has(> #section-2)');
+  await expect(instructions.locator('#section-2 + p')).toContainText('「問いを報告」');
+  await expect(instructions).toContainText('運営者が非公開で確認します');
+  await expect(instructions).not.toContainText(/Workspace|ワークスペース/i);
+  await expect(instructions).toContainText('投稿した内容は誰でも読めます');
+  await expect(instructions.getByRole('link', { name: /質問報告ポリシーを読む/ }))
+    .toHaveAttribute('href', 'https://omoi.viuk-light.org/画面/案内/質問報告ポリシー.html');
+  await page.goto('/omoi-technical.html#workspace-reports');
+  await expect(page.locator('#workspace-reports + p')).toContainText('質問ID・レベル・理由・補足');
+});
+
+test('a student can find each classroom answer audience from the mobile contents', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/omoi-docs.html');
+  await page.getByText('Omoiの目次', { exact: true }).click();
+  await page.getByLabel('目次を検索').fill('公開範囲');
+  await page.getByRole('link', { name: '回答の公開範囲', exact: true }).click();
+  await expect(page).toHaveURL(/omoi-live\.html#audience$/);
+  await expect(page.locator('#audience')).toBeInViewport();
+  await expect(page.locator('#audience ~ table th')).toHaveText(['教師のみ', 'クラス全員', 'グループ']);
+});

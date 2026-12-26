@@ -24,7 +24,7 @@
     <link href="https://viuk-light.org/omoi-contributing.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/>
-<script defer="" src="docs.js?v=20260913-layout-3"></script>
+<script defer="" src="docs.js?v=20261226-search"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261218">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -53,7 +53,14 @@
               <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
               <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
               <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
-              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" data-doc-keywords="質問報告 誤字 Workspace ワークスペース" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" href="omoi-getting-started.html#first-visit">初回の案内</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
+              <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
+              <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
+              <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
+              <a data-doc-link="" data-doc-keywords="Workspace ワークスペース VIUK-Cards" href="omoi-data.html#workspace">質問データの公開差分</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
@@ -81,7 +88,7 @@
         <div class="docs-article">
           <section class="docs-page-content">
             <div class="notice">
-              <p>GitHubのIssueとPull Requestは公開されます。会話中の回答、氏名、連絡先、非公開URLなどの個人情報は書かないでください。</p>
+              <p>アプリから送った報告は非公開です。GitHubに直接投稿するIssueやPull Requestは公開されます。どちらにも、会話の回答、氏名、連絡先、招待リンクを書かないでください。</p>
             </div>
             <section>
               <h2 id="section-1">参加方法を選ぶ</h2>
@@ -102,18 +109,22 @@
             </section>
             <section>
               <h2 id="section-2">質問を報告する</h2>
-              <p>質問画面の「問いを報告」を開き、理由を選びます。補足があれば入力し、利用規約・質問報告ポリシーに同意して、不正利用防止の確認を済ませてから「送信する」を押します。</p>
-              <p>報告は公開GitHub Issueとして扱います。会話の回答、氏名、連絡先などは書かないでください。GitHubの報告フォームを使う場合は、質問カタログでID・Level・本文・収録ファイルを確認できます。</p>
+              <p>質問画面で「問いを報告」を開き、理由を選びます。必要なら500文字以内で補足を添えます。利用規約と質問報告ポリシーに同意し、不正利用防止の確認を済ませて「送信する」を押します。</p>
+              <p>報告は運営者が非公開で確認します。個人情報や会話の内容は書かないでください。</p>
+              <figure class="docs-screenshot"><a href="assets/omoi/v3/report-form.png" aria-label="画像を拡大（「問いを報告」で開くフォームの上部）"><img src="assets/omoi/v3/report-form.png" width="560" height="372" alt="この問いを報告する画面。運営者が非公開で確認するという案内、4つの理由と任意の補足欄。" loading="lazy" decoding="async"></a><figcaption>「問いを報告」で開くフォームの上部</figcaption></figure>
+              <h3>GitHubで公開の提案をする場合</h3>
+              <p><a href="omoi-question-catalog.html">質問カタログ</a>で対象の版、ID、Level、収録ファイルを確認し、自分でIssueを作成します。投稿した内容は誰でも読めます。</p>
               <h3>報告に添えると確認しやすい情報</h3>
               <ul>
                 <li>問いの文言・場面・補助に関する報告では、該当する箇所と、どこが分かりにくかったかを書きます。たとえば「場面文の『その人』が、AさんとBさんのどちらを指すか分からない」と書くと、見直す箇所が特定できます。</li>
                 <li>出典については、表示されていた資料名と、本文のどの説明に対応するかを書きます。確認した時点やページが分かれば添えます。</li>
                 <li>表示や操作については、選んだ始め方、画面、操作の順、期待した結果と実際の結果、ブラウザと端末を書きます。Omoi Liveの報告では、入室・待機・記入・一斉表示・終了のどこで起きたかを添えます。</li>
               </ul>
-              <div class="link-list"><a class="external" href="https://omoi.viuk-light.org/画面/案内/質問報告ポリシー.html">質問報告ポリシーを読む</a><a class="external" href="https://github.com/VIUK-Light/Omoi/issues/new?template=question-report.yml">GitHubの報告フォームを開く</a><a href="omoi-question-catalog.html">質問カタログを開く</a></div>
+              <div class="link-list"><a class="external" href="https://omoi.viuk-light.org/画面/案内/質問報告ポリシー.html">質問報告ポリシーを読む</a><a class="external" href="https://github.com/VIUK-Light/Omoi/issues/new?template=question-report.yml">GitHubで公開のIssueを作る</a><a href="omoi-question-catalog.html">質問カタログを開く</a></div>
             </section>
             <section>
               <h2 id="section-3">JSONを編集する流れ</h2>
+              <p>最初に原本と<a href="omoi-data.html#workspace">公開済みの変更内容</a>を見比べます。VIUK-Cardsの「検査・公開」で承認した変更と、GitHubで管理する原本のレビュー記録は別々です。報告を送っただけで質問本文が書き換わることはありません。</p>
               <div class="rule-list">
                 <div class="rule-item"><span class="number">01</span><div>
                     <h3>対象を特定する</h3>
@@ -162,7 +173,7 @@
             <section>
               <h2 id="section-6">正本とライセンス</h2>
               <p>質問JSON、スキーマ、検証スクリプトはOmoiリポジトリを正本として確認します。質問・解説などのコンテンツはCC BY-SA 4.0です。<a href="omoi-technical.html#section-6">コードと文書のライセンスを読む</a></p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/資料/QUESTION_DATA_SCHEMA.md">v3の質問スキーマ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/81f03da1aff20099242f7587449c59c8a74c2ab4/tools/verify-question-dataset.mjs">検証スクリプト</a><a href="omoi-editorial.html">編集方針を見る</a><a href="omoi-validation.html">検証と公開を見る</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/資料/QUESTION_DATA_SCHEMA.md">v3の質問スキーマ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/tools/verify-question-dataset.mjs">検証スクリプト</a><a href="omoi-editorial.html">編集方針を見る</a><a href="omoi-validation.html">検証と公開を見る</a></div>
               <nav aria-label="前後のページ" class="next-page"><a href="omoi-safety.html">← 安全設計</a><a href="omoi-help.html">ヘルプ →</a></nav>
             </section>
           </section>

@@ -918,6 +918,122 @@ section[id],h2[id],h3[id] {
   color:var(--muted);
   margin-top:6px;
 }
+/* Omoi for Series guides */
+.series-doc-example {
+  margin:20px 0;
+  border-block:1px solid var(--line);
+}
+.series-doc-example summary {
+  cursor:pointer;
+  padding:14px 0;
+  color:var(--accent);
+  font-weight:650;
+}
+.series-doc-example summary:hover {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.series-doc-example .docs-media-grid {
+  margin-bottom:20px;
+}
+#reading-list {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+}
+#reading-list summary {
+  cursor:pointer;
+  color:var(--accent);
+  padding:10px 0;
+  font-size:14px;
+  font-weight:650;
+}
+#reading-list details {
+  margin:-10px 0 10px;
+}
+#reading-list ul {
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+#reading-list li {
+  margin:0;
+}
+#reading-list li a {
+  display:block;
+  padding:10px 12px;
+  font-size:14px;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+#reading-list [data-match] {
+  background:var(--selected);
+  font-weight:650;
+}
+.series-doc-controls {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  gap:14px;
+  margin:20px 0 28px;
+  padding:clamp(14px,2vw,22px);
+  background:var(--canvas);
+  border-radius:6px;
+}
+.series-doc-controls label {
+  flex:1 1 130px;
+  min-width:0;
+  font-size:14px;
+  font-weight:650;
+}
+.series-doc-controls :is(select,input,button) {
+  min-height:44px;
+  padding:6px 10px;
+  background:var(--surface);
+  border:1px solid var(--muted);
+  border-radius:4px;
+  color:var(--ink);
+  font-size:16px;
+  font-weight:400;
+}
+.series-doc-controls :is(select,input) {
+  display:block;
+  width:100%;
+  margin-top:4px;
+}
+.series-doc-controls button {
+  cursor:pointer;
+  color:var(--accent);
+  border-color:currentColor;
+  font-size:14px;
+  font-weight:650;
+}
+.series-doc-controls button:hover {
+  background:var(--selected);
+}
+.series-doc-controls > p,
+.series-doc-controls [role="status"] {
+  flex-basis:100%;
+  margin:0;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+.series-doc-controls #reading-hint {
+  color:var(--muted);
+  font-size:13px;
+}
+.series-doc-controls [data-points] {
+  text-wrap:balance;
+}
+.series-doc-controls [role="status"] p {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 14px;
+  border-top:1px solid var(--line);
+  padding-top:10px;
+  margin:8px 0 0;
+}
+.series-doc-controls [role="status"] strong {
+  min-width:6em;
+}
 .docs-facts {
   margin:24px 0;
 }

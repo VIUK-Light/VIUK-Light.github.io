@@ -179,7 +179,11 @@ test('the product, individual guides and docs describe only the v3 line-up', asy
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
     return {
       path, ok: res.ok, text: doc.body.textContent + doc.querySelector('meta[name="description"]').content,
-      oldLinks: doc.querySelectorAll('a[href*="/family/"], a[href*="/friends/"], img[src*="omoi-for/screenshots/"]').length,
+      // /us/family/ and /us/friends/ are current reading guides. Only the old
+      // standalone series have a top-level /family/ or /friends/ path.
+      oldLinks: [...doc.querySelectorAll('a[href]')].filter(link =>
+        /^\/(family|friends)(\/|$)/i.test(new URL(link.getAttribute('href'), location.href).pathname)
+      ).length + doc.querySelectorAll('img[src*="omoi-for/screenshots/"]').length,
     };
   })), urls);
   for (const { path, ok, text, oldLinks } of pages) {

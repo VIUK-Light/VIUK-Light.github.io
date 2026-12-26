@@ -1,4 +1,4 @@
-const DATA_VERSION = '20261220-Beta-cf00baa-catalog-v3';
+const DATA_VERSION = '20261220-Beta-cf00baa-catalog-v4';
 const PAGE_SIZE = 36;
 const DEPTH_LABELS = { 2: "低", 3: "中", 4: "高" };
 const levelName = (level) => state.depthLabels ? `深さ：${DEPTH_LABELS[level] || level}` : `Level ${level}`;
@@ -280,7 +280,7 @@ function renderVersionSource(entry, metadata) {
     release
   );
   const notes = [];
-  if (unknownVersion) notes.push("指定されたバージョンが見つからないため、最新の版を表示しています。");
+  if (unknownVersion) notes.push("指定されたバージョンが見つからないため、既定の版を表示しています。");
   const equivalents = catalogVersions.versions.filter((version) => version.commit === entry.commit && version.id !== entry.id);
   if (equivalents.length) notes.push(`${entry.label}と${equivalents.map((version) => version.label).join("・")}は同じコミットの質問データです。`);
   const current = catalogVersions.versions.find((version) => version.id === catalogVersions.default);
@@ -357,7 +357,7 @@ async function initializeCatalog() {
   }
   catalogVersions = index;
   versionSelect.replaceChildren(...catalogVersions.versions.map((entry) => createOption(
-    entry.id, `${entry.label}${entry.id === catalogVersions.default ? "（最新）" : ""} · ${entry.total}件`
+    entry.id, `${entry.label}${entry.id === catalogVersions.default ? "（Beta）" : ""} · ${entry.total}件`
   )));
   versionSelect.disabled = false;
   const entry = versionFromURL();

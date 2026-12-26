@@ -23,7 +23,7 @@
   <meta name="twitter:image:alt" content="白い背景に「Omoi v3」「Omoiを伝え合おう」の文字。">
     <link href="https://viuk-light.org/omoi-data.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
-    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
+    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20261226-search"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261218">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -52,7 +52,14 @@
               <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
               <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
               <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
-              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" data-doc-keywords="質問報告 誤字 Workspace ワークスペース" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" href="omoi-getting-started.html#first-visit">初回の案内</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
+              <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
+              <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
+              <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
+              <a data-doc-link="" data-doc-keywords="Workspace ワークスペース VIUK-Cards" href="omoi-data.html#workspace">質問データの公開差分</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a aria-current="page" data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
@@ -74,14 +81,14 @@
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">現在のデータセット</a><a href="#section-2">共通フィールド</a><a href="#section-3">場面と補助のフィールド</a><a href="#readings-and-indexes">ふりがなと索引</a><a href="#section-4">12の上位カテゴリ</a><a href="#section-5">Level 4の主視点</a><a href="#section-6">content_warning</a><a href="#section-7">正本とライセンス</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#section-1">現在のデータセット</a><a href="#workspace">Workspaceの公開差分</a><a href="#section-2">共通フィールド</a><a href="#section-3">場面と補助のフィールド</a><a href="#readings-and-indexes">ふりがなと索引</a><a href="#section-4">12の上位カテゴリ</a><a href="#section-5">Level 4の主視点</a><a href="#section-6">content_warning</a><a href="#section-7">正本とライセンス</a></nav>
           </details>
         </aside>
         <div class="docs-article">
           <section class="docs-page-content">
             <section>
               <h2 id="section-1">現在のデータセット</h2>
-              <p>2026年12月20日公開のOmoi v3.0.2は全1,020問です。Level 2・3・4のJSONは同じ公開コミットから取得し、ファイルごとの件数とSHA-256を確認しています。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/cef78eee0e399f01dcff3265c1d8fe0eb88287c6">同期元 cef78ee</a></p>
+              <p>2026年12月26日確認のmainには、v3.0.2と同じ1,020問が入っています。Level 2・3・4のJSONは同じ公開コミットから取得し、ファイルごとの件数とSHA-256を確認しています。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970">同期元 fa1f4e3</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -103,6 +110,20 @@
                 </tbody>
               </table>
               <p>画面の低・中・高は、内部のLevel 2・3・4に対応します。<code>category</code>は検索・編集用の上位分類、<code>labels</code>は画面でテーマや対象を選ぶためのラベルです。</p>
+            </section>
+            <section>
+              <h2 id="workspace">Workspaceの公開差分</h2>
+              <p>Omoiはレベル別の原本に、VIUK-Cardsで承認して公開した変更を重ねます。<a class="external" href="https://omoi.viuk-light.org/データ/質問/workspace.json">現在の公開差分（workspace.json）</a>を開き、<code>changes</code>を確認してください。ログインは不要です。</p>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/データ/質問/workspace.json">2026年12月26日に確認した版（<code>fa1f4e3</code>）</a>では<code>changes</code>が空で、原本どおり1,020問でした。公式サイトの<a href="omoi-question-catalog.html?version=main-fa1f4e3f4d53">質問カタログ</a>は版ごとの原本を保存しているため、差分がある時期にはアプリと表示が異なる場合があります。</p>
+              <table class="spec-table">
+                <tbody>
+                  <tr><th scope="row">既存の問いを修正</th><td><code>id</code>で対象を特定し、比較元の<code>base</code>と原本が一致するときに<code>card</code>を反映します。原本が更新されて一致しないときや、差分を取得できないときは原本を使います。</td></tr>
+                  <tr><th scope="row">問いを追加</th><td><code>base</code>が<code>null</code>の新規カードに、固有の共有番号<code>index</code>と追加日<code>addedDate</code>を持たせます。</td></tr>
+                  <tr><th scope="row">掲載を取り下げる</th><td><code>card</code>が<code>null</code>の問いは非掲載です。共有番号は再利用しません。GitHubの原本や履歴には残ります。</td></tr>
+                </tbody>
+              </table>
+              <p>質問文と場面文の読みは、<code>card.furigana.question</code>と<code>card.furigana.scenario</code>で個別に指定できます。文面を変えた欄に古い読みは表示しません。指定した読みはかな検索にも使い、Omoi Liveにはビルドとデプロイを経て反映します。</p>
+              <p>アプリ内の<a href="omoi-contributing.html#section-2">非公開の質問報告</a>と、ここで扱う公開済みの変更は別に管理します。報告した人の補足がそのまま質問データに載ることはありません。</p>
             </section>
             <section>
               <h2 id="section-2">共通フィールド</h2>
@@ -348,7 +369,7 @@
             <section>
               <h2 id="section-7">正本とライセンス</h2>
               <p>Omoiリポジトリの質問JSONを公式カタログへ同期します。質問・解説などのコンテンツはCC BY-SA 4.0です。<a href="omoi-technical.html#section-6">Omoi本体のライセンスを読む</a></p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/資料/QUESTION_DATA_SCHEMA.md">v3のスキーマを読む</a><a href="omoi-question-catalog.html?version=v3.0.2">1,020問を検索する</a><a href="assets/omoi/data/versions/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/資料/QUESTION_DATA_SCHEMA.md">v3のスキーマを読む</a><a href="omoi-question-catalog.html?version=v3.0.2">1,020問を検索する</a><a href="assets/omoi/data/versions/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/source.json">同期元とファイルの照合情報</a><a href="omoi-validation.html">検証と同期の手順を見る</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-question-catalog.html"><span>前の資料</span><strong>質問カタログ</strong></a><a href="omoi-editorial.html"><span>次の資料</span><strong>編集方針</strong></a></nav>

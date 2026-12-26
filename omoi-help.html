@@ -23,7 +23,7 @@
   <meta name="twitter:image:alt" content="白い背景に「Omoi v3」「Omoiを伝え合おう」の文字。">
     <link href="https://viuk-light.org/omoi-help.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
-    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
+    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20261226-search"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261218">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -52,7 +52,14 @@
               <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
               <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
               <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
-              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" data-doc-keywords="質問報告 誤字 Workspace ワークスペース" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" href="omoi-getting-started.html#first-visit">初回の案内</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
+              <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
+              <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
+              <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
+              <a data-doc-link="" data-doc-keywords="Workspace ワークスペース VIUK-Cards" href="omoi-data.html#workspace">質問データの公開差分</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
@@ -108,8 +115,12 @@
                   <p>中・高の問いに、用意されている補助だけを表示します。スマートフォンでは「…」メニューを確認してください。</p>
                 </div>
                 <div class="faq-item">
+                  <h3>最初の説明をもう一度読みたいです</h3>
+                  <p>ホームの<a class="external" href="https://omoi.viuk-light.org/画面/案内/guide.html">「使い方」</a>で、画面例や目的別の説明を確認できます。そのまま「レベルから選ぶ」「カテゴリーから選ぶ」「学校で使う」のいずれかへ進めます。</p>
+                </div>
+                <div class="faq-item">
                   <h3>質問を読み込めません</h3>
-                  <p>接続を確認し、質問画面の「再試行する」を選びます。続く場合は選択画面に戻り、対象URLと表示されたエラーを添えて報告してください。</p>
+                  <p><a href="status.html">稼働状況</a>と通信を確認し、質問画面の「再試行する」を選びます。続く場合は選択画面に戻り、対象URLと表示されたエラーを添えて報告してください。</p>
                 </div>
                 <div class="faq-item">
                   <h3>質問に正解はありますか？</h3>
@@ -121,11 +132,19 @@
                 </div>
                 <div class="faq-item">
                   <h3>対話モードで意見が表示されません</h3>
-                  <p>入力中の画面で、何人が書き終えたかを確認します。接続中の全員が「書き終えた」か「書かずに済ませる」を押すと表示されます。表示された後は、全員が「次の問いへ」を選ぶまで同じ問いに留まります。<a href="omoi-live.html#share-answers">一斉表示と次の問いへの進み方</a></p>
+                  <p>入力中の画面で、何人が書き終えたかを確認します。接続中の全員が「書き終えた」か「書かずに済ませる」を押すと表示されます。対話を始めるには2人以上の接続と全員の準備が必要です。途中で通信が切れたときは、公開や次の問いに進む前に最大20秒待ちます。<a href="omoi-live.html#share-answers">一斉表示と次の問いへの進み方</a></p>
+                </div>
+                <div class="faq-item">
+                  <h3>授業ルームを作るボタンが見つかりません</h3>
+                  <p>「学校・若者向け」→「教師」の「Omoi Live school」で「準備する」を選びます。問いを選んで「セットを確認する」を押します。投影用の「授業用の問い」からはルームを作れません。<a href="omoi-school-guide.html#dashboard">教師向けダッシュボードを見る</a></p>
+                </div>
+                <div class="faq-item">
+                  <h3>名簿番号は誰に見えますか？</h3>
+                  <p>先生だけが確認できます。入力欄が表示されたら、先生から指定された1〜999の整数を入れます。先生が保存したCSVには、番号や名前、回答が残ります。<a href="omoi-live.html#student-join">入室時の表示を確認する</a></p>
                 </div>
                 <div class="faq-item">
                   <h3>授業モードでクラスに回答が表示されません</h3>
-                  <p>最初は教師だけが回答を見られます。「クラス全員」に切り替えた後に初めて送信された回答が、教師の公開操作で表示されます。<a href="omoi-live.html#classroom-live">授業モードでの回答の公開範囲</a></p>
+                  <p>最初は教師だけが回答を見られます。「クラス全員」に切り替えた後に初めて送信された回答が、教師の公開操作で表示されます。「教師のみ」で提出済みの回答は、その後に編集しても公開対象にはなりません。<a href="omoi-live.html#audience">授業モードでの回答の公開範囲</a></p>
                 </div>
                 <div class="faq-item">
                   <h3>前回の続きが見つかりません</h3>
@@ -137,11 +156,15 @@
                 </div>
                 <div class="faq-item">
                   <h3>カタログと同じ問いが見つかりません</h3>
-                  <p>カタログで表示中の版を確認し、問いのIDで検索してみてください。過去版に収録された問いは、版の切り替えから検索できます。検索が0件の場合は、深さ・上位分類・配慮度を「すべて」に戻し、短い語で試します。<a href="omoi-question-catalog.html#section-1">質問カタログで検索する</a></p>
+                  <p>カタログで表示中の版を確認し、問いのIDで検索してみてください。過去版に収録された問いは、版の切り替えから検索できます。検索が0件の場合は、深さ・上位分類・配慮度を「すべて」に戻し、短い語で試します。アプリの表示には<a href="omoi-data.html#workspace">公開済みの変更</a>が反映される場合があります。<a href="omoi-question-catalog.html?version=main-fa1f4e3f4d53#section-1">公開元mainの原本を検索する</a></p>
+                </div>
+                <div class="faq-item">
+                  <h3>報告が送れたか確認できますか？</h3>
+                  <p>「報告を送信しました」と表示されたら完了です。「送信に失敗しました」と表示された場合は、時間をおいてもう一度お試しください。</p>
                 </div>
                 <div class="faq-item">
                   <h3>問題を報告するには？</h3>
-                  <p>問いの内容は「問いを報告」から送信できます。表示や操作の不具合は、対象URL、再現手順、期待した結果と実際の結果、ブラウザとOSをGitHub Issueに書いてください。報告は公開されるため、回答や個人情報は書かないでください。<a href="omoi-contributing.html#section-2">報告の手順を読む</a></p>
+                  <p>質問画面の「問いを報告」から送った内容は、運営者が非公開で確認します。画面や操作の不具合をGitHubのIssueで報告する場合は公開されます。操作の順番、期待した結果と実際の結果、ブラウザとOSを添え、招待リンク・回答・個人情報は除いてください。<a href="omoi-contributing.html#section-2">報告の手順を読む</a></p>
                 </div>
               </div>
               <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/issues">OmoiのIssueを開く</a><a class="external" href="https://omoi.viuk-light.org/画面/案内/guide.html">Omoiの使い方を読む</a><a href="omoi-question.html">質問画面の操作を見る</a></div>

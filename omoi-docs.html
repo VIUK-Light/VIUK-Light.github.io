@@ -24,7 +24,7 @@
     <link href="https://viuk-light.org/omoi-docs.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
     <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/>
-<script defer="" src="docs.js?v=20260913-layout-3"></script>
+<script defer="" src="docs.js?v=20261226-search"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261218">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -53,7 +53,14 @@
               <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
               <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
               <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
-              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" data-doc-keywords="質問報告 誤字 Workspace ワークスペース" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" href="omoi-getting-started.html#first-visit">初回の案内</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
+              <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
+              <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
+              <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
+              <a data-doc-link="" data-doc-keywords="Workspace ワークスペース VIUK-Cards" href="omoi-data.html#workspace">質問データの公開差分</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
@@ -114,13 +121,14 @@
               <h2 id="by-task">やりたいことから探す</h2>
               <table class="spec-table">
                 <tbody>
-                  <tr><th scope="row">その場で話してみたい</th><td>同じ画面の問いを読み、話したい問いを選んで進めます。初回は、今の相手や場面に合う始め方を選びます。<a href="omoi-getting-started.html#section-4">始め方を選ぶ</a></td></tr>
+                  <tr><th scope="row">その場で話してみたい</th><td>同じ画面の問いを読み、話したい問いを選んで進めます。<a href="omoi-getting-started.html#first-visit">初回の案内</a>を読んだら「ホームへ進む」を押します。<a href="omoi-getting-started.html#section-4">始め方を選ぶ</a></td></tr>
                   <tr><th scope="row">各自で書いてから話したい</th><td>ルームを作り、リンク・QRコード・コードで招待します。意見が一斉に表示されてから、理由を話します。<a href="omoi-live.html#create-room">Omoi Liveでルームを作る</a></td></tr>
-                  <tr><th scope="row">授業の問いを準備したい</th><td>「学校・若者向け」で「教師」を選ぶと、設定に合う問いを個別に確認できます。<a href="omoi-school-guide.html">授業で使う問いの選び方と進め方</a></td></tr>
-                  <tr><th scope="row">授業で回答を集めたい</th><td>教師がルームを作り、児童・生徒を招きます。教師が進行と回答の公開範囲を管理します。<a href="omoi-live.html#classroom-live">Omoi Liveの授業モード</a></td></tr>
+                  <tr><th scope="row">授業の問いを準備したい</th><td>「学校・若者向け」で「教師」を選び、<a href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>から投影・印刷・授業の準備に進めます。<a href="omoi-school-guide.html">授業で使う問いの選び方と進め方</a></td></tr>
+                  <tr><th scope="row">授業で回答を集めたい</th><td><a href="omoi-live.html#classroom-live">Omoi Live school</a>で生徒を招き、回答の公開範囲を決めます。<a href="omoi-school-guide.html#records">回答の検索とCSV保存</a></td></tr>
+                  <tr><th scope="row">授業に招待された</th><td><a href="omoi-live.html#student-join">名前と名簿番号の入力</a>を確認し、送る前に<a href="omoi-live.html#audience">誰に回答が見えるか</a>を確かめます。</td></tr>
                   <tr><th scope="row">特定の問いを探したい</th><td>問いの題材やIDを検索できます。以前に見た問いを探すときは、先にカタログの版を確認します。<a href="omoi-question-catalog.html">質問カタログを開く</a></td></tr>
                   <tr><th scope="row">カードを配りたい</th><td>質問データベースで印刷する問いを選び、用紙に並べる枚数と印刷プレビューを確認します。<a href="omoi-getting-started.html#section-11">質問データベースと印刷</a></td></tr>
-                  <tr><th scope="row">問いや説明を改善したい</th><td>気になった問いはアプリから報告できます。編集するときは質問ID、場面、補助、出典を照合します。<a href="omoi-contributing.html">報告と編集の手順</a></td></tr>
+                  <tr><th scope="row">問いや説明を改善したい</th><td>誤字や分かりにくい表現は、質問画面の「問いを報告」から伝えられます。<a href="omoi-contributing.html#section-2">報告の手順</a>・<a href="omoi-contributing.html#section-3">質問データの編集方法</a></td></tr>
                 </tbody>
               </table>
             </section>
@@ -130,21 +138,22 @@
                 <tbody>
                   <tr>
                     <th scope="row">質問データ</th>
-                    <td>v3.0.2には、低351問・中301問・高368問の計1,020問を収録しています。掲載元と版ごとの件数は<a href="omoi-question-catalog.html">質問カタログ</a>で確認できます。</td>
+                    <td>低351問・中301問・高368問の計1,020問です。<a href="omoi-question-catalog.html?version=main-fa1f4e3f4d53">12月26日確認のmain</a>と<a href="omoi-question-catalog.html?version=v3.0.2">公開版v3.0.2</a>の質問データは同じです。</td>
                   </tr>
                   <tr>
                     <th scope="row">編集ルール</th>
-                    <td>ラベルや補助情報の形式は<a href="omoi-data.html">データ構造</a>にまとめています。</td>
+                    <td>ラベルや補助情報の形式は<a href="omoi-data.html">データ構造</a>にまとめています。<a href="omoi-data.html#workspace">VIUK-Cardsから承認後に公開した差分</a>は、アプリの表示に反映されます。</td>
                   </tr>
                   <tr>
                     <th scope="row">実装の参照元</th>
-                    <td>2026年12月20日公開の<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/cef78eee0e399f01dcff3265c1d8fe0eb88287c6">Omoi v3.0.2（cef78ee）</a>を参照しています。</td>
+                    <td>2026年12月26日に<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970">Omoiのmain（fa1f4e3）</a>で、初回の案内、授業の操作、質問報告の仕組みを確認しました。</td>
                   </tr>
                 </tbody>
               </table>
             </section>
             <section>
               <h2 id="section-4">すべての資料</h2>
+              <p>授業で使いたいときは<a class="external" href="https://omoi.viuk-light.org/education/">教育向けの案内</a>へ。問いを読み比べたいときは、<a class="external" href="https://omoi.viuk-light.org/topics/social-issues/">社会問題</a>や<a class="external" href="https://omoi.viuk-light.org/topics/philosophy/">哲学</a>の質問集、<a href="questions.html">場面別の質問一覧</a>も使えます。</p>
               <div class="docs-index" data-doc-overview-index="">
                 <a href="omoi-concept.html"><strong>Omoi（重い・想い・思い）</strong><span>名前に重なる3つの意味と、作った理由</span></a>
                 <a href="omoi-details.html"><strong>Omoiについて</strong><span>背景と使い方</span></a>
@@ -154,13 +163,13 @@
                 <a href="omoi-school-guide.html"><strong>学校で使う</strong><span>授業の準備・問いの投影・児童や生徒の参加</span></a>
                 <a href="omoi-live.html"><strong>Omoi Live</strong><span>対話と授業のルームの作成・入室・進行</span></a>
                 <a href="omoi-question-catalog.html"><strong>質問カタログ</strong><span>バージョン別の質問・深さ・補助情報</span></a>
-                <a href="omoi-data.html"><strong>データ構造</strong><span>質問JSONと収録件数</span></a>
+                <a href="omoi-data.html"><strong>データ構造</strong><span>質問JSON・収録件数・公開差分</span></a>
                 <a href="omoi-editorial.html"><strong>編集方針</strong><span>問いと補助情報の書き方</span></a>
                 <a href="omoi-accessibility.html"><strong>アクセシビリティ</strong><span>読みやすさとキーボード操作</span></a>
                 <a href="omoi-validation.html"><strong>検証と公開</strong><span>データ検証とカタログの確認</span></a>
-                <a href="omoi-safety.html"><strong>安全設計</strong><span>話題の確認とデータの扱い</span></a>
                 <a href="omoi-technical.html"><strong>技術仕様</strong><span>画面、保存、ライセンス</span></a>
-                <a href="omoi-contributing.html"><strong>質問データに参加する</strong><span>提案・編集・検証・レビュー</span></a>
+                <a href="omoi-safety.html"><strong>安全設計</strong><span>話題の確認とデータの扱い</span></a>
+                <a href="omoi-contributing.html"><strong>質問データに参加する</strong><span>非公開の質問報告・提案・編集・検証</span></a>
                 <a href="omoi-help.html"><strong>ヘルプ</strong><span>FAQと問題報告</span></a>
               </div>
             </section>

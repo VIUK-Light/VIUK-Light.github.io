@@ -17,14 +17,19 @@
 
   document.querySelectorAll('[data-doc-filter]').forEach((input) => {
     const sidebar = input.closest('.docs-sidebar');
-    const links = Array.from(sidebar.querySelectorAll('[data-doc-link]'));
+    const normalize = (text) => text.normalize('NFKC').toLocaleLowerCase('ja-JP');
+    const links = Array.from(sidebar.querySelectorAll('[data-doc-link]'), (link) => ({
+      link,
+      text: normalize(`${link.textContent} ${link.dataset.docKeywords || ''}`),
+    }));
     const groups = Array.from(sidebar.querySelectorAll('[data-doc-group]'));
     const status = sidebar.querySelector('[data-doc-search-status]');
-    input.addEventListener('input', () => {
-      const query = input.value.trim().toLocaleLowerCase('ja-JP');
+    const filter = () => {
+      const query = normalize(input.value).trim();
+      const words = query.split(/\s+/);
       let count = 0;
-      links.forEach((link) => {
-        const matches = !query || link.textContent.toLocaleLowerCase('ja-JP').includes(query);
+      links.forEach(({ link, text }) => {
+        const matches = words.every((word) => text.includes(word));
         link.hidden = !matches;
         if (matches) count += 1;
       });
@@ -32,7 +37,9 @@
         group.hidden = !group.querySelector('[data-doc-link]:not([hidden])');
       });
       if (status) status.textContent = query ? (count ? `${count}件の資料が見つかりました。` : '一致する資料はありません。別の言葉で検索してください。') : '';
-    });
+    };
+    input.addEventListener('input', filter);
+    window.addEventListener('pageshow', filter);
     document.addEventListener('keydown', (event) => {
       const active = document.activeElement;
       const editing = active instanceof HTMLElement && (active.matches('input, textarea, select') || active.isContentEditable);
