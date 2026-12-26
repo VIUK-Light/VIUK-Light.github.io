@@ -73,6 +73,13 @@ test('the history contents highlight the selected version when the last two head
   await expect(current).toHaveText('v2.0.0');
   await page.goBack();
   await expect(current).toHaveText('v1.00');
+
+  // Scrolling does not clear the fragment. The old heading still fits below the new one.
+  await page.locator('h2[id="v2.1.0"]').evaluate(heading =>
+    heading.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await expect(page).toHaveURL(/#v1\.00$/);
+  await expect(page.locator('h2[id="v1.00"]')).toBeInViewport();
+  await expect(current).toHaveText('v2.1.0');
 });
 
 test('the Series history and links to individual versions work without JavaScript', async ({ browser }) => {

@@ -58,8 +58,10 @@
   if (sections.length && 'IntersectionObserver' in window) {
     const visible = new Set();
     const updateCurrent = () => {
-      // At the end of the page, a jump can leave several headings in view.
-      const target = sections.find((section) => section.matches(':target'));
+      // Only at the bottom can a jump be cut short before its heading reaches the top.
+      const root = document.documentElement;
+      const atEnd = root.scrollHeight - root.clientHeight - root.scrollTop <= 1;
+      const target = atEnd ? sections.find((section) => section.matches(':target')) : null;
       const bounds = target?.getBoundingClientRect();
       const current = bounds && bounds.top >= 0 && bounds.bottom <= window.innerHeight
         ? target
@@ -75,6 +77,8 @@
       updateCurrent();
     }, { rootMargin: '-8% 0px -45% 0px' });
     window.addEventListener('hashchange', updateCurrent);
+    // Reaching the bottom may not cross an observer boundary.
+    document.addEventListener('scrollend', updateCurrent);
     sections.forEach((section) => observer.observe(section));
   }
 })();
