@@ -87,6 +87,13 @@ test('the history contents highlight the selected version when the last two head
     window.scrollBy({ top: top + height / 2 - window.innerHeight, behavior: 'instant' });
   });
   await expect(current).toHaveText('v1.00');
+  // A small correction in either direction still leaves the last section in view.
+  await page.evaluate(async () => {
+    window.scrollBy({ top: -2, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  await expect(page.locator('.docs-footer')).toBeInViewport();
+  await expect(current).toHaveText('v1.00');
 });
 
 test('the Series history and links to individual versions work without JavaScript', async ({ browser }) => {

@@ -58,8 +58,10 @@
   if (sections.length && 'IntersectionObserver' in window) {
     const visible = new Set();
     const footer = document.querySelector('.docs-footer');
-    let nearEnd = false;
     const updateCurrent = () => {
+      // At the end, several links can land at the same scroll position. Keep
+      // the selected heading while it fits and the footer is still in view.
+      const nearEnd = location.hash && footer && footer.getBoundingClientRect().top <= window.innerHeight;
       const target = nearEnd ? sections.find((section) => section.matches(':target')) : null;
       const bounds = target?.getBoundingClientRect();
       const current = bounds && bounds.top >= 0 && bounds.bottom <= window.innerHeight
@@ -75,22 +77,13 @@
       entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
       updateCurrent();
     }, { rootMargin: '-8% 0px -45% 0px' });
-    // The last link can stop short of the exact bottom as fonts finish loading.
-    // Stop prioritizing its fragment as soon as the reader scrolls back up.
-    let previousY = window.scrollY;
-    const updateEnd = (event) => {
-      const movingUp = window.scrollY < previousY;
-      previousY = window.scrollY;
-      const next = !movingUp && !!location.hash && !!footer &&
-        footer.getBoundingClientRect().top < window.innerHeight;
-      if (nearEnd === next && event?.type === 'scroll') return;
-      nearEnd = next;
-      updateCurrent();
-    };
-    window.addEventListener('scroll', updateEnd, { passive: true });
-    window.addEventListener('hashchange', updateEnd);
-    window.addEventListener('resize', updateEnd);
-    updateEnd();
     sections.forEach((section) => observer.observe(section));
+    if (footer) {
+      // Layout shifts can move the footer or clip a heading without any scroll.
+      const viewport = new IntersectionObserver(updateCurrent, { threshold: [0, 1] });
+      viewport.observe(footer);
+      sections.forEach((section) => viewport.observe(section));
+      window.addEventListener('hashchange', updateCurrent);
+    }
   }
 })();
