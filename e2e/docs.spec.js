@@ -80,6 +80,13 @@ test('the history contents highlight the selected version when the last two head
   await expect(page).toHaveURL(/#v1\.00$/);
   await expect(page.locator('h2[id="v1.00"]')).toBeInViewport();
   await expect(current).toHaveText('v2.1.0');
+
+  // Font loading can leave part of the footer just beyond the viewport after a jump.
+  await page.locator('.docs-footer').evaluate(footer => {
+    const { top, height } = footer.getBoundingClientRect();
+    window.scrollBy({ top: top + height / 2 - window.innerHeight, behavior: 'instant' });
+  });
+  await expect(current).toHaveText('v1.00');
 });
 
 test('the Series history and links to individual versions work without JavaScript', async ({ browser }) => {
