@@ -23,6 +23,73 @@ test('the Omoi and Series indexes, contents and page links follow the same readi
   }
 });
 
+test('Series history lists dated releases and distinguishes the three-category tag from launch', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto('/omoi-for-docs.html');
+  await page.getByText('Omoi for Seriesの目次', { exact: true }).click();
+  const filter = page.getByLabel('目次を検索');
+  const history = page.locator('[data-doc-link]:visible', { hasText: 'バージョン履歴' });
+  await filter.fill('更新履歴');
+  await expect(history).toBeVisible();
+  await filter.fill('v1.00');
+  await history.click();
+  await expect(page).toHaveURL(/omoi-for-version-history\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('バージョン履歴');
+  const entries = page.locator('.version-history section');
+  const base = 'https://github.com/VIUK-Light/Omoi-for-Series/';
+  const releases = [
+    ['v3.0.1', '2026-12-24'],
+    ['v3.0.0', '2026-12-20'],
+    ['v2.1.1', '2026-11-08'],
+    ['v2.1.0', '2026-11-05'],
+    ['v2.0.0', '2026-10-17'],
+    ['v1.00', '2026-10-15'],
+  ];
+  await expect(entries.first().locator('h2')).toHaveText('v3.0.1 公開後の更新');
+  await expect(entries).toHaveCount(releases.length + 1);
+  for (const [i, [version, date]] of releases.entries()) {
+    const entry = entries.nth(i + 1);
+    await expect(entry.locator('h2')).toHaveAttribute('id', version);
+    await expect(entry.locator('h2 time')).toHaveAttribute('datetime', date);
+    const source = (version === 'v1.00' ? 'tree/' : 'releases/tag/') + version;
+    await expect(entry.locator('.version-source a.external')).toHaveAttribute('href', base + source);
+  }
+  await page.locator('.page-toc summary').click();
+  await page.locator('.page-toc').getByRole('link', { name: 'v1.00', exact: true }).click();
+  await expect(entries.last().locator('h2')).toBeInViewport();
+  await expect(entries.last()).toContainText(/Couples.*Family.*Friends/);
+  await expect(entries.last()).toContainText(/Couplesが701問、FamilyとFriendsが各200問/);
+  await expect(entries.last().locator('p time')).toHaveAttribute('datetime', '2026-08-25');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('the history contents highlight the selected version when the last two headings both fit', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 930 });
+  await page.goto('/omoi-for-version-history.html#v1.00');
+  const current = page.locator('.page-toc [aria-current="location"]');
+  await expect(page.locator('h2[id="v2.0.0"]')).toBeInViewport();
+  await expect(current).toHaveText('v1.00');
+  await page.locator('.page-toc a[href="#v2.0.0"]').click();
+  await expect(current).toHaveText('v2.0.0');
+  await page.goBack();
+  await expect(current).toHaveText('v1.00');
+});
+
+test('the Series history and links to individual versions work without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  await page.goto('/omoi-for.html#resources');
+  await page.locator('#resources').getByRole('link', { name: 'バージョン履歴' }).click();
+  await page.locator('.page-toc a[href="#v3.0.0"]').click();
+  await expect(page).toHaveURL(/omoi-for-version-history\.html#v3\.0\.0$/);
+  const version = page.locator('h2[id="v3.0.0"]');
+  await expect(version).toBeInViewport();
+  await page.reload();
+  await expect(version).toBeInViewport();
+  await page.locator('.version-history a[href="omoi-for-us-guide.html#choose"]').click();
+  await expect(page.locator('#choose')).toBeInViewport();
+  await page.close();
+});
+
 test('Series reading guides filter on mobile by series and multiple terms without changing the URL', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/omoi-for-docs.html');
@@ -61,9 +128,13 @@ test('the Live guide shows the host and guest screens and leads to the reveal', 
   await page.goto('/omoi-for-docs.html');
   await page.getByRole('link', { name: /^招待する/ }).click();
   await expect(page.locator('#join ~ .docs-media-grid img')).toHaveCount(2);
+  await expect(page.locator('#start ~ table tr').first()).toContainText(/招待された人.*この設定で遊ぶ.*ホスト.*問いを選ぶ/);
   const example = page.locator('#start ~ details');
   await example.locator('summary').press('Enter');
-  await expect(example.locator('img').first()).toBeVisible();
+  await expect(example.getByRole('img', { name: /この設定で遊ぶ/ })).toBeVisible();
+  await expect(example.getByRole('img', { name: /問いを選ぶ/ })).toBeVisible();
+  await page.locator('#reveal ~ details summary').click();
+  await expect(page.locator('#reveal ~ details img')).toBeVisible();
   await page.getByRole('link', { name: 'ふたりの話・恋の相談室' }).click();
   await expect(page.locator('#together')).toBeInViewport();
   await expect(page.locator('#together ~ .docs-media-grid img')).toHaveCount(2);

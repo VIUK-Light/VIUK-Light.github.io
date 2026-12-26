@@ -57,15 +57,24 @@
   const sections = tocLinks.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
   if (sections.length && 'IntersectionObserver' in window) {
     const visible = new Set();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
-      const first = sections.find((section) => visible.has(section.id));
-      if (!first) return;
+    const updateCurrent = () => {
+      // At the end of the page, a jump can leave several headings in view.
+      const target = sections.find((section) => section.matches(':target'));
+      const bounds = target?.getBoundingClientRect();
+      const current = bounds && bounds.top >= 0 && bounds.bottom <= window.innerHeight
+        ? target
+        : sections.find((section) => visible.has(section.id));
+      if (!current) return;
       tocLinks.forEach((link) => {
-        if (decodeURIComponent(link.hash.slice(1)) === first.id) link.setAttribute('aria-current', 'location');
+        if (decodeURIComponent(link.hash.slice(1)) === current.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
+      updateCurrent();
     }, { rootMargin: '-8% 0px -45% 0px' });
+    window.addEventListener('hashchange', updateCurrent);
     sections.forEach((section) => observer.observe(section));
   }
 })();

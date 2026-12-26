@@ -18,7 +18,7 @@ Current development focus: Omoi series.
 
 Checked on 2026-12-26. Omoi v3.0.2, Beta (cf00baa) and main (fa1f4e3) have the same 1,020 base questions (Level 2 351 / Level 3 301 / Level 4 368). The catalog defaults to v3 (Beta). Select a release or the dated main snapshot to see its provenance. https://viuk-light.org/omoi-question-catalog.html
 The operator reviews in-app question reports privately. https://viuk-light.org/omoi-contributing.html#section-2
-Omoi for Series v3 (main 959a9b9, checked on 2026-12-26) includes 116 Couples conversation cards, 32 advice stories and 100 quiz questions. Us has 380 prompts for なんて答える？ (everyone 64, family 166, friends 150). ひとりじめ and ぴったり半分 each draw five rounds from the same 12 prompts. Adults has 37 Lite and 66 Deep pairs. Self-Care has 32 Lite and 32 Deep cards.
+Omoi for Series v3 (main 1225192, checked on 2026-12-26) includes 116 Couples conversation cards, 32 advice stories and 100 quiz questions. Us has 380 prompts for なんて答える？ (everyone 64, family 166, friends 150). ひとりじめ and ぴったり半分 each draw five rounds from the same 12 prompts. Adults has 37 Lite and 66 Deep pairs. Self-Care has 32 Lite and 32 Deep cards.
 
 ## Question lists (readable without opening the apps)
 
@@ -45,6 +45,7 @@ Index by situation: https://viuk-light.org/questions.html
 - Contributing: https://viuk-light.org/contribute.html
 - Omoi documentation: https://viuk-light.org/omoi-docs.html
 - Omoi for Series documentation and game rules: https://viuk-light.org/omoi-for-docs.html
+- Omoi for Series version history: https://viuk-light.org/omoi-for-version-history.html
 - Omoi for Series reading lists and game guides: https://viuk-light.org/omoi-for-question-catalog.html
 - Omoi for Series Live for Couples, Us and Adults: https://viuk-light.org/omoi-for-live.html
 - Couples: https://viuk-light.org/omoi-for-couples-guide.html
