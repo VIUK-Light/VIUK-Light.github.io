@@ -67,6 +67,7 @@ test('the Live guide shows the host and guest screens and leads to the reveal', 
   await page.getByRole('link', { name: 'ふたりの話・恋の相談室' }).click();
   await expect(page.locator('#together')).toBeInViewport();
   await expect(page.locator('#together ~ .docs-media-grid img')).toHaveCount(2);
+  await expect(page.locator('#quiz + p')).toHaveText(/部屋を作り.*待機画面.*何問遊ぶ？.*5問・10問・20問/);
   await page.locator('#recap ~ details summary').click();
   await expect(page.locator('#recap ~ details img')).toBeVisible();
 });
@@ -127,6 +128,11 @@ test('Omoi explains how to report a question without requiring knowledge of the 
   }
   await page.locator('[data-doc-link][href="omoi-data.html#workspace"]').click();
   await expect(page.locator('#workspace')).toBeInViewport();
+  const changes = page.locator('section:has(> #workspace)');
+  await expect(changes.getByRole('link', { name: /現在の公開差分/ }))
+    .toHaveAttribute('href', 'https://omoi.viuk-light.org/データ/質問/workspace.json');
+  await expect(changes.getByRole('link', { name: /確認した版/ }))
+    .toHaveAttribute('href', /^https:\/\/github\.com\/VIUK-Light\/Omoi\/blob\/[a-f0-9]{40}\/データ\/質問\/workspace\.json$/);
   await page.getByRole('link', { name: '非公開の質問報告', exact: true }).click();
   await expect(page).toHaveURL(/omoi-contributing\.html#section-2$/);
   const instructions = page.locator('section:has(> #section-2)');

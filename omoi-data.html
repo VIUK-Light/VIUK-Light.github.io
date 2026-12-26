@@ -113,8 +113,8 @@
             </section>
             <section>
               <h2 id="workspace">Workspaceの公開差分</h2>
-              <p>Omoiの画面では、レベル別の原本に、VIUK-Cardsで承認して公開した変更を重ねます。差分は静的ファイルの<a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/データ/質問/workspace.json"><code>データ/質問/workspace.json</code></a>で配信します。閲覧にWorkspaceへのログインは不要です。</p>
-              <p>2026年12月26日に確認した公開元main（<code>fa1f4e3</code>）の<code>changes</code>は空で、表示対象は原本どおり1,020問です。公式サイトの<a href="omoi-question-catalog.html?version=main-fa1f4e3f4d53">質問カタログ</a>は版ごとの原本を保存しているため、差分がある時期にはアプリと表示が異なる場合があります。</p>
+              <p>Omoiはレベル別の原本に、VIUK-Cardsで承認して公開した変更を重ねます。<a class="external" href="https://omoi.viuk-light.org/データ/質問/workspace.json">現在の公開差分（workspace.json）</a>を開き、<code>changes</code>を確認してください。ログインは不要です。</p>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/データ/質問/workspace.json">2026年12月26日に確認した版（<code>fa1f4e3</code>）</a>では<code>changes</code>が空で、原本どおり1,020問でした。公式サイトの<a href="omoi-question-catalog.html?version=main-fa1f4e3f4d53">質問カタログ</a>は版ごとの原本を保存しているため、差分がある時期にはアプリと表示が異なる場合があります。</p>
               <table class="spec-table">
                 <tbody>
                   <tr><th scope="row">既存の問いを修正</th><td><code>id</code>で対象を特定し、比較元の<code>base</code>と原本が一致するときに<code>card</code>を反映します。原本が更新されて一致しないときや、差分を取得できないときは原本を使います。</td></tr>
