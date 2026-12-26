@@ -65,7 +65,7 @@ python3 tools/sync-omoi-data.py --check
 
 [Omoiの資料](omoi-docs.html)は2026年12月26日に[公開元main（fa1f4e3）](https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970)と照合しました。[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)を案内しています。カタログのv3（Betaの`cf00baa`）・v3.0.2・[同日のmain](omoi-question-catalog.html?version=main-fa1f4e3f4d53)で、原本3ファイルのSHA-256は一致します。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
 
-[Omoi for Seriesの資料](omoi-for-docs.html)は同日に[公開元main（1225192）](https://github.com/VIUK-Light/Omoi-for-Series/tree/12251929c03a1cb3128f2a033745c861e95669e3)と照合しました。シリーズ別の操作、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[バージョン履歴](omoi-for-version-history.html)では、3カテゴリーだった最後の版 [v1.00](https://github.com/VIUK-Light/Omoi-for-Series/tree/v1.00) とその後のリリース、最新リリース以降の変更を区別しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
+[Omoi for Seriesの資料](omoi-for-docs.html)は同日に[Omoi for Series v3.0.2](https://github.com/VIUK-Light/Omoi-for-Series/tree/v3.0.2)と照合しました。シリーズ別の操作、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[バージョン履歴](omoi-for-version-history.html)では、3カテゴリーだった最後の版 [v1.00](https://github.com/VIUK-Light/Omoi-for-Series/tree/v1.00) から [v3.0.2](https://github.com/VIUK-Light/Omoi-for-Series/releases/tag/v3.0.2) までの変更点を紹介しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
 
 ## Contributing
 

@@ -32,12 +32,16 @@ test('Series history lists dated releases and distinguishes the three-category t
   await filter.fill('更新履歴');
   await expect(history).toBeVisible();
   await filter.fill('v1.00');
+  await expect(history).toBeVisible();
+  await filter.fill('v3.0.2');
+  await expect(history).toBeVisible();
   await history.click();
   await expect(page).toHaveURL(/omoi-for-version-history\.html$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('バージョン履歴');
   const entries = page.locator('.version-history section');
   const base = 'https://github.com/VIUK-Light/Omoi-for-Series/';
   const releases = [
+    ['v3.0.2', '2026-12-26'],
     ['v3.0.1', '2026-12-24'],
     ['v3.0.0', '2026-12-20'],
     ['v2.1.1', '2026-11-08'],
@@ -45,16 +49,21 @@ test('Series history lists dated releases and distinguishes the three-category t
     ['v2.0.0', '2026-10-17'],
     ['v1.00', '2026-10-15'],
   ];
-  await expect(entries.first().locator('h2')).toHaveText('v3.0.1 公開後の更新');
-  await expect(entries).toHaveCount(releases.length + 1);
+  await expect(page.locator('.docs-lead a')).toHaveAttribute('href', '#v3.0.2');
+  await expect(entries).toHaveCount(releases.length);
+  await expect(entries.first()).toContainText('この設定で遊ぶ');
+  await expect(entries.first().locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.1...v3.0.2');
   for (const [i, [version, date]] of releases.entries()) {
-    const entry = entries.nth(i + 1);
+    const entry = entries.nth(i);
     await expect(entry.locator('h2')).toHaveAttribute('id', version);
     await expect(entry.locator('h2 time')).toHaveAttribute('datetime', date);
     const source = (version === 'v1.00' ? 'tree/' : 'releases/tag/') + version;
-    await expect(entry.locator('.version-source a.external')).toHaveAttribute('href', base + source);
+    await expect(entry.locator('.version-source a.external:not([href*="/compare/"])')).toHaveAttribute('href', base + source);
   }
   await page.locator('.page-toc summary').click();
+  await page.locator('.page-toc').getByRole('link', { name: 'v3.0.2', exact: true }).click();
+  await expect(page).toHaveURL(/#v3\.0\.2$/);
+  await expect(entries.first().locator('h2')).toBeInViewport();
   await page.locator('.page-toc').getByRole('link', { name: 'v1.00', exact: true }).click();
   await expect(entries.last().locator('h2')).toBeInViewport();
   await expect(entries.last()).toContainText(/Couples.*Family.*Friends/);
@@ -108,6 +117,8 @@ test('the Series history and links to individual versions work without JavaScrip
   await expect(version).toBeInViewport();
   await page.locator('.version-history a[href="omoi-for-us-guide.html#choose"]').click();
   await expect(page.locator('#choose')).toBeInViewport();
+  await page.goto('/omoi-for-version-history.html#after-v3.0.1');
+  await expect(page.locator('h2[id="v3.0.2"]')).toBeInViewport();
   await page.close();
 });
 
