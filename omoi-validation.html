@@ -21,7 +21,7 @@
     <meta name="twitter:image:alt" content="白い背景に「Omoi v3」「Omoiを伝え合おう」の文字。">
     <link href="https://viuk-light.org/omoi-validation.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
-    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
+    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20261226-search"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261218">
 </head>
   <body class="docs-body" data-product="omoi"><a class="skip-link" href="#docs-content">本文へ移動</a><header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-docs.html"><span>Omoi</span><span class="docs-title-context">/ 資料</span></a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi.viuk-light.org/">Omoiを開く</a></nav>
@@ -48,7 +48,14 @@
               <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
               <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
               <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
-              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" data-doc-keywords="質問報告 誤字 Workspace ワークスペース" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" href="omoi-getting-started.html#first-visit">初回の案内</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
+              <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
+              <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
+              <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
+              <a data-doc-link="" data-doc-keywords="Workspace ワークスペース VIUK-Cards" href="omoi-data.html#workspace">質問データの公開差分</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a aria-current="page" data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
@@ -64,7 +71,7 @@
           <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
           <header class="docs-hero">
             <h1>検証と公開</h1>
-            <p class="docs-lead">Omoi v3.0.2に収録した1,020問の検証結果と、画面、質問カタログ、公開反映を確認する手順を説明します。</p>
+            <p class="docs-lead">公開元mainの1,020問とWorkspace連携の検証結果、画面、質問カタログ、公開反映を確認する手順を説明します。</p>
           </header>
         </div>
         <aside class="page-toc">
@@ -81,13 +88,15 @@
 <pre class="code-block"><code>node tools/verify-question-dataset.mjs --enforce-quality-targets --summary
 node tools/verify-pickup-questions.mjs
 node tools/verify-v3-review.mjs --summary
-node tools/verify-question-furigana.mjs</code></pre>
+node tools/verify-question-furigana.mjs
+node --test tools/published-questions.test.mjs tools/question-report.test.mjs</code></pre>
+              <p>最後の2つのテストでは、<a href="omoi-data.html#workspace">公開差分</a>と質問の索引・共有番号などの整合性、<a href="omoi-contributing.html#section-2">非公開の質問報告</a>で渡す項目と受付できないときの動作を確認します。</p>
               <p>レビュー検証では、変更前の対象と照合するためOmoiリポジトリのコミット履歴を使います。</p>
               <p>質問データの検証は、配置したLevelとカードのLevel、ID、必須項目、補助の形式を見ます。レビュー検証は、起点のコミットと照合し、対象になった中・高の問いに確認記録がそろっているかを確認します。ふりがなの検証は、漢字を含む表示項目の読みと、分割をつないだ本文が元の文に一致するかを確認します。</p>
             </section>
             <section>
               <h2 id="section-2">今回のデータ検証結果</h2>
-              <p>2026年12月20日公開のOmoi v3.0.2で、上記の検証スクリプトを実行しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/cef78eee0e399f01dcff3265c1d8fe0eb88287c6">参照コミット cef78ee</a></p>
+              <p>2026年12月26日に<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970">公開元main（fa1f4e3）</a>で上記の検証を実行しました。</p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -111,6 +120,10 @@ node tools/verify-question-furigana.mjs</code></pre>
                     <td>全1,020問で、漢字を含む4,509項目を検証</td>
                   </tr>
                   <tr>
+                    <th scope="row">Workspace連携</th>
+                    <td>公開差分と非公開の質問報告のテスト計6件が成功。実際の報告は送信していません。</td>
+                  </tr>
+                  <tr>
                     <th scope="row">今月のピックアップ</th>
                     <td>低・中・高から10問ずつ、合計30問</td>
                   </tr>
@@ -132,6 +145,7 @@ npm run test:e2e</code></pre>
             <section>
               <h2 id="section-4">ブラウザで確認する流れ</h2>
               <ol>
+                <li>初回の案内で「ホームへ進む」を押し、2回目の表示、ホームの「使い方」から3つの選択画面へ進めること、画面例から同じ問いを開けることを確認します。</li>
                 <li>3つの始め方を試します。「すべてから選ぶ」の中・高・ピックアップで案内を確認し、学校・若者向けではおまかせ開始にも「重い内容を避ける」が反映されることを確認します。</li>
                 <li>通常の質問カードで前後の移動、要点・ヒント・背景の開閉、Escape、文字の大きさ、ふりがな、共有、同じブラウザでの再開を確認します。</li>
                 <li>Omoi Liveの試験環境で、対話モードの一斉表示と、授業モードの回答の公開範囲を確認します。</li>
@@ -141,11 +155,12 @@ npm run test:e2e</code></pre>
               <p>二つのブラウザ画面で同じルームに入り、両方の準備がそろってから最初の問いが出ることを確かめます。一方だけが送信した状態で、送信済みの本人の画面と待機側の画面を見ます。もう一方が「書かずに済ませる」を選んだら意見が表示され、両方が「次の問いへ」で確認すると進みます。</p>
               <p>再入室では、同じタブを再読み込みして、現在の問いと送信済みの状態を確認します。終了では、参加者側から終了でき、終了後に同じルームへ入り直せないことを試験環境で確認します。<a href="omoi-live.html">画面と操作名を照合する</a></p>
               <h3>Omoi Liveの授業モードを確認する例</h3>
+              <p>仮の名前と名簿番号で入室し、番号が教師の画面だけに出ることを確認します。入力中に公開範囲を広げたときは、送信前の確認をキャンセルしても下書きが残ることを試します。回答の絞り込み後はCSVの行数と「公開状況」を見比べます。</p>
               <p>教師用と児童・生徒用の画面で、初期設定では回答が教師だけに表示されることを確かめます。公開範囲を「クラス全員」に切り替えて新しい回答を送り、教師が公開した回答だけがクラスに表示されることを確認します。次の問いに進んだら、前の回答が児童・生徒の画面と投影画面に表示されず、教師だけが履歴で確認できることを確かめます。グループ討議では、前の問いのメッセージが残っていないことも確認します。<a href="omoi-live.html#classroom-live">授業モードの流れを読む</a></p>
             </section>
             <section>
               <h2 id="section-5">公式カタログへの同期</h2>
-              <p>カタログの<a href="omoi-question-catalog.html?version=v3.0.2">v3.0.2</a>には、公開コミット<code>cef78ee</code>から取得したLevel 2・3・4の3ファイルを収録しています。いずれも公開元の質問JSONとSHA-256が一致しています。<a href="assets/omoi/data/versions/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/source.json">件数と参照コミットを見る</a></p>
+              <p>カタログの<a href="omoi-question-catalog.html?version=main-fa1f4e3f4d53">公開元main（fa1f4e3）</a>と<a href="omoi-question-catalog.html?version=v3.0.2">v3.0.2</a>、<a href="omoi-question-catalog.html?version=v3">v3（Beta）</a>で、Level 2・3・4の各JSONがバイト単位で一致しています。<a href="assets/omoi/data/versions/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/source.json">v3.0.2の件数と参照コミットを見る</a></p>
               <p>公式サイトのリポジトリで<code>--check</code>を実行すると、同梱した版の件数・SHA-256・表示元を確認できます。</p>
 <pre class="code-block"><code>python3 tools/sync-omoi-data.py --check</code></pre>
               <p><code>--check</code>を付けない同期はGitHubから質問JSONを取得します。版一覧は<code>versions.json</code>、ファイルとSHA-256は<code>versions/&lt;commit&gt;/</code>に保存します。<code>v3</code>はOmoiのBetaブランチの最新の同期先を指し、過去に同期したファイルもコミットごとに保存します。公開タグの版IDに対応するコミットが変わった場合は、既存の版を保護するため同期を停止します。</p>
@@ -190,7 +205,7 @@ npm run test:e2e</code></pre>
             <section>
               <h2 id="section-7">検証に失敗した場合</h2>
               <p>原因をデータ、表示、操作、配信に分けて確認します。失敗を通すために質問を隠したり機能を削除したりせず、既存の警告や別作業の変更も記録して修正します。</p>
-              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/tools/verify-question-dataset.mjs">v3の検証スクリプト</a><a href="assets/omoi/data/versions/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/source.json">同期元と照合情報</a></div>
+              <div class="link-list"><a href="omoi-data.html">データ構造</a><a href="omoi-accessibility.html">アクセシビリティ</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/tools/verify-question-dataset.mjs">v3の検証スクリプト</a><a href="assets/omoi/data/versions/fa1f4e3f4d5315850574e4fa5189946cb9013970/source.json">公開元mainの照合情報</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-accessibility.html"><span>前の資料</span><strong>アクセシビリティ</strong></a><a href="omoi-technical.html"><span>次の資料</span><strong>技術仕様</strong></a></nav>

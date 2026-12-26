@@ -23,7 +23,7 @@
   <meta name="twitter:image:alt" content="白い背景に「Omoi v3」「Omoiを伝え合おう」の文字。">
     <link href="https://viuk-light.org/omoi-safety.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
-    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
+    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20261226-search"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261218">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -52,7 +52,14 @@
               <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
               <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
               <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
-              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" data-doc-keywords="質問報告 誤字 Workspace ワークスペース" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" href="omoi-getting-started.html#first-visit">初回の案内</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
+              <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
+              <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
+              <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
+              <a data-doc-link="" data-doc-keywords="Workspace ワークスペース VIUK-Cards" href="omoi-data.html#workspace">質問データの公開差分</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a data-doc-link="" href="omoi-technical.html">技術仕様</a><a aria-current="page" data-doc-link="" href="omoi-safety.html">安全設計</a></div>
@@ -112,7 +119,7 @@
                   </tr>
                 </tbody>
               </table>
-              <p>Omoi Liveの対話モードでは「書かずに済ませる」を選んで参加できます。自分だけ離れるときはタブを閉じます。全員で終えるときは、問いの画面で「全員の対話を終える」を選ぶと、そのルームの意見が削除されます。<a href="omoi-live.html#rejoin">離席と終了の操作を読む</a></p>
+              <p>Omoi Liveの対話モードでは「書かずに済ませる」を選んで参加できます。自分だけ離れるときは「自分だけ退出する」を選びます。通信が切れたときは、公開や次の問いへ進む前に再接続を最大20秒待ちます。全員で終えるときは、問いの画面で「全員の対話を終える」を選ぶと、そのルームの意見が削除されます。<a href="omoi-live.html#rejoin">離席と終了の操作を読む</a></p>
             </section>
             <section>
               <h2 id="section-3">背景と出典の扱い</h2>
@@ -123,13 +130,15 @@
             <section>
               <h2 id="section-4">データとプライバシー</h2>
               <p>通常の質問カードでは、画面の問いについてその場で話します。再開に必要な進行状況は、使っているブラウザに最長7日間保存されます。</p>
-              <p>Omoi Liveでは、公開範囲に応じて回答を表示するためにサーバー上で一時的に保持します。ルーム終了時または3時間無操作後に削除されます。授業モードでは、次の問いに進むと、前の回答は児童・生徒の画面と投影画面に表示されなくなります。授業中は教師だけが前の回答を履歴で確認できます。グループ内のメッセージは問いが変わると削除されます。教師が保存したCSVや参加者が撮ったスクリーンショットは、ルームの削除後も端末に残ります。共有したくない個人情報は入力しないでください。</p>
+              <p>Omoi Liveでは、公開範囲に応じて回答を表示するためにサーバー上で一時的に保持します。ルーム終了時または3時間無操作後に削除されます。授業モードでは、次の問いに進むと、前の回答は児童・生徒の画面と投影画面に表示されなくなります。授業中は教師だけが前の回答を履歴で確認できます。グループの会話は同じグループの生徒と教師に届き、問いが変わると削除されます。</p>
+              <p>授業で使う名前は待機画面や公開された回答に表示されます。名簿番号は教師の画面だけに表示されます。教師が保存したCSV（名前・名簿番号・回答など）や参加者が撮ったスクリーンショットは、ルームの削除後も端末に残ります。<a href="omoi-live.html#audience">誰が回答を見られるかを確認する</a>。共有したくない個人情報は入力しないでください。</p>
               <p>どちらもアカウント登録は不要です。質問の配信やルームの利用には通信が発生し、サービス提供事業者がアクセス情報を取り扱う場合があります。<a class="external" href="https://omoi.viuk-light.org/画面/案内/terms.html#section-9">Omoiの利用規約を読む</a></p>
-              <p>通常の質問カードを再開するための情報、Omoi Liveの参加情報、問いの報告では、保存される場所と内容が異なります。ルームのリンクやコードは参加を予定する相手にだけ送ります。公開報告に画面を添える場合は、コード、ニックネーム、表示された意見を隠します。<a href="omoi-live.html#privacy">Omoi Liveのデータを読む</a></p>
+              <p>通常の質問カードを再開するための情報、Omoi Liveの参加情報、問いの報告では、保存される場所と内容が異なります。ルームのリンクやコードは参加を予定する相手にだけ送ります。GitHubのIssueに画面を添える場合は、コード、名前、名簿番号、表示された意見を隠します。<a href="omoi-live.html#privacy">Omoi Liveのデータを読む</a></p>
             </section>
             <section>
               <h2 id="section-5">コンテンツを改善する</h2>
-              <p>分かりにくい問い、偏った表現、不正確な説明や出典の不足は、質問画面の「問いを報告」から伝えられます。報告は公開GitHub Issueになるため、会話の内容や個人情報は書かないでください。</p>
+              <p>分かりにくい問い、偏った表現、不正確な説明や出典の不足は、質問画面の「問いを報告」から伝えられます。報告は運営者が非公開で確認します。受け付けから30日を過ぎた報告は毎日削除されます。<a class="external" href="https://omoi.viuk-light.org/画面/案内/質問報告ポリシー.html">質問報告ポリシー</a>で送信内容を確認できます。</p>
+              <p>GitHubに直接投稿するIssueは公開されます。どちらの方法でも、会話の内容や個人情報を含めず、問いのどの部分が気になったかだけを伝えてください。</p>
               <div class="notice">
                 <p>Omoiは診断、医療、緊急対応、専門家による支援の代替ではありません。苦しいときは質問を飛ばすか会話を終え、必要に応じて信頼できる人や専門の窓口につながってください。</p>
               </div>

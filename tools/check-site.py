@@ -5,6 +5,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = 'https://viuk-light.org/'
@@ -88,6 +89,7 @@ class Page(HTMLParser):
             self.in_site_nav = False
 
 pages = {p.name: Page(p) for p in ROOT.glob('*.html')}
+sitemap = Counter(node.text for node in ElementTree.parse(ROOT / 'sitemap.xml').iterfind('.//{*}loc'))
 errors = []
 for name, page in pages.items():
     if page.has_site_nav and page.status_links != (['page'] if name == 'status.html' else [None]):
@@ -149,6 +151,13 @@ for name, page in pages.items():
                     errors.append(f'{name}: og:image dimensions {declared[0]}x{declared[1]} do not match {size[0]}x{size[1]}')
     if page.product:
         expected = f'{page.product}-docs.html'
+        if sitemap[SITE_URL + name] != 1:
+            errors.append(f'{name}: expected one documentation URL in sitemap.xml')
+        # Section shortcuts are additional to the one link per document.
+        documents = Counter(a['href'] for a in page.doc_links if '#' not in a.get('href', '#'))
+        product_pages = Counter(key for key, doc in pages.items() if doc.product == page.product)
+        if documents != product_pages:
+            errors.append(f'{name}: contents must list each document for {page.product} exactly once')
         if page.title_links != [expected]:
             errors.append(f'{name}: incorrect documentation title link')
         current = [a.get('href') for a in page.doc_links if a.get('aria-current') == 'page']

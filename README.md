@@ -49,7 +49,7 @@ python3 tools/sync-omoi-data.py --check
 
 ## 質問カタログの更新
 
-Omoiの質問JSONは、各版の参照コミットからそのまま同期します。カタログではv3・v2.1・v2.01・v2.0.0・v1.0.0・v0.1.0を切り替えられます。v3はLevel 2・3・4の749問です。
+Omoiの質問JSONは、各版の参照コミットからそのまま同期します。カタログではv3（Beta）、公開タグ（v3.0.2〜v0.1.0）、公開元mainの保存版を切り替えられます。v3の原本はLevel 2が351問、Level 3が301問、Level 4が368問の計1,020問です。
 
 ```sh
 python3 tools/sync-omoi-data.py --check
@@ -61,9 +61,11 @@ python3 tools/sync-omoi-data.py --check
 
 `omoi-question-catalog.html?version=v3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は同じコミットの906件です。
 
-Omoi v3の操作と同梱データは、2026年12月3日に開発ブランチBetaの`81f03da`で確認しました。質問JSONは同コミットの3ファイルとSHA-256が一致します。[Omoi v3の参照実装](https://github.com/VIUK-Light/Omoi/tree/81f03da1aff20099242f7587449c59c8a74c2ab4)
+## Omoiシリーズの資料
 
-Omoi for Seriesの紹介・使い方・画面写真は、[v3のソースと実画面（44bc7d72）](https://github.com/VIUK-Light/Omoi-for-Series/tree/44bc7d72a41a540e50e7962c0120266b7760581c)を参照しています。Usの「なんて答える？」は380問です。ほかのゲームの収録数は[シリーズごとの収録数](omoi-for-levels.html#section-3)を参照してください。
+[Omoiの資料](omoi-docs.html)は2026年12月26日に[公開元main（fa1f4e3）](https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970)と照合しました。[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)を案内しています。カタログのv3（Betaの`cf00baa`）・v3.0.2・[同日のmain](omoi-question-catalog.html?version=main-fa1f4e3f4d53)で、原本3ファイルのSHA-256は一致します。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
+
+[Omoi for Seriesの資料](omoi-for-docs.html)は同日に[公開元main（959a9b9）](https://github.com/VIUK-Light/Omoi-for-Series/tree/959a9b940118671631386c636dd5c27739de7098)と照合しました。シリーズ別の操作、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
 
 ## Contributing
 

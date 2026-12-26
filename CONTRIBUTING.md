@@ -28,8 +28,8 @@ Issueでは、会話内容、APIキー、アクセストークン、個人情報
 | 製品紹介・Homeの動き | `site-motion.css`、`site-motion.js`。`data-motion-page`のあるページへ適用 |
 | Documentationの検索・モバイルメニュー・補助表示 | `docs.js` |
 | Omoi Documentation | `omoi-*.html` |
-| Omoi質問カタログ | `tools/sync-omoi-data.py`で公開元mainと公開タグを同期。`assets/omoi/data/versions.json`で版を一覧化し、`versions/<commit>/`に各版のJSONと照合情報を保存 |
-| Omoi for Series Documentation | `omoi-for-*.html` |
+| Omoi質問カタログ | `tools/sync-omoi-data.py`で公開元main・Beta・公開タグを同期。`assets/omoi/data/versions.json`で版を一覧化し、`versions/<commit>/`に各版のJSONと照合情報を保存 |
+| Omoi for Series Documentation | [資料一覧](omoi-for-docs.html)と各ページ。絞り込み・得点計算は `omoi-for-docs.js`、共通の目次検索は `docs.js` |
 | Kizuna Documentation | `kizuna-*.html` |
 
 ## ローカル確認
@@ -53,6 +53,7 @@ node --check docs.js
 node --check omoi-question-catalog.js
 node --check site-motion.js
 node --check omoi-for.js
+node --check omoi-for-docs.js
 ```
 
 ## 内容の扱い

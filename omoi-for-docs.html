@@ -1,124 +1,215 @@
 <!DOCTYPE html>
-
 <html lang="ja">
   <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Omoi for Series Documentation — VIUK-Light</title>
-<meta content="Omoi for Seriesの使い方と資料。質問カードのめくり方、ゲームのルール、招待リンクの送り方、回答がどこに残るかを案内します。" name="description"/>
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="VIUK-Light">
-  <meta property="og:title" content="Omoi for Series Documentation — VIUK-Light">
-  <meta property="og:description" content="Omoi for Seriesの使い方と資料。質問カードのめくり方、ゲームのルール、招待リンクの送り方、回答がどこに残るかを案内します。">
-  <meta property="og:url" content="https://viuk-light.org/omoi-for-docs.html">
-  <meta property="og:image" content="https://viuk-light.org/assets/omoi-for/v3/omoi-for-v3-poster.webp">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
-  <meta property="og:image:alt" content="オレンジ色の背景に「Omoi for Series v3」の文字と、色の異なる4枚の質問カード。">
-  <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Omoi for Series Documentation — VIUK-Light">
-  <meta name="twitter:description" content="Omoi for Seriesの使い方と資料。質問カードのめくり方、ゲームのルール、招待リンクの送り方、回答がどこに残るかを案内します。">
-  <meta name="twitter:image" content="https://viuk-light.org/assets/omoi-for/v3/omoi-for-v3-poster.webp">
-  <meta name="twitter:image:alt" content="オレンジ色の背景に「Omoi for Series v3」の文字と、色の異なる4枚の質問カード。">
-    <link href="https://viuk-light.org/omoi-for-docs.html" rel="canonical"/>
-    <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
-    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/>
-<script defer="" src="docs.js?v=20260913-layout-3"></script>
-  <link rel="stylesheet" href="site-brand.css?v=20261218">
-</head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Omoi for Series Documentation — VIUK-Light</title>
+    <meta name="description" content="Omoi for Seriesの使い方と資料。Couples、Us、Adults、Self-Careの操作、ゲームの得点、Omoi Liveの招待、データの扱いと開発資料をまとめています。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="VIUK-Light">
+    <meta property="og:title" content="Omoi for Series Documentation — VIUK-Light">
+    <meta property="og:description" content="Omoi for Seriesの使い方と資料。Couples、Us、Adults、Self-Careの操作、ゲームの得点、Omoi Liveの招待、データの扱いと開発資料をまとめています。">
+    <meta property="og:url" content="https://viuk-light.org/omoi-for-docs.html">
+    <meta property="og:image" content="https://viuk-light.org/assets/omoi-for/v3/omoi-for-v3-poster.webp">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:image:alt" content="オレンジ色の背景に「Omoi for Series v3」の文字と、色の異なる4枚の質問カード。">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Omoi for Series Documentation — VIUK-Light">
+    <meta name="twitter:description" content="Omoi for Seriesの使い方と資料。Couples、Us、Adults、Self-Careの操作、ゲームの得点、Omoi Liveの招待、データの扱いと開発資料をまとめています。">
+    <meta name="twitter:image" content="https://viuk-light.org/assets/omoi-for/v3/omoi-for-v3-poster.webp">
+    <meta name="twitter:image:alt" content="オレンジ色の背景に「Omoi for Series v3」の文字と、色の異なる4枚の質問カード。">
+    <link rel="canonical" href="https://viuk-light.org/omoi-for-docs.html">
+    <link rel="icon" type="image/svg+xml" href="assets/viuk-light-logo.svg">
+    <link rel="stylesheet" href="interior.css?v=20261226-docs">
+    <link rel="stylesheet" href="site-brand.css?v=20261218">
+    <script defer src="docs.js?v=20261226-search"></script>
+  </head>
   <body class="docs-body" data-product="omoi-for">
-<a class="skip-link" href="#docs-content">本文へ移動</a>
-<header class="docs-topbar"><a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"/><span>VIUK-Light</span></a><a class="docs-title-link" href="omoi-for-docs.html"><span>Omoi for Series</span><span class="docs-title-context">/ 資料</span></a><nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi-for.viuk-light.org/">アプリを開く</a></nav>
+    <a class="skip-link" href="#docs-content">本文へ移動</a>
+    <header class="docs-topbar">
+      <a aria-label="VIUK-Light ホーム" class="docs-brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"><span>VIUK-Light</span></a>
+      <a class="docs-title-link" href="omoi-for-docs.html"><span>Omoi for Series</span><span class="docs-title-context">/ 資料</span></a>
+      <nav aria-label="製品へのリンク" class="docs-top-actions"><a class="external" href="https://omoi-for.viuk-light.org/">アプリを開く</a></nav>
     </header>
     <div class="docs-layout">
       <aside aria-label="Omoi for Seriesドキュメントナビゲーション" class="docs-sidebar">
-        <details class="docs-mobile-nav" data-doc-mobile-nav="" open="">
+        <details class="docs-mobile-nav" data-doc-mobile-nav="" open>
           <summary>Omoi for Seriesの目次</summary>
-          <div class="docs-sidebar-content"><a class="docs-back" href="omoi-for.html">Omoi for Series<span>製品紹介へ</span></a><div class="docs-search"><label for="omoi-for-doc-filter">目次を検索</label><input data-doc-filter="" id="omoi-for-doc-filter" placeholder="キーワードを入力" type="search"/><p data-doc-search-status="" role="status">
-              </p>
+          <div class="docs-sidebar-content">
+            <a class="docs-back" href="omoi-for.html">Omoi for Series<span>製品紹介へ</span></a>
+            <div class="docs-search">
+              <label for="omoi-for-doc-filter">目次を検索</label>
+              <input data-doc-filter="" id="omoi-for-doc-filter" placeholder="キーワードを入力" type="search">
+              <p data-doc-search-status="" role="status"></p>
             </div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">はじめに</p><a aria-current="page" data-doc-link="" href="omoi-for-docs.html">概要</a><a data-doc-link="" href="omoi-for-details.html">Omoi for Seriesについて</a><a data-doc-link="" href="omoi-for-getting-started.html">Omoi for Seriesをはじめる</a></div>
+              <p class="docs-group-label">はじめに</p>
+              <a data-doc-link="" aria-current="page" href="omoi-for-docs.html">概要</a>
+              <a data-doc-link="" href="omoi-for-details.html">Omoi for Seriesについて</a>
+              <a data-doc-link="" href="omoi-for-getting-started.html">はじめる</a>
+              <a data-doc-link="" href="omoi-for-series.html">4つのシリーズ</a>
+              <a data-doc-link="" data-doc-keywords="質問集 話題 お題 一覧 読む" href="omoi-for-question-catalog.html">質問とお題を探す</a>
+            </div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">使い方</p><a data-doc-link="" href="omoi-for-series.html">4つのシリーズ</a><a data-doc-link="" href="omoi-for-levels.html">質問の深さと進め方</a><a data-doc-link="" href="omoi-for-question.html">カードとゲームの操作</a><a data-doc-link="" href="omoi-for-safety.html">安全な使い方</a></div>
+              <p class="docs-group-label">使い方</p>
+              <a data-doc-link="" href="omoi-for-levels.html">質問の深さと進め方</a>
+              <a data-doc-link="" href="omoi-for-question.html">カードとゲームの操作</a>
+              <a data-doc-link="" data-doc-keywords="オンライン 遠距離 通話 別端末" href="omoi-for-live.html">Omoi Live</a>
+            </div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">開発資料</p><a data-doc-link="" href="omoi-for-technical.html">技術仕様</a></div>
+              <p class="docs-group-label">シリーズ別の遊び方</p>
+              <a data-doc-link="" data-doc-keywords="カップル 恋人" href="omoi-for-couples-guide.html">Couples</a>
+              <a data-doc-link="" data-doc-keywords="家族 友だち 友達 友人 ファミリー" href="omoi-for-us-guide.html">Us</a>
+              <a data-doc-link="" data-doc-keywords="アダルツ 同意" href="omoi-for-adults-guide.html">Adults（大人向け）</a>
+              <a data-doc-link="" data-doc-keywords="ひとり セルフケア 一人" href="omoi-for-self-care-guide.html">Self-Care</a>
+            </div>
             <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">ヘルプ</p><a data-doc-link="" href="omoi-for-help.html">ヘルプ</a></div>
+              <p class="docs-group-label">機能から探す</p>
+              <a data-doc-link="" href="omoi-for-live.html#join">招待リンク・ルームコード</a>
+              <a data-doc-link="" data-doc-keywords="開始 そろった ホスト" href="omoi-for-live.html#start">合流したあとの操作</a>
+              <a data-doc-link="" data-doc-keywords="回答 公開範囲 送り直す" href="omoi-for-live.html#reveal">答えが見えるタイミング</a>
+              <a data-doc-link="" href="omoi-for-couples-guide.html#talk">ふたりの話</a>
+              <a data-doc-link="" href="omoi-for-couples-guide.html#advice">恋の相談室</a>
+              <a data-doc-link="" href="omoi-for-couples-guide.html#quiz">ふたりクイズの得点</a>
+              <a data-doc-link="" href="omoi-for-us-guide.html#solo">ひとりじめ</a>
+              <a data-doc-link="" href="omoi-for-us-guide.html#split">ぴったり半分</a>
+              <a data-doc-link="" data-doc-keywords="得点 計算 勝利条件 満点" href="omoi-for-us-guide.html#score">なんて答える？の勝ち方</a>
+              <a data-doc-link="" href="omoi-for-levels.html#section-3">質問とお題の収録数</a>
+              <a data-doc-link="" href="omoi-for-question.html#section-3">パスする方法</a>
+              <a data-doc-link="" data-doc-keywords="フォント サイズ" href="omoi-for-accessibility.html#size">表示設定・文字の大きさ</a>
+              <a data-doc-link="" data-doc-keywords="履歴 プライバシー データ 削除" href="omoi-for-safety.html#section-3">回答・下書きの保存と削除</a>
+              <a data-doc-link="" data-doc-keywords="再開 再接続 復帰" href="omoi-for-live.html#rejoin">接続が切れたとき</a>
+            </div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">安全と使いやすさ</p>
+              <a data-doc-link="" href="omoi-for-safety.html">安全な使い方</a>
+              <a data-doc-link="" href="omoi-for-accessibility.html">アクセシビリティ</a>
+            </div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">データと開発</p>
+              <a data-doc-link="" href="omoi-for-data.html">データ構造</a>
+              <a data-doc-link="" href="omoi-for-editorial.html">編集方針</a>
+              <a data-doc-link="" href="omoi-for-technical.html">技術仕様</a>
+              <a data-doc-link="" data-doc-keywords="テスト" href="omoi-for-validation.html">検証と公開</a>
+            </div>
+            <div class="docs-group" data-doc-group="">
+              <p class="docs-group-label">参加とヘルプ</p>
+              <a data-doc-link="" data-doc-keywords="報告 提案 修正 GitHub" href="omoi-for-contributing.html">改善に参加する</a>
+              <a data-doc-link="" data-doc-keywords="FAQ トラブル 困ったとき" href="omoi-for-help.html">ヘルプ</a>
+            </div>
           </div>
         </details>
       </aside>
       <main class="docs-main" id="docs-content">
         <div class="docs-page-heading">
           <header class="docs-hero docs-hero--overview">
-            <div>
-              <h1>使い方と資料</h1>
-              <p class="docs-lead">質問カードのめくり方、ゲームのルール、招待リンクの送り方、回答がどこに残るかを案内します。</p>
-            </div>
+            <h1>使い方と資料</h1>
+            <p class="docs-lead">ひとりで一日を振り返るときも、家族や友だちと集まるときも。Omoi for Seriesの4つのシリーズから、人数と手元のスマホに合う遊び方を選べます。</p>
+            <div class="docs-hero-actions"><a class="button primary external" href="https://omoi-for.viuk-light.org/">シリーズを選ぶ</a><a class="text-link has-arrow" href="omoi-for-question-catalog.html">質問とお題を探す</a></div>
           </header>
         </div>
         <aside class="page-toc">
-          <details open="">
+          <details open>
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#section-1">資料を探す</a><a href="#section-2">質問とお題の数</a><a href="#section-3">関連リンク</a></nav>
+            <nav aria-label="ページ内の目次">
+              <a href="#by-task">やりたいことから探す</a>
+              <a href="#section-1">資料を探す</a>
+              <a href="#section-2">質問とお題の数</a>
+              <a href="#section-3">参照元と関連リンク</a>
+            </nav>
           </details>
         </aside>
         <div class="docs-article">
           <nav aria-label="目的から資料を選ぶ" class="docs-purpose-list">
-            <a href="omoi-for-getting-started.html"><strong>はじめる</strong><span>人数とスマホの台数から選ぶ</span></a>
-            <a href="omoi-for-question.html"><strong>操作を調べる</strong><span>次の質問やゲームに進む</span></a>
-            <a href="omoi-for-help.html"><strong>困ったとき</strong><span>読み込みや接続を確認する</span></a>
+            <a href="omoi-for-getting-started.html"><strong>はじめる</strong><span>スマホ1台で遊ぶ</span></a>
+            <a href="omoi-for-live.html"><strong>招待する</strong><span>各自の端末で合流する</span></a>
+            <a href="omoi-for-help.html"><strong>困ったとき</strong><span>接続・再開を確認する</span></a>
           </nav>
-          <section class="docs-page-content">
+          <section class="docs-page-content docs-page-content--overview">
+            <section>
+              <h2 id="by-task">やりたいことから探す</h2>
+              <table class="spec-table">
+                <tbody>
+                  <tr><th scope="row">ひとりで考えたい</th><td><a href="omoi-for-self-care-guide.html">Self-Careで1枚だけ読む</a>。答えを書く欄はありません。</td></tr>
+                  <tr><th scope="row">ふたりで話したい</th><td><a href="omoi-for-couples-guide.html#talk">Couplesで同じ問いに答える</a>。相手がどう考えるかを予想する遊び方もあります。</td></tr>
+                  <tr><th scope="row">本音を当て合いたい</th><td><a href="omoi-for-couples-guide.html#quiz">ふたりクイズで三択を作る</a>。それぞれのスマホで参加します。</td></tr>
+                  <tr><th scope="row">家族や友だちと遊びたい</th><td><a href="omoi-for-us-guide.html">Usの3つのゲームを比べる</a>。2〜6人で、1台を回しても遊べます。</td></tr>
+                  <tr><th scope="row">大人のふたりで話したい</th><td><a href="omoi-for-adults-guide.html">Adultsを始める前の確認</a>。Liteにも性や身体についての直接的な表現があります。</td></tr>
+                  <tr><th scope="row">招待を受け取った</th><td><a href="omoi-for-live.html#join">リンクや6文字のコードで合流する</a>。部屋を作った人にシリーズ名を確認してください。</td></tr>
+                  <tr><th scope="row">答えが残るか知りたい</th><td><a href="omoi-for-safety.html#section-3">端末とサーバーに残る情報を確認する</a>。カードを読むだけのときと、部屋に回答を送るときで変わります。</td></tr>
+                </tbody>
+              </table>
+            </section>
             <section>
               <h2 id="section-1">資料を探す</h2>
-              <p>スマホ1台をみんなで使うときと、ひとりずつ自分のスマホで遊ぶときで、答え方や得点の計算が変わります。</p>
-              <div class="docs-index">
-                <a href="omoi-for-details.html"><strong>Omoi for Seriesについて</strong><span>ゲームと質問カード、Omoiとの違い</span></a>
-                <a href="omoi-for-getting-started.html"><strong>Omoi for Seriesをはじめる</strong><span>1台で遊ぶ・部屋に招待する</span></a>
-                <a href="omoi-for-series.html"><strong>4つのシリーズ</strong><span>Couples・Us・Adults・Self-Care</span></a>
-                <a href="omoi-for-levels.html"><strong>質問の深さと進め方</strong><span>LiteとDeepの選び方、収録数</span></a>
-                <a href="omoi-for-question.html"><strong>カードとゲームの操作</strong><span>次へ進む・パスする・終わる</span></a>
-                <a href="omoi-for-safety.html"><strong>安全な使い方</strong><span>話したくないとき、答えや得点の扱い</span></a>
-                <a href="omoi-for-technical.html"><strong>技術仕様</strong><span>アプリの構成とデータの確認方法</span></a>
-                <a href="omoi-for-help.html"><strong>ヘルプ</strong><span>途中から再開する・不具合を報告する</span></a>
+              <h3>はじめに</h3>
+              <div class="docs-index" data-doc-overview-index="">
+                <a href="omoi-for-details.html"><strong>Omoi for Seriesについて</strong><span>Omoiとの違いと、遊ぶ前に決めること</span></a>
+                <a href="omoi-for-getting-started.html"><strong>はじめる</strong><span>初回の案内から最初の1問まで</span></a>
+                <a href="omoi-for-series.html"><strong>4つのシリーズ</strong><span>人数・端末・遊びたい気分で選ぶ</span></a>
+                <a href="omoi-for-question-catalog.html"><strong>質問とお題を探す</strong><span>相手や話題から読める10の質問集とゲームガイド</span></a>
+              </div>
+              <h3>使い方</h3>
+              <div class="docs-index" data-doc-overview-index="">
+                <a href="omoi-for-levels.html"><strong>質問の深さと進め方</strong><span>Lite・Deepと深掘りの違い、収録数</span></a>
+                <a href="omoi-for-question.html"><strong>カードとゲームの操作</strong><span>めくる、戻る、渡す、パスする</span></a>
+                <a href="omoi-for-live.html"><strong>Omoi Live</strong><span>部屋の作成、招待、合流、再接続</span></a>
+              </div>
+              <h3>シリーズ別の遊び方</h3>
+              <div class="docs-index" data-doc-overview-index="">
+                <a href="omoi-for-couples-guide.html"><strong>Couples</strong><span>ふたりの話、恋の相談室、ふたりクイズ</span></a>
+                <a href="omoi-for-us-guide.html"><strong>Us</strong><span>3つのゲームと勝つための点数</span></a>
+                <a href="omoi-for-adults-guide.html"><strong>Adults（大人向け）</strong><span>話題の確認、送信の取り消しとパス</span></a>
+                <a href="omoi-for-self-care-guide.html"><strong>Self-Care</strong><span>ひとりで一日を振り返る</span></a>
+              </div>
+              <h3>安全と使いやすさ</h3>
+              <div class="docs-index" data-doc-overview-index="">
+                <a href="omoi-for-safety.html"><strong>安全な使い方</strong><span>答えたくないとき、公開範囲と保存期間</span></a>
+                <a href="omoi-for-accessibility.html"><strong>アクセシビリティ</strong><span>文字の大きさ、配色、キーボード操作</span></a>
+              </div>
+              <h3>データと開発</h3>
+              <div class="docs-index" data-doc-overview-index="">
+                <a href="omoi-for-data.html"><strong>データ構造</strong><span>原文と表示文、出典、質問IDの対応</span></a>
+                <a href="omoi-for-editorial.html"><strong>編集方針</strong><span>質問・選択肢・追加の問いの見直し方</span></a>
+                <a href="omoi-for-technical.html"><strong>技術仕様</strong><span>アプリの構成、出題とルームの仕組み</span></a>
+                <a href="omoi-for-validation.html"><strong>検証と公開</strong><span>データと実画面を確かめる手順</span></a>
+              </div>
+              <h3>参加とヘルプ</h3>
+              <div class="docs-index" data-doc-overview-index="">
+                <a href="omoi-for-contributing.html"><strong>改善に参加する</strong><span>質問の提案、表示の報告、変更の確認</span></a>
+                <a href="omoi-for-help.html"><strong>ヘルプ</strong><span>読み込み・参加・再開で困ったとき</span></a>
               </div>
             </section>
             <section>
               <h2 id="section-2">質問とお題の数</h2>
               <table class="spec-table">
                 <tbody>
-                  <tr>
-                    <th scope="row"><a href="omoi-for-couples.html">Couples</a></th>
-                    <td>「ふたりの話」は116問、「恋の相談室」は32件。「ふたりクイズ」は10テーマ、全100問です。</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="omoi-for-us.html">Us</a></th>
-                    <td>「なんて答える？」はだれとでも64問、家族166問、友人150問の合計380問。「ひとりじめ」と「ぴったり半分」は各12題。</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="omoi-for-adults.html">Adults（大人）</a></th>
-                    <td>Liteは37組、Deepは66組。表と裏の質問を合わせて1組と数えます。</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="omoi-for-self-care.html">Self-Care</a></th>
-                    <td>LiteとDeepが32問ずつ、合計64問です。</td>
-                  </tr>
+                  <tr><th scope="row"><a href="omoi-for-couples-guide.html">Couples</a></th><td>「ふたりの話」は116問、「恋の相談室」は32件。「ふたりクイズ」は10テーマに10問ずつ、全100問です。</td></tr>
+                  <tr><th scope="row"><a href="omoi-for-us-guide.html">Us</a></th><td>「なんて答える？」は、だれとでも64問、家族166問、友人150問の計380問です。「ひとりじめ」と「ぴったり半分」は同じ12題を使います。</td></tr>
+                  <tr><th scope="row"><a href="omoi-for-adults-guide.html">Adults（大人向け）</a></th><td>Liteは37組、Deepは66組。表の質問と裏の質問を合わせて1組です。</td></tr>
+                  <tr><th scope="row"><a href="omoi-for-self-care-guide.html">Self-Care</a></th><td>LiteとDeepが各32問、合計64問です。</td></tr>
                 </tbody>
               </table>
-              <p>裏の質問や、恋愛相談のあとの追加質問は収録数に含めていません。</p>
+              <p>裏の質問や相談の続きは別の1問として数えません。<a href="omoi-for-data.html#counts">データごとの数え方を読む</a></p>
             </section>
             <section>
-              <h2 id="section-3">関連リンク</h2>
-              <div class="link-list"><a href="https://omoi-for.viuk-light.org/">Omoi for Seriesを開く</a><a href="https://omoi-for.viuk-light.org/howto.html">アプリの使い方</a><a href="omoi-for.html">質問カードやクイズを試す</a><a href="https://github.com/VIUK-Light/Omoi-for-Series">ソースコード</a></div>
+              <h2 id="section-3">参照元と関連リンク</h2>
+              <p>2026年12月26日に<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/959a9b940118671631386c636dd5c27739de7098">公開元のmain（959a9b9）</a>で操作名と収録数を確認しました。社会や倫理の問い、授業での利用については<a href="omoi-docs.html">Omoiの資料</a>をご覧ください。</p>
+              <div class="link-list"><a class="external" href="https://omoi-for.viuk-light.org/howto.html">アプリの使い方</a><a class="external" href="https://omoi-for.viuk-light.org/terms.html">利用規約</a><a href="status.html">稼働状況</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series">ソースコード</a></div>
             </section>
           </section>
-          <nav aria-label="前後の資料" class="document-pagination"><span></span><a href="omoi-for-details.html"><span>次の資料</span><strong>Omoi for Seriesについて</strong></a></nav>
+          <nav aria-label="前後の資料" class="document-pagination">
+            <span></span>
+            <a href="omoi-for-details.html"><span>次の資料</span><strong>Omoi for Seriesについて</strong></a>
+          </nav>
         </div>
       </main>
     </div>
-    <footer class="docs-footer"><span>© 2026 VIUK-Light</span><nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">プライバシー</a></nav>
+    <footer class="docs-footer">
+      <span>© 2026 VIUK-Light</span>
+      <nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">プライバシー</a></nav>
     </footer>
   </body>
 </html>

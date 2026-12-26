@@ -23,7 +23,7 @@
   <meta name="twitter:image:alt" content="白い背景に「Omoi v3」「Omoiを伝え合おう」の文字。">
     <link href="https://viuk-light.org/omoi-technical.html" rel="canonical"/>
     <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
-    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20260913-layout-3"></script>
+    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/><script defer="" src="docs.js?v=20261226-search"></script>
   <link rel="stylesheet" href="site-brand.css?v=20261218">
 </head>
   <body class="docs-body" data-product="omoi">
@@ -52,7 +52,14 @@
               <a data-doc-link="" href="omoi-question.html#section-3">読みやすさ（ふりがな・読み上げ）</a>
               <a data-doc-link="" href="omoi-question.html#section-4">共有・印刷</a>
               <a data-doc-link="" href="omoi-getting-started.html#section-11">質問データベース</a>
-              <a data-doc-link="" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" data-doc-keywords="質問報告 誤字 Workspace ワークスペース" href="omoi-contributing.html#section-2">問いを報告</a>
+              <a data-doc-link="" href="omoi-getting-started.html#first-visit">初回の案内</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
+              <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
+              <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
+              <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
+              <a data-doc-link="" data-doc-keywords="Workspace ワークスペース VIUK-Cards" href="omoi-data.html#workspace">質問データの公開差分</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">データと品質</p><a data-doc-link="" href="omoi-question-catalog.html">質問カタログ</a><a data-doc-link="" href="omoi-data.html">データ構造</a><a data-doc-link="" href="omoi-editorial.html">編集方針</a><a data-doc-link="" href="omoi-accessibility.html">アクセシビリティ</a><a data-doc-link="" href="omoi-validation.html">検証と公開</a><a aria-current="page" data-doc-link="" href="omoi-technical.html">技術仕様</a><a data-doc-link="" href="omoi-safety.html">安全設計</a></div>
@@ -89,11 +96,11 @@
                   </tr>
                   <tr>
                     <th scope="row">質問データ</th>
-                    <td><code>データ/質問/</code>の<code>level2.json</code>・<code>level3.json</code>・<code>level4.json</code></td>
+                    <td><code>データ/質問/</code>の<code>level2.json</code>・<code>level3.json</code>・<code>level4.json</code>が原本です。アプリは<a href="omoi-data.html#workspace"><code>workspace.json</code>の公開差分</a>を読み込みます。</td>
                   </tr>
                   <tr>
                     <th scope="row">対話モード・質問報告</th>
-                    <td><code>omoi-live/</code>のCloudflare Workersがルーム接続と報告を扱い、Durable Objectsがルームの状態を保持します</td>
+                    <td><code>omoi-live/</code>のCloudflare Workersがルーム接続と質問報告を受け付けます。ルームの状態はDurable Objects、質問報告は運営者のWorkspaceで管理します</td>
                   </tr>
                   <tr>
                     <th scope="row">配信</th>
@@ -135,11 +142,11 @@
               <p>質問データベースは<code>画面/データベース/</code>、印刷用の画面は<code>画面/印刷/</code>にあります。</p>
               <h3>選択内容を渡す</h3>
               <p>深さを一つ選ぶ通常の質問カードは、<code>level</code>に2・3・4のいずれかを指定します。個別の問いを共有するリンクには、さらに問いの<code>id</code>が入ります。学校・若者向けと自分で選ぶでは、選択条件から出題対象を組み立てます。確認画面で除外した問いは、カテゴリーからも個別選択からも外れます。</p>
-              <p>質問データベースの一覧とフィルタは索引データを使います。本文や補助、印刷に必要な項目は対応するデータから読み込みます。サイトのカタログは、正本から同期した版ごとのJSONを直接表示します。<a href="omoi-data.html">データ構造を読む</a></p>
+              <p>質問データベースの一覧とフィルタは索引データを使います。本文や補助、印刷に必要な項目は対応するデータから読み込みます。アプリはレベル別の原本に<a href="omoi-data.html#workspace">Workspaceからの公開差分</a>を適用します。サイトのカタログは、同期した版ごとの原本を直接表示します。<a href="omoi-data.html">データ構造を読む</a></p>
             </section>
             <section>
               <h2 id="section-3">質問データ</h2>
-              <p>2026年12月20日公開のOmoi v3.0.2の質問JSONを集計しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/cef78eee0e399f01dcff3265c1d8fe0eb88287c6">参照コミット cef78ee</a></p>
+              <p>2026年12月26日確認の公開元mainの質問JSONを集計しました。<a class="external" href="https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970">参照コミット fa1f4e3</a></p>
               <table class="spec-table">
                 <tbody>
                   <tr>
@@ -200,35 +207,39 @@
               <table class="spec-table">
                 <thead><tr><th scope="col">段階</th><th scope="col">サーバー側の判定と参加者が受け取る内容</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">待機</th><td>接続中の参加者と準備状況を共有します。接続中の全員が準備すると最初の問いに進みます。</td></tr>
+                  <tr><th scope="row">待機</th><td>接続中の参加者と準備状況を共有します。2人以上が接続し、接続中の全員が準備すると最初の問いに進みます。</td></tr>
                   <tr><th scope="row">記入</th><td>回答済みかどうかは共有します。送信した本文は、一斉表示の前は本人の画面にだけ表示します。「書かずに済ませる」も回答済みとして数えます。</td></tr>
                   <tr><th scope="row">一斉表示</th><td>接続中の全員が送信または見送りを済ませると、参加者に回答を表示します。全員が確認すると次へ進み、最後の問いなら終了します。</td></tr>
-                  <tr><th scope="row">切断と再入室</th><td>切断した参加者を待ち人数から外し、進行できるか判定し直します。再入室した参加者には現在の段階を送ります。</td></tr>
+                  <tr><th scope="row">切断と再入室</th><td>一斉公開や次の問いに進む前に、切断した参加者の再接続を最大20秒待ちます。「自分だけ退出する」を選んだ人はすぐに待ち人数から外します。再入室した参加者には現在の段階を送ります。</td></tr>
                   <tr><th scope="row">終了</th><td>参加者からの終了か最後の問いの完了で、ルームの保存データを削除します。終了を通知して接続を閉じます。無操作時の削除もルーム側で行います。</td></tr>
                 </tbody>
               </table>
               <h3>授業モードの進行と公開範囲</h3>
-              <p>授業ルームでは、教師用リンクで入った教師が開始・締め切り・公開・次の問い・終了を操作します。児童・生徒は参加者用リンクかルームコードで入室し、手元の端末で回答します。</p>
-              <p>サーバーは受信者ごとに回答の閲覧可否を判定します。クラス全体で回答を集める場合、「クラス全員」に切り替えた後に初めて送信された回答が、教師の公開操作でクラスに表示されます。教師が回答を拡大したときも、その回答を閲覧できる画面にだけ表示します。</p>
-              <p>グループ討議では、締め切り後に同じグループの児童・生徒が回答を読み、メッセージを交換できます。投影は参加枠を使わない表示専用の接続で、問い・場面文とクラスに公開済みの回答を受け取ります。</p>
+              <p>授業ルームでは、教師用リンクで入った教師が開始・締め切り・公開・次の問い・終了を操作します。児童・生徒は参加者用リンクかルームコードで入室し、手元の端末で回答します。教師1名・児童生徒40名までで、再入室には元の参加枠を使います。作成時に<code>rosterNumberRequired</code>を有効にすると1〜999の名簿番号が必要です。番号は教師だけに表示されます。</p>
+              <p>サーバーは受信者ごとに回答の閲覧可否を判定します。クラス全体で回答を集める場合、「クラス全員」に切り替えた後に初めて送信された回答が、教師の公開操作でクラスに表示されます。「回答を見る」は教師だけが使えます。共有表示の対象は、現在の問いで、対象のクラスやグループにすでに公開されている回答です。</p>
+              <p>グループ討議では、締め切り後に同じグループの児童・生徒が回答を読み、メッセージを交換できます。教師は全グループを確認し、選択したグループに投稿できます。投影は参加枠を使わない表示専用の接続で、問い・場面文とクラスに公開済みの回答を受け取ります。</p>
               <p>Liveの表示用ふりがなは、配信前に質問と読みのデータから生成します。ルームでは読みが有効になったときに、場面文と問いに対応する読みを取得します。該当データがある箇所を、本文とルビに分けて表示します。<a href="omoi-live.html#reading-settings">操作画面での読みやすさ設定</a></p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/omoi-live/README.md">Omoi Liveの実装資料</a><a href="omoi-live.html">Omoi Liveの使い方</a><a href="omoi-live.html#classroom-live">授業モードの操作</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/omoi-live/README.md">Omoi Liveの実装資料</a><a href="omoi-live.html">Omoi Liveの使い方</a><a href="omoi-live.html#classroom-live">授業モードの操作</a></div>
             </section>
             <section>
               <h2 id="section-5">データとプライバシー</h2>
+              <h3>通常の質問カード</h3>
               <p>通常の質問カードでは、進行状況をブラウザ内に最長7日間保存します。表示設定やふりがな設定も、使っているブラウザに保存します。</p>
-              <p>Omoi LiveはWebSocketでルームの状態を同期します。書いた回答は公開範囲に応じた表示のために一時保持し、ルーム終了時または3時間無操作後に削除します。対話モードは参加者の誰でも、授業モードは教師が終了できます。授業モードでは、次の問いに進むと、前の回答は児童・生徒の画面と投影画面に表示されなくなります。授業中は教師だけが前の回答を履歴で確認できます。グループ内のメッセージは問いが変わると削除されます。教師が保存したCSVや参加者が撮ったスクリーンショットは、ルームの削除後も端末に残ります。</p>
-              <p>ルーム作成・入室や問いの報告では、Cloudflare Turnstileで不正利用を防ぎます。報告内容は公開GitHub Issueになります。<a class="external" href="https://omoi.viuk-light.org/画面/案内/terms.html#section-9">Omoiの利用規約を読む</a></p>
-              <p>通常カードの進行と表示設定はブラウザ、ルームの再入室情報はタブ内のセッションに保持します。ルームの回答やニックネームは、ルームの進行・表示のためサーバーに保持し、終了時または無操作による期限切れで削除します。報告フォームから送信する内容は、ルームの進行データとは別に公開Issueへ届きます。</p>
+              <h3>Omoi Liveのルーム</h3>
+              <p>Omoi LiveはWebSocketでルームの状態を同期します。再入室に使う情報は参加したタブのセッションに保持します。ニックネームと回答は公開範囲に応じた表示のために一時保持し、ルーム終了時または3時間無操作後に削除します。対話モードは参加者の誰でも、授業モードは教師が終了できます。授業モードでは、次の問いに進むと、前の回答は児童・生徒の画面と投影画面に表示されなくなります。授業中は教師だけが前の回答を履歴で確認できます。グループ内のメッセージは問いが変わると削除されます。教師が保存したCSVや参加者が撮ったスクリーンショットは、ルームの削除後も端末に残ります。</p>
+              <h3 id="workspace-reports">運営者のWorkspaceへの質問報告</h3>
+              <p>質問報告の<code>POST /api/report-question</code>は、送信頻度とTurnstileの確認を経て、質問ID・レベル・理由・補足だけを運営者のWorkspaceに転送します。質問文、回答、URL、端末ID、IPアドレス、認証トークンは受信箱に転送しません。Workspaceで受け付けられなかった場合はHTTP 503を返します。<a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/omoi-live/README.md#質問報告">質問報告の実装</a></p>
+              <p>質問報告は非公開です。ルームの終了とは別に、受け付けから30日を過ぎた報告を毎日削除します。<a href="omoi-data.html#workspace">質問カードに反映される公開差分</a>には、報告の補足や送信記録は含まれません。</p>
+              <div class="link-list"><a href="omoi-contributing.html#section-2">アプリから報告する手順</a><a class="external" href="https://omoi.viuk-light.org/画面/案内/質問報告ポリシー.html">質問報告ポリシー</a><a class="external" href="https://omoi.viuk-light.org/画面/案内/terms.html#section-9">利用規約の第9条</a></div>
             </section>
             <section>
               <h2 id="section-6">正本とライセンス</h2>
               <ul>
-                <li>新規v3のコード・変更差分・文書は、PolyForm Perimeter 1.0.1を基にしたOmoi v3 Perimeter Attribution License 1.0です。<a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/LICENSE">LICENSE</a> · <a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/NOTICE">NOTICE</a></li>
-                <li>既存v2のコードと継承部分はMIT Licenseです。<a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/LICENSE-MIT">LICENSE-MIT</a></li>
+                <li>新規v3のコード・変更差分・文書は、PolyForm Perimeter 1.0.1を基にしたOmoi v3 Perimeter Attribution License 1.0です。<a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/LICENSE">LICENSE</a> · <a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/NOTICE">NOTICE</a></li>
+                <li>既存v2のコードと継承部分はMIT Licenseです。<a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/LICENSE-MIT">LICENSE-MIT</a></li>
                 <li>既存の質問・場面・解説などと、その引用・翻案にあたる要点などはCC BY-SA 4.0です。<a class="external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
               </ul>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/画面/選択/select.html">選び方の画面</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/cef78eee0e399f01dcff3265c1d8fe0eb88287c6/スクリプト/question.js">この版の質問表示ロジック</a><a href="omoi-validation.html">検証と公開</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/画面/選択/select.html">選び方の画面</a><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/fa1f4e3f4d5315850574e4fa5189946cb9013970/スクリプト/question.js">この版の質問表示ロジック</a><a href="omoi-validation.html">検証と公開</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination"><a href="omoi-validation.html"><span>前の資料</span><strong>検証と公開</strong></a><a href="omoi-safety.html"><span>次の資料</span><strong>安全設計</strong></a></nav>

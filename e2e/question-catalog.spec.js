@@ -118,6 +118,7 @@ test('all catalog versions show their own records and provenance', async ({ page
     }
     await expect(page.locator('#questionVersionSource a').first()).toHaveAttribute('href', `https://github.com/VIUK-Light/Omoi/tree/${entry.commit}`);
   }
+  await select.selectOption('v0.1.0');
   await expect(page.getByLabel('話題カテゴリ / Level').locator('option[value="1"]')).toHaveText('Level 1');
   await expect(page.getByText('問いの要点', { exact: true })).toHaveCount(0);
   await expect(page.locator('#questionVersionNote')).toContainText('IDの重複');
@@ -136,6 +137,19 @@ test('all catalog versions show their own records and provenance', async ({ page
   await select.selectOption('v0.1.0');
   await expect(page.getByLabel('上位分類 / category')).toHaveValue('');
   await expect(page.getByLabel('キーワード', { exact: true })).toHaveValue('contact-002');
+});
+
+test('the main snapshot linked from the Omoi overview resolves without falling back to Beta', async ({ page }) => {
+  await page.goto('/omoi-docs.html');
+  const link = page.locator('main a[href*="?version=main-"]');
+  const id = new URL(await link.getAttribute('href'), page.url()).searchParams.get('version');
+  const entry = versions.versions.find(version => version.id === id);
+  expect(entry).toBeDefined();
+  await link.click();
+  await expect(page.locator('#questionVersion')).toHaveValue(id);
+  await expect(page.locator('#questionVersionSource')).toContainText(entry.label);
+  await expect(page.locator('#questionVersionSource')).toContainText('branch: main');
+  await expect(page.locator('#questionResultCount')).toHaveText(`${entry.total}件中 36件を表示`);
 });
 
 test('version links, reload and browser history restore the selected snapshot', async ({ page }) => {
