@@ -185,7 +185,7 @@ def snapshot(previous=None):
                      json_matches(lambda x: x.get("ok") is True and x.get("testMode") is False
                                   and x.get("turnstileConfigured") is True and x.get("rateLimiterOk") is True)),
         "omoiForLive": ("https://omoi-for-us-online.omoi-live.workers.dev/api/config", "application/json",
-                        json_matches(lambda x: x.get("liveProtocol") == 3 and x.get("turnstileEnabled") is True), SERIES.rstrip("/")),
+                        json_matches(lambda x: x.get("liveProtocol") == 4 and x.get("turnstileEnabled") is True), SERIES.rstrip("/")),
         **{key: (SERIES + "shared/questions/" + name + ".json", "application/json",
                  json_matches(question_file("us" if key == "usEveryone" else name)))
            for key, name in (("couples", "couples"), ("us", "us"), ("usEveryone", "us-everyone"),

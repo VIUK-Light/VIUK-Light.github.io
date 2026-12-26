@@ -60,6 +60,26 @@ class PublicStatus(unittest.TestCase):
         self.assertEqual(self.probe(Response(b"[]")), "degraded")
         self.assertEqual(self.probe(Response(b'{"ok":true}', url="https://elsewhere.invalid/")), "degraded")
 
+    def test_snapshot_requires_current_series_live_protocol_and_turnstile(self):
+        live_url = "https://omoi-for-us-online.omoi-live.workers.dev/api/config"
+        for body, expected in (
+            (b'{"liveProtocol":4,"turnstileEnabled":true}', "operational"),
+            (b'{"liveProtocol":3,"turnstileEnabled":true}', "degraded"),
+            (b'{"liveProtocol":5,"turnstileEnabled":true}', "degraded"),
+            (b'{"liveProtocol":"4","turnstileEnabled":true}', "degraded"),
+            (b'{"liveProtocol":4,"turnstileEnabled":false}', "degraded"),
+            (b'{"liveProtocol":4}', "degraded"),
+            (b'{', "degraded"),
+        ):
+            def sample(url, media, validator, origin=None):
+                if url != live_url:
+                    return "unknown", 0
+                return status.probe(url, media, validator, origin,
+                                    opener=lambda *_, **__: Response(body, url=url)), 0
+
+            with self.subTest(body=body), patch.object(status, "timed_probe", side_effect=sample):
+                self.assertEqual(status.snapshot()["checks"]["omoiForLive"], expected)
+
     def test_stale_or_ambiguous_probe_does_not_prove_outage(self):
         for code in (401, 403, 429, 500, 503):
             error = HTTPError(TEST_URL, code, "test", None, None)
