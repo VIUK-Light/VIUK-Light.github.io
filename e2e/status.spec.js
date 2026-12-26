@@ -85,6 +85,35 @@ test('degraded, unknown and operational checks stay distinct', async ({ page }) 
   await expect(page.locator('[data-status-check=omoiForLive]')).toHaveText('正常');
 });
 
+test('failures show the category shared with the team dashboard', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  const failed = { omoi: 'down', omoiLive: 'slow', omoiForLive: 'mismatch', omoiData: 'other', omoiFor: 'toString' };
+  const checks = { ...allNormal, ...Object.fromEntries(Object.keys(failed).map((key) => [key, 'degraded'])) };
+  await page.route(snapshotUrl, (route) =>
+    route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: {
+        schemaVersion: 1,
+        checkedAt: new Date().toISOString(),
+        checks,
+        // A category without a failed check must not turn a healthy item into an outage.
+        faults: { ...failed, website: 'down' },
+      },
+    }),
+  );
+  await page.goto('/status.html');
+  await page.getByRole('button', { name: 'すべて開く' }).click();
+  const badge = (key) => page.locator('[data-status-check=' + key + ']');
+  await expect(badge('omoi')).toHaveText('停止・接続エラー');
+  await expect(badge('omoiLive')).toHaveText('応答遅延');
+  await expect(badge('omoiForLive')).toHaveText('通信仕様の不一致');
+  await expect(badge('omoiData')).toHaveText('内容・動作の異常');
+  await expect(badge('omoiFor')).toHaveText('応答を確認できず');
+  await expect(badge('website')).toHaveText('正常');
+  await expect(page.locator('#status-description')).toContainText('Live 設定 API（共通）：通信仕様の不一致');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test('stale status displays the last observation without carrying forward green checks', async ({ page }) => {
   await serveSnapshot(page, allNormal, new Date(Date.now() - 11 * 60 * 1000).toISOString());
   await page.goto('/status.html');

@@ -10,6 +10,13 @@
   const freshness = 2 * interval;
   const $ = (selector) => document.querySelector(selector);
   const labels = { operational: '正常', degraded: '応答を確認できず', unknown: '未計測' };
+  // The same categories as the team dashboard. Snapshots without one keep the general label.
+  const faultLabels = {
+    down: '停止・接続エラー',
+    slow: '応答遅延',
+    mismatch: '通信仕様の不一致',
+    other: '内容・動作の異常',
+  };
   const historyLabels = { ...labels, resolved: '解決済み' };
   const names = {
     website: '公式サイト表示',
@@ -94,6 +101,7 @@
   const verdict = (values, key) => typeof values === 'string' ? values[columns[key]] : values[key];
   let current = {};
   let durations = {};
+  let faults = {};
   let expiry;
 
   const expanded = new Set();
@@ -142,11 +150,16 @@
     }
     return result;
   }
+  const faultLabel = (key) =>
+    current[key] === 'degraded' && Object.hasOwn(faultLabels, faults[key]) ? faultLabels[faults[key]] : null;
   const keysFor = () => [...new Set(groups.flatMap((g) => g[2]))];
-  function failedChecks(isFailed) {
+  function failedChecks(isFailed, reason = () => null) {
     return groups
       .flatMap(([id, name, keys]) => {
-        const failed = keys.filter(isFailed).map((key) => names[key]);
+        const failed = keys.filter(isFailed).map((key) => {
+          const why = reason(key);
+          return names[key] + (why ? '：' + why : '');
+        });
         if (!failed.length || id === 'website') return failed;
         return name + '（' + failed.join('、') + '）';
       })
@@ -179,7 +192,7 @@
           ? '現在、確認されている障害はありません。'
           : ''
         : overall === 'degraded'
-          ? failedChecks((k) => current[k] === 'degraded')
+          ? failedChecks((k) => current[k] === 'degraded', faultLabel)
           : '正常 ' + count('operational') + '件　未計測 ' + count('unknown') + '件');
   }
   function intervalStats(start, now) {
@@ -351,7 +364,8 @@
       const shortName = names[key].split(' · ').at(-1);
       const label = element('div', 'title', shortName);
       const badge = element('span', 'state ' + readings[key],
-        readings !== current && readings[key] === 'degraded' ? '異常あり' : historyLabels[readings[key]]);
+        readings !== current && readings[key] === 'degraded' ? '異常あり'
+          : (readings === current && faultLabel(key)) || historyLabels[readings[key]]);
       badge.dataset.statusCheck = key;
       badge.dataset.state = readings[key];
       const meta = element('span', 'meta');
@@ -460,6 +474,7 @@
       $('#status-checked-at').dateTime = data.checkedAt;
       $('#status-checked-at').textContent = lastChecked.format(at);
       durations = data.elapsedMs || {};
+      faults = data.faults || {};
       current = {};
       const latest = {};
       for (const key of keysFor()) {
