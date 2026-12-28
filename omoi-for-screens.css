@@ -1,14 +1,14 @@
-/* On Home and Projects only the unused bottom of each v3 screen is cropped. */
+/* Frame the menus on Home and keep all five series visible in Projects. */
 .for-screenshot-card, .for-directory-screen {
   display: block;
   background: #fff;
   overflow: hidden;
-  aspect-ratio: 390 / 646;
+  aspect-ratio: 390 / 666;
 }
 .for-screenshot-card { border-radius: 8px; }
 .for-directory-screen {
   width: min(100%, 260px);
-  aspect-ratio: 390 / 598;
+  aspect-ratio: 390 / 786;
   margin-inline: auto;
 }
 .for-screenshot-card img, .project-directory-media .for-directory-screen img {

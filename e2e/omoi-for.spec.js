@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const seriesNames = ['Couples', 'Us', 'Adults', 'Self-Care'];
+const seriesNames = ['Couples', 'Us', 'Adults', 'Self-Care', 'Teens'];
 
 test('the first question can be read, turned and replaced without leaving the page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -42,14 +42,14 @@ test('the first question can be read, turned and replaced without leaving the pa
   await expect(page).toHaveURL(/\/omoi-for\.html$/);
 });
 
-test('the first question and four series work without JavaScript', async ({ browser }) => {
+test('the first question and five series work without JavaScript', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto('/omoi-for.html');
   const sample = page.getByRole('group', { name: '質問カードの例' });
   await expect(sample.getByText(/海・山・街/)).toBeVisible();
   await expect(sample.getByRole('button')).toHaveCount(0);
   const series = page.getByRole('region', { name: '誰と遊ぶ？' });
-  await expect(series.getByRole('article')).toHaveCount(4);
+  await expect(series.getByRole('article')).toHaveCount(5);
   await expect(series.getByRole('button')).toHaveCount(0);
   for (const name of seriesNames) {
     const row = series.getByRole('article', { name, exact: true });
@@ -60,8 +60,8 @@ test('the first question and four series work without JavaScript', async ({ brow
     await expect(row.getByRole('link', { name: new RegExp(name + 'の(遊び方|使い方)') }))
       .toHaveAttribute('href', 'omoi-for-' + name.toLowerCase() + '.html');
   }
-  await expect(page.locator('#game-half .try-result')).toContainText('山を選ぶと1点');
-  await expect(page.locator('#game-half figure a').first()).toHaveAttribute('href', /us-v3-split\.png$/);
+  await expect(page.locator('#game-half .try-result')).toContainText('山を選ぶと成功');
+  await expect(page.locator('#game-half figure a').first()).toHaveAttribute('href', /us-split\.png$/);
   await page.locator('#difference summary').click();
   await expect(page.locator('#difference a').first()).toBeVisible();
   await page.close();
@@ -77,7 +77,7 @@ test('bookmarked game rules open and screenshots return focus to the selected li
   await shot.click();
   const viewer = page.getByRole('dialog', { name: '画像の拡大表示' });
   await expect(viewer).toBeVisible();
-  await expect(viewer.locator('img')).toHaveAttribute('src', /us-v3-split-reveal\.png$/);
+  await expect(viewer.locator('img')).toHaveAttribute('src', /us-split-reveal\.png$/);
   await expect(viewer.locator('img')).toHaveAttribute('alt', await shot.locator('img').getAttribute('alt'));
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
@@ -108,8 +108,9 @@ test('each practice round explains the score and allows another choice', async (
   await page.goto('/omoi-for.html');
   for (const [id, outcomes] of [
     ['couples-quiz', [['映画館', 0, 'はずれ'], ['水族館', 2, '正解'], ['ショッピングモール', 0, 'おとり']]],
-    ['game-solo', [['牛串', 0, 'かぶった'], ['たこ焼き', 2, 'あなただけ'], ['綿あめ', 1, 'ひとりじめ']]],
-    ['game-half', [['海', 0, 'ふたりとも海'], ['山', 1, 'ひとりずつ']]],
+    ['game-solo', [['牛串', 0, 'かぶった'], ['たこ焼き', 3, 'あなただけ'], ['綿あめ', 1, 'ひとりじめ']]],
+    ['game-half', [['海', '失敗', 'ふたりとも海'], ['山', '成功', 'ひとりずつ']]],
+    ['game-odd', [['1番', 1, '正解'], ['2番', 0, '逃げ切って'], ['3番', 0, '逃げ切って']]],
   ]) {
     const round = page.locator('#' + id);
     const status = round.getByRole('status');
@@ -119,7 +120,7 @@ test('each practice round explains the score and allows another choice', async (
       await choice.press('Enter');
       await expect(choice).toHaveAttribute('aria-pressed', 'true');
       await expect(round.getByRole('button', { pressed: true })).toHaveCount(1);
-      await expect(status.locator('strong')).toHaveText(score + '点');
+      await expect(status.locator('strong')).toHaveText(typeof score === 'number' ? score + '点' : score);
       await expect(status).toContainText(explanation);
       await expect(status).toBeInViewport({ ratio: 0.99 });
     }
@@ -165,7 +166,7 @@ test('former deck URLs land on the corresponding Us deck even without scripts', 
   await page.close();
 });
 
-test('the product and guides describe the v3 line-up outside the version history', async ({ page }) => {
+test('the product and guides describe the v3.1 line-up outside the version history', async ({ page }) => {
   await page.goto('/omoi-for.html');
   const paths = await page.evaluate(async () => {
     const docs = await fetch('omoi-for-docs.html').then(r => r.text());
@@ -195,7 +196,7 @@ test('the product and guides describe the v3 line-up outside the version history
   })), urls);
   for (const { path, ok, text, oldLinks } of pages) {
     expect(ok, path).toBeTruthy();
-    expect(text, path).not.toMatch(/Family|Friends|5つのシリーズ|5シリーズ|611問|開発中|開発プレビュー|次の更新/);
+    expect(text, path).not.toMatch(/Family|Friends|4シリーズ|611問/);
     expect(oldLinks, path).toBe(0);
   }
 });
@@ -225,4 +226,65 @@ test('the product page shows the one-minute film and the news story shows the tw
     await expect(film.locator('#film-summary')).toContainText(description);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
+});
+
+test('Teens has eight illustrated stories and connects the gallery, reading guide and app', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('.home-product-media-gallery--omoi-for a[href$="#for-series-teens"]').click();
+  await expect(page.locator('.chapter-nav [aria-current="location"]')).toHaveText('Teens');
+  await page.getByRole('link', { name: 'Teensの遊び方' }).click();
+  await expect(page.locator('h1')).toHaveText('Omoi for Teens');
+  await page.getByRole('link', { name: '8話のあらすじを見る' }).click();
+  const summaries = page.locator('#stories summary');
+  await expect(summaries).toHaveCount(8);
+  for (const summary of await summaries.all()) {
+    await summary.click();
+    await expect.poll(() => summary.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(summary.locator('..').locator('p')).toBeVisible();
+  }
+  await page.goto('/omoi-for-teens.html#story-2');
+  await expect(page.locator('#story-2 p')).toContainText('ふたりが見ていた景色');
+  await expect(page.locator('#story-2 p')).toBeInViewport();
+  await page.getByRole('link', { name: '視点の切り替えと振り返り方' }).click();
+  await expect(page.locator('#viewpoints')).toBeInViewport();
+  await expect(page.locator('.docs-hero-actions a').first()).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/teens/');
+});
+
+test('clock trial scores the time left and can be retried after the deadline', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install({ time: new Date('2026-12-28T00:00:00Z') });
+  await page.goto('/omoi-for.html#game-clock');
+  await page.clock.pauseAt(new Date('2026-12-28T00:01:00Z'));
+  const trial = page.locator('#game-clock');
+  const button = trial.getByRole('button');
+  const status = trial.getByRole('status');
+  for (const [elapsed, points] of [[19800, 0], [20000, 1], [25000, 2], [28000, 3], [30000, 0], [29900, 3]]) {
+    await button.press('Enter');
+    await expect(button).toHaveText('今だ！');
+    await page.clock.fastForward(elapsed);
+    if (elapsed < 30000) await button.press('Enter');
+    await expect(status).toContainText(points + '点です');
+    if (elapsed === 30000) await expect(status).toContainText('時間切れ');
+    await expect(button).toHaveText('もう一度試す');
+  }
+});
+
+test('print instructions are accessible without JavaScript and link to the matching decks', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
+  await page.goto('/omoi-for.html#print');
+  await page.getByRole('link', { name: '選び方と印刷方法' }).click();
+  await expect(page.locator('h1')).toHaveText('カードを印刷する');
+  await expect(page.locator('.docs-article')).toContainText('A4縦・片面');
+  const links = page.locator('.docs-article a[href*="?series="]');
+  await expect(links).toHaveCount(3);
+  for (const key of ['couples', 'adults', 'self-care']) {
+    const url = 'https://omoi-for.viuk-light.org/print/?series=' + key;
+    await expect(page.locator('.docs-article a[href="' + url + '"]')).toBeVisible();
+    await page.goto('/omoi-for-' + key + '.html#print');
+    await expect(page.locator('#print .external')).toHaveAttribute('href', url);
+    await page.goBack();
+  }
+  await page.close();
 });

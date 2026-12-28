@@ -139,7 +139,7 @@ test('the feature animates as each part comes into view and respects pause', asy
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(motion).toEqual([]);
-  await expect(feature.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care']);
+  await expect(feature.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care', 'Teens']);
   await expect(feature.locator('img, video')).toHaveCount(0);
 });
 
@@ -150,7 +150,7 @@ test('the feature presents Omoi and Omoi for Series without JavaScript', async (
   await expect(page.locator('.feature-omoi')).toContainText('社会問題などの『重い』話題への想いを話せる');
   await expect(page.locator('.feature-digits')).toHaveText('1,000+');
   await expect(page.locator('.feature-for')).toContainText('遊びながら、想いを伝え合う。');
-  await expect(page.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care']);
+  await expect(page.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care', 'Teens']);
   await page.close();
 });
 
@@ -159,7 +159,7 @@ test('the product gallery opens the matching series section on the Omoi for page
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const gallery = page.locator('.home-product-media-gallery--omoi-for');
-  const keys = ['couples', 'us', 'adults', 'self-care'];
+  const keys = ['couples', 'us', 'adults', 'self-care', 'teens'];
   expect(await gallery.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href'))))
     .toEqual(keys.map(key => 'omoi-for.html#for-series-' + key));
   await gallery.locator('a[href$="#for-series-us"]').click();

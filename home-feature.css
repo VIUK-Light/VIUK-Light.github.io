@@ -140,6 +140,7 @@
 .feature-names li:nth-child(2) { color: #2947ef; }
 .feature-names li:nth-child(3) { color: #8056b0; }
 .feature-names li:nth-child(4) { color: #177a62; }
+.feature-names li:nth-child(5) { color: #006e77; }
 
 /* Omoi Live */
 .feature-live { color: white; background: var(--blue); text-align: center; position: relative; overflow: clip; }
@@ -246,24 +247,26 @@
 @keyframes feature-scroll { to { transform: translateX(-100%); } }
 
 /* Each name advances one row every two seconds. Keep the static list's height. */
-.feature-for.in-view .feature-names { position: relative; height: 4.16em; }
+.feature-for.in-view .feature-names { position: relative; height: 5.2em; }
 .feature-for.in-view .feature-names li {
   position: absolute;
   inset: calc(50% - .52em) 0 auto;
   transform-origin: var(--origin, left center);
-  animation: feature-wheel 8s cubic-bezier(.64, 0, .18, 1) infinite;
+  animation: feature-wheel 10s cubic-bezier(.64, 0, .18, 1) infinite;
 }
-.feature-for.in-view .feature-names li:first-child { animation-delay: -2s; }
-.feature-for.in-view .feature-names li:nth-child(3) { animation-delay: -6s; }
-.feature-for.in-view .feature-names li:nth-child(4) { animation-delay: -4s; }
+.feature-for.in-view .feature-names li:first-child { animation-delay: -4s; }
+.feature-for.in-view .feature-names li:nth-child(2) { animation-delay: -2s; }
+.feature-for.in-view .feature-names li:nth-child(4) { animation-delay: -8s; }
+.feature-for.in-view .feature-names li:nth-child(5) { animation-delay: -6s; }
 
 @keyframes feature-wheel {
-  0%, 15%, 100% { transform: translateY(-.49em) scale(1); opacity: 1; }
-  25%, 40% { transform: translateY(-1.48em) scale(.8); opacity: .85; }
-  45% { transform: translateY(-1.98em) scale(.65); opacity: 0; }
-  45.01% { transform: translateY(1.98em) scale(.65); opacity: 0; }
-  50%, 65% { transform: translateY(1.48em) scale(.8); opacity: .85; }
-  75%, 90% { transform: translateY(.53em) scale(.9); opacity: .95; }
+  0%, 12%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+  20%, 32% { transform: translateY(-1.04em) scale(.9); opacity: .95; }
+  40%, 52% { transform: translateY(-2em) scale(.75); opacity: .85; }
+  56% { transform: translateY(-2.5em) scale(.65); opacity: 0; }
+  56.01% { transform: translateY(2.5em) scale(.65); opacity: 0; }
+  60%, 72% { transform: translateY(2em) scale(.75); opacity: .85; }
+  80%, 92% { transform: translateY(1.04em) scale(.9); opacity: .95; }
 }
 
 .feature-live.in-view::before, .feature-live.in-view::after {

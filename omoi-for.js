@@ -101,7 +101,7 @@
       button.addEventListener('click', () => {
         buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         const score = document.createElement('strong');
-        score.textContent = button.dataset.score + '点';
+        score.textContent = button.dataset.outcome ?? button.dataset.score + '点';
         result.replaceChildren(score, button.dataset.reply);
         if (result.getBoundingClientRect().bottom > window.innerHeight) {
           result.scrollIntoView({ block: 'nearest' });
@@ -115,6 +115,40 @@
     });
     choices.hidden = false;
   });
+  const clock = page.querySelector('.clock-trial');
+  if (clock) {
+    const button = clock.querySelector('button');
+    const result = clock.querySelector('[role="status"]');
+    let deadline;
+    let timer;
+    function finish(message) {
+      clearTimeout(timer);
+      deadline = null;
+      button.textContent = 'もう一度試す';
+      result.textContent = message;
+    }
+    function timeUp() {
+      finish('時間切れ。30秒を過ぎたので0点です。');
+    }
+    function stop() {
+      // Us measures the time left in tenths, rounding up. A late press never scores.
+      const left = Math.ceil((deadline - performance.now()) / 100);
+      if (left <= 0) return timeUp();
+      const points = left <= 20 ? 3 : left <= 50 ? 2 : left <= 100 ? 1 : 0;
+      finish('残り' + (left / 10).toFixed(1) + '秒で押しました。' + points + '点です。');
+    }
+    button.addEventListener('click', () => {
+      if (deadline) return stop();
+      deadline = performance.now() + 30000;
+      button.textContent = '今だ！';
+      result.textContent = '計測中。30秒になる直前に押してください。';
+      timer = setTimeout(timeUp, 30000);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && deadline) finish('画面を離れたので計測を中止しました。');
+    });
+    clock.hidden = false;
+  }
   followSection();
 
   // The sticky index follows both scrolling and jumps, without changing history.

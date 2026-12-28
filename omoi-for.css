@@ -167,7 +167,7 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .sample-next:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sample-flip:hover { text-decoration-thickness: 2px; }
 
-/* Keep the four chapters within reach as the reader moves down the page. */
+/* Keep all series within reach as the reader moves down the page. */
 .chapter-nav {
   position: sticky;
   top: 0;
@@ -175,7 +175,7 @@ html:has(.for-intro) { scroll-padding-top: 0; }
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
-.chapter-nav .for-wrap { display: flex; align-items: center; gap: 4%; min-height: var(--nav); }
+.chapter-nav .for-wrap { display: flex; align-items: center; gap: 3%; min-height: var(--nav); }
 .chapter-nav a {
   display: inline-flex;
   align-items: center;
@@ -205,11 +205,19 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .deck-links span { margin-left: auto; font-weight: 400; }
 .for-intro .game-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 18px; }
 
-/* Series colors come from the four choices in the product. */
+/* Series colors follow the product. */
 .couples { --paper: #fbe9e0; --topic: #ae3f13; }
 .us { --paper: #e5ebff; --topic: #233dd5; }
 .adults { --paper: #f0e9f5; --topic: #70419c; }
 .self-care { --paper: #e1f2eb; --topic: #00624b; }
+.teens { --paper: #dcf5f1; --topic: #007567; }
+.story-list summary { justify-content: flex-start; }
+.story-list summary:hover { text-decoration: none; }
+.story-list summary:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.story-list summary::after { margin-left: auto; }
+.story-list img { width: clamp(72px, 9vw, 118px); height: auto; border-radius: 6px; }
+.story-list small { display: block; font-size: 13px; color: var(--topic); }
+.story-list p { font-size: 16px; }
 .chapter-cover { background: var(--paper); }
 .chapter-cover :is(h1, h3) {
   font: 700 clamp(68px, 8.6vw, 128px)/1 var(--display);
@@ -222,6 +230,11 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .solo { background: #fff1cd; }
 .half { background: #daf5ee; }
 .predict { background: #e8e6ff; }
+.odd { background: #ffe5e6; }
+.clock { background: #dcf2ff; }
+.clock-trial { margin-top: 28px; }
+.clock-trial button { min-width: 10em; cursor: pointer; font: inherit; font-weight: 700; }
+.clock-trial [role="status"] { min-height: 3.5em; margin-top: 14px; font-size: 16px; }
 .live { background: #1c1b23; color: #fff; --muted: #dfdeea; --accent: #fff; }
 .for-intro .live h4 { font-family: var(--display); font-size: clamp(48px, 6vw, 78px); line-height: 1.1; }
 .conversation { padding-block: 30px; }
@@ -261,7 +274,7 @@ p + .try-it { margin-top: 38px; }
 .try-choices:not([hidden]) + .try-result { display: flex; align-items: center; gap: 20px; min-height: 5.2em; }
 .try-result strong { flex: none; font-size: 30px; letter-spacing: -.04em; }
 
-/* Only the original v3 screens. A tap always opens the complete capture. */
+/* A tap always opens the complete capture. */
 .for-screens {
   width: min(100%, 240px);
   justify-self: center;
@@ -281,8 +294,12 @@ p + .try-it { margin-top: 38px; }
 .for-screens img { display: block; width: 100%; }
 .for-screens figcaption { margin-top: 20px; font-size: 14px; line-height: 1.65; color: var(--muted); text-align: center; }
 .directory .for-screens, .chapter-cover .for-screens { width: min(100%, 316px); }
-.directory .for-screens a, .chapter-cover .for-screens a { aspect-ratio: 390 / 604; }
-.us .chapter-cover .for-screens a, .self-care .chapter-cover .for-screens a { aspect-ratio: 390 / 680; }
+.chapter-cover .for-screens a { aspect-ratio: 390 / 604; }
+.directory .for-screens a { aspect-ratio: 390 / 852; }
+.us .chapter-cover .for-screens a { aspect-ratio: 390 / 782; }
+.self-care .chapter-cover .for-screens a { aspect-ratio: 390 / 680; }
+.teens .chapter-cover .for-screens a { aspect-ratio: 390 / 665; }
+#print .for-screens { width: min(100%, 350px); }
 .quiz-story .for-screens a { aspect-ratio: 390 / 632; }
 .for-viewer {
   color: #fff;
@@ -299,6 +316,7 @@ p + .try-it { margin-top: 38px; }
 .for-viewer > div { overflow: auto; overscroll-behavior: contain; }
 .for-viewer img {
   display: block;
+  height: auto;
   margin: auto;
   width: clamp(310px, (100dvh / var(--site-desktop-scale, 1) - 116px) * 390 / 844, 390px);
 }
@@ -389,11 +407,13 @@ html:has(.for-viewer[open]) { overflow: hidden; }
   .sample { width: min(76%, 290px); }
   .sample-next { margin-top: 20px; font-size: 15px; }
   .chapter-nav .chapter-brand, .chapter-nav .chapter-help { display: none; }
+  .chapter-nav .for-wrap { gap: 6px; }
   .chapter-nav a { font-size: clamp(14px, 4.1vw, 17px); }
   .for-intro main h2, .for-intro main h4 { font-size: clamp(29px, 8vw, 38px); margin-bottom: 22px; }
   .for-intro main h5, .room-steps h3 { font-size: 21px; }
   .spread, .for-guide { grid-template-columns: 1fr; gap: 24px; }
   .for-guide { gap: 0; }
+  .story-list { margin-top: 24px; }
   .reverse > :last-child { grid-area: auto; }
   .for-intro .directory-links strong { font-size: 26px; }
   .directory .for-screens, .chapter-cover .for-screens { width: min(100%, 224px); }

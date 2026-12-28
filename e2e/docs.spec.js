@@ -33,7 +33,7 @@ test('Series history lists dated releases and distinguishes the three-category t
   await expect(history).toBeVisible();
   await filter.fill('v1.00');
   await expect(history).toBeVisible();
-  await filter.fill('v3.0.2');
+  await filter.fill('v3.0.3');
   await expect(history).toBeVisible();
   await history.click();
   await expect(page).toHaveURL(/omoi-for-version-history\.html$/);
@@ -41,6 +41,7 @@ test('Series history lists dated releases and distinguishes the three-category t
   const entries = page.locator('.version-history section');
   const base = 'https://github.com/VIUK-Light/Omoi-for-Series/';
   const releases = [
+    ['v3.0.3', '2026-12-27'],
     ['v3.0.2', '2026-12-26'],
     ['v3.0.1', '2026-12-24'],
     ['v3.0.0', '2026-12-20'],
@@ -49,10 +50,11 @@ test('Series history lists dated releases and distinguishes the three-category t
     ['v2.0.0', '2026-10-17'],
     ['v1.00', '2026-10-15'],
   ];
-  await expect(page.locator('.docs-lead a')).toHaveAttribute('href', '#v3.0.2');
+  await expect(page.locator('.docs-lead a')).toHaveAttribute('href', '#v3.0.3');
   await expect(entries).toHaveCount(releases.length);
-  await expect(entries.first()).toContainText('この設定で遊ぶ');
-  await expect(entries.first().locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.1...v3.0.2');
+  await expect(entries.first()).toContainText('恋の相談室');
+  await expect(entries.nth(1)).toContainText('この設定で遊ぶ');
+  await expect(entries.first().locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.2...v3.0.3');
   for (const [i, [version, date]] of releases.entries()) {
     const entry = entries.nth(i);
     await expect(entry.locator('h2')).toHaveAttribute('id', version);
@@ -61,8 +63,8 @@ test('Series history lists dated releases and distinguishes the three-category t
     await expect(entry.locator('.version-source a.external:not([href*="/compare/"])')).toHaveAttribute('href', base + source);
   }
   await page.locator('.page-toc summary').click();
-  await page.locator('.page-toc').getByRole('link', { name: 'v3.0.2', exact: true }).click();
-  await expect(page).toHaveURL(/#v3\.0\.2$/);
+  await page.locator('.page-toc').getByRole('link', { name: 'v3.0.3', exact: true }).click();
+  await expect(page).toHaveURL(/#v3\.0\.3$/);
   await expect(entries.first().locator('h2')).toBeInViewport();
   await page.locator('.page-toc').getByRole('link', { name: 'v1.00', exact: true }).click();
   await expect(entries.last().locator('h2')).toBeInViewport();
@@ -184,13 +186,13 @@ test('Us shows the winning threshold for every group size and round setting', as
   await expect(page).toHaveURL(/omoi-for-us-guide\.html#score$/);
   const calculator = page.locator('#us-score');
   await expect(calculator).toBeInViewport();
-  // A single shared guess scores once per turn. Live scores each other player's guess.
+  // Both modes count each non-lead player. Their round options differ.
   for (const [size, device, live] of [
     [2, [2, 4, 6], [2, 6, 11]],
-    [3, [2, 5, 8], [4, 16, 31]],
-    [4, [3, 7, 11], [7, 31, 61]],
-    [5, [3, 8, 13], [11, 51, 101]],
-    [6, [4, 10, 16], [16, 76, 151]],
+    [3, [4, 10, 16], [4, 16, 31]],
+    [4, [7, 19, 31], [7, 31, 61]],
+    [5, [11, 31, 51], [11, 51, 101]],
+    [6, [16, 46, 76], [16, 76, 151]],
   ]) {
     await calculator.getByLabel('遊ぶ人数').selectOption(String(size));
     for (let i = 0; i < 3; i++) {
@@ -208,7 +210,7 @@ test('the complete reading list and a worked example remain available without Ja
   await page.goto('/omoi-for-question-catalog.html');
   await expect(page.locator('#reading-filter')).toBeHidden();
   await expect(page.locator('#reading-list').getByRole('link')).toHaveCount(10);
-  await expect(page.locator('#reading-list li a')).toHaveCount(40);
+  await expect(page.locator('#reading-list li a')).toHaveCount(44);
   await page.locator('#reading-list [data-series="self-care"] summary').click();
   await expect(page.locator('#reading-list').getByRole('link', { name: /自分に合うペース/ })).toBeVisible();
   await page.locator('[data-doc-link][href$="#score"]').click();
