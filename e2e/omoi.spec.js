@@ -31,28 +31,49 @@ test('the three trial cards reveal their own follow-ups and can be skipped', asy
   await expect(previous).toBeDisabled();
 });
 
-test('the film has a poster, accessible text and opt-in playback', async ({ page }) => {
+test('the four films have independent playback, posters and transcripts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/omoi.html');
+  await expect(page.locator('.hero-lead')).toContainText('1,000を超える質問');
+  const sections = page.locator('section.movie');
+  const editions = [
+    ['intro-video', 'omoi', 'poster', 30],
+    ['kids', 'omoi-kids', 'kids', 32],
+    ['student', 'omoi-school', 'school', 27],
+    ['kids-school', 'omoi-kids-for-school', 'kids-school', 29],
+  ];
+  await expect(sections).toHaveCount(editions.length);
+  for (const [i, [id, file, poster, seconds]] of editions.entries()) {
+    const section = sections.nth(i);
+    await expect(section).toHaveId(id);
+    const player = section.locator('video');
+    await expect(player).toHaveAttribute('controls');
+    await expect(player).toHaveAttribute('playsinline');
+    await expect(player).toHaveAttribute('preload', 'none');
+    await expect(player).toHaveAttribute('poster', `assets/omoi/v3.1/${poster}.webp`);
+    await expect(player.locator('source')).toHaveAttribute('src', `assets/omoi/v3.1/${file}-v3.1.mp4`);
+    expect(await player.evaluate(v => v.paused && !v.autoplay && !v.loop)).toBe(true);
+    await section.getByText('動画の内容を読む').click();
+    const closing = section.locator('details p').last();
+    await expect(closing).toBeVisible();
+    await expect(closing).toContainText('「Omoi は無償で提供しています。」「アカウント登録は不要です。」');
+    await section.getByText('動画の内容を読む').click();
+    // Some Chromium builds ship without proprietary codecs.
+    if (await player.evaluate(v => v.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) {
+      await player.evaluate(v => v.play());
+      await expect.poll(() => player.evaluate(v => v.currentTime)).toBeGreaterThan(0);
+      expect(await player.evaluate(v => v.duration)).toBeCloseTo(seconds, 1);
+      expect(await page.locator('video').evaluateAll(videos => videos.filter(v => !v.paused).length)).toBe(1);
+    }
+  }
   const film = page.locator('#intro-video video');
-  await expect(film).toHaveAttribute('controls');
-  await expect(film).toHaveAttribute('playsinline');
-  await expect(film).toHaveAttribute('preload', 'none');
-  await expect(film).toHaveAttribute('poster', /v3\.1\/poster\.webp$/);
-  await expect(film.locator('source')).toHaveAttribute('src', /v3\.1\/omoi-v3\.1\.mp4$/);
   expect(await film.evaluate(el => el.paused)).toBe(true);
   await page.getByRole('link', { name: /紹介動画を見る/ }).click();
   await expect(page).toHaveURL(/#intro-video$/);
   await expect(film).toBeInViewport();
-  // Some Chromium builds ship without proprietary codecs.
   if (await film.evaluate(el => el.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) {
-    await expect.poll(() => film.evaluate(el => el.currentTime)).toBeGreaterThan(0);
-    expect(await film.evaluate(el => el.duration)).toBeCloseTo(60, 1);
+    await expect.poll(() => film.evaluate(el => el.paused)).toBe(false);
   }
-  await page.getByText('動画の内容を読む').click();
-  const closing = page.locator('#intro-video details p').last();
-  await expect(closing).toBeVisible();
-  await expect(closing).toContainText('「Omoi は無償で提供しています。」「アカウント登録は不要です。」');
 });
 
 test('app, Kids, School and Live destinations work without JavaScript', async ({ browser }) => {
@@ -63,11 +84,16 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   for (const [label, id, href] of [
     ['Omoi Kids', 'kids', 'https://omoi.viuk-light.org/kids/'],
     ['Omoi School', 'student', 'https://omoi.viuk-light.org/school/'],
-    ['Omoi Live', 'live', 'omoi-live.html'],
+    ['Omoi Kids for school', 'kids-school', 'https://omoi.viuk-light.org/school/kids/'],
   ]) {
-    await page.locator('.chapters').getByRole('link', { name: new RegExp(label) }).click();
+    const chapter = page.locator(`.chapters a[href="#${id}"]`);
+    await expect(chapter).toContainText(label);
+    await chapter.click();
     await expect(page).toHaveURL(new RegExp('#' + id + '$'));
     await expect(page.locator('#' + id + ' .more')).toHaveAttribute('href', href);
   }
+  await page.getByRole('link', { name: 'Omoi Liveで答える' }).click();
+  await expect(page).toHaveURL(/#live$/);
+  await expect(page.locator('#live .more')).toHaveAttribute('href', 'omoi-live.html');
   await page.close();
 });

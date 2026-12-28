@@ -25,6 +25,14 @@
   show(0);
   controls.hidden = false;
 
+  const films = document.querySelectorAll('.movie video');
+  films.forEach(film => {
+    film.addEventListener('play', () => {
+      for (const other of films) {
+        if (other !== film && !other.paused) other.pause();
+      }
+    });
+  });
   const video = document.querySelector('#intro-video video');
   document.querySelector('.watch').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
