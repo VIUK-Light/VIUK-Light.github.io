@@ -50,8 +50,9 @@ test('the film has a poster, accessible text and opt-in playback', async ({ page
     expect(await film.evaluate(el => el.duration)).toBeCloseTo(60, 1);
   }
   await page.getByText('動画の内容を読む').click();
-  await expect(page.locator('#intro-video details p').last()).toBeVisible();
-  await expect(page.locator('#intro-video details')).toContainText('Omoi は無償で提供しています。');
+  const closing = page.locator('#intro-video details p').last();
+  await expect(closing).toBeVisible();
+  await expect(closing).toContainText('「Omoi は無償で提供しています。」「アカウント登録は不要です。」');
 });
 
 test('app, Kids, School and Live destinations work without JavaScript', async ({ browser }) => {
