@@ -176,7 +176,7 @@ npm run test:e2e</code></pre>
             <section>
               <h2 id="release">公開時の確認</h2>
               <p>静的サイトとWorkerは別に配信されます。通信仕様を変更するときは、<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/2585d682808794a8cf922ad86579e738845a4e04/README.md#公開構成">公開元の手順</a>に沿ってWorkerを先に更新し、続けて静的サイトを公開します。</p>
-              <p>本番APIの <code>liveProtocol</code> が<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/2585d682808794a8cf922ad86579e738845a4e04/shared/live-spec.mjs">通信仕様</a>の <code>LIVE_PROTOCOL</code>（この版では4）と一致し、<code>turnstileEnabled</code> が <code>true</code> であることを確認します。Couples・Us・Adultsそれぞれで部屋の作成、招待、合流、回答、同じタブからの復帰までを確かめます。</p>
+              <p>本番APIの <code>liveProtocol</code> が<a class="external" href="https://omoi-for.viuk-light.org/shared/live-spec.mjs">配信中の通信仕様</a>の <code>LIVE_PROTOCOL</code> と一致し、<code>turnstileEnabled</code> が <code>true</code> であることを確認します。Couples・Us・Adultsそれぞれで部屋の作成、招待、合流、回答、同じタブからの復帰までを確かめます。</p>
               <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/2585d682808794a8cf922ad86579e738845a4e04/.github/workflows/playwright.yml">自動テストの構成</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/2585d682808794a8cf922ad86579e738845a4e04/tools/series-contracts.mjs">データの件数・承認記録</a><a href="omoi-for-technical.html">技術仕様</a></div>
             </section>
           </section>

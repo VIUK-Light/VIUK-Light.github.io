@@ -7,6 +7,7 @@ from time import monotonic, sleep
 import sys
 from html.parser import HTMLParser
 import json
+import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -144,13 +145,38 @@ def resources():
         yield key, (url, media, lambda body, expected=marker.encode(): expected in body)
 
 
-def timed_probe(*args):
+def series_live(opener=urlopen):
+    # The deployed client and Worker import this same one-line declaration.
+    # Read it as text, without executing any JavaScript.
+    protocol = None
+
+    def read_spec(body):
+        nonlocal protocol
+        matches = re.findall(rb"^export const LIVE_PROTOCOL = (\d+);\r?$", body, re.M)
+        if len(matches) != 1:
+            return False
+        protocol = int(matches[0])
+        return 0 < protocol < 2**53
+
+    state = probe(SERIES + "shared/live-spec.mjs", "text/javascript", read_spec, opener=opener)
+    if state != "operational":
+        return state
+
+    def compatible(config):
+        version = config.get("liveProtocol")
+        return type(version) is int and version == protocol and config.get("turnstileEnabled") is True
+
+    return probe("https://omoi-for-us-online.omoi-live.workers.dev/api/config", "application/json",
+                 json_matches(compatible), origin=SERIES.rstrip("/"), opener=opener)
+
+
+def timed_probe(check, *args):
     # Record one verdict per slot and only the final attempt's response time.
     for delay in (0, 2, 5):
         if delay:
             sleep(delay)
         start = monotonic()
-        state = probe(*args)
+        state = check(*args)
         elapsed = round((monotonic() - start) * 1000)
         if state != "degraded":
             break
@@ -184,8 +210,6 @@ def snapshot(previous=None):
         "omoiLive": ("https://omoi-live.omoi-live.workers.dev/api/health", "application/json",
                      json_matches(lambda x: x.get("ok") is True and x.get("testMode") is False
                                   and x.get("turnstileConfigured") is True and x.get("rateLimiterOk") is True)),
-        "omoiForLive": ("https://omoi-for-us-online.omoi-live.workers.dev/api/config", "application/json",
-                        json_matches(lambda x: x.get("liveProtocol") == 3 and x.get("turnstileEnabled") is True), SERIES.rstrip("/")),
         **{key: (SERIES + "shared/questions/" + name + ".json", "application/json",
                  json_matches(question_file("us" if key == "usEveryone" else name)))
            for key, name in (("couples", "couples"), ("us", "us"), ("usEveryone", "us-everyone"),
@@ -194,7 +218,8 @@ def snapshot(previous=None):
                             json_matches(omoi_questions)) for level in (2, 3, 4)},
     }
     with ThreadPoolExecutor(max_workers=8) as pool:
-        jobs = {key: pool.submit(timed_probe, *args) for key, args in endpoints.items()}
+        jobs = {key: pool.submit(timed_probe, probe, *args) for key, args in endpoints.items()}
+        jobs["omoiForLive"] = pool.submit(timed_probe, series_live)
         results = {key: job.result() for key, job in jobs.items()}
     checks = {key: result[0] for key, result in results.items()}
     now = datetime.now(timezone.utc).replace(microsecond=0)

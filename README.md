@@ -87,7 +87,7 @@ Source code is available under the MIT License.
 
 VIUK-Workspace の Cloudflare Workers が5分ごとに計測します。公開用の `/public/status` は全30項目について直近の判定・所要時間と、今日を含む最大90日分の稼働履歴を返します。「1日」では日本時間の0時から翌0時までを5分ごとに表示します。カレンダーと前日・翌日ボタンで日付を指定できます。「90日間」で日別の棒を選ぶと、その日の記録を開きます。計測がない時間は稼働率に含めません。ページを開いている間は WebSocket の更新通知で再取得し、5分ごとの再取得とタブ復帰時の再取得も行います。
 
-旧 GitHub Actions の `Public status refresh` は手動実行用です。公開グラフは新しい計測結果を Cloudflare から取得します。
+旧 GitHub Actions の `Public status refresh` は手動実行用です。Omoi for Series の Live 設定は、[配信中の通信仕様](https://omoi-for.viuk-light.org/shared/live-spec.mjs) の `LIVE_PROTOCOL` と API の `liveProtocol` の一致、および `turnstileEnabled` が `true` であることを確認します。公開グラフは新しい計測結果を Cloudflare から取得します。
 
 ```sh
 python3 tools/test-public-status.py
