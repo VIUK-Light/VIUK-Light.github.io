@@ -14,6 +14,16 @@ test('home links to the Omoi projects page', async ({ page }) => {
   await expect(publishedProjects.getByRole('link', { name: 'Omoi for Series', exact: true })).toBeVisible();
 });
 
+test('home and projects link to the Omoi film and Kids cards', async ({ page }) => {
+  for (const [url, section] of [['/', '.home-product-row--omoi'], ['/projects.html', '#omoi']]) {
+    await page.goto(url);
+    const product = page.locator(section);
+    await expect(product.getByRole('link', { name: '製品紹介' })).toHaveAttribute('href', 'omoi.html');
+    await expect(product.getByRole('link', { name: '紹介動画' })).toHaveAttribute('href', 'omoi.html#intro-video');
+    await expect(product.getByRole('link', { name: /Omoi Kids/ })).toHaveAttribute('href', 'omoi.html#kids');
+  }
+});
+
 test('the Omoi Live presentation fits the viewport', async ({ page }) => {
   await page.goto('/omoi.html');
   await expect(page.locator('#live')).toBeVisible();

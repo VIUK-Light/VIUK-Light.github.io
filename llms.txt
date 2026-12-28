@@ -12,7 +12,7 @@ Current development focus: Omoi series.
 ## Current public projects
 
 - SafeSearch 4 — X-filtering system — Published. A local web-filtering extension for Microsoft Edge. https://viuk-light.org/x-filtering-system.html
-- Omoi — Active development. Question cards for discussing society, ethics, values, and life. https://viuk-light.org/omoi.html
+- Omoi v3.1 — 1,020 conversation cards on society, ethics, values and life. Try three friendship questions, explore Omoi Live, Omoi Kids and Omoi School, or watch the one-minute film. https://viuk-light.org/omoi.html
 - Omoi for Series v3.1 — Question cards, conversation games and interactive stories for Couples, Us (family and friends, 2–6 players), Adults, Self-Care and Teens. https://viuk-light.org/omoi-for.html
 - Kizuna — Maintenance. An open-source AI application for character conversations, relationships, and stories. New feature development is minimal; maintenance focuses mainly on serious bugs and security issues. https://viuk-light.org/kizuna.html
 
