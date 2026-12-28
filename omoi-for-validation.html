@@ -130,7 +130,7 @@
           <section class="docs-page-content">
             <section>
               <h2 id="local">手元で1台の画面を開く</h2>
-              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/2585d682808794a8cf922ad86579e738845a4e04">Omoi for Series v3.1のソース</a>を用意し、リポジトリのルートで実行します。静的サイトにはビルドが不要です。JavaScriptモジュールと質問データを読み込むため、HTTP経由で開きます。</p>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/150e876687386cb7de01f34cf933dc5808a106fc">Omoi for Series v3.1のソース</a>を用意し、リポジトリのルートで実行します。1台で画面を確認するだけならビルドは不要です。JavaScriptモジュールと質問データを読み込むため、HTTP経由で開きます。</p>
               <pre class="code-block"><code>node e2e/static-server.mjs 4174</code></pre>
               <p><code>http://127.0.0.1:4174/</code> でシリーズ一覧を開きます。カードの表と裏だけを確認したいときは、別のターミナルで次のコマンドを実行し、<code>http://127.0.0.1:4176/preview/</code> を開きます。</p>
               <pre class="code-block"><code>node tools/card-preview.mjs</code></pre>
@@ -152,7 +152,7 @@ node tools/sync-reading.mjs --require-all</code></pre>
                 </tbody>
               </table>
               <h3>印刷するカードを確認するとき</h3>
-              <p>初回は <code>npx playwright install chromium</code> を実行します。<code>npm run build:print</code> でデータを検証し、印刷用のPDFを生成します。<code>/print/</code> で仕上がりとカード番号を見比べます。</p>
+              <p>初回は <code>npx playwright install chromium</code> を実行します。<code>npm run build:print</code> でデータを検証し、印刷用のPDFを生成します。<code>/print/</code> で仕上がりとカード番号を見比べます。「恋の相談室」は除外設定のオンとオフを切り替え、相談と追加の問いが一緒に切り替わることを確かめます。</p>
               <h3>家族・友人のお題を変更したとき</h3>
               <p>改稿表を修正したら <code>node tools/build-us-dataset.mjs</code> で316問を再生成します。差を見るだけなら <code>--check</code> を付けます。「だれとでも」の64問は別に管理します。承認記録と一致しない場合は、変更内容と承認の対象を再確認してください。</p>
             </section>
@@ -175,9 +175,14 @@ npm run test:e2e</code></pre>
             </section>
             <section>
               <h2 id="release">公開時の確認</h2>
-              <p>静的サイトとWorkerは別に配信されます。通信仕様を変更するときは、<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/2585d682808794a8cf922ad86579e738845a4e04/README.md#公開構成">公開元の手順</a>に沿ってWorkerを先に更新し、続けて静的サイトを公開します。</p>
-              <p>本番APIの <code>liveProtocol</code> が<a class="external" href="https://omoi-for.viuk-light.org/shared/live-spec.mjs">配信中の通信仕様</a>の <code>LIVE_PROTOCOL</code> と一致し、<code>turnstileEnabled</code> が <code>true</code> であることを確認します。Couples・Us・Adultsそれぞれで部屋の作成、招待、合流、回答、同じタブからの復帰までを確かめます。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/2585d682808794a8cf922ad86579e738845a4e04/.github/workflows/playwright.yml">自動テストの構成</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/2585d682808794a8cf922ad86579e738845a4e04/tools/series-contracts.mjs">データの件数・承認記録</a><a href="omoi-for-technical.html">技術仕様</a></div>
+              <ol>
+                <li>GitHub Actionsの <code>test</code> では、印刷用PDFを含む配信ファイルを使って各画面を検証します。<code>v3.1</code> へのプッシュ時は、<code>readiness</code> の概要でGitHub Pages、印刷設定、Omoi Liveの検査結果も確認できます。</li>
+                <li>初回はマージする前に<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/docs/card-print-plan.md#ブランチでの確認と公開">印刷用PDFの配信手順</a>に沿って、GitHub Pagesの公開元をGitHub Actionsに設定します。</li>
+                <li><code>main</code> の <code>pages</code> ジョブは配信直前に <code>npm run check:release</code> を実行します。通信仕様が合わない場合は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/README.md#公開構成">本体の手順</a>に沿って同じコミットのWorkerを更新し、<code>pages</code> ジョブを再実行します。</li>
+              </ol>
+              <p>本番APIの <code>liveProtocol</code> が<a class="external" href="https://omoi-for.viuk-light.org/shared/live-spec.mjs">配信中の通信仕様</a>の <code>LIVE_PROTOCOL</code> と一致するか確認します。<code>turnstileEnabled</code> は <code>true</code> で、<code>turnstileSiteKey</code> に値が入っている必要があります。</p>
+              <p>Couples・Us・Adultsそれぞれで部屋の作成、招待、合流、回答、同じタブからの復帰までを確かめます。Usの「まぎれもの」は3人で確認します。</p>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/.github/workflows/playwright.yml">自動テストの構成</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/tools/series-contracts.mjs">データの件数・承認記録</a><a href="omoi-for-technical.html">技術仕様</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination">

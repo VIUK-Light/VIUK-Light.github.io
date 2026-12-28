@@ -249,6 +249,8 @@ test('Teens has eight illustrated stories and connects the gallery, reading guid
   await expect(page.locator('#story-2 p')).toBeInViewport();
   await page.getByRole('link', { name: '視点の切り替えと振り返り方' }).click();
   await expect(page.locator('#viewpoints')).toBeInViewport();
+  await expect(page.locator('.docs-article')).toContainText('一週間後を読む');
+  await expect(page.locator('.docs-article')).toContainText('最初の選択に戻る');
   await expect(page.locator('.docs-hero-actions a').first()).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/teens/');
 });
 
@@ -277,6 +279,8 @@ test('print instructions are accessible without JavaScript and link to the match
   await page.getByRole('link', { name: '選び方と印刷方法' }).click();
   await expect(page.locator('h1')).toHaveText('カードを印刷する');
   await expect(page.locator('.docs-article')).toContainText('A4縦・片面');
+  await expect(page.locator('.docs-article')).toContainText('20件で用紙10枚');
+  await expect(page.locator('.docs-article')).toContainText('33件で17枚');
   const links = page.locator('.docs-article a[href*="?series="]');
   await expect(links).toHaveCount(3);
   for (const key of ['couples', 'adults', 'self-care']) {
