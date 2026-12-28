@@ -264,6 +264,8 @@ test('Teens has eight illustrated stories and connects the gallery, reading guid
   const background = page.getByRole('region', { name: 'Teensを作った背景' });
   await expect(background.getByRole('heading')).toBeInViewport();
   await expect(background).toContainText('闇バイト');
+  await expect(background).toContainText('裏アカから大勢の人に');
+  await expect(background).toContainText('教わる機会');
   await expect(background.getByRole('link', { name: /児童ポルノの提供/ })).toHaveAttribute('href', /^https:\/\/www\.police\.pref\.kanagawa\.jp\//);
   await expect(background).toContainText('何かが起きる前に');
   await expect(background.getByRole('link', { name: 'Omoi' })).toHaveAttribute('href', 'omoi-details.html#what');
