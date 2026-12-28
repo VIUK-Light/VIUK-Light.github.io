@@ -1,6 +1,7 @@
 (() => {
   const cards = [...document.querySelectorAll('.cards article')];
   const controls = document.querySelector('.deck-controls');
+  const indicators = controls.querySelectorAll('.progress i');
   const previous = controls.querySelector('.prev');
   const next = controls.querySelector('.next');
   let current = 0;
@@ -9,6 +10,7 @@
     current = index;
     cards.forEach((card, i) => {
       card.hidden = i !== index;
+      indicators[i].classList.toggle('current', i === index);
       card.querySelector('details').open = false;
     });
     previous.disabled = index === 0;

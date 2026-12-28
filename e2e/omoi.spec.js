@@ -7,6 +7,8 @@ test('the three trial cards reveal their own follow-ups and can be skipped', asy
   const card = deck.getByRole('article');
   const next = deck.getByRole('button', { name: '次の問いを見る' });
   const previous = deck.getByRole('button', { name: '前の問い' });
+  await expect(page.locator('.hero .free')).toContainText('Omoi は無償で提供しています。');
+  await expect(card).toBeInViewport();
   await expect(card).toHaveCount(1);
   await expect(card).toContainText('いつもより元気がない友達');
   await expect(previous).toBeDisabled();
@@ -14,6 +16,7 @@ test('the three trial cards reveal their own follow-ups and can be skipped', asy
   await expect(card.getByText('自分が元気のないときは、友達にどうしてほしい？')).toBeVisible();
   await next.click();
   await expect(card).toContainText('友達がSNSに載せた絵');
+  await expect(deck.locator('.progress i').nth(1)).toHaveClass('current');
   await next.click();
   await expect(card).toContainText('誘いを断る理由');
   await card.getByText('話を深める').click();
@@ -48,6 +51,7 @@ test('the film has a poster, accessible text and opt-in playback', async ({ page
   }
   await page.getByText('動画の内容を読む').click();
   await expect(page.locator('#intro-video details p').last()).toBeVisible();
+  await expect(page.locator('#intro-video details')).toContainText('Omoi は無償で提供しています。');
 });
 
 test('app, Kids, School and Live destinations work without JavaScript', async ({ browser }) => {
