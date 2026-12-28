@@ -249,7 +249,7 @@ test('Teens has eight illustrated stories and connects the gallery, reading guid
   for (const summary of await summaries.all()) {
     await summary.click();
     await expect.poll(() => summary.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(summary.locator('..').locator('p').first()).toBeVisible();
+    await expect(summary.locator('..').locator('p')).toBeVisible();
   }
   await page.goto('/omoi-for-teens.html#story-2');
   await expect(page.locator('#story-2 p')).toContainText('ミナにしか頼めない');
@@ -260,6 +260,11 @@ test('Teens has eight illustrated stories and connects the gallery, reading guid
   await expect(page.locator('.docs-article')).toContainText('一週間後を読む');
   await expect(page.locator('.docs-article')).toContainText('最初の選択に戻る');
   await expect(page.locator('.docs-hero-actions a').first()).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/teens/');
+  await page.getByRole('link', { name: 'Teensを作った背景' }).click();
+  const background = page.getByRole('region', { name: 'Teensを作った背景' });
+  await expect(background.getByRole('heading')).toBeInViewport();
+  await expect(background).toContainText('何かが起きる前に');
+  await expect(background.getByRole('link', { name: 'Omoi' })).toHaveAttribute('href', 'omoi-details.html#what');
 });
 
 test('students can find Teens by social issue and open a related story on mobile', async ({ page }) => {
