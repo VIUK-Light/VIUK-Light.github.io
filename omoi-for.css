@@ -211,6 +211,7 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .adults { --paper: #f0e9f5; --topic: #70419c; }
 .self-care { --paper: #e1f2eb; --topic: #00624b; }
 .teens { --paper: #dcf5f1; --topic: #007567; }
+.teens .lead span { display: inline-block; }
 .story-list summary { justify-content: flex-start; }
 .story-list summary:hover { text-decoration: none; }
 .story-list summary:hover span { text-decoration: underline; text-underline-offset: 4px; }

@@ -57,7 +57,8 @@ test('the first question and five series work without JavaScript', async ({ brow
       .toHaveAttribute('href', '#for-series-' + name.toLowerCase());
     await expect(row.getByRole('link', { name: name + 'を開く' }))
       .toHaveAttribute('href', 'https://omoi-for.viuk-light.org/' + name.toLowerCase() + '/');
-    await expect(row.getByRole('link', { name: new RegExp(name + 'の(遊び方|使い方)') }))
+    const guide = name === 'Teens' ? 'Teensで考えること' : new RegExp(name + 'の(遊び方|使い方)');
+    await expect(row.getByRole('link', { name: guide }))
       .toHaveAttribute('href', 'omoi-for-' + name.toLowerCase() + '.html');
   }
   await expect(page.locator('#game-half .try-result')).toContainText('山を選ぶと成功');
@@ -234,24 +235,50 @@ test('Teens has eight illustrated stories and connects the gallery, reading guid
   await page.goto('/');
   await page.locator('.home-product-media-gallery--omoi-for a[href$="#for-series-teens"]').click();
   await expect(page.locator('.chapter-nav [aria-current="location"]')).toHaveText('Teens');
-  await page.getByRole('link', { name: 'Teensの遊び方' }).click();
+  const introduction = page.locator('#for-series-teens .lead');
+  await expect(introduction).toContainText('すべての中高生へ');
+  await expect(introduction).toContainText('社会問題');
+  await page.getByRole('link', { name: 'Teensで考えること' }).click();
   await expect(page.locator('h1')).toHaveText('Omoi for Teens');
-  await page.getByRole('link', { name: '8話のあらすじを見る' }).click();
+  await expect(page.locator('.chapter-cover .lead')).toContainText('社会問題');
+  await page.getByRole('link', { name: '8つのテーマを見る' }).click();
   const summaries = page.locator('#stories summary');
   await expect(summaries).toHaveCount(8);
+  await expect(summaries.nth(6)).toContainText('不登校');
+  await expect(summaries.nth(7)).toContainText('ヤングケアラー');
   for (const summary of await summaries.all()) {
     await summary.click();
     await expect.poll(() => summary.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(summary.locator('..').locator('p')).toBeVisible();
+    await expect(summary.locator('..').locator('p').first()).toBeVisible();
   }
   await page.goto('/omoi-for-teens.html#story-2');
-  await expect(page.locator('#story-2 p')).toContainText('ふたりが見ていた景色');
+  await expect(page.locator('#story-2 p')).toContainText('ミナにしか頼めない');
   await expect(page.locator('#story-2 p')).toBeInViewport();
   await page.getByRole('link', { name: '視点の切り替えと振り返り方' }).click();
   await expect(page.locator('#viewpoints')).toBeInViewport();
+  await expect(page.locator('.docs-article')).toContainText('ふたりが見ていた景色');
   await expect(page.locator('.docs-article')).toContainText('一週間後を読む');
   await expect(page.locator('.docs-article')).toContainText('最初の選択に戻る');
   await expect(page.locator('.docs-hero-actions a').first()).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/teens/');
+});
+
+test('students can find Teens by social issue and open a related story on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/omoi-for-docs.html');
+  await page.getByText('Omoi for Seriesの目次', { exact: true }).click();
+  const search = page.getByLabel('目次を検索');
+  const teens = page.locator('[data-doc-link][href="omoi-for-teens-guide.html"]');
+  for (const query of ['中高生 社会問題', 'ヤングケアラー']) {
+    await search.fill(query);
+    await expect(teens).toBeVisible();
+  }
+  await teens.click();
+  await expect(page.locator('h1')).toHaveText('Teensの読み方');
+  await page.getByRole('link', { name: '8つのテーマを見る' }).click();
+  await page.locator('#story-8 summary').click();
+  await expect(page.locator('#story-8 p')).toContainText('妹のお迎え');
+  await expect(page.locator('#story-8 p')).toBeVisible();
 });
 
 test('clock trial scores the time left and can be retried after the deadline', async ({ page }) => {
