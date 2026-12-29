@@ -73,6 +73,35 @@ main h3:first-child, main h2 + h3 { margin-top: 0; }
   background: #f7f7f7;
   box-shadow: 0 0 0 1px #1b232a20, 0 5px 15px #1b232a08;
 }
+.film-stage { position: relative; }
+.film-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.film-play svg {
+  position: absolute;
+  left: 50%;
+  top: 77%;
+  width: clamp(42px, 11%, 86px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #10243d;
+  fill: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 3px 12px #10243d33;
+  transition: background-color .15s, transform .15s;
+  forced-color-adjust: none;
+}
+.film-play:is(:hover, :focus-visible) svg {
+  background: #174c7d;
+  transform: translate(-50%, -50%) scale(1.07);
+}
 .player details { font-size: .92em; border-top: 0; }
 .player summary { font-weight: 500; }
 .player details[open] summary { margin-bottom: 12px; }
@@ -450,4 +479,25 @@ main a[aria-haspopup="dialog"] img { cursor: zoom-in; }
   font-size: 14px;
   line-height: 1.65;
   color: #45494c;
+}
+
+/* Keep the phone width consistent when the text below the question changes. */
+#ui .gallery img {
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top;
+}
+.zoom-question .zoom-screen {
+  width: min(460px, 94vw - 2 * clamp(12px, 2vw, 22px));
+  max-height: max(14rem, 94vh - 10rem);
+  max-height: max(14rem, 94dvh - 10rem);
+  overflow: auto;
+  border-radius: 8px;
+  outline: 1px solid #171e251a;
+}
+.zoom-question .zoom-screen:focus-visible { outline: 2px solid #174c7d; }
+.zoom-question img {
+  width: 100%;
+  max-height: none;
+  outline: none;
 }

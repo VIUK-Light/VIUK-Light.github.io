@@ -42,12 +42,38 @@
   controls.hidden = false;
 
   const films = document.querySelectorAll('.movie video');
+  // Restore the native player before requesting playback, even if the browser refuses it.
+  function showControls(film) {
+    if (film.controls) return;
+    film.controls = true;
+    film.parentElement.querySelector('.film-play')?.remove();
+  }
+  function startFilm(film) {
+    showControls(film);
+    film.play().catch(() => {});
+    // Let the watch link's default fragment navigation finish before moving focus.
+    requestAnimationFrame(() => film.focus({ preventScroll: true }));
+  }
   films.forEach(film => {
     film.addEventListener('play', () => {
+      showControls(film);
       for (const other of films) {
         if (other !== film && !other.paused) other.pause();
       }
     });
+    if (!film.poster || !film.paused || film.error) return;
+    const stage = document.createElement('div');
+    stage.className = 'film-stage';
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'film-play';
+    play.setAttribute('aria-label', film.getAttribute('aria-label').split('（')[0] + 'を再生');
+    play.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 14 35 24 18 34Z"/></svg>';
+    play.addEventListener('click', () => startFilm(film));
+    film.addEventListener('error', () => showControls(film), { once: true });
+    film.before(stage);
+    stage.append(film, play);
+    film.controls = false;
   });
   const video = document.querySelector('#intro-video video');
   const chapters = document.querySelector('.film-chapters');
@@ -83,6 +109,7 @@
     for (const button of chapters.querySelectorAll('button')) {
       button.addEventListener('click', () => {
         requestedTime = Number(button.dataset.start);
+        showControls(video);
         video.scrollIntoView({ block: 'nearest' });
         for (const other of films) {
           if (other !== video && !other.paused) other.pause();
@@ -95,9 +122,7 @@
   }
   document.querySelector('.watch').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    // The anchor still leads to the native controls when playback is unavailable.
-    video.focus({ preventScroll: true });
-    video.play().catch(() => {});
+    startFilm(video);
   });
 })();
 
@@ -116,11 +141,13 @@
         <button type="submit" autofocus>閉じる</button>
       </form>
       <figure>
+        <div class="zoom-screen"></div>
         <figcaption id="omoi-zoom-caption"></figcaption>
       </figure>
     </div>`;
   const image = document.createElement('img');
   image.alt = '';
+  const screen = dialog.querySelector('.zoom-screen');
   const caption = dialog.querySelector('figcaption');
   const original = dialog.querySelector('a');
   let opener;
@@ -135,9 +162,17 @@
           event.shiftKey || event.altKey) return;
 
       opener = link;
-      original.href = link.href;
-      if (!image.isConnected) caption.before(image);
-      image.src = link.href;
+      const focus = link.dataset.zoom;
+      original.href = focus ? thumbnail.src : link.href;
+      if (!image.isConnected) screen.append(image);
+      dialog.classList.toggle('zoom-question', Boolean(focus));
+      if (focus) screen.tabIndex = 0;
+      else screen.removeAttribute('tabindex');
+      image.onload = () => {
+        const overflow = screen.scrollHeight - screen.clientHeight;
+        screen.scrollTop = focus === 'bottom' ? overflow : overflow / 2;
+      };
+      image.src = original.href;
       // The visible caption also serves as the dialog's accessible description.
       caption.textContent = thumbnail.alt || link.getAttribute('aria-label') || 'Omoiの画面';
       dialog.showModal();
