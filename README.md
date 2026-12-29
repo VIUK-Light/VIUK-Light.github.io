@@ -49,7 +49,7 @@ python3 tools/sync-omoi-data.py --check
 
 ## 質問カタログの更新
 
-Omoiの質問JSONは、各版の参照コミットからそのまま同期します。カタログではv3（Beta）、公開タグ（v3.0.2〜v0.1.0）、公開元mainの保存版を切り替えられます。v3の原本はLevel 2が351問、Level 3が301問、Level 4が368問の計1,020問です。
+Omoiの質問JSONは、各版の参照コミットからそのまま同期します。カタログではv3.1（本体のv3.1ブランチ）、公開タグ（v3.0.3〜v0.1.0）、以前に同期したBetaとmainの保存版を切り替えられます。次の版に移るときは`tools/sync-omoi-data.py`の`CURRENT_BRANCH`と`CURRENT_ID`を変更します。v3.1の原本はLevel 2が351問、Level 3が301問、Level 4が368問の計1,020問です。
 
 ```sh
 python3 tools/sync-omoi-data.py --check
@@ -59,13 +59,13 @@ python3 tools/sync-omoi-data.py --check
 
 `--check`ではネットワークを使わず、全保存版の件数・SHA-256・参照情報と、最新JSONのID・Levelを確認します。過去版に含まれる重複やLevelの不一致は修正せず、当時のデータのまま保存し、`legacy_warnings`に件数を記録します。集計や画面の操作説明、Newsは正本と照合して別途更新してください。
 
-`omoi-question-catalog.html?version=v3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は同じコミットの906件です。
+`omoi-question-catalog.html?version=v3.0.3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は同じコミットの906件です。
 
 ## Omoiシリーズの資料
 
 [Omoi v3.1の紹介ページ](omoi.html)では、災害とSNS、介護と仕事、教育費、顔認証、地域の予算をめぐる8問を試せます。[90秒の紹介動画](omoi.html#intro-video)では、災害時の救助要請を広めるかどうかを、現地に家族がいる立場からも考えます。24秒からは[Omoi Kids](omoi.html#kids)と[Omoi Kids for school](omoi.html#kids-school)で「町のお金」の同じカードを親子と教室で使う様子を、1分04秒からは[Omoi School](omoi.html#student)で回答を共有する授業を紹介します。子どもや学校向けの3つの章には、ペンギンと猫が登場する短編アニメが1本ずつあります。[動画と質問の出典、公開手順](assets/omoi/v3.1/README.md)も参照してください。
 
-[Omoiの資料](omoi-docs.html)は2026年12月26日に[公開元main（fa1f4e3）](https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970)と照合しました。[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)を案内しています。カタログのv3（Betaの`cf00baa`）・v3.0.2・[同日のmain](omoi-question-catalog.html?version=main-fa1f4e3f4d53)で、原本3ファイルのSHA-256は一致します。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
+[Omoiの資料](omoi-docs.html)は2026年12月29日に[Omoi v3.1（c19bcdc）](https://github.com/VIUK-Light/Omoi/tree/c19bcdc1600479c2beb4f80996789618d244899c)と照合しました。[Omoi Kidsの使い方と全18枚](omoi-kids-guide.html)、[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)、[バージョン履歴](omoi-version-history.html)を案内しています。質問の文面と補助はv3.0.3・v3.0.2と同じで、v3.1ではLevel 3・4の一部のラベルが変わりました。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
 
 [Omoi for Seriesの資料](omoi-for-docs.html)は2026年12月28日に[Omoi for Series v3.1](https://github.com/VIUK-Light/Omoi-for-Series/tree/150e876687386cb7de01f34cf933dc5808a106fc)と照合しました。[Teensで考える8つのテーマ](omoi-for-teens.html#stories)、[Usの5つのゲーム](omoi-for-us-guide.html)、[カードの印刷とPDF保存](omoi-for-print.html)、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[バージョン履歴](omoi-for-version-history.html)では、3カテゴリーだった最後の版 [v1.00](https://github.com/VIUK-Light/Omoi-for-Series/tree/v1.00) から [v3.0.3](https://github.com/VIUK-Light/Omoi-for-Series/releases/tag/v3.0.3) までの変更点を紹介しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
 

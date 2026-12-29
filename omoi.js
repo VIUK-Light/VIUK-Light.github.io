@@ -152,4 +152,47 @@
   dialog.addEventListener('close', () => {
     if (opener?.isConnected) opener.focus({ preventScroll: true });
   });
+
+  // The contents list is several screens away on this long page, so its links
+  // stay within reach once it has scrolled out of view.
+  const contents = document.querySelector('.chapters');
+  if (contents) {
+    const bar = document.createElement('nav');
+    bar.className = 'chapter-bar';
+    bar.setAttribute('aria-label', '章を移動');
+    bar.hidden = true;
+    const list = document.createElement('div');
+    const links = [...contents.querySelectorAll('a')].map(link => {
+      const copy = link.cloneNode(true);
+      list.append(copy);
+      return copy;
+    });
+    bar.append(list);
+    contents.after(bar);
+    const sections = links.map(link => document.querySelector(link.hash));
+    let active;
+    const update = () => {
+      bar.hidden = contents.getBoundingClientRect().bottom > 0;
+      if (bar.hidden) return;
+      const line = window.innerHeight * .35;
+      const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
+      if (index === active) return;
+      active = index;
+      links.forEach((link, i) => {
+        if (i === index) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (index < 0) return;
+      const link = links[index];
+      list.scrollLeft = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
 })();

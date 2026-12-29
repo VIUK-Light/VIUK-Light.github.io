@@ -261,3 +261,48 @@ test('a student can find each classroom answer audience from the mobile contents
   await expect(page.locator('#audience')).toBeInViewport();
   await expect(page.locator('#audience ~ table th')).toHaveText(['教師のみ', 'クラス全員', 'グループ']);
 });
+
+test('the Omoi overview leads from a situation to its guide', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [name, path, heading] of [
+    ['友達や家族と話す', 'omoi-getting-started', 'はじめる'],
+    ['スマホで意見を見せ合う', 'omoi-live', 'Omoi Live'],
+    ['小学校低学年の子と話す', 'omoi-kids-guide', 'Omoi Kids'],
+    ['授業で使う', 'omoi-school-guide', '学校で使う'],
+  ]) {
+    await page.goto('/omoi-docs.html');
+    const link = page.getByRole('navigation', { name: '使う場面から資料を選ぶ' }).getByRole('link', { name });
+    await expect(link).toBeVisible();
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(path + '\\.html$'));
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(heading);
+  }
+});
+
+test('the Kids guide lists all 18 numbered cards and is found by age group', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto('/omoi-docs.html');
+  await page.getByText('Omoiの目次', { exact: true }).click();
+  await page.getByLabel('目次を検索').fill('低学年');
+  await page.locator('[data-doc-link][href="omoi-kids-guide.html"]').click();
+  const lists = page.locator('.docs-card-list');
+  await expect(lists.locator('li')).toHaveCount(18);
+  expect(await lists.evaluateAll(items => items.map(list => list.start))).toEqual([1, 7, 13]);
+  await expect(lists.nth(0).locator('li').nth(3)).toContainText('町のお金');
+  await expect(lists.nth(2).locator('li').nth(4)).toContainText('みんなの声');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('the Omoi history links every version to its questions', async ({ page }) => {
+  const { versions } = require('../assets/omoi/data/versions.json');
+  await page.goto('/omoi-version-history.html');
+  const entries = page.locator('.version-history section');
+  const ids = await entries.locator('h2').evaluateAll(headings => headings.map(heading => heading.id));
+  expect(ids).toEqual(['v3.1', 'v3.0.3', 'v3.0.2', 'v3.0.1', 'v3.0.0', 'v2.1', 'v2.0.0', 'v1.0.0', 'v0.1.0']);
+  for (const [i, id] of ids.entries()) {
+    const version = versions.find(entry => entry.id === id);
+    expect(version, id).toBeDefined();
+    await expect(entries.nth(i).locator('.version-source a').first()).toHaveAttribute('href', `omoi-question-catalog.html?version=${id}#section-1`);
+    if (version.release_date) await expect(entries.nth(i).locator('h2 time')).toHaveAttribute('datetime', version.release_date);
+  }
+});

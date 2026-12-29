@@ -42,6 +42,12 @@
 - ポスターは上の表の順に `poster.webp`、`kids.webp`、`kids-school.webp`、`school.webp` です。本編の `poster.webp` はSNSでも使います。災害時のSNS、介護、投票のカードを重ね、「立場を変えると、答えも変わる？」と問いかけます。
 - ページの開始ボタンの下と各動画の最後に「Omoi は無償で提供しています。」「アカウント登録は不要です。」と表示します。終了画面のURLは各サービスの入口です。
 
+### 資料の画面
+
+- `docs/` の画像は、同じ `c19bcdc` を `tools/serve.py` と `wrangler dev` で動かし、Chromiumで撮影しました。スマートフォンの画面は390×844を2倍、授業の画面は1280×800または1100×760を等倍で撮り、256色のPNGにしています。`docs/report-form.png` はフォームの上部を切り抜いています。
+- Omoi Liveの名前、名簿番号、ルームコード、回答はすべて撮影用の例です。
+- `editions/` の `kids.png`、`kids-school-child.png`、`kids-school-prepare.png` は、本体の `資料/screenshots/v3.1/editions/` から同じ名前で複製しています。
+
 ## 公開時の確認
 
 1. [本体の公開手順](https://github.com/VIUK-Light/Omoi/blob/c19bcdc1600479c2beb4f80996789618d244899c/omoi-live/README.md) に合わせ、Omoi LiveのWorkerをフロントより先に更新します。
