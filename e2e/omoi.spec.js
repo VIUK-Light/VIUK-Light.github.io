@@ -69,10 +69,14 @@ test('the four films have independent playback, posters and transcripts', async 
     await expect(section).toHaveId(id);
     const player = section.locator('video');
     await expect(player).toHaveAttribute('aria-label', new RegExp(`（${seconds}秒、音楽のみ）$`));
-    await expect(player).toHaveAttribute('controls');
+    const title = (await player.getAttribute('aria-label')).split('（')[0];
+    const play = section.getByRole('button', { name: title + 'を再生', exact: true });
+    await expect(play).toBeVisible();
+    await expect(player).not.toHaveAttribute('controls');
     await expect(player).toHaveAttribute('playsinline');
     await expect(player).toHaveAttribute('preload', 'none');
-    await expect(player).toHaveAttribute('poster', `assets/omoi/v3.1/${poster}.webp`);
+    const image = await player.getAttribute('poster');
+    expect(new URL(image, page.url()).pathname).toBe(`/assets/omoi/v3.1/${poster}.webp`);
     const source = await player.locator('source').getAttribute('src');
     expect(new URL(source, page.url()).pathname).toBe(`/assets/omoi/v3.1/${file}-v3.1.mp4`);
     await expect(player.locator('a')).toHaveAttribute('href', source);
@@ -84,7 +88,13 @@ test('the four films have independent playback, posters and transcripts', async 
     await section.getByText('動画の内容を読む').click();
     // Some Chromium builds ship without proprietary codecs.
     if (await player.evaluate(v => v.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) {
-      await player.evaluate(v => v.play());
+      if (i === 0) await play.click({ position: { x: 24, y: 24 } });
+      else if (i === 1) await play.press('Enter');
+      else if (i === 2) await play.press('Space');
+      else await player.evaluate(v => v.play());
+      await expect(player).toHaveAttribute('controls');
+      await expect(play).toHaveCount(0);
+      if (i < 3) await expect(player).toBeFocused();
       await expect.poll(() => player.evaluate(v => v.currentTime)).toBeGreaterThan(0);
       expect(await player.evaluate(v => v.duration)).toBeCloseTo(seconds, 1);
       expect(await page.locator('video').evaluateAll(videos => videos.filter(v => !v.paused).length)).toBe(1);
@@ -98,6 +108,18 @@ test('the four films have independent playback, posters and transcripts', async 
   if (await film.evaluate(el => el.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) {
     await expect.poll(() => film.evaluate(el => el.paused)).toBe(false);
   }
+});
+
+test('the watch link hands off to native controls even when playback fails', async ({ page }) => {
+  await page.goto('/omoi.html');
+  const film = page.locator('#intro-video video');
+  await film.evaluate(v => {
+    v.play = () => Promise.reject(new DOMException('Blocked', 'NotAllowedError'));
+  });
+  await page.getByRole('link', { name: /紹介動画を見る/ }).click();
+  await expect(page.locator('#intro-video .film-play')).toHaveCount(0);
+  await expect(film).toHaveAttribute('controls');
+  await expect(film).toBeFocused();
 });
 
 test('the intro can start at each edition without starting a short film', async ({ page }) => {
@@ -119,6 +141,8 @@ test('the intro can start at each edition without starting a short film', async 
     await expect.poll(() => film.evaluate((v, t) =>
       !v.paused && !v.seeking && v.currentTime > t && v.currentTime < t + 5, start
     )).toBe(true);
+    await expect(film).toHaveAttribute('controls');
+    await expect(page.locator('#intro-video .film-play')).toHaveCount(0);
     await expect(film).toBeInViewport();
     expect(await page.locator('.movie:not(#intro-video) video').evaluateAll(list => list.every(v => v.paused))).toBe(true);
   }
@@ -136,6 +160,8 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   await expect(page.locator('.topics')).toBeHidden();
   await expect(page.locator('.deck-controls')).toBeHidden();
   await expect(page.locator('.film-chapters')).toBeHidden();
+  await expect(page.locator('.movie video[controls]')).toHaveCount(4);
+  await expect(page.locator('.film-play')).toHaveCount(0);
   await cards.first().getByText('話を深める').click();
   await expect(cards.first().getByText(/発信を待つ危険/)).toBeVisible();
   await expect(page.locator('#live .live-example figcaption')).toContainText('架空の回答例');
@@ -245,6 +271,8 @@ test('the chapter bar follows the reader and stays out of the way at the top', a
   await expect(current).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#tech-title')).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.evaluate(() => document.querySelector('#resources').scrollIntoView());
+  await expect(current).toHaveCount(0);
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(bar).toBeHidden();
 });
