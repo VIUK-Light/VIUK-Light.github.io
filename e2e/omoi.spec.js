@@ -52,7 +52,7 @@ test('social issue cards change perspective, reset by topic and reveal their own
   await expect(previous).toBeDisabled();
 });
 
-test('the four films have independent playback, posters and transcripts', async ({ page }) => {
+test('the four films have independent playback, posters and AI notes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/omoi.html');
   await expect(page.locator('.hero-lead')).toContainText('1,000を超える質問');
@@ -81,11 +81,8 @@ test('the four films have independent playback, posters and transcripts', async 
     expect(new URL(source, page.url()).pathname).toBe(`/assets/omoi/v3.1/${file}-v3.1.mp4`);
     await expect(player.locator('a')).toHaveAttribute('href', source);
     expect(await player.evaluate(v => v.paused && !v.autoplay && !v.loop && !v.muted && v.volume > 0)).toBe(true);
-    await section.getByText('動画の内容を読む').click();
-    const closing = section.locator('details p').last();
-    await expect(closing).toBeVisible();
-    await expect(closing).toContainText('「Omoi は無償で提供しています。」「アカウント登録は不要です。」');
-    await section.getByText('動画の内容を読む').click();
+    await expect(section.getByText('AIを活用しています（GPT-6.3astra）', { exact: true })).toBeVisible();
+    await expect(section.getByText('動画の内容を読む')).toHaveCount(0);
     // Some Chromium builds ship without proprietary codecs.
     if (await player.evaluate(v => v.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) {
       if (i === 0) await play.click({ position: { x: 24, y: 24 } });
@@ -128,11 +125,7 @@ test('the intro can start at each edition without starting a short film', async 
   await page.goto('/omoi.html');
   const film = page.locator('#intro-video video');
   const chapters = page.getByRole('group', { name: '紹介動画のこの場面から再生' });
-  const transcript = page.locator('#intro-video details');
   const entries = [['0:24', 'Omoi Kids', 24], ['0:44', 'Omoi Kids for school', 44], ['1:04', 'Omoi School', 64]];
-  for (const [time, name] of entries) {
-    await expect(transcript).toContainText(time + ' ' + name);
-  }
   if (!await film.evaluate(v => v.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) return;
   await expect(chapters.getByRole('button')).toHaveCount(4);
   await expect(chapters.getByRole('button')).toHaveText(['0:00Omoi', '0:24Omoi Kids', '0:44Omoi Kids for school', '1:04Omoi School']);
@@ -167,17 +160,8 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   await expect(page.locator('#live .live-example figcaption')).toContainText('架空の回答例');
   await expect(page.locator('#intro-video .more')).toHaveAttribute('href', 'https://omoi.viuk-light.org/画面/対話/question.html?level=3&id=r6-07-01-l3');
   await expect(page.locator('#live .live-example img')).toHaveAttribute('src', 'assets/omoi/v3.1/education-live.png');
-  const transcript = page.locator('#intro-video details');
   await expect(page.locator('.cards')).toContainText('直接介護する以外に、担える役割はある？');
-  await expect(transcript).toContainText('今は公園に来ていない人の声も聞いてみる？');
-  await expect(transcript).toContainText('紙のワークシート');
-  const schoolPart = (await transcript.textContent()).split('1:04　Omoi School')[1];
-  expect(schoolPart).toMatch(/自習中、隣の友達が動画を見ている。.*自分の端末に理由を書き.*ふたりの答えを教室に映す.*声をかけられる側なら、いつがいい？/s);
-  await expect(page.locator('#student details')).toContainText('自分の考えを書いて、みんなの理由を読み合おう。');
   await expect(page.locator('#student .chapter-copy')).toContainText('「クラス全員」に切り替え');
-  await expect(transcript).toContainText('紹介用に入力した回答例');
-  const questionLinks = await transcript.locator('a').evaluateAll(links => links.map(a => new URL(a.href).search));
-  expect(questionLinks).toEqual(['?level=4&id=r6-07-01-l4', '?level=2&id=support-001']);
   await expect(page.locator('.hero .launch')).toHaveAttribute('href', 'https://omoi.viuk-light.org/');
   for (const [label, id, href] of [
     ['Omoi Kids', 'kids', 'https://omoi.viuk-light.org/kids/'],
