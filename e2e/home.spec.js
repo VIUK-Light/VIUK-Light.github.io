@@ -154,6 +154,47 @@ test('the feature animates as each part comes into view and respects pause', asy
   await expect(feature.locator('img, video')).toHaveCount(0);
 });
 
+test('the opening screen does not flash when the page is scrolled back and forth', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('.feature-intro')).toHaveClass(/is-deep/);
+    // The cut opens once on arrival. Measure the scene after that.
+    await expect(page.locator('.feature-intro')).not.toHaveClass(/is-opening/);
+    const seen = await page.evaluate(async () => {
+      const intro = document.querySelector('.feature-intro');
+      const layers = [...intro.querySelectorAll('.feature-layer')];
+      const end = intro.getBoundingClientRect().height - intro.querySelector('.feature-stage').getBoundingClientRect().height;
+      const pixels = layers[0].ownerSVGElement.getScreenCTM().a;
+      const start = performance.now();
+      let size = 1;
+      let way = 0;
+      let turns = 0;
+      let edge = 0;
+      let largest = 1;
+      for (let now = start; now - start < 3000;) {
+        // Five round trips a second between the top and the end of the scene.
+        scrollTo({ top: Math.floor((now - start) / 100) % 2 ? 0 : end, behavior: 'instant' });
+        now = await new Promise(requestAnimationFrame);
+        const next = layers.at(-1).transform.baseVal.getItem(1).matrix.a;
+        const turn = Math.sign(next - size);
+        if (turn && way && turn !== way) turns++;
+        way = turn || way;
+        size = next;
+        largest = Math.max(largest, size);
+        edge = Math.max(edge, parseFloat(getComputedStyle(layers[0]).strokeWidth) / 2 * size * pixels);
+      }
+      return { turns, edge, largest };
+    });
+    expect(seen.largest).toBeGreaterThan(1);
+    // Two changes of direction make one flash. The limit is three flashes a second.
+    expect(seen.turns).toBeLessThanOrEqual(6);
+    // The coloured edges stay thin lines instead of filling the screen in turn.
+    expect(seen.edge).toBeLessThan(40);
+  }
+});
+
 test('scrolling passes through the cut-out question mark to the question cards', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   for (const [width, height] of [[390, 844], [1440, 900]]) {
@@ -166,6 +207,7 @@ test('scrolling passes through the cut-out question mark to the question cards',
     await expect(title).toBeInViewport({ ratio: 1 });
     await expect(intro).toHaveClass(/is-deep/);
     const size = (await card.boundingBox()).width;
+    const place = (await card.boundingBox()).x;
 
     await intro.evaluate(el => {
       const stage = el.querySelector('.feature-stage').getBoundingClientRect().height;
@@ -174,7 +216,9 @@ test('scrolling passes through the cut-out question mark to the question cards',
     await expect(front).toHaveCSS('visibility', 'hidden');
     await expect(title).toHaveCSS('visibility', 'hidden');
     await expect(card).toBeInViewport({ ratio: 1 });
-    expect((await card.boundingBox()).width).toBeGreaterThan(size * 1.4);
+    // The cards stay almost still while the opening uncovers them.
+    expect((await card.boundingBox()).width).toBeLessThan(size * 1.1);
+    expect(Math.abs((await card.boundingBox()).x - place)).toBeLessThan(width * .05);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 
     // Removing the extra scroll distance must not move what is being read.
