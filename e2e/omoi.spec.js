@@ -98,6 +98,29 @@ test('the four films have independent playback, posters and transcripts', async 
   }
 });
 
+test('the intro can start at each edition without starting a short film', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/omoi.html');
+  const film = page.locator('#intro-video video');
+  const chapters = page.getByRole('group', { name: '紹介動画のこの場面から再生' });
+  const transcript = page.locator('#intro-video details');
+  const entries = [['1:00', 'Omoi Kids', 60], ['1:08', 'Omoi School', 68], ['1:16', 'Omoi Kids for school', 76]];
+  for (const [time, name] of entries) {
+    await expect(transcript).toContainText(time + ' ' + name);
+  }
+  if (!await film.evaluate(v => v.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) return;
+  await expect(chapters.getByRole('button')).toHaveCount(4);
+  for (const [time, name, start] of [...entries, ['0:00', 'Omoi', 0]]) {
+    await chapters.getByRole('button', { name: time + ' ' + name, exact: true }).click();
+    await expect.poll(() => film.evaluate((v, t) =>
+      !v.paused && !v.seeking && v.currentTime > t && v.currentTime < t + 8, start
+    )).toBe(true);
+    await expect(film).toBeInViewport();
+    expect(await page.locator('.movie:not(#intro-video) video').evaluateAll(list => list.every(v => v.paused))).toBe(true);
+  }
+});
+
 test('app, Kids, School and Live destinations work without JavaScript', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
   await page.goto('/omoi.html');
@@ -109,6 +132,7 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   ]);
   await expect(page.locator('.topics')).toBeHidden();
   await expect(page.locator('.deck-controls')).toBeHidden();
+  await expect(page.locator('.film-chapters')).toBeHidden();
   await cards.first().getByText('話を深める').click();
   await expect(cards.first().getByText(/発信を待つ危険/)).toBeVisible();
   await expect(page.locator('#live .live-example figcaption')).toContainText('架空の回答例');

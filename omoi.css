@@ -81,6 +81,25 @@ main h3:first-child, main h2 + h3 { margin-top: 0; }
 .film-label h2 { font-size: 18px; margin: 0; }
 .film-label h2 span { display: inline-block; margin-left: 4px; font-size: 14px; color: var(--muted); font-weight: 400; }
 .film-label .more { font-size: 14px; min-height: 32px; color: var(--accent); border: 0; }
+.film-chapters { display: flex; justify-content: space-between; gap: 0 12px; border-bottom: 1px solid var(--line); }
+.film-chapters button {
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 14px/1.5 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.film-chapters span { margin-right: 8px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.film-chapters button:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .film-chapters { display: grid; grid-template-columns: 2fr 3fr; }
+}
+@media (max-width: 430px) {
+  .film-chapters span { display: block; font-size: 13px; }
+}
 .chapters { margin-block: 38px 0; padding-block: 30px 40px; border-top: 1px solid var(--line); }
 .chapters h2 { font-size: 21px; margin-bottom: 18px; }
 .chapters > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 5%; }

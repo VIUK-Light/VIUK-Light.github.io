@@ -50,6 +50,49 @@
     });
   });
   const video = document.querySelector('#intro-video video');
+  const chapters = document.querySelector('.film-chapters');
+  if (chapters && video.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"')) {
+    let requestedTime = 0;
+    let fetching = false;
+    // A server without byte ranges can report only 0:00 as seekable.
+    // Load the finite clip once in that case, leaving normal streaming alone.
+    async function playChapter() {
+      const ranges = video.seekable;
+      if (requestedTime && video.readyState && /^https?:/.test(video.currentSrc) &&
+          (!ranges.length || ranges.end(ranges.length - 1) < requestedTime)) {
+        video.pause();
+        if (fetching) return;
+        fetching = true;
+        try {
+          // Avoid waiting on the paused player's partial cache entry.
+          const response = await fetch(video.currentSrc, { cache: 'no-store' });
+          if (!response.ok) throw new Error(response.statusText);
+          const file = await response.blob();
+          if (!requestedTime || [...films].some(other => other !== video && !other.paused)) return;
+          video.src = URL.createObjectURL(file);
+        } catch {
+          video.focus();
+          return;
+        } finally {
+          fetching = false;
+        }
+      }
+      video.currentTime = requestedTime;
+      video.play().catch(() => {});
+    }
+    for (const button of chapters.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        requestedTime = Number(button.dataset.start);
+        video.scrollIntoView({ block: 'nearest' });
+        for (const other of films) {
+          if (other !== video && !other.paused) other.pause();
+        }
+        if (!video.readyState) video.addEventListener('loadedmetadata', playChapter, { once: true });
+        playChapter();
+      });
+    }
+    chapters.hidden = false;
+  }
   document.querySelector('.watch').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     // The anchor still leads to the native controls when playback is unavailable.
