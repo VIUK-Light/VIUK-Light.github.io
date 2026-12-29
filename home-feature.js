@@ -10,13 +10,19 @@
   const scenes = [...feature.children, feature.querySelector('.feature-total')];
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      entry.target.classList.toggle('in-view', entry.isIntersecting);
+      const { target, isIntersecting } = entry;
+      // Entrances play once, so scrolling back and forth does not repeat them.
+      if (!isIntersecting && target.classList.contains('in-view')) target.classList.add('seen');
+      target.classList.toggle('in-view', isIntersecting);
     }
   });
 
-  /* The opening screen is a small 3D scene seen by a camera that scrolling moves
-     forward. Something at depth z appears at 1 / (z - camera) of its size, so the
-     nearest sheet grows first and each one passes the camera in turn. */
+  /* Scrolling moves through the cut-out question mark. Large areas must not flash
+     (WCAG 2.3.1), however fast the page is scrolled or shaken back and forth:
+     - the coloured edges stay thin instead of growing into full-screen bands
+     - the cards and headline stay almost still, so each spot changes only once
+     - the view has a top speed, and rests before it moves the other way
+     Keep all three when changing this scene. */
   const intro = feature.querySelector('.feature-intro');
   const stage = intro.querySelector('.feature-stage');
   const cut = intro.querySelector('.feature-cut');
@@ -24,61 +30,76 @@
   const cards = [...cut.querySelectorAll('.feature-cards p')];
   const sheets = [...cut.querySelectorAll('.feature-layer')].reverse();
   const unit = cut.querySelector('svg').viewBox.baseVal;
-  // The camera aims at the middle of the stroke, where every sheet is open.
+  // The view closes in on the middle of the stroke, where every sheet is open.
   const aim = { x: 46.2, y: 88.7 };
   const GAP = .024;
-  const END = 1.16;
-  const cardDepth = [2.5, 2.9, 2.7, 3.5, 2.75, 2.95, 3.4, 3.6, 3.3];
+  const EDGE = 5;
+  const ZOOM = 18; // The opening is wider than the screen from here on.
+  const OPEN = .6; // Top speeds, as a share of the whole passage per second.
+  const CLOSE = 1;
+  const REST = 500; // Milliseconds of stillness before changing direction.
   const look = { x: 0, y: 0, toX: 0, toY: 0 };
   let frame = 0;
   let enabled = false;
+  let shown = null;
+  let last = 0;
+  let heading = 0;
+  let moved = 0;
 
-  function draw() {
+  function draw(now) {
     frame = 0;
     const box = intro.getBoundingClientRect();
-    if (!enabled || box.bottom < 0) return;
+    if (!enabled) return;
     const view = stage.getBoundingClientRect().height;
-    const progress = Math.min(1, Math.max(0, -box.top / (box.height - view)));
-    const camera = END * (1 - (1 - progress) ** 1.7);
+    const target = Math.min(1, Math.max(0, -box.top / (box.height - view)));
+    const elapsed = Math.min(50, now - last);
+    last = now;
+    if (shown === null) shown = target;
+    const way = Math.sign(target - shown);
+    if (way && (way === heading || now - moved > REST)) {
+      const step = (target - shown) * (1 - Math.exp(-elapsed / 160));
+      shown += Math.min(OPEN * elapsed / 1000, Math.max(-CLOSE * elapsed / 1000, step));
+      if (Math.abs(target - shown) < .0005) shown = target;
+      heading = way;
+      moved = now;
+    }
 
-    look.x += (look.toX - look.x) * .09;
-    look.y += (look.toY - look.y) * .09;
-    if (Math.abs(look.toX - look.x) + Math.abs(look.toY - look.y) > .002) queue();
+    look.x += (look.toX - look.x) * .06;
+    look.y += (look.toY - look.y) * .06;
+    if (shown !== target || Math.abs(look.toX - look.x) + Math.abs(look.toY - look.y) > .002) queue();
 
     // offset* values stay in CSS pixels under the desktop presentation scale.
     const px = cut.offsetWidth / unit.width;
     const fromX = cut.offsetLeft + (aim.x - unit.x) * px;
     const fromY = cut.offsetTop + (aim.y - unit.y) * px;
-    const pan = Math.min(1, progress / .7);
+    const travel = Math.min(1, shown / .9);
+    const zoom = ZOOM ** travel;
+    const pan = Math.min(1, travel / .85);
     const ease = pan * pan * (3 - 2 * pan);
-    const moveX = (stage.offsetWidth / 2 - fromX) * ease;
-    const moveY = (stage.offsetHeight / 2 - fromY) * ease;
+    const middleX = stage.offsetWidth / 2 - fromX;
+    const middleY = stage.offsetHeight / 2 - fromY;
+    const moveX = middleX * ease;
+    const moveY = middleY * ease;
+    const spread = 1 - .65 * travel;
 
+    cut.style.setProperty('--zoom', zoom);
     sheets.forEach((sheet, k) => {
-      const distance = 1 + GAP * k - camera;
-      const passed = distance < .02;
-      sheet.style.visibility = passed ? 'hidden' : '';
-      if (passed) return;
-      const x = aim.x + moveX / px - look.x * k * 5;
-      const y = aim.y + moveY / px - look.y * k * 5;
-      sheet.setAttribute('transform', `translate(${x} ${y}) scale(${1 / distance}) translate(${-aim.x} ${-aim.y})`);
+      sheet.style.visibility = travel === 1 ? 'hidden' : '';
+      sheet.style.strokeWidth = EDGE * k * spread / zoom;
+      const x = aim.x + moveX / px - look.x * k * 4 * spread;
+      const y = aim.y + moveY / px - look.y * k * 4 * spread;
+      sheet.setAttribute('transform', `translate(${x} ${y}) scale(${zoom / (1 + GAP * k * spread)}) translate(${-aim.x} ${-aim.y})`);
     });
 
-    // The headline is printed on the first sheet, so it leaves with it.
-    const near = 1 - camera;
-    copy.style.visibility = near < .1 ? 'hidden' : '';
-    if (near >= .1) {
-      const originX = fromX - copy.offsetLeft - copy.offsetParent.offsetLeft;
-      const originY = fromY - copy.offsetTop - copy.offsetParent.offsetTop;
-      copy.style.transformOrigin = `${originX}px ${originY}px`;
-      copy.style.transform = `translate(${moveX}px, ${moveY}px) scale(${1 / near})`;
-    }
+    // The headline fades in place before the opening reaches it.
+    const visible = Math.max(0, 1 - travel / .16);
+    copy.style.opacity = visible;
+    copy.style.visibility = visible ? '' : 'hidden';
 
-    cards.forEach((card, i) => {
-      const z = cardDepth[i];
-      card.style.setProperty('--s', (z - END) / (z - camera));
-      card.style.setProperty('--vx', moveX - look.x * z * 14 + 'px');
-      card.style.setProperty('--vy', moveY - look.y * z * 14 + 'px');
+    cards.forEach(card => {
+      card.style.setProperty('--s', .95 + .05 * travel);
+      card.style.setProperty('--vx', middleX - look.x * 16 + 'px');
+      card.style.setProperty('--vy', middleY - look.y * 16 + 'px');
     });
   }
   function queue() {
@@ -110,6 +131,8 @@
   // the static poster shows the final count and all series immediately.
   function setMotion(on) {
     enabled = on;
+    shown = null;
+    heading = 0;
     setDepth(on);
     if (on) {
       scenes.forEach(scene => observer.observe(scene));
@@ -127,9 +150,10 @@
       intro.removeEventListener('pointerleave', resetLook);
       intro.classList.remove('is-opening');
       sheets.forEach((sheet, k) => {
-        sheet.style.visibility = '';
+        sheet.removeAttribute('style');
         sheet.setAttribute('transform', `translate(${aim.x} ${aim.y}) scale(${1 / (1 + GAP * k)}) translate(${-aim.x} ${-aim.y})`);
       });
+      cut.removeAttribute('style');
       copy.removeAttribute('style');
       cards.forEach(card => card.removeAttribute('style'));
     }
