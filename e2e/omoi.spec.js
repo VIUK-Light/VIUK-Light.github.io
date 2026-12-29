@@ -73,7 +73,9 @@ test('the four films have independent playback, posters and transcripts', async 
     await expect(player).toHaveAttribute('playsinline');
     await expect(player).toHaveAttribute('preload', 'none');
     await expect(player).toHaveAttribute('poster', `assets/omoi/v3.1/${poster}.webp`);
-    await expect(player.locator('source')).toHaveAttribute('src', `assets/omoi/v3.1/${file}-v3.1.mp4`);
+    const source = await player.locator('source').getAttribute('src');
+    expect(new URL(source, page.url()).pathname).toBe(`/assets/omoi/v3.1/${file}-v3.1.mp4`);
+    await expect(player.locator('a')).toHaveAttribute('href', source);
     expect(await player.evaluate(v => v.paused && !v.autoplay && !v.loop && !v.muted && v.volume > 0)).toBe(true);
     await section.getByText('動画の内容を読む').click();
     const closing = section.locator('details p').last();
@@ -143,7 +145,10 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   await expect(page.locator('.cards')).toContainText('直接介護する以外に、担える役割はある？');
   await expect(transcript).toContainText('今は公園に来ていない人の声も聞いてみる？');
   await expect(transcript).toContainText('紙のワークシート');
-  await expect(transcript).toContainText('クラス全員');
+  const schoolPart = (await transcript.textContent()).split('1:04　Omoi School')[1];
+  expect(schoolPart).toMatch(/自習中、隣の友達が動画を見ている。.*自分の端末に理由を書き.*ふたりの答えを教室に映す.*声をかけられる側なら、いつがいい？/s);
+  await expect(page.locator('#student details')).toContainText('自分の考えを書いて、みんなの理由を読み合おう。');
+  await expect(page.locator('#student .chapter-copy')).toContainText('「クラス全員」に切り替え');
   await expect(transcript).toContainText('紹介用に入力した回答例');
   const questionLinks = await transcript.locator('a').evaluateAll(links => links.map(a => new URL(a.href).search));
   expect(questionLinks).toEqual(['?level=4&id=r6-07-01-l4', '?level=2&id=support-001']);
