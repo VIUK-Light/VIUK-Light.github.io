@@ -60,8 +60,8 @@ test('the four films have independent playback, posters and transcripts', async 
   const editions = [
     ['intro-video', 'omoi', 'poster', 90],
     ['kids', 'omoi-kids', 'kids', 32],
-    ['student', 'omoi-school', 'school', 27],
     ['kids-school', 'omoi-kids-for-school', 'kids-school', 29],
+    ['student', 'omoi-school', 'school', 27],
   ];
   await expect(sections).toHaveCount(editions.length);
   for (const [i, [id, file, poster, seconds]] of editions.entries()) {
@@ -105,16 +105,17 @@ test('the intro can start at each edition without starting a short film', async 
   const film = page.locator('#intro-video video');
   const chapters = page.getByRole('group', { name: '紹介動画のこの場面から再生' });
   const transcript = page.locator('#intro-video details');
-  const entries = [['1:00', 'Omoi Kids', 60], ['1:08', 'Omoi School', 68], ['1:16', 'Omoi Kids for school', 76]];
+  const entries = [['0:24', 'Omoi Kids', 24], ['0:44', 'Omoi Kids for school', 44], ['1:04', 'Omoi School', 64]];
   for (const [time, name] of entries) {
     await expect(transcript).toContainText(time + ' ' + name);
   }
   if (!await film.evaluate(v => v.canPlayType('video/mp4; codecs="avc1.640029, mp4a.40.2"'))) return;
   await expect(chapters.getByRole('button')).toHaveCount(4);
+  await expect(chapters.getByRole('button')).toHaveText(['0:00Omoi', '0:24Omoi Kids', '0:44Omoi Kids for school', '1:04Omoi School']);
   for (const [time, name, start] of [...entries, ['0:00', 'Omoi', 0]]) {
     await chapters.getByRole('button', { name: time + ' ' + name, exact: true }).click();
     await expect.poll(() => film.evaluate((v, t) =>
-      !v.paused && !v.seeking && v.currentTime > t && v.currentTime < t + 8, start
+      !v.paused && !v.seeking && v.currentTime > t && v.currentTime < t + 5, start
     )).toBe(true);
     await expect(film).toBeInViewport();
     expect(await page.locator('.movie:not(#intro-video) video').evaluateAll(list => list.every(v => v.paused))).toBe(true);
@@ -139,14 +140,13 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   await expect(page.locator('#intro-video .more')).toHaveAttribute('href', 'https://omoi.viuk-light.org/画面/対話/question.html?level=3&id=r6-07-01-l3');
   await expect(page.locator('#live .live-example img')).toHaveAttribute('src', 'assets/omoi/v3.1/education-live.png');
   const transcript = page.locator('#intro-video details');
-  await expect(transcript).toContainText('直接介護する以外に、担える役割はある？');
+  await expect(page.locator('.cards')).toContainText('直接介護する以外に、担える役割はある？');
+  await expect(transcript).toContainText('今は公園に来ていない人の声も聞いてみる？');
+  await expect(transcript).toContainText('紙のワークシート');
+  await expect(transcript).toContainText('クラス全員');
   await expect(transcript).toContainText('紹介用に入力した回答例');
   const questionLinks = await transcript.locator('a').evaluateAll(links => links.map(a => new URL(a.href).search));
-  expect(questionLinks).toEqual([
-    '?level=4&id=r6-07-01-l4', '?level=3&id=politics-001', '?level=3&id=r6-06-01-l3',
-    '?level=3&id=justice-001', '?level=3&id=medicine-001', '?level=4&id=caregiving-006',
-    '?level=4&id=caregiving-005', '?level=4&id=caregiving-007',
-  ]);
+  expect(questionLinks).toEqual(['?level=4&id=r6-07-01-l4', '?level=2&id=support-001']);
   await expect(page.locator('.hero .launch')).toHaveAttribute('href', 'https://omoi.viuk-light.org/');
   for (const [label, id, href] of [
     ['Omoi Kids', 'kids', 'https://omoi.viuk-light.org/kids/'],
@@ -199,8 +199,9 @@ test('the introduction leads with the film and links to each chapter', async ({ 
   await expect(page.locator('.tagline')).toHaveText('『Omoi』をつたえあおう');
   await expect(page.locator('#intro-video video')).toBeInViewport();
   const toc = page.getByRole('navigation', { name: '紹介ページの目次' });
-  const ids = ['about', 'daily', 'live', 'kids', 'student', 'kids-school', 'improvements', 'ui', 'tech'];
+  const ids = ['about', 'daily', 'live', 'kids', 'kids-school', 'student', 'improvements', 'ui', 'tech'];
   await expect(toc.getByRole('link')).toHaveCount(ids.length);
+  expect(await toc.locator('a').evaluateAll(links => links.map(link => link.hash.slice(1)))).toEqual(ids);
   for (const id of ids) {
     const link = toc.locator('a[href="#' + id + '"]');
     await link.click();

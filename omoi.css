@@ -95,7 +95,7 @@ main h3:first-child, main h2 + h3 { margin-top: 0; }
 .film-chapters span { margin-right: 8px; color: var(--accent); font-variant-numeric: tabular-nums; }
 .film-chapters button:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 700px) {
-  .film-chapters { display: grid; grid-template-columns: 2fr 3fr; }
+  .film-chapters { display: grid; grid-template-columns: 5fr 4fr; }
 }
 @media (max-width: 430px) {
   .film-chapters span { display: block; font-size: 13px; }
