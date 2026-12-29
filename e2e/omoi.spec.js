@@ -111,9 +111,9 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   await expect(page.locator('.deck-controls')).toBeHidden();
   await cards.first().getByText('話を深める').click();
   await expect(cards.first().getByText(/発信を待つ危険/)).toBeVisible();
-  await expect(page.locator('#live figcaption')).toContainText('架空の回答例');
+  await expect(page.locator('#live .live-example figcaption')).toContainText('架空の回答例');
   await expect(page.locator('#intro-video .more')).toHaveAttribute('href', 'https://omoi.viuk-light.org/画面/対話/question.html?level=3&id=r6-07-01-l3');
-  await expect(page.locator('#live img')).toHaveAttribute('src', 'assets/omoi/v3.1/education-live.png');
+  await expect(page.locator('#live .live-example img')).toHaveAttribute('src', 'assets/omoi/v3.1/education-live.png');
   const transcript = page.locator('#intro-video details');
   await expect(transcript).toContainText('直接介護する以外に、担える役割はある？');
   await expect(transcript).toContainText('紹介用に入力した回答例');
@@ -139,4 +139,61 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   await expect(page).toHaveURL(/#live$/);
   await expect(page.locator('#live .more')).toHaveAttribute('href', 'omoi-live.html');
   await page.close();
+});
+
+test('a screenshot opens in a dialog and returns focus to its link', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/omoi.html#live');
+  const link = page.locator('#live .live-example a[href$=".png"]');
+  const dialog = page.getByRole('dialog', { name: '画面を拡大' });
+  const url = await link.evaluate(a => a.href);
+  await link.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('img')).toHaveJSProperty('src', url);
+  await expect(dialog.locator('figcaption')).toHaveText(await link.locator('img').getAttribute('alt'));
+  await expect(dialog.getByRole('link', { name: '画像だけを開く' })).toHaveJSProperty('href', url);
+  const close = dialog.getByRole('button', { name: '閉じる' });
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(link).toBeFocused();
+
+  await link.press('Enter');
+  await close.click();
+  await expect(dialog).toBeHidden();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await link.click();
+  await page.mouse.click(2, 2);
+  await expect(dialog).toBeHidden();
+  await expect(link).toBeFocused();
+});
+
+test('the introduction leads with the film and links to each chapter', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/omoi.html');
+  await expect(page.locator('.tagline')).toHaveText('『Omoi』をつたえあおう');
+  await expect(page.locator('#intro-video video')).toBeInViewport();
+  const toc = page.getByRole('navigation', { name: '紹介ページの目次' });
+  const ids = ['about', 'daily', 'live', 'kids', 'student', 'kids-school', 'improvements', 'ui', 'tech'];
+  await expect(toc.getByRole('link')).toHaveCount(ids.length);
+  for (const id of ids) {
+    const link = toc.locator('a[href="#' + id + '"]');
+    await link.click();
+    const chapter = page.locator('#' + id);
+    await expect(chapter.getByRole('heading', { level: 2 })).toBeInViewport();
+    await chapter.getByRole('link', { name: '目次に戻る' }).click();
+    await expect(toc).toBeInViewport();
+  }
+  const screens = page.locator('main a[href$=".png"] img');
+  expect(await screens.count()).toBeGreaterThan(20);
+  await screens.evaluateAll(images => Promise.all(images.map(image => {
+    image.loading = 'eager';
+    return image.decode();
+  })));
+  const wrongSize = await screens.evaluateAll(images => images.filter(image =>
+    Number(image.getAttribute('width')) !== image.naturalWidth ||
+    Number(image.getAttribute('height')) !== image.naturalHeight
+  ).map(image => image.getAttribute('src')));
+  expect(wrongSize).toEqual([]);
 });

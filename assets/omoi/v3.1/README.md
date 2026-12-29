@@ -31,7 +31,7 @@
 ## ページの素材と動画の仕様
 
 - 一般向けの動画は、Omoi v3.1（`c19bcdc`）をローカルで開き、Chromiumで撮影しました。Omoi Liveのアオとレンは架空の参加者です。紹介用の回答例を入力した実画面を使っています。画面の拡大やテロップは動画用の演出です。
-- サイトの `education.png` と `education-live.png` もローカルで撮影しました。その他のPNGは本体の [資料/screenshots/v3.1](https://github.com/VIUK-Light/Omoi/tree/c19bcdc1600479c2beb4f80996789618d244899c/資料/screenshots/v3.1) から同じ名前で複製しています。
+- 紹介ページは冒頭の動画と9章で構成し、実画面を押すと拡大して読めます。掲載した `education.png`、`education-live.png`、`family*.png`、`live-*.png` は同じv3.1をローカルで撮影したものです。災害時のSNSの例には、通常の質問カード、ヒント、背景の3画面と、Omoi Liveの入力中、回答待ち、一斉公開後の3画面を使っています。その他のPNGは本体の [資料/screenshots/v3.1](https://github.com/VIUK-Light/Omoi/tree/c19bcdc1600479c2beb4f80996789618d244899c/資料/screenshots/v3.1) から同じ名前で複製しています。
 - 紹介ページでは、この15問から8問を選びました。「災害とSNS」2問、「介護と仕事」3問、「ほかの社会問題」3問（大学の授業料・顔認証・地域の予算）です。場面文と一部の問いを短く編集し、各カードの「話を深める」には原文のヒントを1つずつ載せています。
 - 既存の質問文・場面文とその翻案は VIUK-Light の [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) によります。動画4本の質問文の出典とライセンスは、製品紹介ページ、各MP4のメタデータ、配布用ZIPに記載しています。本体の権利表示は [LICENSE](LICENSE) と [NOTICE](NOTICE) に収録しています。
 - 紹介文の「1,000を超える質問」は本体ホームの表記です。通常版の原本は `データ/質問/level2.json` 〜 `level4.json` です。質問データベースの「すべて」にはKidsの18枚も含まれます。
