@@ -47,12 +47,13 @@ test('the four films have independent playback, posters and transcripts', async 
     const section = sections.nth(i);
     await expect(section).toHaveId(id);
     const player = section.locator('video');
+    await expect(player).toHaveAttribute('aria-label', new RegExp(`（${seconds}秒、音楽のみ）$`));
     await expect(player).toHaveAttribute('controls');
     await expect(player).toHaveAttribute('playsinline');
     await expect(player).toHaveAttribute('preload', 'none');
     await expect(player).toHaveAttribute('poster', `assets/omoi/v3.1/${poster}.webp`);
     await expect(player.locator('source')).toHaveAttribute('src', `assets/omoi/v3.1/${file}-v3.1.mp4`);
-    expect(await player.evaluate(v => v.paused && !v.autoplay && !v.loop)).toBe(true);
+    expect(await player.evaluate(v => v.paused && !v.autoplay && !v.loop && !v.muted && v.volume > 0)).toBe(true);
     await section.getByText('動画の内容を読む').click();
     const closing = section.locator('details p').last();
     await expect(closing).toBeVisible();
