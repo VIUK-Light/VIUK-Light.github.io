@@ -1,6 +1,6 @@
 /* Omoi for Series. Keep the home page's orange, type and desktop scale. */
 .for-intro {
-  color-scheme: light;
+  color-scheme: light dark;
   --max: 1200px;
   --bg: #fff;
   --ink: #171715;
@@ -484,3 +484,36 @@ html:has(.for-viewer[open]) { overflow: hidden; }
 .for-compare th, .for-compare td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
 .for-compare thead th, .for-compare tbody th { font-weight: 700; }
 .for-compare .compare-note { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+/* Dark setting on the device. Only colours change; the light page stays as it is. */
+@media (prefers-color-scheme: dark) {
+  .for-intro {
+    --bg: #171614;
+    --ink: #f3f0ea;
+    --muted: #bdb8ae;
+    --line: #3e3b36;
+    --rule: rgb(255 255 255 / 28%);
+    --surface: #262420;
+  }
+  /* The orange bands and paper cards look the same in both settings. */
+  .for-hero, .signoff, .sample-card { --bg: #fff; --ink: #171715; --accent: #171715; color: var(--ink); }
+  .sample-card { color: #282724; }
+  .for-intro .button.primary:hover { background: var(--bg); }
+  .for-intro details { border-color: var(--rule); }
+  .deck-links a { border-color: var(--rule); }
+  .couples { --paper: #331b10; --topic: #ffa47c; }
+  .us { --paper: #182046; --topic: #a9b8ff; }
+  .adults { --paper: #291c36; --topic: #d3b3f3; }
+  .self-care { --paper: #112d23; --topic: #83dcba; }
+  .teens { --paper: #0c2e2a; --topic: #75dccd; }
+  .quiz-story, .room { background: #201e1b; }
+  .solo { background: #31270f; }
+  .half { background: #102e27; }
+  .predict { background: #232042; }
+  .odd { background: #391c1f; }
+  .clock { background: #102b3b; }
+  .live { background: #282632; }
+  .try-choices button { background: var(--surface); border-color: rgb(255 255 255 / 45%); }
+  .try-choices button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .for-intro .release-film video, .for-viewer, .for-viewer::backdrop { background: #0d0c0b; }
+}

@@ -327,3 +327,28 @@ test('print instructions are accessible without JavaScript and link to the match
   }
   await page.close();
 });
+
+test('the Omoi and Omoi for introductions follow the device color scheme', async ({ page }) => {
+  const channels = color => color.match(/[\d.]+/g).slice(0, 3).map(Number);
+  const luminance = color => channels(color).reduce((sum, value, i) => sum + value * [.2126, .7152, .0722][i], 0);
+  const paths = ['/omoi.html', '/omoi-for.html', ...seriesNames.map(name => '/omoi-for-' + name.toLowerCase() + '.html')];
+  for (const path of paths) {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto(path);
+    const colors = () => page.evaluate(() => {
+      const { backgroundColor, color } = getComputedStyle(document.body);
+      return { backgroundColor, color };
+    });
+    const light = await colors();
+    expect(luminance(light.backgroundColor), path).toBeGreaterThan(240);
+    expect(luminance(light.color), path).toBeLessThan(60);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    const dark = await colors();
+    expect(luminance(dark.backgroundColor), path).toBeLessThan(40);
+    expect(luminance(dark.color), path).toBeGreaterThan(200);
+  }
+
+  // The sample is a paper card in both schemes, so its text stays dark.
+  await page.goto('/omoi-for.html');
+  expect(luminance(await page.locator('.sample-flip').evaluate(el => getComputedStyle(el).color))).toBeLessThan(60);
+});
