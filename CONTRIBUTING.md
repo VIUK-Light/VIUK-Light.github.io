@@ -25,6 +25,8 @@ Issueでは、会話内容、APIキー、アクセストークン、個人情報
 | Omoi for Seriesの実画面 | [v3.1の実画面と出典](assets/omoi-for/v3.1/README.md)、[v3の実画面と出典](assets/omoi-for/v3/README.md)。PNGは加工せず、紹介は `omoi-for.css`、Homeとプロジェクト一覧は `omoi-for-screens.css` で表示範囲を調整 |
 | 質問一覧の案内 | `questions.html`、`questions.css`。各製品サイトにある質問一覧ページへ、相手や場面から案内 |
 | Omoi for Seriesの紹介 | `omoi-for.html`、`omoi-for.css`、`omoi-for.js`。カードカバー・シリーズ選択・体験デモ |
+| Homeの冒頭 | `home-feature.css`、`home-feature.js`。「？」の切り抜きとカードの奥行き。動きを止めた状態やJavaScriptなしでも読める表示を保つ |
+| Omoi・Omoi for Seriesの紹介の配色 | `omoi.css`、`omoi-for.css`。端末のダーク設定では、各ファイル末尾の `prefers-color-scheme: dark` で色だけを差し替え |
 | 製品紹介・Homeの動き | `site-motion.css`、`site-motion.js`。`data-motion-page`のあるページへ適用 |
 | Documentationの検索・モバイルメニュー・補助表示 | `docs.js` |
 | Omoi Documentation | `omoi-*.html` |

@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="site-motion.css?v=20261017-footer-1">
     <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
     <link rel="stylesheet" href="site-brand.css?v=20261218">
-    <link rel="stylesheet" href="home-feature.css?v=20261228-series">
+    <link rel="stylesheet" href="home-feature.css?v=20261229-cut">
   </head>
   <body class="home-page" data-motion-page>
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -81,19 +81,37 @@
 
       <article class="feature" aria-labelledby="feature-title">
         <header class="feature-intro">
-          <div class="feature-frame">
-            <div class="feature-copy">
-              <p class="feature-brand">Omoi <span>/</span> Omoi for Series</p>
-              <h1 id="feature-title" aria-label="質問カードが切り開く世界"><span>質問カードが</span><span>切り開く世界</span></h1>
-              <p class="feature-lead">どんな場面でも</p>
+          <div class="feature-stage">
+            <!-- 実際の質問。紙の層にあいた「？」の向こうに見える。 -->
+            <div class="feature-cut" aria-hidden="true">
+              <div class="feature-cards">
+                <p><b>Omoi</b>それでも真実を話す？</p>
+                <p><b>Omoi</b>学校が休み時間まで<br>スマホの使用を<br>禁止してよいと思う？</p>
+                <p data-series="couples"><b>Omoi for Couples</b>一緒に行くなら、<br>海・山・街の<br>どれがいい？</p>
+                <p><b>Omoi</b>冗談でも<br>言われたくない<br>ことは？</p>
+                <p data-series="self-care"><b>Omoi for Self-Care</b>今の気持ちを<br>天気にたとえると、<br>どんな空？</p>
+                <p><b>Omoi</b>親友の恋人の浮気を<br>知ったら、<br>親友に伝える？</p>
+                <p data-series="us"><b>Omoi for Us</b>旅行から帰った<br>その日に、次の旅行の<br>予定も決めたい</p>
+                <p><b>Omoi</b>あなたなら、今夜<br>どちらに電気を回す？</p>
+                <p data-series="self-care"><b>Omoi for Self-Care</b>休みの日に予定を<br>ひとつ減らすなら、<br>何を減らしたい？</p>
+              </div>
+              <svg viewBox="-160 -160 320 460" focusable="false">
+                <defs><path id="feature-hole" fill-rule="evenodd" transform="rotate(8 46.2 88.7)" d="M-4000-4000H4000V4000H-4000ZM-138 0A138 138 0 1 1 63.81 122.4A48 48 0 0 0 38 164.9V178.9H-38V164.9A124 124 0 0 1 28.67 54.97A62 62 0 1 0 -62 0ZM-38 202.9h76v76h-76z"/></defs>
+                <g class="feature-layer" transform="translate(46.2 88.7) scale(0.9124) translate(-46.2 -88.7)"><use href="#feature-hole"/></g>
+                <g class="feature-layer" transform="translate(46.2 88.7) scale(0.9328) translate(-46.2 -88.7)"><use href="#feature-hole"/></g>
+                <g class="feature-layer" transform="translate(46.2 88.7) scale(0.9542) translate(-46.2 -88.7)"><use href="#feature-hole"/></g>
+                <g class="feature-layer" transform="translate(46.2 88.7) scale(0.9766) translate(-46.2 -88.7)"><use href="#feature-hole"/></g>
+                <g class="feature-layer" transform="translate(46.2 88.7) scale(1.0000) translate(-46.2 -88.7)"><use href="#feature-hole"/></g>
+              </svg>
             </div>
-            <div class="feature-type" aria-hidden="true">
-              <div class="feature-mark">
-                <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
+            <div class="feature-frame">
+              <div class="feature-copy">
+                <p class="feature-brand">Omoi <span>/</span> Omoi for Series</p>
+                <h1 id="feature-title" aria-label="質問カードが切り開く世界"><span>質問カードが</span><span>切り開く世界</span></h1>
+                <p class="feature-lead">どんな場面でも</p>
               </div>
             </div>
           </div>
-          <div class="feature-band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </header>
 
         <section class="feature-omoi">
@@ -310,6 +328,6 @@
     </footer>
 <script src="site-nav.js?v=20261017-ja-1" defer></script>
 <script defer src="site-motion.js?v=home-feature-2"></script>
-<script defer src="home-feature.js"></script>
+<script defer src="home-feature.js?v=20261229-cut"></script>
 </body>
 </html>

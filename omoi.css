@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --ink: #171717;
   --muted: #53565a;
   --bg: #fff;
@@ -507,4 +507,48 @@ main a[aria-haspopup="dialog"] img { cursor: zoom-in; }
   width: 100%;
   max-height: none;
   outline: none;
+}
+
+/* Dark setting on the device. Only colours change; the light page stays as it is. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #edf0f4;
+    --muted: #b0b8c3;
+    --bg: #14181e;
+    --line: #353d48;
+    --accent: #9cc7ee;
+    --cream: #1d232b;
+    --surface: #212831;
+  }
+  .site-header { background: var(--bg); }
+  .crumb span { color: #78828f; }
+  .hero-lead { color: #d3d9e0; }
+  .launch, .chapter-bar a[aria-current] { color: var(--bg); }
+  .launch:hover { background: #fff; }
+  .read-on { border-color: #5b6571; }
+  .watch:hover path { fill: var(--bg); }
+  .chapter-bar { background: rgb(20 24 30 / 96%); }
+  .player video { box-shadow: 0 0 0 1px #ffffff1f; }
+  :is(.gallery, .chapter-shot, .live-example) img { border-color: #ffffff2b; box-shadow: none; }
+  :is(.gallery, .chapter-shot, .live-example) a:hover img { border-color: #a9b4c1; }
+  #live { background: #16273a; --line: #34495f; }
+  #live-title { color: #a9d2f7; }
+  .live-example span { background: #263a50; }
+  .live-example span + span { background: #1e5080; }
+  .kids, .classroom { --accent: #8fd6b8; }
+  .school { background: #1a2028; }
+  .classroom h2 span:last-child { color: #aebfff; }
+  .topics:not([hidden]) { border-color: var(--line); }
+  .cards article { background: var(--surface); border-color: #ffffff26; box-shadow: 0 12px 21px #0004; }
+  .deck:has(.deck-controls:not([hidden])) .cards::before { background: #35506b; border-color: #ffffff14; outline-color: #ffffff1f; box-shadow: none; }
+  .deck:has(.deck-controls:not([hidden])) .cards::after { background: #6f5830; border-color: #ffffff14; outline-color: #ffffff1f; box-shadow: none; }
+  .progress i { background: #56606c; }
+  .progress i.current { background: var(--ink); }
+  .omoi-zoom { color-scheme: dark; color: var(--ink); background: var(--cream); box-shadow: 0 20px 72px #000a; }
+  .omoi-zoom::backdrop { background: rgb(0 0 0 / 76%); }
+  .omoi-zoom button { background: #2b333d; border-color: #47515d; }
+  .omoi-zoom button:hover { background: #38424e; }
+  .omoi-zoom figcaption { color: var(--muted); }
+  .omoi-zoom img, .zoom-question .zoom-screen { outline-color: #ffffff26; }
+  .zoom-question .zoom-screen:focus-visible { outline-color: var(--accent); }
 }
