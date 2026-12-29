@@ -157,7 +157,7 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
   await expect(page.locator('.film-play')).toHaveCount(0);
   await cards.first().getByText('話を深める').click();
   await expect(cards.first().getByText(/発信を待つ危険/)).toBeVisible();
-  await expect(page.locator('#live .live-example figcaption')).toContainText('架空の回答例');
+  await expect(page.locator('#live .live-example figcaption b')).toHaveText('授業料の無償化回答例');
   await expect(page.locator('#intro-video .more')).toHaveAttribute('href', 'https://omoi.viuk-light.org/画面/対話/question.html?level=3&id=r6-07-01-l3');
   await expect(page.locator('#live .live-example img')).toHaveAttribute('src', 'assets/omoi/v3.1/education-live.png');
   await expect(page.locator('.cards')).toContainText('直接介護する以外に、担える役割はある？');
