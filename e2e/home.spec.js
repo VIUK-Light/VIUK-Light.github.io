@@ -132,7 +132,7 @@ test('the feature animates as each part comes into view and respects pause', asy
   await page.goto('/');
   const feature = page.locator('.feature');
   const motion = () => feature.evaluate(el => el.getAnimations({ subtree: true }).map(a => a.animationName));
-  await expect.poll(motion).toContain('feature-fan');
+  await expect.poll(motion).toContain('feature-open');
   expect(await motion()).not.toContain('feature-count');
   await feature.locator('.feature-total').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await expect.poll(motion).toContain('feature-count');
@@ -152,6 +152,52 @@ test('the feature animates as each part comes into view and respects pause', asy
   await expect.poll(motion).toEqual([]);
   await expect(feature.locator('.feature-names li')).toHaveText(['Couples', 'Us', 'Adults', 'Self-Care', 'Teens']);
   await expect(feature.locator('img, video')).toHaveCount(0);
+});
+
+test('scrolling passes through the cut-out question mark to the question cards', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const intro = page.locator('.feature-intro');
+    const front = intro.locator('.feature-layer').last();
+    const title = page.locator('#feature-title');
+    const card = intro.locator('.feature-cards p').first();
+    await expect(title).toBeInViewport({ ratio: 1 });
+    await expect(intro).toHaveClass(/is-deep/);
+    const size = (await card.boundingBox()).width;
+
+    await intro.evaluate(el => {
+      const stage = el.querySelector('.feature-stage').getBoundingClientRect().height;
+      scrollTo({ top: el.getBoundingClientRect().height - stage, behavior: 'instant' });
+    });
+    await expect(front).toHaveCSS('visibility', 'hidden');
+    await expect(title).toHaveCSS('visibility', 'hidden');
+    await expect(card).toBeInViewport({ ratio: 1 });
+    expect((await card.boundingBox()).width).toBeGreaterThan(size * 1.4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    // Removing the extra scroll distance must not move what is being read.
+    const line = page.locator('.feature-for .feature-line');
+    await line.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const top = (await line.boundingBox()).y;
+    await page.getByRole('button', { name: 'ページのアニメーションを停止' }).click();
+    await expect(intro).not.toHaveClass(/is-deep/);
+    await expect(front).toHaveCSS('visibility', 'visible');
+    await expect.poll(async () => Math.abs((await line.boundingBox()).y - top)).toBeLessThan(140);
+    await expect(line).toBeInViewport();
+  }
+});
+
+test('the opening screen is complete with reduced motion and without JavaScript', async ({ browser }) => {
+  for (const options of [{ reducedMotion: 'reduce' }, { javaScriptEnabled: false }]) {
+    const page = await browser.newPage({ ...options, viewport: { width: 390, height: 844 } });
+    await page.goto('/');
+    await expect(page.locator('#feature-title')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.feature-cut svg')).toBeInViewport();
+    expect((await page.locator('.feature-intro').boundingBox()).height).toBeLessThanOrEqual(845);
+    await page.close();
+  }
 });
 
 test('the feature presents Omoi and Omoi for Series without JavaScript', async ({ browser }) => {
