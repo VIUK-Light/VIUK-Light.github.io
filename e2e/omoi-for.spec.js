@@ -204,9 +204,9 @@ test('the product and guides describe the v3.1 line-up outside the version histo
 
 test('the product page shows the one-minute film and the news story shows the two-minute film', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
-  for (const [path, suffix, duration, description] of [
-    ['/omoi-for.html', '', '1分', 'クラゲ、見たかったんだ。'],
-    ['/news-omoi-for-v3.html', '-120s', '2分', '6文字のルームコード'],
+  for (const [path, suffix, duration] of [
+    ['/omoi-for.html', '', '1分'],
+    ['/news-omoi-for-v3.html', '-120s', '2分'],
   ]) {
     await page.goto(path + '#intro-video');
     const film = page.locator('.release-film');
@@ -222,9 +222,8 @@ test('the product page shows the one-minute film and the news story shows the tw
     expect(url.split('?')[0]).toBe(base + '.mp4');
     await expect(video.locator('a')).toHaveAttribute('href', url);
     expect(await video.evaluate(el => el.controls && el.playsInline && el.paused && !el.autoplay)).toBe(true);
-    await film.locator('summary').click();
-    await expect(film.locator('#film-summary')).toBeVisible();
-    await expect(film.locator('#film-summary')).toContainText(description);
+    await expect(film.getByText('AIを活用しています（GPT-6.3astra）', { exact: true })).toBeVisible();
+    await expect(film.getByText('動画の内容を読む')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
 });

@@ -102,9 +102,7 @@ main h3:first-child, main h2 + h3 { margin-top: 0; }
   background: #174c7d;
   transform: translate(-50%, -50%) scale(1.07);
 }
-.player details { font-size: .92em; border-top: 0; }
-.player summary { font-weight: 500; }
-.player details[open] summary { margin-bottom: 12px; }
+.player .film-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
 .general { width: min(90%,840px); margin: 0 auto; }
 .film-label { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
 .film-label h2 { font-size: 18px; margin: 0; }
