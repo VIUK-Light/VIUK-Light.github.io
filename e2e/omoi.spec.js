@@ -1,29 +1,29 @@
 const { test, expect } = require('@playwright/test');
 
-test('the three trial cards reveal their own follow-ups and can be skipped', async ({ page }) => {
+test('the three social issue cards reveal their own follow-ups and can be skipped', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/omoi.html#about');
-  const deck = page.getByRole('group', { name: '友人関係の質問カード' });
+  const deck = page.getByRole('group', { name: '社会問題の質問カード' });
   const card = deck.getByRole('article');
   const next = deck.getByRole('button', { name: '次の問いを見る' });
   const previous = deck.getByRole('button', { name: '前の問い' });
   await expect(page.locator('.hero .free')).toContainText('Omoi は無償で提供しています。');
   await expect(card).toBeInViewport();
   await expect(card).toHaveCount(1);
-  await expect(card).toContainText('いつもより元気がない友達');
+  await expect(card).toContainText('大学の授業料を税金で無料にする案');
   await expect(previous).toBeDisabled();
   await card.getByText('話を深める').click();
-  await expect(card.getByText('自分が元気のないときは、友達にどうしてほしい？')).toBeVisible();
+  await expect(card.getByText('進学しない人への支援と、どう比べる？')).toBeVisible();
   await next.click();
-  await expect(card).toContainText('友達がSNSに載せた絵');
+  await expect(card).toContainText('顔認証で街を歩く人の移動を追跡');
   await expect(deck.locator('.progress i').nth(1)).toHaveClass('current');
   await next.click();
-  await expect(card).toContainText('誘いを断る理由');
+  await expect(card).toContainText('体育館の修理を優先する？');
   await card.getByText('話を深める').click();
-  await expect(card.getByText(/自分が誘った側/)).toBeVisible();
+  await expect(card.getByText(/利用人数だけで測れる/)).toBeVisible();
   await previous.click();
   await card.getByText('話を深める').press('Enter');
-  await expect(card.getByText(/感想を聞かれたら/)).toBeVisible();
+  await expect(card.getByText(/誤認や情報の悪用を防ぐには/)).toBeVisible();
   await next.click();
   await expect(card.locator('details')).not.toHaveAttribute('open');
   await deck.getByRole('button', { name: '最初の問いに戻る' }).click();
@@ -80,7 +80,14 @@ test('the four films have independent playback, posters and transcripts', async 
 test('app, Kids, School and Live destinations work without JavaScript', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
   await page.goto('/omoi.html');
-  await expect(page.getByRole('article')).toHaveCount(3);
+  const cards = page.getByRole('group', { name: '社会問題の質問カード' }).getByRole('article');
+  await expect(cards.locator('.prompt')).toContainText(['大学の授業料', '顔認証', '通院の送迎']);
+  await cards.first().getByText('話を深める').click();
+  await expect(cards.first().getByText(/進学しない人への支援/)).toBeVisible();
+  await expect(page.locator('#live figcaption')).toContainText('架空の回答例');
+  await expect(page.locator('#intro-video .more')).toHaveAttribute('href', 'https://omoi.viuk-light.org/画面/対話/question.html?level=3&id=education-001');
+  await expect(page.locator('#live img')).toHaveAttribute('src', 'assets/omoi/v3.1/education-live.png');
+  await expect(page.locator('#intro-video details')).toContainText('進学しない人への支援と、どう比べる？');
   await expect(page.locator('.hero .launch')).toHaveAttribute('href', 'https://omoi.viuk-light.org/');
   for (const [label, id, href] of [
     ['Omoi Kids', 'kids', 'https://omoi.viuk-light.org/kids/'],

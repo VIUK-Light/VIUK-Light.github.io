@@ -63,7 +63,7 @@ python3 tools/sync-omoi-data.py --check
 
 ## Omoiシリーズの資料
 
-[Omoi v3.1の紹介ページ](omoi.html)では友人関係の3問を試せます。ペンギンと猫が登場する短編アニメは、[Omoi](omoi.html#intro-video)、[Omoi Kids](omoi.html#kids)、[Omoi School](omoi.html#student)、[Omoi Kids for school](omoi.html#kids-school)の4本です。[動画と質問の出典、公開手順](assets/omoi/v3.1/README.md)も参照してください。
+[Omoi v3.1の紹介ページ](omoi.html)では、大学の授業料、顔認証、地域の予算をめぐる3問を試せます。[30秒の紹介動画](omoi.html#intro-video)では、大学の授業料を税金で無料にする案を取り上げ、Omoiの実際の画面を紹介します。[Omoi Kids](omoi.html#kids)、[Omoi School](omoi.html#student)、[Omoi Kids for school](omoi.html#kids-school)には、ペンギンと猫が登場する短編アニメが1本ずつあります。[動画と質問の出典、公開手順](assets/omoi/v3.1/README.md)も参照してください。
 
 [Omoiの資料](omoi-docs.html)は2026年12月26日に[公開元main（fa1f4e3）](https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970)と照合しました。[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)を案内しています。カタログのv3（Betaの`cf00baa`）・v3.0.2・[同日のmain](omoi-question-catalog.html?version=main-fa1f4e3f4d53)で、原本3ファイルのSHA-256は一致します。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
 
