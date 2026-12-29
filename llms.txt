@@ -12,7 +12,7 @@ Current development focus: Omoi series.
 ## Current public projects
 
 - SafeSearch 4 — X-filtering system — Published. A local web-filtering extension for Microsoft Edge. https://viuk-light.org/x-filtering-system.html
-- Omoi v3.1 — More than 1,000 questions to explore different views on social issues. Try cards about university tuition, facial recognition and local spending. A 30-second video shows the app’s screens for a discussion about public funding for university tuition. Three animated shorts featuring a penguin and a cat introduce Omoi Kids, Omoi School and Omoi Kids for school. https://viuk-light.org/omoi.html
+- Omoi v3.1 — More than 1,000 questions to explore different views on social issues. Try eight cards about disasters and social media, caregiving, tuition, facial recognition and local spending. A 90-second video shows actual Omoi and Omoi Live screens. Would you share an unverified rescue request? Would your answer change if you could not reach family in the area? Three animated shorts featuring a penguin and a cat introduce Omoi Kids, Omoi School and Omoi Kids for school. https://viuk-light.org/omoi.html
 - Omoi for Series v3.1 — Question cards, conversation games and interactive stories for Couples, Us (family and friends, 2–6 players), Adults, Self-Care and Teens. https://viuk-light.org/omoi-for.html
 - Kizuna — Maintenance. An open-source AI application for character conversations, relationships, and stories. New feature development is minimal; maintenance focuses mainly on serious bugs and security issues. https://viuk-light.org/kizuna.html
 

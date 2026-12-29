@@ -109,6 +109,28 @@ main h2 { margin-bottom: 26px; font: 700 clamp(32px, 3vw, 52px)/1.52 var(--serif
 .more:hover { color: var(--accent); }
 .choose .more { margin-right: 1.2em; }
 .deck { width: min(84%, 550px); justify-self: center; container-type: inline-size; }
+.hero:has(.topics[hidden]) { align-items: start; }
+.topics:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0 -2% 9cqw;
+  border-bottom: 1px solid #d3cab9;
+}
+.topics button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  padding: 4px 1.2cqw;
+  background: transparent;
+  color: var(--muted);
+  min-height: 44px;
+  font-size: clamp(12px, 3.8cqw, 18px);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.topics button:hover, .topics button[aria-pressed="true"] { color: var(--accent); }
+.topics button[aria-pressed="true"] { border-color: currentColor; font-weight: 700; }
 .cards {
   --offset: 9%;
   --angle: 9deg;
@@ -208,7 +230,7 @@ main summary:hover { color: var(--accent); }
 .progress { display: flex; gap: 7px; }
 .progress i { width: 8px; height: 8px; border-radius: 50%; background: #d4d0c8; }
 .progress i.current { background: var(--ink); }
-@container (max-width: 319px) {
+@container (max-width: 370px) {
   .deck-controls { grid-template-columns: 1fr auto; }
   .progress { display: none; }
 }
