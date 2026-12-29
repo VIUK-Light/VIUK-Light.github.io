@@ -237,3 +237,26 @@ test('the introduction leads with the film and links to each chapter', async ({ 
   ).map(image => image.getAttribute('src')));
   expect(wrongSize).toEqual([]);
 });
+
+test('the chapter bar follows the reader and stays out of the way at the top', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/omoi.html');
+  const bar = page.locator('.chapter-bar');
+  await expect(bar).toBeHidden();
+  await page.locator('.chapters a[href="#kids"]').click();
+  await expect(bar).toBeVisible();
+  const current = bar.locator('[aria-current="location"]');
+  await expect(current).toHaveAttribute('href', '#kids');
+  await expect(current).toBeInViewport({ ratio: 1 });
+  await bar.locator('a[href="#tech"]').click();
+  await expect(page).toHaveURL(/#tech$/);
+  await expect(current).toHaveAttribute('href', '#tech');
+  await expect(current).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#tech-title')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.evaluate(() => document.querySelector('#resources').scrollIntoView());
+  await expect(current).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bar).toBeHidden();
+});

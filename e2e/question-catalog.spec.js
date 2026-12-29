@@ -139,16 +139,17 @@ test('all catalog versions show their own records and provenance', async ({ page
   await expect(page.getByLabel('キーワード', { exact: true })).toHaveValue('contact-002');
 });
 
-test('the main snapshot linked from the Omoi overview resolves without falling back to Beta', async ({ page }) => {
+test('the release linked from the Omoi overview opens that release instead of the default', async ({ page }) => {
   await page.goto('/omoi-docs.html');
-  const link = page.locator('main a[href*="?version=main-"]');
+  const link = page.locator('main a[href*="?version="]');
   const id = new URL(await link.getAttribute('href'), page.url()).searchParams.get('version');
   const entry = versions.versions.find(version => version.id === id);
   expect(entry).toBeDefined();
+  expect(id).not.toBe(versions.default);
   await link.click();
   await expect(page.locator('#questionVersion')).toHaveValue(id);
   await expect(page.locator('#questionVersionSource')).toContainText(entry.label);
-  await expect(page.locator('#questionVersionSource')).toContainText('branch: main');
+  await expect(page.locator('#questionVersionSource')).toContainText(`tag: ${entry.tag}`);
   await expect(page.locator('#questionResultCount')).toHaveText(`${entry.total}件中 36件を表示`);
 });
 
@@ -171,9 +172,16 @@ test('version links, reload and browser history restore the selected snapshot', 
   await expect(select).toHaveValue('v2.01');
   await expect(page.locator('#questionVersionSource')).toContainText('表示中：v2.01');
 
-  await page.goto('/omoi-question-catalog.html?version=v3');
-  await expect(select).toHaveValue('v3');
-  await expect(page.locator('#questionVersionSource a').first()).toHaveAttribute('href', `https://github.com/VIUK-Light/Omoi/tree/${source.commit}`);
+  // Links shared while the catalog followed Beta and main still open the data they named.
+  for (const [id, commit] of [
+    ['v3', 'cf00baaf1d7a57786b2031ac94cca262cfdd7e02'],
+    ['main-fa1f4e3f4d53', 'fa1f4e3f4d5315850574e4fa5189946cb9013970'],
+    [versions.default, source.commit],
+  ]) {
+    await page.goto(`/omoi-question-catalog.html?version=${id}`);
+    await expect(select).toHaveValue(id);
+    await expect(page.locator('#questionVersionSource a').first()).toHaveAttribute('href', `https://github.com/VIUK-Light/Omoi/tree/${commit}`);
+  }
 
   await page.goto('/omoi-question-catalog.html?version=not-a-version');
   await expect(select).toHaveValue(versions.default);

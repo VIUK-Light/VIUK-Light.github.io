@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync Omoi main, the Beta branch and public tags, or verify all bundled versions offline."""
+"""Sync Omoi main, the current version branch and public tags, or verify all bundled versions offline."""
 import argparse
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -18,8 +18,9 @@ REPOSITORY = 'VIUK-Light/Omoi'
 CATALOG = ROOT / 'omoi-question-catalog.html'
 SCRIPT = ROOT / 'omoi-question-catalog.js'
 NAMES = [f'level{level}.json' for level in range(1, 5)]
-BETA_ID = 'v3'
-BETA_LABEL = 'v3'
+# The catalog opens on this branch. Change it when work moves to the next version.
+CURRENT_BRANCH = 'v3.1'
+CURRENT_ID = 'v3.1'
 
 
 def fetch(url):
@@ -128,7 +129,7 @@ def replace_once(pattern, replacement, text):
 
 def check():
     metadata, files = read_snapshot(DATA, strict=True)
-    assert metadata['branch'] == 'Beta'
+    assert metadata['branch'] == CURRENT_BRANCH
     index = json.loads((DATA / 'versions.json').read_text())
     assert index['schema_version'] == 1 and index['versions']
     entries = {entry['id']: entry for entry in index['versions']}
@@ -157,7 +158,7 @@ def check():
 def sync():
     today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     head = json.loads(fetch(f'https://api.github.com/repos/{REPOSITORY}/commits/main'))['sha']
-    beta_head = json.loads(fetch(f'https://api.github.com/repos/{REPOSITORY}/commits/Beta'))['sha']
+    current_head = json.loads(fetch(f'https://api.github.com/repos/{REPOSITORY}/commits/{CURRENT_BRANCH}'))['sha']
     tags = collection('tags')
     releases = {item['tag_name']: item for item in collection('releases') if not item.get('draft')}
     index_path = DATA / 'versions.json'
@@ -182,7 +183,7 @@ def sync():
             else:
                 raw = {}
                 for name in NAMES:
-                    for prefix in ('', quote('データ/質問/') + '/'):
+                    for prefix in ('', quote('データ/質問/')):
                         content = fetch_optional(f'https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{prefix}{name}')
                         if content is not None:
                             raw[name] = content
@@ -200,10 +201,10 @@ def sync():
         snapshots[commit] = metadata, files
         return metadata, files
 
-    beta_metadata, beta_files = snapshot(beta_head)
-    beta_metadata = {**beta_metadata, 'branch': 'Beta'}
-    validate_snapshot(beta_metadata, beta_files, strict=True)
-    snapshots[beta_head] = beta_metadata, beta_files
+    current_metadata, current_files = snapshot(current_head)
+    current_metadata = {**current_metadata, 'branch': CURRENT_BRANCH}
+    validate_snapshot(current_metadata, current_files, strict=True)
+    snapshots[current_head] = current_metadata, current_files
     entries = []
     ids = set()
     for tag in tags:
@@ -211,7 +212,7 @@ def sync():
         label = name.removeprefix('Omoi-')
         if label[:1].isdigit():
             label = 'v' + label
-        if label in ids or label == BETA_ID:
+        if label in ids or label == CURRENT_ID:
             raise ValueError(f'Ambiguous normalized version: {label}')
         if label in previous_by_id and previous_by_id[label]['commit'] != commit:
             raise ValueError(f'Tag {name} moved; refusing to replace an archived version')
@@ -231,11 +232,11 @@ def sync():
                  'commit': head, 'release_date': None, 'release_url': None, 'total': metadata['total']}
         entries.append(entry)
         ids.add(entry['id'])
-    # The v3 selector follows Beta. Released tags remain pinned to their original commits.
-    current = {'id': BETA_ID, 'label': BETA_LABEL, 'tag': None, 'commit': beta_head,
-               'release_date': None, 'release_url': None, 'total': beta_metadata['total']}
+    # The default selection follows CURRENT_BRANCH. Released tags remain pinned to their original commits.
+    current = {'id': CURRENT_ID, 'label': CURRENT_ID, 'tag': None, 'commit': current_head,
+               'release_date': None, 'release_url': None, 'total': current_metadata['total']}
     entries.append(current)
-    ids.add(BETA_ID)
+    ids.add(CURRENT_ID)
     # Previously indexed versions and their share links remain available.
     for entry in previous:
         if entry['id'] not in ids:
@@ -257,13 +258,13 @@ def sync():
         else:
             canonical[entry['commit']] = entry['id']
     index = {'schema_version': 1, 'default': current['id'], 'versions': entries}
-    script = replace_once(r"const DATA_VERSION = '[^']+';", f"const DATA_VERSION = '{version(beta_metadata)}';", SCRIPT.read_text())
-    html = replace_once(r'omoi-question-catalog\.js\?v=[^"\s]+', f'omoi-question-catalog.js?v={version(beta_metadata)}', CATALOG.read_text())
-    notice = (f'<p id="questionVersionSource">反映日：{beta_metadata["synced_at"]} / 参照元：{REPOSITORY} / branch: Beta / commit: '
-              f'<a class="external" href="https://github.com/{REPOSITORY}/tree/{beta_head}">{beta_head[:7]}</a>'
-              f" / 質問件数: {beta_metadata['total']}件 / コンテンツライセンス：CC BY-SA 4.0</p>")
+    script = replace_once(r"const DATA_VERSION = '[^']+';", f"const DATA_VERSION = '{version(current_metadata)}';", SCRIPT.read_text())
+    html = replace_once(r'omoi-question-catalog\.js\?v=[^"\s]+', f'omoi-question-catalog.js?v={version(current_metadata)}', CATALOG.read_text())
+    notice = (f'<p id="questionVersionSource">反映日：{current_metadata["synced_at"]} / 参照元：{REPOSITORY} / branch: {CURRENT_BRANCH} / commit: '
+              f'<a class="external" href="https://github.com/{REPOSITORY}/tree/{current_head}">{current_head[:7]}</a>'
+              f" / 質問件数: {current_metadata['total']}件 / コンテンツライセンス：CC BY-SA 4.0</p>")
     html = replace_once(r'<p id="questionVersionSource">反映日：[^<]*<a[^>]*>[^<]*</a>[^<]*</p>', notice, html)
-    option = f'<select id="questionVersion" disabled=""><option value="{escape(current["id"], quote=True)}">{escape(current["label"])}（Beta）</option></select>'
+    option = f'<select id="questionVersion" disabled=""><option value="{escape(current["id"], quote=True)}">{escape(current["label"])}（最新）</option></select>'
     html = replace_once(r'<select id="questionVersion"[^>]*>.*?</select>', option, html)
     # All network reads, validations and catalog markers are checked before writes.
     for commit, (metadata, files) in snapshots.items():
@@ -273,12 +274,12 @@ def sync():
             for name, content in files.items():
                 (directory / name).write_bytes(content)
             (directory / 'source.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + '\n')
-    stale = {name for name in NAMES if (DATA / name).exists()} - set(beta_files)
-    for name, content in beta_files.items():
+    stale = {name for name in NAMES if (DATA / name).exists()} - set(current_files)
+    for name, content in current_files.items():
         (DATA / name).write_bytes(content)
     for name in stale:
         (DATA / name).unlink()
-    (DATA / 'source.json').write_text(json.dumps(beta_metadata, ensure_ascii=False, indent=2) + '\n')
+    (DATA / 'source.json').write_text(json.dumps(current_metadata, ensure_ascii=False, indent=2) + '\n')
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
     SCRIPT.write_text(script)
     CATALOG.write_text(html)

@@ -16,7 +16,7 @@ Current development focus: Omoi series.
 - Omoi for Series v3.1 — Question cards, conversation games and interactive stories for Couples, Us (family and friends, 2–6 players), Adults, Self-Care and Teens. https://viuk-light.org/omoi-for.html
 - Kizuna — Maintenance. An open-source AI application for character conversations, relationships, and stories. New feature development is minimal; maintenance focuses mainly on serious bugs and security issues. https://viuk-light.org/kizuna.html
 
-Checked on 2026-12-26. Omoi v3.0.2, Beta (cf00baa) and main (fa1f4e3) have the same 1,020 base questions (Level 2 351 / Level 3 301 / Level 4 368). The catalog defaults to v3 (Beta). Select a release or the dated main snapshot to see its provenance. https://viuk-light.org/omoi-question-catalog.html
+Checked on 2026-12-29. Omoi v3.1 (c19bcdc) has 1,020 base questions (Level 2 351 / Level 3 301 / Level 4 368). Question text and supporting notes are unchanged from v3.0.3 and v3.0.2; v3.1 revises some topic labels. Omoi Kids adds 18 illustrated cards, counted separately. The catalog defaults to v3.1 and keeps earlier versions selectable. https://viuk-light.org/omoi-question-catalog.html
 The operator reviews in-app question reports privately. https://viuk-light.org/omoi-contributing.html#section-2
 Omoi for Series v3.1 includes 116 Couples conversation cards, 33 advice stories and 100 quiz questions. Us has 380 prompts for なんて答える？ (everyone 64, family 166, friends 150). ひとりじめ (5 rounds) and ぴったり半分 (up to 10 rounds) share 24 prompts. まぎれもの has 20 sets of questions and おしゃべり時計 has 24 prompts. Adults has 37 Lite and 66 Deep pairs. Self-Care has 32 Lite and 32 Deep cards. Teens invites middle and high school students to explore social issues in their own lives, including the spread of private images, school absence and the responsibilities of young carers. Its eight stories let readers consider a situation from different perspectives.
 
@@ -57,6 +57,8 @@ Index by situation: https://viuk-light.org/questions.html
 - Printing and saving cards as PDFs for Couples, Adults and Self-Care: https://viuk-light.org/omoi-for-print.html
 - Omoi for Series question data and attribution: https://viuk-light.org/omoi-for-data.html
 - Omoi for schools, with examples of classroom use: https://viuk-light.org/omoi-school.html
+- Omoi Kids guide for early elementary school children, listing all 18 cards and covering classroom use with Omoi Kids for school: https://viuk-light.org/omoi-kids-guide.html
+- Omoi version history, v0.1.0 to v3.1: https://viuk-light.org/omoi-version-history.html
 - Omoi school guide for teachers, covering lesson preparation, classroom controls and CSV export: https://viuk-light.org/omoi-school-guide.html
 - Omoi Live guide, including synchronized discussion, teacher-led classroom rooms with controlled answer visibility, and data retention: https://viuk-light.org/omoi-live.html
 
