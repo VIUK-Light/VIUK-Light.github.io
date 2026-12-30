@@ -11,10 +11,11 @@ test('all three school PDFs open and download directly without registration', as
   const section = page.getByRole('region', { name: '学校向け資料（PDF）' });
   await expect(section.locator('form, input')).toHaveCount(0);
 
-  for (const [title, file, pages, sheetPage] of [
-    ['Omoi School', 'Omoi-School-v3.1.pdf', 16, 12],
-    ['Omoi Kids for school', 'Omoi-Kids-for-school-v3.1.pdf', 12, 10],
-    ['学校・教育機関向け導入概要', 'Omoi-School-Overview-v3.1.pdf', 6, 6],
+  await expect(section).toContainText('全48ページ');
+  for (const [title, file, pages, sheetPage, extraPage] of [
+    ['Omoi School', 'Omoi-School-v3.1.pdf', 24, 13, 23],
+    ['Omoi Kids for school', 'Omoi-Kids-for-school-v3.1.pdf', 16, 13, 12],
+    ['学校・教育機関向け導入概要', 'Omoi-School-Overview-v3.1.pdf', 8, 8, 7],
   ]) {
     const item = section.getByRole('article').filter({
       has: page.getByRole('heading', { name: title, exact: true }),
@@ -25,9 +26,14 @@ test('all three school PDFs open and download directly without registration', as
     await expect(view).toHaveAttribute('href', url);
     await expect(view).toHaveAttribute('target', '_blank');
     await expect(save).toHaveAttribute('href', url);
-    const sheet = item.getByRole('link', { name: /シート/ });
-    await expect(sheet).toHaveAttribute('href', url + '#page=' + sheetPage);
-    await expect(sheet).toContainText(sheetPage + 'ページ');
+    const shortcuts = item.locator('.school-shortcuts a');
+    await expect(shortcuts).toHaveCount(2);
+    for (const [i, number] of [sheetPage, extraPage].entries()) {
+      const link = shortcuts.nth(i);
+      await expect(link).toHaveAttribute('href', url + '#page=' + number);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toContainText(number + 'ページ');
+    }
     const response = await request.get('/' + url, { maxRedirects: 0 });
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('application/pdf');

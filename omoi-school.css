@@ -279,7 +279,12 @@
   padding-inline: 12px;
 }
 
-.school-sheet {
+.school-shortcuts {
+  display: grid;
+  justify-items: start;
+}
+
+.school-shortcuts a {
   display: inline-flex;
   align-items: center;
   width: fit-content;
@@ -315,7 +320,7 @@
   }
 
   .school-actions,
-  .school-sheet {
+  .school-shortcuts {
     grid-column: 1 / -1;
   }
 
