@@ -43,6 +43,9 @@ html:has(.docs-body) { background: var(--bg); scroll-behavior: auto; scroll-padd
 .docs-top-actions a, .docs-body .button { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 22px; border: 0; border-radius: 6px; background: var(--orange); color: #171715; font-size: 16px; font-weight: 700; text-decoration: none; }
 :is(.docs-top-actions a, .docs-body .button):hover { background: var(--ink); color: var(--bg); }
 
+/* One line, so the header keeps the height that the contents and section links count on. */
+.docs-topbar :is(.docs-brand, .docs-title-link, .docs-top-actions a) { white-space: nowrap; }
+
 /* Contents. The series keep their names in large type. */
 .docs-layout { max-width: none; grid-template-columns: 320px minmax(0, 1fr); }
 .docs-sidebar { padding: 28px 28px 64px 36px; border: 0; background: var(--bg); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
@@ -198,7 +201,7 @@ summary.docs-group-label:hover { text-decoration: underline; }
   .docs-topbar { padding: 8px 20px; }
   .docs-topbar .docs-brand { font-size: 16px; }
   .docs-topbar { gap: 12px; }
-  .docs-top-actions a { padding-inline: 14px; font-size: 15px; white-space: nowrap; }
+  .docs-top-actions a { padding-inline: 14px; font-size: 15px; }
   .docs-mobile-nav > summary, .docs-sidebar-content, .docs-main { padding-inline: 20px; }
   .docs-page-heading { padding-top: 28px; }
   .docs-hero h1 { margin-bottom: 16px; font-size: clamp(36px, 11.4vw, 54px); }
