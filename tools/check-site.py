@@ -9,6 +9,8 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = 'https://viuk-light.org/'
+# Kept at their old addresses, but no longer introduced anywhere on the site.
+RETIRED_PRODUCTS = {'kizuna'}
 
 OGP_TAGS = (
     'og:type', 'og:site_name', 'og:title', 'og:description', 'og:url',
@@ -151,8 +153,9 @@ for name, page in pages.items():
                     errors.append(f'{name}: og:image dimensions {declared[0]}x{declared[1]} do not match {size[0]}x{size[1]}')
     if page.product:
         expected = f'{page.product}-docs.html'
-        if sitemap[SITE_URL + name] != 1:
-            errors.append(f'{name}: expected one documentation URL in sitemap.xml')
+        listed = 0 if page.product in RETIRED_PRODUCTS else 1
+        if sitemap[SITE_URL + name] != listed:
+            errors.append(f'{name}: expected {listed} documentation URLs in sitemap.xml')
         # Section shortcuts are additional to the one link per document.
         documents = Counter(a['href'] for a in page.doc_links if '#' not in a.get('href', '#'))
         product_pages = Counter(key for key, doc in pages.items() if doc.product == page.product)

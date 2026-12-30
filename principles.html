@@ -1,15 +1,16 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Principles — VIUK-Light</title>
-<meta content="VIUK-LightがアプリとAIを開発するときに重視する4つの判断基準です。" name="description"/>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大切にしていること — VIUK-Light</title>
+  <meta name="description" content="VIUK-LightがアプリやAIを開発するときに大切にしている、4つの基準です。">
+  <link rel="canonical" href="https://viuk-light.org/principles.html">
+  <link rel="icon" href="assets/viuk-light-logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VIUK-Light">
-  <meta property="og:title" content="Principles — VIUK-Light">
-  <meta property="og:description" content="VIUK-LightがアプリとAIを開発するときに重視する4つの判断基準です。">
+  <meta property="og:title" content="大切にしていること — VIUK-Light">
+  <meta property="og:description" content="VIUK-LightがアプリやAIを開発するときに大切にしている、4つの基準です。">
   <meta property="og:url" content="https://viuk-light.org/principles.html">
   <meta property="og:image" content="https://viuk-light.org/assets/ogp/viuk-light.png">
   <meta property="og:image:width" content="1200">
@@ -17,81 +18,107 @@
   <meta property="og:image:alt" content="VIUK-Lightのロゴとワードマーク、色違いの疑問符。">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Principles — VIUK-Light">
-  <meta name="twitter:description" content="VIUK-LightがアプリとAIを開発するときに重視する4つの判断基準です。">
+  <meta name="twitter:title" content="大切にしていること — VIUK-Light">
+  <meta name="twitter:description" content="VIUK-LightがアプリやAIを開発するときに大切にしている、4つの基準です。">
   <meta name="twitter:image" content="https://viuk-light.org/assets/ogp/viuk-light.png">
   <meta name="twitter:image:alt" content="VIUK-Lightのロゴとワードマーク、色違いの疑問符。">
-    <link href="https://viuk-light.org/principles.html" rel="canonical"/>
-    <link href="assets/viuk-light-logo.svg" rel="icon" type="image/svg+xml"/>
-    <link href="interior.css?v=20261103-header-height-2" rel="stylesheet"/>
-    <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
-    <link rel="stylesheet" href="site-brand.css?v=20261218">
-  </head>
-  <body class="interior-body">
-<a class="skip-link" href="#main-content">本文へ移動</a>
-<header class="site-header"><a aria-label="VIUK-Light ホーム" class="brand" href="index.html"><img alt="VIUK-Light公式ロゴ" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"/><span>VIUK-Light</span></a><nav aria-label="メインナビゲーション" class="site-nav"><a href="about.html">VIUK-Lightについて</a><a href="projects.html">プロジェクト</a><a aria-current="page" href="principles.html">大切にしていること</a><a href="contribute.html">参加する</a><a href="status.html">ステータス</a><a class="external" href="https://github.com/VIUK-Light">GitHub</a></nav>
+  <link rel="stylesheet" href="style.css?v=20261103-header-height-2">
+  <link rel="stylesheet" href="organization.css?v=20261230">
+  <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
+  <link rel="stylesheet" href="site-brand.css?v=20261218">
+</head>
+<body class="org-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="VIUK-Light ホーム">
+      <img class="brand-logo" src="assets/viuk-light-logo.svg" width="1254" height="1254" alt="">
+      <span>VIUK-Light</span>
+    </a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="about.html">VIUK-Lightについて</a>
+      <a href="projects.html">プロジェクト</a>
+      <a href="principles.html" aria-current="page">大切にしていること</a>
+      <a href="contribute.html">参加する</a>
+      <a href="status.html">ステータス</a>
+      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="org-main home-container" tabindex="-1">
+    <header class="org-intro">
+      <p class="org-breadcrumb"><a href="index.html">VIUK-Light</a> / 大切にしていること</p>
+      <h1><span class="w">大切に</span><span class="w">していること</span></h1>
+      <p>アプリやAIを開発するときの、4つの基準です。</p>
     </header>
-    <main class="site-main" id="main-content">
-      <section class="page-intro principles-intro">
-        <div class="page-intro-copy">
-          <p class="breadcrumb"><a href="index.html">VIUK-Light</a> / 判断基準</p>
-          <h1>判断基準</h1>
-          <p class="hero-lead">安全性、透明性、プライバシー、利用者の選択。アプリとAIの開発で重視する4つの基準です。</p>
-        </div>
-      </section>
-      <section class="principles-section" id="principles-heading">
-        <div class="principles-reading-layout">
-          <div class="principles-list">
-            <article class="principle-card" id="safety">
-              <h2>安全性</h2>
-              <div>
-                <p>危険度と文脈に応じて安全性を考えます。一律に体験を止めるのではなく、必要な場面では停止方法や支援先につなぎます。</p>
-              </div>
-              <p class="principle-check">この機能で、困ったときに止められるか。</p>
-            </article>
-            <article class="principle-card" id="transparency">
-              <h2>透明性</h2>
-              <div>
-                <p>問題、限界、外部通信、データ利用、開発中の部分を分かる形で示します。分からないことを、分かったふりで埋めません。</p>
-              </div>
-              <p class="principle-check">利用者に、仕組みと限界を説明できるか。</p>
-            </article>
-            <article class="principle-card" id="privacy">
-              <h2>プライバシー</h2>
-              <div>
-                <p>必要以上の個人情報を集めず、端末内処理や利用者によるデータ管理を重視します。秘密情報を体験の代償にしません。</p>
-              </div>
-              <p class="principle-check">集めない、保存しない、消せる設計か。</p>
-            </article>
-            <article class="principle-card" id="choice">
-              <h2>選択</h2>
-              <div>
-                <p>AIやアプリが判断を奪うのではなく、利用者自身が選べる状態をつくります。使わない、止める、離れる選択も設計に含めます。</p>
-              </div>
-              <p class="principle-check">同意、拒否、削除、離脱を選べるか。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section aria-labelledby="checklist-heading" class="principles-checklist">
-        <div>
-          <h2 id="checklist-heading">実装前に確認すること</h2>
-        </div>
-        <ul>
-          <li><strong>誰に影響するか</strong><span>直接の利用者だけでなく、周囲の人や将来の利用者への影響を確認する。</span></li>
-          <li><strong>何が見えなくなるか</strong><span>外部通信、保存、依存、誤り、停止方法を確認する。</span></li>
-          <li><strong>選べる状態か</strong><span>同意、拒否、削除、離脱、相談先への移動が実際にできるか確認する。</span></li>
-          <li><strong>説明できるか</strong><span>利用者に伝えられない設計は、公開する前に見直す。</span></li>
-        </ul>
-      </section>
-      <nav aria-label="次のページ" class="next-page"><a href="projects.html">← Projectsを見る</a><a href="contribute.html">参加方法を見る →</a></nav>
-    </main>
-    <footer class="site-footer">
-      <div><a class="footer-brand" href="index.html"><img alt="" class="brand-logo" height="1254" src="assets/viuk-light-logo.svg" width="1254"/><span>VIUK-Light</span></a><p class="footer-meta">© 2026-2027 VIUK-Light</p>
-        <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br/>VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
+
+    <section class="org-row org-principle org-row--lead" id="safety">
+      <h2>安全性</h2>
+      <div class="org-text">
+        <p class="org-question"><span class="w">この機能で、</span><span class="w">困ったときに</span><span class="w">止められるか。</span></p>
+        <p>危険の大きさと状況に応じて、安全性を考えます。一律に体験を止めるのではなく、必要な場面で止め方や相談先を案内します。</p>
       </div>
-      <nav aria-label="フッターナビゲーション" class="footer-nav"><a href="about.html">VIUK-Lightについて</a><a href="projects.html">プロジェクト</a><a href="principles.html">大切にしていること</a><a href="contribute.html">参加する</a><a href="privacy.html">プライバシー</a><a class="external" href="https://github.com/VIUK-Light">GitHub</a></nav>
-    </footer>
-<script defer="" src="site-nav.js?v=20261017-ja-1"></script>
+    </section>
+
+    <section class="org-row org-principle" id="transparency">
+      <h2>透明性</h2>
+      <div class="org-text">
+        <p class="org-question"><span class="w">利用者に、</span><span class="w">仕組みと限界を</span><span class="w">説明できるか。</span></p>
+        <p>問題、限界、外部との通信、データの使い方、開発中の部分を分かるように示します。分からないことを、分かったふりで埋めません。</p>
+      </div>
+    </section>
+
+    <section class="org-row org-principle" id="privacy">
+      <h2>プライバシー</h2>
+      <div class="org-text">
+        <p class="org-question"><span class="w">集めない、</span><span class="w">保存しない、</span><span class="w">消せる設計か。</span></p>
+        <p>必要以上の個人情報は集めません。端末の中での処理と、利用者が自分でデータを管理できることを重視します。秘密情報を体験の代償にしません。</p>
+      </div>
+    </section>
+
+    <section class="org-row org-principle" id="choice">
+      <h2>選択</h2>
+      <div class="org-text">
+        <p class="org-question"><span class="w">同意、拒否、</span><span class="w">削除、離脱を</span><span class="w">選べるか。</span></p>
+        <p>AIやアプリが判断を奪うのではなく、利用する人が自分で選べるようにします。使わない、止める、離れるという選択も設計に含めます。</p>
+      </div>
+    </section>
+
+    <section class="org-row" id="checklist">
+      <h2><span class="w">実装前に</span><span class="w">確認すること</span></h2>
+      <dl class="org-list">
+        <div><dt>誰に影響するか</dt><dd>直接使う人だけでなく、周りの人や、これから使う人への影響を確かめます。</dd></div>
+        <div><dt>何が見えなくなるか</dt><dd>外部との通信、保存、依存、誤り、止め方を確かめます。</dd></div>
+        <div><dt>選べる状態か</dt><dd>同意、拒否、削除、離脱、相談先への移動が、実際にできるかを確かめます。</dd></div>
+        <div><dt>説明できるか</dt><dd>利用者に説明できない設計は、公開する前に見直します。</dd></div>
+      </dl>
+    </section>
+
+    <nav class="org-next" aria-label="次のページ">
+      <a class="text-link has-arrow" href="projects.html">プロジェクト</a>
+      <a class="text-link has-arrow" href="contribute.html">参加する</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="home-container">
+      <div class="footer-top">
+        <a class="footer-brand" href="index.html">
+          <img class="brand-logo" src="assets/viuk-light-logo.svg" width="1254" height="1254" alt="">
+          <span>VIUK-Light</span>
+        </a>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="about.html">VIUK-Lightについて</a>
+          <a href="projects.html">プロジェクト</a>
+          <a href="principles.html">大切にしていること</a>
+          <a href="contribute.html">参加する</a>
+          <a href="privacy.html">プライバシー</a>
+          <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+        </nav>
+      </div>
+      <p class="footer-meta">© 2026-2027 VIUK-Light</p>
+      <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br>VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
+    </div>
+  </footer>
+<script src="site-nav.js?v=20261017-ja-1" defer></script>
 </body>
 </html>
