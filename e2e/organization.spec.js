@@ -66,6 +66,22 @@ test('the site introduces Omoi and Omoi for Series only', async ({ page }) => {
   }
 });
 
+test('About opens each product with one of its real questions', async ({ page }) => {
+  const plain = text => text.replace(/\s/g, '');
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  await page.goto('/about.html');
+  const ask = async id => plain(await page.locator(`#${id} .org-ask`).textContent());
+
+  await expect(page.locator('#omoi').getByRole('heading', { level: 2 })).toHaveText('Omoi');
+  await expect(page.locator('#omoi').getByRole('link')).toHaveAttribute('href', 'omoi.html');
+  const cards = JSON.parse(read('assets/omoi/data/level3.json'));
+  expect(cards.map(card => plain(card.question))).toContain(await ask('omoi'));
+
+  await expect(page.locator('#omoi-for').getByRole('heading', { level: 2 })).toHaveText('Omoi for Series');
+  await expect(page.locator('#omoi-for').getByRole('link')).toHaveAttribute('href', 'omoi-for.html');
+  expect(plain(read('omoi-for.html').replace(/<[^>]+>/g, ''))).toContain(await ask('omoi-for'));
+});
+
 test('VIUK-Light describes itself as an independent project everywhere', async () => {
   const files = fs.readdirSync(root).filter(file => /\.html$|^README\.md$|^llms\.txt$/.test(file));
   for (const file of files) {

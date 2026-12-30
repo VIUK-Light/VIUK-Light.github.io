@@ -49,6 +49,22 @@
 .org-list :is(h3, dt) { margin: 0; font: 800 19px/1.65 var(--display); font-feature-settings: "palt"; letter-spacing: -.02em; }
 .org-list :is(p, dd) { margin: 0; font-size: 16px; line-height: 1.95; }
 
+/* About: what VIUK-Light does in one line, then a real question from each
+   product. As on Projects, the two share the grid and nothing else. */
+.org-lead > h2 { grid-column: 1 / -1; font-size: clamp(40px, 6vw, 80px); line-height: 1.25; letter-spacing: -.05em; }
+.org-lead > .org-text { grid-column: 2; }
+.org-made { padding-block: 72px; }
+.org-made h2 { font-size: clamp(48px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -.065em; }
+.org-text > .org-ask { max-width: none; margin-bottom: 30px; font: 800 clamp(29px, 3.7vw, 50px)/1.42 var(--display); font-feature-settings: "palt"; letter-spacing: -.045em; }
+.org-since { margin-top: 22px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.org-made--omoi { --tone: #174c7d; }
+.org-made--omoi :is(h2, .org-ask) { color: var(--tone); }
+.org-made--for h2 span { display: block; }
+.org-ask b { display: inline-block; font-weight: inherit; color: var(--series); }
+.org-ask .sea { rotate: -7deg; }
+.org-ask .mountain { rotate: 5deg; }
+.org-ask .town { rotate: -4deg; }
+
 /* Principles: each word is set large, next to the question it has to answer. */
 .org-principle > h2 { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.15; letter-spacing: -.05em; }
 .org-text > .org-question { max-width: none; color: var(--signal); font-size: clamp(21px, 2.1vw, 28px); line-height: 1.55; }
@@ -100,10 +116,10 @@
 .org-series { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 26px 0 0; padding: 0; list-style: none; }
 .org-series a { display: inline-flex; align-items: center; min-height: 44px; color: var(--series); font: 800 27px/1.2 var(--display); letter-spacing: -.055em; text-decoration: none; }
 .org-series a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.org-series .couples { --series: #c4455b; }
-.org-series .us { --series: #2450e0; }
+.org-series .couples, .town { --series: #c4455b; }
+.org-series .us, .sea { --series: #2450e0; }
 .org-series .adults { --series: #7b4fae; }
-.org-series .self-care { --series: #1f7a55; }
+.org-series .self-care, .mountain { --series: #1f7a55; }
 .org-series .teens { --series: #0b6f74; }
 
 @media (max-width: 1000px) {
@@ -120,6 +136,9 @@
   .org-row { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 40px; }
   .org-text > p { font-size: 16px; line-height: 1.95; }
   .org-text > .org-statement { margin-bottom: 22px; font-size: clamp(24px, 6.9vw, 40px); }
+  .org-lead > .org-text { grid-column: 1; }
+  .org-made { gap: 24px; padding-block: 48px; }
+  .org-text > .org-ask { margin-bottom: 24px; font-size: clamp(25px, 7.4vw, 44px); }
   .org-principle { gap: 20px; }
   .org-principle > h2 { font-size: clamp(42px, 13vw, 60px); }
   .org-start a { grid-template-columns: minmax(0, 1fr) 20px; }
@@ -144,11 +163,11 @@
     --signal: #ff8a63;
   }
   .org-page .site-footer { background: #0b0b0a; color: #f1f1ee; }
-  .org-product--omoi { --tone: #a9cdee; --tone-ink: #10202f; }
+  .org-product--omoi, .org-made--omoi { --tone: #a9cdee; --tone-ink: #10202f; }
   .org-screens img { border-color: transparent; }
-  .org-series .couples { --series: #ff8b9d; }
-  .org-series .us { --series: #92a9ff; }
+  .org-series .couples, .town { --series: #ff8b9d; }
+  .org-series .us, .sea { --series: #92a9ff; }
   .org-series .adults { --series: #c9a4f2; }
-  .org-series .self-care { --series: #74cfa6; }
+  .org-series .self-care, .mountain { --series: #74cfa6; }
   .org-series .teens { --series: #6ccfd2; }
 }
