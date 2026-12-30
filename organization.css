@@ -49,6 +49,9 @@
 .org-list :is(h3, dt) { margin: 0; font: 800 19px/1.65 var(--display); font-feature-settings: "palt"; letter-spacing: -.02em; }
 .org-list :is(p, dd) { margin: 0; font-size: 16px; line-height: 1.95; }
 
+/* About is written in the first person and signed. */
+.org-text > .org-signature { margin-top: 48px; font: 800 22px/1.5 var(--display); letter-spacing: -.02em; }
+
 /* Principles: each word is set large, next to the question it has to answer. */
 .org-principle > h2 { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.15; letter-spacing: -.05em; }
 .org-text > .org-question { max-width: none; color: var(--signal); font-size: clamp(21px, 2.1vw, 28px); line-height: 1.55; }
