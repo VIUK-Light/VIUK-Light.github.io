@@ -244,7 +244,7 @@
 
 .school-publications article {
   display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-rows: auto auto 1fr auto auto auto;
   gap: 12px;
 }
 
@@ -279,6 +279,15 @@
   padding-inline: 12px;
 }
 
+.school-sheet {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
 @media (max-width: 920px) {
   .school-publications {
     grid-template-columns: 1fr;
@@ -286,7 +295,7 @@
 
   .school-publications article {
     grid-template-columns: 24% 1fr;
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: repeat(5, auto);
     gap: 8px 5%;
     align-items: center;
     border-top: 1px solid var(--line);
@@ -305,8 +314,12 @@
     grid-row: 1 / 4;
   }
 
-  .school-actions {
+  .school-actions,
+  .school-sheet {
     grid-column: 1 / -1;
+  }
+
+  .school-actions {
     margin-top: 8px;
   }
 }
