@@ -28,7 +28,7 @@ VIUK-Lightは、**法人ではない独立したオープンソースの開発�
 
 このリポジトリはVIUK-Light公式サイトの静的ソースです。HTML / CSS / JavaScriptで構成し、GitHub Pagesから公開しています。
 
-主な入口は、`index.html`（Home・直近のお知らせ）、`news.html`（News一覧）、`projects.html`（公開プロジェクト）、`style.css`（Homeの表示）、`organization.css`（想い・プロジェクト・大切にしていること・参加するの表示）、`interior.css`（Documentation・法務・稼働状況などの共通表示）、`omoi-docs.css`・`omoi-for-docs.css`（OmoiとOmoi for SeriesのDocumentationの表示。製品ごとに分けています）、`site-nav.js` / `site-nav.css`（日本語ナビゲーションとモバイルメニュー）、`docs.js`（Documentationの補助機能）です。
+主な入口は、`index.html`（Home・直近のお知らせ）、`news.html`（News一覧）、`projects.html`（公開プロジェクト）、`style.css`（Homeの表示）、`organization.css`（オモイ・プロジェクト・大切にしていること・参加する・お問い合わせの表示）、`interior.css`（Documentation・法務・稼働状況などの共通表示）、`omoi-docs.css`・`omoi-for-docs.css`（OmoiとOmoi for SeriesのDocumentationの表示。製品ごとに分けています）、`site-nav.js` / `site-nav.css`（日本語ナビゲーションとモバイルメニュー）、`docs.js`（Documentationの補助機能）です。
 
 ローカル確認は、リポジトリ直下で次を実行します。
 
