@@ -1,6 +1,6 @@
 # VIUK-Light
 
-VIUK-Lightは、**法人ではない独立したオープンソース開発組織**です。GitHubに限らず活動し、GitHubはソースコードや開発情報を公開する場の一つです。
+VIUK-Lightは、**法人ではない独立したオープンソースの開発プロジェクト**です。GitHubに限らず活動し、GitHubはソースコードや開発情報を公開する場の一つです。
 現在は、社会や価値観、身近な関係について対話するための**Omoiシリーズ**を中心に開発しています。
 
 [公式サイトを見る](https://viuk-light.org/) · [News](https://viuk-light.org/news.html) · [Projects](https://viuk-light.org/projects.html) · [Principles](https://viuk-light.org/principles.html) · [Contributing](CONTRIBUTING.md) · [GitHub](https://github.com/VIUK-Light)
