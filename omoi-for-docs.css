@@ -181,6 +181,8 @@ summary.docs-group-label:hover { text-decoration: underline; }
 }
 @media (max-width: 900px) {
   .docs-topbar { border-bottom: 2px solid var(--ink); }
+  /* The contents bar right below shows the same name. */
+  .docs-title-link { display: none; }
   /* The contents stay one tap away while reading. */
   .docs-sidebar { position: sticky; top: 0; z-index: 20; height: auto; padding: 0; overflow: visible; border-bottom: 2px solid var(--ink); }
   .docs-mobile-nav > summary { min-height: var(--bar); padding-inline: 24px; font-size: 17px; font-weight: 700; }
@@ -194,7 +196,6 @@ summary.docs-group-label:hover { text-decoration: underline; }
 @media (max-width: 600px) {
   .docs-body { font-size: 17px; }
   .docs-topbar { padding: 8px 20px; }
-  .docs-title-link { display: none; }
   .docs-topbar .docs-brand { font-size: 16px; }
   .docs-topbar { gap: 12px; }
   .docs-top-actions a { padding-inline: 14px; font-size: 15px; white-space: nowrap; }

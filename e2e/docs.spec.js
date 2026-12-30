@@ -339,8 +339,9 @@ test('the mobile contents stay reachable while reading and close on a choice', a
 });
 
 test('the last item of the mobile contents fits on the screen at the top of a page', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 700 });
-  for (const [path, title] of [['/omoi-docs.html', 'Omoiの目次'], ['/omoi-for-docs.html', 'Omoi for Seriesの目次']]) {
+  const sets = [['/omoi-docs.html', 'Omoiの目次'], ['/omoi-for-docs.html', 'Omoi for Seriesの目次']];
+  for (const [path, title, width] of sets.flatMap(set => [320, 610].map(width => [...set, width]))) {
+    await page.setViewportSize({ width, height: 700 });
     await page.goto(path);
     await page.getByText(title, { exact: true }).click();
     const panel = page.locator('.docs-sidebar-content');
