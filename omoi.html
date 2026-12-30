@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="interior.css?v=20261103-header-height-2">
     <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
     <link rel="stylesheet" href="site-brand.css?v=20261218">
-    <link rel="stylesheet" href="omoi.css?v=3.1-pdf">
+    <link rel="stylesheet" href="omoi.css?v=3.1-school-screen">
     <script defer src="site-nav.js?v=20261017-ja-1"></script>
     <script defer src="omoi.js?v=3.1-chapter-bar-covers"></script>
   </head>
@@ -36,7 +36,7 @@
       <nav aria-label="メインナビゲーション" class="site-nav">
         <a href="about.html">オモイ</a>
         <a aria-current="page" href="projects.html">プロジェクト</a>
-        <a href="principles.html">大切にしていること</a>
+        <a href="contact.html">お問い合わせ</a>
         <a href="contribute.html">参加する</a>
         <a href="status.html">ステータス</a>
         <a class="external" href="https://github.com/VIUK-Light/Omoi">GitHub</a>
@@ -58,8 +58,8 @@
       <section class="movie general" id="intro-video" aria-labelledby="film-title">
         <div class="player">
           <video aria-label="Omoi v3.1の紹介動画（90秒、音楽のみ）" controls playsinline preload="none" width="1920" height="1080" poster="assets/omoi/v3.1/poster.webp?v=2">
-            <source src="assets/omoi/v3.1/omoi-v3.1.mp4?v=lesson" type="video/mp4">
-            <a href="assets/omoi/v3.1/omoi-v3.1.mp4?v=lesson">Omoi v3.1の紹介動画（MP4）を開く</a>
+            <source src="assets/omoi/v3.1/omoi-v3.1.mp4?v=tuition" type="video/mp4">
+            <a href="assets/omoi/v3.1/omoi-v3.1.mp4?v=tuition">Omoi v3.1の紹介動画（MP4）を開く</a>
           </video>
           <div class="film-label">
             <h2 id="film-title">Omoi v3.1 紹介動画 <span>1分30秒</span></h2>
@@ -415,33 +415,49 @@
         <div class="wrap split">
           <div>
             <h2 id="student-title"><span class="chapter-number">06</span>Omoi <span>School</span></h2>
-            <p>自習中、隣の友達がスマホで動画を見ている。今、声をかける？　休み時間まで待つ？</p>
-            <p>「先生に見つかる前に教えたい」「今だと、みんなに聞こえちゃう」。Omoi Live schoolでは、一人ずつ書いた理由をクラスで読み合えます。今度は、自分が声をかけられる側だったらどうでしょう。</p>
+            <p class="lead">生徒がタブレットに書いた意見を集めて、教室のスクリーンに映せます。</p>
+            <p>先生がPCで授業の問いを選びます。生徒は一人ずつ自分の考えを書き、先生が公開したらクラスで読み合います。手を挙げるのが苦手な子も、意見を伝えられます。</p>
+            <p>「大学の授業料を税金で無料にする？」という問いに、ネコは「その予算を、整備士を目指す人の学費にも使いたい」と書きました。それを読んだペンギンが「整備士になりたいの？」と声をかけます。</p>
             <a class="more" href="https://omoi.viuk-light.org/school/">Omoi Schoolを開く</a>
           </div>
           <div class="player">
-            <video aria-label="Omoi Schoolの紹介動画（27秒、音楽のみ）" controls playsinline preload="none" width="1920" height="1080" poster="assets/omoi/v3.1/school.webp?v=2">
-              <source src="assets/omoi/v3.1/omoi-school-v3.1.mp4?v=lesson" type="video/mp4">
-              <a href="assets/omoi/v3.1/omoi-school-v3.1.mp4?v=lesson">Omoi Schoolの紹介動画（MP4）を開く</a>
+            <video aria-label="Omoi Schoolの紹介動画（45秒、音楽のみ）" controls playsinline preload="none" width="1920" height="1080" poster="assets/omoi/v3.1/school.webp?v=classroom">
+              <source src="assets/omoi/v3.1/omoi-school-v3.1.mp4?v=projection" type="video/mp4">
+              <a href="assets/omoi/v3.1/omoi-school-v3.1.mp4?v=projection">Omoi Schoolの紹介動画（MP4）を開く</a>
             </video>
             <p class="film-note">AIを活用しています（GPT-6.3astra）</p>
           </div>
         </div>
-        <div class="wrap chapter-extra">
-          <div class="chapter-copy">
-            <h3>友達同士で話すとき</h3>
-            <p>「生徒として使う」から、テーマや話の深さを選べます。最初は「重い内容を避ける」がオンになっています。話題が決まっていないときは「おまかせで始める」も使えます。</p>
-            <h3>授業で一つの問いを扱うとき</h3>
-            <p>「先生として使う」から「授業用の問い」を開きます。「問いを個別に選ぶ」で「自習中」と検索すると、動画のもとになった問いが見つかります。</p>
-            <p>教室に問いを映したら、まず手元の紙に、友達にかける一言を書いてみます。それを隣の人と読み合ってみましょう。同じ「今、言う」でも、どんな言葉を選びましたか。</p>
-            <p>各自の端末で書くなら、Omoi Live schoolの「授業を準備する」へ。クラス全体で回答を集めるときの初期設定は「教師のみ」です。みんなで読む場合は、書き始める前に「クラス全員」に切り替え、誰に見えるかを伝えてください。「教師のみ」で提出した回答は、後から設定を変えても先生だけが読めます。</p>
+        <div class="wrap chapter-copy school-lesson">
+          <h3>動画と同じ授業を試す</h3>
+          <ol class="lesson-steps">
+            <li class="chapter-shot">
+              <h4>先生のPCで問いを選ぶ</h4>
+              <a href="assets/omoi/v3.1/editions/school-pc.png"><img src="assets/omoi/v3.1/editions/school-pc.png" width="2560" height="1800" loading="lazy" decoding="async" alt="先生のPC。話の深さを「中」にして「大学の授業料」で検索し、該当する1問を選んだ画面。"></a>
+              <p>「先生として使う」から、Omoi Live schoolの「授業を準備する」を開きます。話の深さを「中」にして、「問いを個別に選ぶ」で「大学の授業料」と検索します。</p>
+              <p>授業用のルームを作り、「授業ツール」から招待リンクを生徒に送ります。「投影画面を開く」で、問いを教室に映せます。</p>
+            </li>
+            <li class="chapter-shot">
+              <h4>生徒のタブレットで答える</h4>
+              <a href="assets/omoi/v3.1/editions/school-tablet.png"><img src="assets/omoi/v3.1/editions/school-tablet.png" width="2048" height="1536" loading="lazy" decoding="async" alt="生徒のタブレット。ペンギンが「賛成。学費が高くて大学をあきらめる人を減らしたい。」と入力した例。"></a>
+              <p>生徒は招待リンクを開き、授業で使う名前を入れて参加します。最初は先生だけが回答を読めます。</p>
+              <p>みんなで読むときは、先生が名前と回答をクラスで共有すると伝え、「回答の設定」で「クラス全員」に切り替えます。生徒は自分の意見と理由を書き、「書き終えた」を押します。</p>
+            </li>
+            <li class="chapter-shot">
+              <h4>教室で理由を読み合う</h4>
+              <a href="assets/omoi/v3.1/editions/school-project.png"><img src="assets/omoi/v3.1/editions/school-project.png" width="2560" height="1600" loading="lazy" decoding="async" alt="教室の投影画面。整備士を目指す人の学費も支えたいネコと、学費が高くて大学をあきらめる人を減らしたいペンギンの回答が並んでいる。"></a>
+              <p>先生が「回答を公開する」を押すと、クラス向けの回答が投影画面と生徒の端末に並びます。「教師のみ」で提出した回答は、後から設定を変えても先生だけが読めます。</p>
+              <p>整備士を目指すネコは「整備士の学校も、学費がかかるんだ」と話します。みなさんなら、限られた教育予算をどう分けますか。</p>
+            </li>
+          </ol>
+          <div class="links">
+            <a class="chapter-link" href="https://omoi.viuk-light.org/画面/対話/question.html?level=3&amp;id=education-001">動画の問いを開く</a>
             <a class="chapter-link" href="omoi-school-guide.html#lesson">先生向けガイドで授業例を読む</a>
             <a class="chapter-link" href="omoi-school.html#materials">学校向けの授業案内・導入概要（PDF）</a>
           </div>
-          <figure class="chapter-shot">
-            <a href="assets/omoi/v3.1/teacher-pc.png"><img src="assets/omoi/v3.1/teacher-pc.png" width="1280" height="800" loading="lazy" decoding="async" alt="教師向けダッシュボード。Omoi Live schoolの授業準備、授業用の問い、質問データベース、教材の印刷を選べる。"></a>
-            <figcaption>教師向けダッシュボード。紙で配るなら、回答欄付きの「ワークシート」と、切り分けて使う「質問カード」を選べます。</figcaption>
-          </figure>
+          <h3>紙で配るとき、友達同士で話すとき</h3>
+          <p>先生の画面から、回答欄付きの「ワークシート」や切り分けて使う「質問カード」を印刷できます。</p>
+          <p>友達同士なら「生徒として使う」からテーマや話の深さを選べます。最初は「重い内容を避ける」がオンになっています。話題が決まっていないときは「おまかせで始める」も使えます。</p>
         </div>
         <div class="wrap back"><a href="#contents">目次に戻る <span aria-hidden="true">↑</span></a></div>
       </section>
@@ -608,7 +624,7 @@
       </div>
       <nav aria-label="フッターナビゲーション" class="footer-nav">
         <a href="about.html">オモイ</a><a href="projects.html">プロジェクト</a>
-        <a href="principles.html">大切にしていること</a><a href="contribute.html">参加する</a>
+        <a href="contribute.html">参加する</a>
         <a href="privacy.html">プライバシー</a>
         <a href="contact.html">お問い合わせ</a><a class="external" href="https://github.com/VIUK-Light/Omoi">GitHub</a>
       </nav>

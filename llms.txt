@@ -39,7 +39,6 @@ Index by situation: https://viuk-light.org/questions.html
 
 - About: https://viuk-light.org/about.html
 - Projects: https://viuk-light.org/projects.html
-- Principles: https://viuk-light.org/principles.html
 - Contributing: https://viuk-light.org/contribute.html
 - Contact: https://viuk-light.org/contact.html
 - Omoi documentation: https://viuk-light.org/omoi-docs.html

@@ -200,10 +200,25 @@ blockquote footer { color: var(--muted); font-size: .85em; padding-left: .75em; 
 .kids, .classroom { --accent: #23634f; }
 .school { background: #f7f8fa; }
 .classroom h2 span:last-child { color: #364b8b; }
-.chapter-extra { padding-top: 48px; margin-top: 38px; border-top: 1px solid var(--line); }
+.chapter-extra, .school-lesson { padding-top: 48px; margin-top: 38px; border-top: 1px solid var(--line); }
 .chapter-copy { order: 1; }
 .chapter-link { font-weight: 600; }
-.chapter-link + .chapter-link { display: block; width: fit-content; margin-top: 12px; }
+.chapter-extra .chapter-link + .chapter-link { display: block; width: fit-content; margin-top: 12px; }
+.lesson-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 38px);
+  padding: 0;
+  margin: 28px 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+.lesson-steps li { counter-increment: lesson; }
+.lesson-steps h4 { font-size: clamp(16px, 1.55vw, 20px); margin: 0 0 16px; line-height: 1.5; }
+.lesson-steps h4::before { content: counter(lesson, decimal-leading-zero); color: var(--accent); margin-right: .6em; }
+.lesson-steps img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: white; }
+.lesson-steps p { margin: 16px 0 0; line-height: 1.8; }
+.school-lesson .links { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .finish { text-align: center; padding: 64px 5%; background: var(--cream); border-block: 1px solid var(--line); }
 .finish h2 { margin-bottom: 12px; }
 .resources { padding-block: 55px; }
@@ -356,7 +371,9 @@ main summary:hover { color: var(--accent); }
   .live-example { width: min(100%, 480px); margin: auto; gap: 7%; }
   .live-example figcaption { font-size: 16px; }
   .chapter-copy { order: 0; }
-  .chapter-extra { margin-top: 24px; padding-top: 30px; }
+  .chapter-extra, .school-lesson { margin-top: 24px; padding-top: 30px; }
+  .lesson-steps { grid-template-columns: 1fr; gap: 34px; }
+  .lesson-steps h4 { font-size: 18px; }
   .references { grid-template-columns: 1fr 1fr; }
   .backgrounds { grid-template-columns: repeat(3,1fr); gap: 16px; }
   .back { margin-top: 24px; }

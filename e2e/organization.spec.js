@@ -6,11 +6,10 @@ const root = path.join(__dirname, '..');
 const pages = [
   ['about.html', 'オモイ'],
   ['projects.html', 'プロジェクト'],
-  ['principles.html', '大切にしていること'],
+  ['contact.html', 'お問い合わせ'],
   ['contribute.html', '参加する'],
 ];
-// Contact is reached from the footer, so it is not in the main menu.
-const layouts = [...pages, ['contact.html', 'お問い合わせ']];
+const layouts = [...pages, ['principles.html', '大切にしていること']];
 
 test('each organization page is titled with its name in the menu', async ({ page }) => {
   for (const [url, name] of pages) {
@@ -76,13 +75,22 @@ test('VIUK-Light describes itself as an independent project everywhere', async (
   }
 });
 
-test('every footer leads to the contact page', async ({ page }) => {
+test('the main menu and footer each link to contact once', async ({ page }) => {
   const files = fs.readdirSync(root).filter(file => /\.html$/.test(file));
   for (const file of files) {
     const text = fs.readFileSync(path.join(root, file), 'utf8');
+    expect(text, file).not.toContain('href="principles.html"');
+    const menu = text.match(/<nav\b[^>]*class="site-nav"[^>]*>[\s\S]*?<\/nav>/);
+    if (menu) expect(menu[0].match(/href="contact\.html"/g) || [], file).toHaveLength(1);
     if (!text.includes('<footer')) continue;
-    expect(text.slice(text.lastIndexOf('<footer')), file).toContain('href="contact.html"');
+    const footer = text.slice(text.lastIndexOf('<footer'));
+    expect(footer.match(/href="contact\.html"/g) || [], file).toHaveLength(1);
   }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects.html');
+  await page.getByRole('button', { name: 'メニュー' }).click();
+  await page.getByRole('navigation', { name: 'メインナビゲーション' }).getByRole('link', { name: 'お問い合わせ' }).click();
+  await expect(page).toHaveURL(/\/contact\.html$/);
   await page.goto('/about.html');
   await page.getByRole('contentinfo').getByRole('link', { name: 'お問い合わせ' }).click();
   await expect(page).toHaveURL(/\/contact\.html$/);

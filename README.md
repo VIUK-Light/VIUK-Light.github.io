@@ -3,7 +3,7 @@
 VIUK-Lightは、**法人ではない独立したオープンソースの開発プロジェクト**です。GitHubに限らず活動し、GitHubはソースコードや開発情報を公開する場の一つです。
 現在は、社会や価値観、身近な関係について対話するための**Omoiシリーズ**を中心に開発しています。
 
-[公式サイトを見る](https://viuk-light.org/) · [News](https://viuk-light.org/news.html) · [Projects](https://viuk-light.org/projects.html) · [Principles](https://viuk-light.org/principles.html) · [Contributing](CONTRIBUTING.md) · [GitHub](https://github.com/VIUK-Light)
+[公式サイトを見る](https://viuk-light.org/) · [News](https://viuk-light.org/news.html) · [Projects](https://viuk-light.org/projects.html) · [Contact](https://viuk-light.org/contact.html) · [Contributing](CONTRIBUTING.md) · [GitHub](https://github.com/VIUK-Light)
 
 ## Projects
 
@@ -16,7 +16,7 @@ VIUK-Lightは、**法人ではない独立したオープンソースの開発�
 
 公開するプロダクトでは、安全性、透明性、プライバシー、利用者の選択を判断基準にしています。
 
-[大切にしていることを読む](https://viuk-light.org/principles.html)
+[お問い合わせ](https://viuk-light.org/contact.html)
 
 ## Contribute
 
@@ -61,7 +61,7 @@ python3 tools/sync-omoi-data.py --check
 
 ## Omoiシリーズの資料
 
-[Omoi v3.1の紹介ページ](omoi.html)では、災害とSNS、介護と仕事、教育費、顔認証、地域の予算をめぐる8問を試せます。[90秒の紹介動画](omoi.html#intro-video)では、災害時の救助要請を広めるかどうかを、現地に家族がいる立場からも考えます。24秒からは[Omoi Kids](omoi.html#kids)と[Omoi Kids for school](omoi.html#kids-school)で「町のお金」の同じカードを親子と教室で使う様子を、1分04秒からは[Omoi School](omoi.html#student)で回答を共有する授業を紹介します。子どもや学校向けの3つの章には、ペンギンと猫が登場する短編アニメが1本ずつあります。[動画と質問の出典、公開手順](assets/omoi/v3.1/README.md)も参照してください。
+[Omoi v3.1の紹介ページ](omoi.html)では、災害とSNS、介護と仕事、教育費、顔認証、地域の予算をめぐる8問を試せます。[90秒の紹介動画](omoi.html#intro-video)では、災害時の救助要請を広めるかどうかを、現地に家族がいる立場からも考えます。24秒からは[Omoi Kids](omoi.html#kids)と[Omoi Kids for school](omoi.html#kids-school)で「町のお金」の同じカードを親子と教室で使う様子を、1分04秒からは[Omoi School](omoi.html#student)で大学の授業料の無償化について話し合う授業を紹介します。子どもや学校向けの3つの章には、ペンギンと猫が登場する短編アニメが1本ずつあります。[Omoi Schoolの45秒版](omoi.html#student)では、先生のPCでの問いの選択から、生徒のタブレットでの入力、教室での回答の共有までを見られます。[動画と質問の出典、公開手順](assets/omoi/v3.1/README.md)も参照してください。
 
 [Omoiの資料](omoi-docs.html)は2026年12月29日に[Omoi v3.1（c19bcdc）](https://github.com/VIUK-Light/Omoi/tree/c19bcdc1600479c2beb4f80996789618d244899c)と照合しました。[Omoi Kidsの使い方と全18枚](omoi-kids-guide.html)、[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)、[バージョン履歴](omoi-version-history.html)を案内しています。質問の文面と補助はv3.0.3・v3.0.2と同じで、v3.1ではLevel 3・4の一部のラベルが変わりました。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
 

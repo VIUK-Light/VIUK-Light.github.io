@@ -61,7 +61,7 @@ test('the four films have independent playback, posters and AI notes', async ({ 
     ['intro-video', 'omoi', 'poster', 90],
     ['kids', 'omoi-kids', 'kids', 32],
     ['kids-school', 'omoi-kids-for-school', 'kids-school', 29],
-    ['student', 'omoi-school', 'school', 27],
+    ['student', 'omoi-school', 'school', 45],
   ];
   await expect(sections).toHaveCount(editions.length);
   for (const [i, [id, file, poster, seconds]] of editions.entries()) {
@@ -138,6 +138,28 @@ test('the intro can start at each edition without starting a short film', async 
     await expect(page.locator('#intro-video .film-play')).toHaveCount(0);
     await expect(film).toBeInViewport();
     expect(await page.locator('.movie:not(#intro-video) video').evaluateAll(list => list.every(v => v.paused))).toBe(true);
+  }
+});
+
+test('the School lesson shows the PC, tablet and projection screens for the tuition question', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/omoi.html#student');
+  const school = page.locator('#student');
+  await expect(school.locator('.lead')).toContainText('生徒がタブレットに書いた意見');
+  await expect(school.locator('.lead')).toContainText('教室のスクリーンに映せます');
+  await expect(school.locator('.lesson-steps')).toContainText('招待リンク');
+  await expect(school.getByRole('link', { name: '動画の問いを開く' })).toHaveAttribute('href',
+    'https://omoi.viuk-light.org/画面/対話/question.html?level=3&id=education-001');
+  const steps = school.locator('.lesson-steps li');
+  await expect(steps).toHaveCount(3);
+  for (const [i, name] of ['pc', 'tablet', 'project'].entries()) {
+    const link = steps.nth(i).getByRole('link');
+    const path = `assets/omoi/v3.1/editions/school-${name}.png`;
+    await expect(link).toHaveAttribute('href', path);
+    await link.click();
+    const dialog = page.getByRole('dialog', { name: '画面を拡大' });
+    await expect(dialog.locator('img')).toHaveJSProperty('src', new URL(path, page.url()).href);
+    await dialog.getByRole('button', { name: '閉じる' }).click();
   }
 });
 
