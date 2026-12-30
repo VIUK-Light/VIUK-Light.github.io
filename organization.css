@@ -49,9 +49,11 @@
 .org-list :is(h3, dt) { margin: 0; font: 800 19px/1.65 var(--display); font-feature-settings: "palt"; letter-spacing: -.02em; }
 .org-list :is(p, dd) { margin: 0; font-size: 16px; line-height: 1.95; }
 
-/* About is one letter: its short title stands beside it and the name closes it. */
+/* About is one letter, set in a single centred column under its short title. */
 .org-intro.org-intro--letter { padding-bottom: 0; }
-.org-letter > h1 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.35; }
+.org-letter { display: block; }
+.org-letter > :is(h1, .org-text) { max-width: 720px; margin-inline: auto; }
+.org-letter > h1 { margin-bottom: 32px; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.35; }
 .org-letter .org-statement { margin-top: 48px; font-size: clamp(25px, 2.7vw, 36px); }
 .org-text > .org-signature { width: fit-content; margin: 56px 0 0 auto; font-family: var(--display); line-height: 1.5; letter-spacing: -.02em; }
 .org-signature :is(span, strong) { display: block; font-weight: 800; }
