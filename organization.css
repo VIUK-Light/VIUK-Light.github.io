@@ -51,6 +51,7 @@
 
 /* About is one letter: the headline stands beside it and the name closes it. */
 .org-letter > h2 { font-size: clamp(32px, 3.4vw, 46px); }
+.org-letter .org-statement { margin-top: 48px; font-size: clamp(25px, 2.7vw, 36px); }
 .org-text > .org-signature { margin-top: 56px; text-align: right; line-height: 1.6; }
 .org-signature :is(span, strong) { display: block; }
 .org-signature span { color: var(--muted); font-size: 14px; }
