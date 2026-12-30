@@ -179,7 +179,7 @@ summary.docs-group-label:hover { color: var(--accent); }
   .docs-mobile-nav > summary { min-height: var(--bar); padding-inline: 24px; font-size: 16px; font-weight: 700; }
   .docs-mobile-nav > summary::after { content: "+"; content: "+" / ""; font: 22px/1 Arial, sans-serif; }
   .docs-mobile-nav[open] > summary::after { content: "−"; content: "−" / ""; }
-  .docs-sidebar-content { max-height: calc(100svh - var(--bar)); padding: 12px 24px 36px; overflow-y: auto; overscroll-behavior: contain; }
+  .docs-sidebar-content { max-height: calc(100svh - var(--site-header-height) - var(--bar)); padding: 12px 24px 36px; overflow-y: auto; overscroll-behavior: contain; }
   .docs-group a { padding-block: 9px; font-size: 16px; }
   .docs-group-label { font-size: 15px; }
   .docs-body :is(section, h2, h3, div, details)[id] { scroll-margin-top: calc(var(--bar) + 20px); }

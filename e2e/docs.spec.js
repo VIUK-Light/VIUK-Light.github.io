@@ -338,6 +338,19 @@ test('the mobile contents stay reachable while reading and close on a choice', a
   expect(headingBox.y).toBeGreaterThanOrEqual(barBox.y + barBox.height);
 });
 
+test('the last item of the mobile contents fits on the screen at the top of a page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const [path, title] of [['/omoi-docs.html', 'Omoiの目次'], ['/omoi-for-docs.html', 'Omoi for Seriesの目次']]) {
+    await page.goto(path);
+    await page.getByText(title, { exact: true }).click();
+    const panel = page.locator('.docs-sidebar-content');
+    await panel.evaluate(element => { element.scrollTop = element.scrollHeight; });
+    await expect(panel.getByRole('link', { name: 'ヘルプ', exact: true })).toBeInViewport({ ratio: 1 });
+    const { y, height } = await panel.boundingBox();
+    expect(y + height, path).toBeLessThanOrEqual(700);
+  }
+});
+
 test('screenshots keep their space before they load', async ({ page }) => {
   await page.route(/\.(png|webp)$/, route => route.abort());
   for (const path of ['/omoi-live.html', '/omoi-for-us-guide.html']) {
