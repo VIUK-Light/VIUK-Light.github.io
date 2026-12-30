@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const pages = [
-  ['about.html', 'VIUK-Lightについて'],
+  ['about.html', '想い'],
   ['projects.html', 'プロジェクト'],
   ['principles.html', '大切にしていること'],
   ['contribute.html', '参加する'],
