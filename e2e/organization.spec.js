@@ -4,11 +4,13 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const pages = [
-  ['about.html', '想い'],
+  ['about.html', 'オモイ'],
   ['projects.html', 'プロジェクト'],
   ['principles.html', '大切にしていること'],
   ['contribute.html', '参加する'],
 ];
+// Contact is reached from the footer, so it is not in the main menu.
+const layouts = [...pages, ['contact.html', 'お問い合わせ']];
 
 test('each organization page is titled with its name in the menu', async ({ page }) => {
   for (const [url, name] of pages) {
@@ -24,7 +26,7 @@ test('each organization page is titled with its name in the menu', async ({ page
 test('organization pages fit narrow phones and keep phrases whole', async ({ page }) => {
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const [url] of pages) {
+    for (const [url] of layouts) {
       await page.goto(`/${url}`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow, `${url} at ${width}px`).toBeLessThanOrEqual(0);
@@ -42,7 +44,7 @@ test('organization pages follow the dark setting, including the footer', async (
     const sum = value => value.match(/\d+/g).slice(0, 3).reduce((total, n) => total + Number(n), 0) / 3;
     return { background: sum(style.backgroundColor), text: sum(style.color) };
   });
-  for (const [url] of pages) {
+  for (const [url] of layouts) {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto(`/${url}`);
     for (const part of ['body', '.site-footer']) {
@@ -72,4 +74,17 @@ test('VIUK-Light describes itself as an independent project everywhere', async (
     const text = fs.readFileSync(path.join(root, file), 'utf8');
     expect(/独立した組織|開発組織|(independent|development) organization/.test(text), file).toBe(false);
   }
+});
+
+test('every footer leads to the contact page', async ({ page }) => {
+  const files = fs.readdirSync(root).filter(file => /\.html$/.test(file));
+  for (const file of files) {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    if (!text.includes('<footer')) continue;
+    expect(text.slice(text.lastIndexOf('<footer')), file).toContain('href="contact.html"');
+  }
+  await page.goto('/about.html');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'お問い合わせ' }).click();
+  await expect(page).toHaveURL(/\/contact\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('お問い合わせ');
 });

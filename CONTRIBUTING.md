@@ -16,10 +16,10 @@ Issueでは、会話内容、APIキー、アクセストークン、個人情報
 
 | 目的 | 主なファイル |
 | --- | --- |
-| Home・組織ページ | `index.html`、`about.html`、`projects.html`、`principles.html`、`contribute.html` |
+| Home・組織ページ | `index.html`、`about.html`、`projects.html`、`principles.html`、`contribute.html`、`contact.html` |
 | News・お知らせ | `index.html`（直近8件）、`news.html`（一覧）。日付・見出し・リンク先を両方そろえて更新 |
 | Homeの表示 | `style.css` |
-| 想い・プロジェクト・大切にしていること・参加するの表示 | `organization.css`。`style.css` の後に読み込みます。左に名前、右に説明の2列で組み、カードや色の帯は使いません |
+| オモイ・プロジェクト・大切にしていること・参加する・お問い合わせの表示 | `organization.css`。`style.css` の後に読み込みます。左に名前、右に説明の2列で組み、カードや色の帯は使いません |
 | Documentation・法務・稼働状況などの共通表示 | `interior.css` |
 | OmoiのDocumentationの表示 | `omoi-docs.css`。紹介ページと同じ細い線と紺で、落ち着いた見た目にします |
 | Omoi for SeriesのDocumentationの表示 | `omoi-for-docs.css`。大きな文字とオレンジで、気軽な見た目にします。シリーズの資料は `<body>` の `data-tone` で色が決まります |

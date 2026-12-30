@@ -41,6 +41,7 @@ Index by situation: https://viuk-light.org/questions.html
 - Projects: https://viuk-light.org/projects.html
 - Principles: https://viuk-light.org/principles.html
 - Contributing: https://viuk-light.org/contribute.html
+- Contact: https://viuk-light.org/contact.html
 - Omoi documentation: https://viuk-light.org/omoi-docs.html
 - Omoi for Series documentation and game rules: https://viuk-light.org/omoi-for-docs.html
 - Omoi for Series version history: https://viuk-light.org/omoi-for-version-history.html
