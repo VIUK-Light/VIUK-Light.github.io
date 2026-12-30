@@ -213,6 +213,7 @@ test('the complete reading list and a worked example remain available without Ja
   await expect(page.locator('#reading-list li a')).toHaveCount(44);
   await page.locator('#reading-list [data-series="self-care"] summary').click();
   await expect(page.locator('#reading-list').getByRole('link', { name: /自分に合うペース/ })).toBeVisible();
+  await page.getByText('機能から探す', { exact: true }).click();
   await page.locator('[data-doc-link][href$="#score"]').click();
   await expect(page.locator('#us-score')).toBeHidden();
   await expect(page.getByRole('heading', { name: '4人で1周する例' })).toBeVisible();
@@ -304,5 +305,83 @@ test('the Omoi history links every version to its questions', async ({ page }) =
     expect(version, id).toBeDefined();
     await expect(entries.nth(i).locator('.version-source a').first()).toHaveAttribute('href', `omoi-question-catalog.html?version=${id}#section-1`);
     if (version.release_date) await expect(entries.nth(i).locator('h2 time')).toHaveAttribute('datetime', version.release_date);
+  }
+});
+
+test('folded shortcuts open for a matching search and fold again', async ({ page }) => {
+  await page.goto('/omoi-docs.html');
+  const furigana = page.getByRole('link', { name: '読みやすさ（ふりがな・読み上げ）', exact: true });
+  await expect(furigana).toBeHidden();
+  const filter = page.getByLabel('目次を検索');
+  await filter.fill('読み上げ');
+  await expect(furigana).toBeVisible();
+  await filter.fill('');
+  await expect(furigana).toBeHidden();
+  await page.getByText('通常の質問カード', { exact: true }).click();
+  await expect(furigana).toBeVisible();
+});
+
+test('the mobile contents stay reachable while reading and close on a choice', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/omoi-live.html');
+  await page.evaluate(() => scrollTo(0, 3000));
+  const contents = page.locator('.docs-mobile-nav');
+  const bar = page.getByText('Omoiの目次', { exact: true });
+  await expect(bar).toBeInViewport();
+  await bar.click();
+  await page.getByText('学校と子ども', { exact: true }).click();
+  await page.getByRole('link', { name: '回答の公開範囲', exact: true }).click();
+  await expect(contents).not.toHaveAttribute('open');
+  const heading = page.locator('#audience');
+  await expect(heading).toBeInViewport();
+  const [barBox, headingBox] = [await bar.boundingBox(), await heading.boundingBox()];
+  expect(headingBox.y).toBeGreaterThanOrEqual(barBox.y + barBox.height);
+});
+
+test('the last item of the mobile contents fits on the screen at the top of a page', async ({ page }) => {
+  const sets = [['/omoi-docs.html', 'Omoiの目次'], ['/omoi-for-docs.html', 'Omoi for Seriesの目次']];
+  for (const [path, title, width] of sets.flatMap(set => [320, 610].map(width => [...set, width]))) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto(path);
+    await page.getByText(title, { exact: true }).click();
+    const panel = page.locator('.docs-sidebar-content');
+    await panel.evaluate(element => { element.scrollTop = element.scrollHeight; });
+    await expect(panel.getByRole('link', { name: 'ヘルプ', exact: true })).toBeInViewport({ ratio: 1 });
+    const { y, height } = await panel.boundingBox();
+    expect(y + height, path).toBeLessThanOrEqual(700);
+  }
+});
+
+test('screenshots keep their space before they load', async ({ page }) => {
+  await page.route(/\.(png|webp)$/, route => route.abort());
+  for (const path of ['/omoi-live.html', '/omoi-for-us-guide.html']) {
+    await page.goto(path);
+    const heights = await page.locator('.docs-screenshot img').evaluateAll(images => images.map(image => image.getBoundingClientRect().height));
+    expect(heights.length).toBeGreaterThan(0);
+    expect(Math.min(...heights)).toBeGreaterThan(100);
+  }
+});
+
+test('each product documentation loads only its own design', async ({ page }) => {
+  for (const [path, own, other] of [
+    ['/omoi-docs.html', 'omoi-docs.css', 'omoi-for-docs.css'],
+    ['/omoi-for-docs.html', 'omoi-for-docs.css', 'omoi-docs.css'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`link[href^="${own}"]`)).toHaveCount(1);
+    await expect(page.locator(`link[href^="${other}"]`)).toHaveCount(0);
+  }
+});
+
+test('documentation follows the color setting of the device', async ({ page }) => {
+  for (const path of ['/omoi-docs.html', '/omoi-for-docs.html', '/omoi-for-us-guide.html']) {
+    const colors = [];
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path);
+      colors.push(await page.evaluate(() => getComputedStyle(document.body).backgroundColor));
+    }
+    expect(colors[0], path).toBe('rgb(255, 255, 255)');
+    expect(colors[1], path).not.toBe(colors[0]);
   }
 });

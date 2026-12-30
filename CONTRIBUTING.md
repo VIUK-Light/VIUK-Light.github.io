@@ -20,6 +20,8 @@ Issueでは、会話内容、APIキー、アクセストークン、個人情報
 | News・お知らせ | `index.html`（直近8件）、`news.html`（一覧）。日付・見出し・リンク先を両方そろえて更新 |
 | Homeの表示 | `style.css` |
 | 組織・製品紹介・Documentationの表示 | `interior.css` |
+| OmoiのDocumentationの表示 | `omoi-docs.css`。紹介ページと同じ細い線と紺で、落ち着いた見た目にします |
+| Omoi for SeriesのDocumentationの表示 | `omoi-for-docs.css`。大きな文字とオレンジで、気軽な見た目にします。シリーズの資料は `<body>` の `data-tone` で色が決まります |
 | 公式ナビゲーション | `site-nav.js`、`site-nav.css`（日本語メニューとモバイル表示） |
 | 共通ブランド・PC表示倍率 | `site-brand.css`。1024px以上は全体を85%表示し、スマートフォン・タブレットの倍率は変えません |
 | Omoi for Seriesの実画面 | [v3.1の実画面と出典](assets/omoi-for/v3.1/README.md)、[v3の実画面と出典](assets/omoi-for/v3/README.md)。PNGは加工せず、紹介は `omoi-for.css`、Homeとプロジェクト一覧は `omoi-for-screens.css` で表示範囲を調整 |

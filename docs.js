@@ -6,6 +6,18 @@
     const sync = () => { menu.open = !compact.matches; };
     sync();
     compact.addEventListener('change', sync);
+    // On small screens the open contents cover the page they lead to.
+    menu.addEventListener('click', (event) => {
+      if (compact.matches && event.target.closest('a')) menu.open = false;
+    });
+  });
+
+  // Long contents start at the current page.
+  document.querySelectorAll('.docs-sidebar').forEach((sidebar) => {
+    const current = sidebar.querySelector('[data-doc-link][aria-current]');
+    if (!current || compact.matches) return;
+    const below = current.getBoundingClientRect().bottom - sidebar.getBoundingClientRect().bottom;
+    if (below > 0) sidebar.scrollTop += below + sidebar.clientHeight / 2;
   });
 
   const narrowToc = window.matchMedia('(max-width: 1199px)');
@@ -35,6 +47,8 @@
       });
       groups.forEach((group) => {
         group.hidden = !group.querySelector('[data-doc-link]:not([hidden])');
+        // Folded shortcuts open while they match, and fold again without a query.
+        if (group.matches('details')) group.open = Boolean(query) && !group.hidden;
       });
       if (status) status.textContent = query ? (count ? `${count}件の資料が見つかりました。` : '一致する資料はありません。別の言葉で検索してください。') : '';
     };
