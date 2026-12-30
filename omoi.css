@@ -203,6 +203,7 @@ blockquote footer { color: var(--muted); font-size: .85em; padding-left: .75em; 
 .chapter-extra { padding-top: 48px; margin-top: 38px; border-top: 1px solid var(--line); }
 .chapter-copy { order: 1; }
 .chapter-link { font-weight: 600; }
+.chapter-link + .chapter-link { display: block; width: fit-content; margin-top: 12px; }
 .finish { text-align: center; padding: 64px 5%; background: var(--cream); border-block: 1px solid var(--line); }
 .finish h2 { margin-bottom: 12px; }
 .resources { padding-block: 55px; }

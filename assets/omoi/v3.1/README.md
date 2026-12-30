@@ -48,6 +48,12 @@
 - Omoi Liveの名前、名簿番号、ルームコード、回答はすべて撮影用の例です。
 - `editions/` の `kids.png`、`kids-school-child.png`、`kids-school-prepare.png` は、本体の `資料/screenshots/v3.1/editions/` から同じ名前で複製しています。
 
+## 学校向け資料
+
+[学校向け資料（PDF）](../../../omoi-school.html#materials)には、[Omoi School](pdf/Omoi-School-v3.1.pdf)、[Omoi Kids for school](pdf/Omoi-Kids-for-school-v3.1.pdf)、[学校・教育機関向け導入概要](pdf/Omoi-School-Overview-v3.1.pdf)を掲載しています。閲覧とダウンロードには同じPDFへのリンクを使います。フォームやJavaScriptは不要です。
+
+質問と画面は本体のv3.1に基づきます。授業の時間配分や先生の問い返し、子どもの発言は授業を想定した例です。PDFを差し替えるときは、同名のWebP（表紙を高さ680pxで出力）、ページ数、ファイルサイズも確認してください。
+
 ## 公開時の確認
 
 1. [本体の公開手順](https://github.com/VIUK-Light/Omoi/blob/c19bcdc1600479c2beb4f80996789618d244899c/omoi-live/README.md) に合わせ、Omoi LiveのWorkerをフロントより先に更新します。
