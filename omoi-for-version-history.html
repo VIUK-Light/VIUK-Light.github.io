@@ -24,7 +24,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/viuk-light-logo.svg">
     <link rel="stylesheet" href="interior.css?v=20261226-history">
     <link rel="stylesheet" href="site-brand.css?v=20261218">
-    <script defer src="docs.js?v=20261226-history"></script>
+    <link rel="stylesheet" href="docs.css?v=20261230">
+    <script defer src="docs.js?v=20261230"></script>
   </head>
   <body class="docs-body" data-product="omoi-for">
     <a class="skip-link" href="#docs-content">本文へ移動</a>
@@ -38,7 +39,7 @@
         <details class="docs-mobile-nav" data-doc-mobile-nav="" open>
           <summary>Omoi for Seriesの目次</summary>
           <div class="docs-sidebar-content">
-            <a class="docs-back" href="omoi-for.html">Omoi for Series<span>製品紹介へ</span></a>
+            <nav aria-label="資料の切り替え" class="docs-products"><a href="omoi-docs.html">Omoi</a><a aria-current="true" href="omoi-for-docs.html">Omoi for Series</a></nav>
             <div class="docs-search">
               <label for="omoi-for-validation-filter">目次を検索</label>
               <input data-doc-filter="" id="omoi-for-validation-filter" placeholder="キーワードを入力" type="search">
@@ -68,8 +69,8 @@
               <a data-doc-link="" data-doc-keywords="ひとり セルフケア 一人" href="omoi-for-self-care-guide.html">Self-Care</a>
               <a data-doc-link="" data-doc-keywords="ティーンズ 10代 中高生 中学生 高校生 社会問題 犯罪 SNS 不登校 ヤングケアラー 物語 選択肢 相談先" href="omoi-for-teens-guide.html">Teens</a>
             </div>
-            <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">機能から探す</p>
+            <details class="docs-group" data-doc-group="">
+              <summary class="docs-group-label">機能から探す</summary>
               <a data-doc-link="" href="omoi-for-live.html#join">招待リンク・ルームコード</a>
               <a data-doc-link="" data-doc-keywords="開始 そろった ホスト" href="omoi-for-live.html#start">合流したあとの操作</a>
               <a data-doc-link="" data-doc-keywords="回答 公開範囲 送り直す" href="omoi-for-live.html#reveal">答えが見えるタイミング</a>
@@ -86,7 +87,7 @@
               <a data-doc-link="" data-doc-keywords="フォント サイズ" href="omoi-for-accessibility.html#size">表示設定・文字の大きさ</a>
               <a data-doc-link="" data-doc-keywords="履歴 プライバシー データ 削除" href="omoi-for-safety.html#section-3">回答・下書きの保存と削除</a>
               <a data-doc-link="" data-doc-keywords="再開 再接続 復帰" href="omoi-for-live.html#rejoin">接続が切れたとき</a>
-            </div>
+            </details>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">安全と使いやすさ</p>
               <a data-doc-link="" href="omoi-for-safety.html">安全な使い方</a>
@@ -104,6 +105,7 @@
               <a data-doc-link="" data-doc-keywords="報告 提案 修正 GitHub" href="omoi-for-contributing.html">改善に参加する</a>
               <a data-doc-link="" data-doc-keywords="FAQ トラブル 困ったとき" href="omoi-for-help.html">ヘルプ</a>
             </div>
+            <a class="docs-back" href="omoi-for.html">Omoi for Seriesの紹介ページ</a>
           </div>
         </details>
       </aside>

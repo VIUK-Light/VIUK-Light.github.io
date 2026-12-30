@@ -46,6 +46,7 @@ test('the Omoi contents can find and open the Live guide on mobile', async ({ pa
   await contents.getByText('Omoiの目次', { exact: true }).click();
 
   const displaySettings = contents.getByRole('link', { name: '表示設定', exact: true });
+  await contents.getByText('通常の質問カード', { exact: true }).click();
   await expect(displaySettings).toBeVisible();
   await contents.getByRole('searchbox', { name: '目次を検索' }).fill('omoi live');
   await expect(displaySettings).toBeHidden();
