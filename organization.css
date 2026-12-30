@@ -53,7 +53,9 @@
 .org-intro.org-intro--letter { padding-bottom: 0; }
 .org-letter > h1 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.35; }
 .org-letter .org-statement { margin-top: 48px; font-size: clamp(25px, 2.7vw, 36px); }
-.org-text > .org-signature { margin-top: 56px; text-align: right; font: 800 24px/1.5 var(--display); letter-spacing: -.02em; }
+.org-text > .org-signature { width: fit-content; margin: 56px 0 0 auto; font-family: var(--display); line-height: 1.5; letter-spacing: -.02em; }
+.org-signature :is(span, strong) { display: block; font-weight: 800; }
+.org-signature strong { padding-left: 1em; font-size: 24px; }
 
 /* Principles: each word is set large, next to the question it has to answer. */
 .org-principle > h2 { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.15; letter-spacing: -.05em; }
