@@ -65,3 +65,11 @@ test('the site introduces Omoi and Omoi for Series only', async ({ page }) => {
     expect(/kizuna|safesearch|x-filtering/i.test(text), file).toBe(false);
   }
 });
+
+test('VIUK-Light describes itself as an independent project everywhere', async () => {
+  const files = fs.readdirSync(root).filter(file => /\.html$|^README\.md$|^llms\.txt$/.test(file));
+  for (const file of files) {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    expect(/独立した組織|開発組織|(independent|development) organization/.test(text), file).toBe(false);
+  }
+});

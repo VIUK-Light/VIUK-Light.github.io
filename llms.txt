@@ -3,8 +3,8 @@
 Official website: https://viuk-light.org/
 GitHub: https://github.com/VIUK-Light
 
-VIUK-Light is an independent, non-incorporated open-source development organization. Its activities are not limited to GitHub; GitHub is one place where source code and development information are published.
-VIUK-Lightは、法人ではない独立したオープンソース開発組織です。GitHubに限らず活動し、GitHubはソースコードや開発情報を公開する場の一つです。
+VIUK-Light is an independent, non-incorporated open-source development project. Its activities are not limited to GitHub; GitHub is one place where source code and development information are published.
+VIUK-Lightは、法人ではない独立したオープンソースの開発プロジェクトです。GitHubに限らず活動し、GitHubはソースコードや開発情報を公開する場の一つです。
 
 Current development focus: Omoi series.
 現在の開発の中心: Omoiシリーズ。
