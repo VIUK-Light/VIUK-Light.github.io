@@ -75,6 +75,17 @@ test('VIUK-Light describes itself as an independent project everywhere', async (
   }
 });
 
+test('the contact page shows the email address and links private inquiries to it', async ({ page }) => {
+  await page.goto('/contact.html');
+  const address = 'VIUK-Light@protonmail.com';
+  const mail = page.getByRole('link', { name: address, exact: true });
+  await expect(mail).toBeVisible();
+  await expect(mail).toHaveAttribute('href', `mailto:${address}`);
+  await page.locator('#private a[href="#email"]').click();
+  await expect(mail).toBeInViewport();
+  await expect(page.locator('#feedback a[href$="/issues"]')).toHaveCount(3);
+});
+
 test('the main menu and footer each link to contact once', async ({ page }) => {
   const files = fs.readdirSync(root).filter(file => /\.html$/.test(file));
   for (const file of files) {
