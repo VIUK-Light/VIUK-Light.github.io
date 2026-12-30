@@ -348,6 +348,17 @@ test('screenshots keep their space before they load', async ({ page }) => {
   }
 });
 
+test('each product documentation loads only its own design', async ({ page }) => {
+  for (const [path, own, other] of [
+    ['/omoi-docs.html', 'omoi-docs.css', 'omoi-for-docs.css'],
+    ['/omoi-for-docs.html', 'omoi-for-docs.css', 'omoi-docs.css'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`link[href^="${own}"]`)).toHaveCount(1);
+    await expect(page.locator(`link[href^="${other}"]`)).toHaveCount(0);
+  }
+});
+
 test('documentation follows the color setting of the device', async ({ page }) => {
   for (const path of ['/omoi-docs.html', '/omoi-for-docs.html', '/omoi-for-us-guide.html']) {
     const colors = [];
