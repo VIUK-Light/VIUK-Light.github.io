@@ -9,16 +9,14 @@ VIUK-Lightは、**法人ではない独立したオープンソース開発組�
 
 | Project | Status | What it is | Links |
 | --- | --- | --- | --- |
-| SafeSearch 4 — X-filtering system | **Published** | Microsoft Edge向けのローカルWebフィルタリング拡張機能 | [公式ページ](https://viuk-light.org/x-filtering-system.html) · [Repository](https://github.com/VIUK-Light/X-filtering-system) |
 | Omoi | **v3.1** | 社会・倫理・価値観・人生について話すための質問カード。小学校低学年向けのOmoi Kidsと授業向けのOmoi Schoolも利用できます。 | [公式ページ](https://viuk-light.org/omoi.html) · [紹介動画](https://viuk-light.org/omoi.html#intro-video) · [Repository](https://github.com/VIUK-Light/Omoi) |
 | Omoi for Series | **v3.1** | ふたりで遊ぶCouples、家族や友だちと遊ぶUs、大人向けのAdults、ひとりで振り返るSelf-Care、中高生が身近な社会問題を考えるTeens | [公式ページ](https://viuk-light.org/omoi-for.html) · [Open](https://omoi-for.viuk-light.org/) |
-| Kizuna | **Maintenance** | AIキャラクターとの会話・関係・物語を、利用者のペースで育てるiOS / macOSアプリ。新機能開発は最小限とし、主に重大な不具合やセキュリティ上の問題に対応します。 | [公式ページ](https://viuk-light.org/kizuna.html) · [Repository](https://github.com/VIUK-Light/Kizuna) |
 
 ## Principles
 
 公開するプロダクトでは、安全性、透明性、プライバシー、利用者の選択を判断基準にしています。
 
-[判断基準を読む](https://viuk-light.org/principles.html)
+[大切にしていることを読む](https://viuk-light.org/principles.html)
 
 ## Contribute
 
@@ -30,7 +28,7 @@ VIUK-Lightは、**法人ではない独立したオープンソース開発組�
 
 このリポジトリはVIUK-Light公式サイトの静的ソースです。HTML / CSS / JavaScriptで構成し、GitHub Pagesから公開しています。
 
-主な入口は、`index.html`（Home・直近のお知らせ）、`news.html`（News一覧）、`projects.html`（公開プロジェクト）、`style.css`（Homeの表示）、`interior.css`（組織・製品紹介・Documentationの表示）、`omoi-docs.css`・`omoi-for-docs.css`（OmoiとOmoi for SeriesのDocumentationの表示。製品ごとに分けています）、`site-nav.js` / `site-nav.css`（日本語ナビゲーションとモバイルメニュー）、`docs.js`（Documentationの補助機能）です。
+主な入口は、`index.html`（Home・直近のお知らせ）、`news.html`（News一覧）、`projects.html`（公開プロジェクト）、`style.css`（Homeの表示）、`organization.css`（VIUK-Lightについて・プロジェクト・大切にしていること・参加するの表示）、`interior.css`（Documentation・法務・稼働状況などの共通表示）、`omoi-docs.css`・`omoi-for-docs.css`（OmoiとOmoi for SeriesのDocumentationの表示。製品ごとに分けています）、`site-nav.js` / `site-nav.css`（日本語ナビゲーションとモバイルメニュー）、`docs.js`（Documentationの補助機能）です。
 
 ローカル確認は、リポジトリ直下で次を実行します。
 

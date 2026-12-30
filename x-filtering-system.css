@@ -303,34 +303,6 @@ html:has(.xfilter-body) { scroll-padding-top: 0; }
 .xfilter-body .footer-meta, .xfilter-body .footer-legal { display: inline; margin: 0 12px 0 0; color: var(--muted); font-size: 12px; }
 .xfilter-body .site-motion-control { background: #111827; box-shadow: 0 6px 24px #0003; }
 
-/* The product keeps the same identity in the otherwise light Projects page. */
-.xf-directory {
-  --ink: #f0f3f8;
-  --muted: #a7b1c2;
-  --accent: #b6d3ff;
-  --canvas: #0e1626;
-  padding: 32px;
-  border: 1px solid #283245;
-  border-radius: 14px;
-  background: #080d18;
-  color: #f0f3f8;
-}
-.xf-directory .project-directory-media {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 24px;
-  border-radius: 8px;
-  background: radial-gradient(ellipse at 50% 42%, #26375f88, #0c1424 70%);
-}
-.xf-directory .project-directory-media img.project-app-icon { width: 112px; height: 112px; margin: 40px auto; }
-.xf-directory .project-directory-media figcaption { margin: 0 0 16px; color: #b8c7dc; font-size: 15px; }
-.xf-directory .project-directory-copy h2 { font-size: 29px; line-height: 1.5; }
-.xf-directory .project-directory-copy p:not(.project-directory-summary) { color: var(--muted); }
-.xf-directory .project-directory-summary { color: var(--ink); }
-.xf-directory .button.primary { border-color: #f0f3f8; color: #101827; background: #f0f3f8; }
-.xf-directory a:focus-visible { outline-color: #8cb7ff; }
-
 .motion-paused .xfilter-body *, .motion-paused .xfilter-body *::after, .motion-reduced .xfilter-body *, .motion-reduced .xfilter-body *::after {
   animation-play-state: paused !important;
 }
@@ -351,7 +323,6 @@ html:has(.xfilter-body) { scroll-padding-top: 0; }
   .xf-device { padding-inline: 18px; }
   .xf-release-row { gap: 26px; }
   .xf-release-row .xf-button { min-width: 150px; }
-  .xf-directory { padding: 24px; }
 }
 @media (max-width: 760px) {
   .xf-local { grid-template-columns: 1fr; gap: 36px; }
@@ -419,7 +390,4 @@ html:has(.xfilter-body) { scroll-padding-top: 0; }
   .xf-facts dd span { margin-left: 0; font-size: 12px; }
   .xf-limits p { font-size: 13px; }
   .xfilter-body .footer-meta, .xfilter-body .footer-legal { display: block; margin: 0 0 6px; font-size: 11px; }
-  .xf-directory { padding: 22px 20px; border-radius: 10px; }
-  .xf-directory .project-directory-copy h2 { font-size: 26px; }
-  .xf-directory .project-directory-media img.project-app-icon { width: 88px; height: 88px; margin-block: 16px; }
 }

@@ -1,17 +1,12 @@
-/* Frame the menus on Home and keep all five series visible in Projects. */
-.for-screenshot-card, .for-directory-screen {
+/* Frame the series menus on Home. */
+.for-screenshot-card {
   display: block;
   background: #fff;
   overflow: hidden;
   aspect-ratio: 390 / 666;
 }
 .for-screenshot-card { border-radius: 8px; }
-.for-directory-screen {
-  width: min(100%, 260px);
-  aspect-ratio: 390 / 786;
-  margin-inline: auto;
-}
-.for-screenshot-card img, .project-directory-media .for-directory-screen img {
+.for-screenshot-card img {
   display: block;
   width: 100%;
   height: auto;
