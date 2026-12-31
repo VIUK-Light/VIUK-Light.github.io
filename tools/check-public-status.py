@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 SITE = "https://viuk-light.org/"
 OMOI = "https://omoi.viuk-light.org/"
 SERIES = "https://omoi-for.viuk-light.org/"
+OMOI_31_START = datetime.fromisoformat("2027-01-01T00:00:00+09:00")
 MAX_BYTES = 4_000_000
 
 
@@ -120,7 +121,7 @@ def pickup(data):
                all(isinstance(q, str) and q.strip() for q in levels[n]) for n in ("2", "3", "4"))
 
 
-def resources():
+def resources(now=None):
     # Only fixed, public assets. No room codes, credentials or participant data.
     files = {
         "catalog": ("画面/データベース/database.html", "database.js"),
@@ -139,35 +140,62 @@ def resources():
         "present": ("/presentation.js", "presentationQuestion"),
         "exportAnswers": ("/classroom-export.js", "export function downloadClassroomAnswers"),
     }
+    if (now or datetime.now(timezone.utc)) >= OMOI_31_START:
+        files.update({
+            "kids": ("kids/", "kids.js"),
+            "kidsCards": ("kids/cards.js", "const kidsDecks = ["),
+            "schoolHome": ("school/", "kids-school-link"),
+            "kidsSchool": ("school/kids/", "classroom.js"),
+        })
     for key, (path, marker) in files.items():
         url = "https://omoi-live.omoi-live.workers.dev" + path if path.startswith("/") else OMOI + quote(path)
         media = "text/javascript" if path.endswith(".js") else "text/html"
         yield key, (url, media, lambda body, expected=marker.encode(): expected in body)
 
 
+def lesson_resources():
+    files = {
+        "lessonLibrary": ("school/library/", "library.js"),
+        "lessonTemplates": ("school/library/library.js", "setOrderedDeckIds"),
+        "lessonCards": ("スクリプト/lesson-cards.js", "window.OmoiLessonCards"),
+        "lessonEditor": ("スクリプト/student-preview.js", "window.OmoiSharedLessons"),
+        "lessonDecks": ("スクリプト/teacher-decks.js", "window.OmoiTeacherDecks"),
+        "sharedLessons": ("スクリプト/shared-lessons.js", "window.OmoiSharedLessons"),
+        "kidsPreparation": ("school/kids/classroom.js", "window.OmoiSharedLessons"),
+    }
+    for key, (path, marker) in files.items():
+        media = "text/javascript" if path.endswith(".js") else "text/html"
+        yield key, (OMOI + quote(path), media, lambda body, expected=marker.encode(): expected in body)
+    yield "lessonStorage", ("https://omoi-live.omoi-live.workers.dev/api/health/lessons",
+                            "application/json", json_matches(lambda x: x.get("ok") is True))
+
+
 def series_live(opener=urlopen):
-    # The deployed client and Worker import this same one-line declaration.
-    # Read it as text, without executing any JavaScript.
+    # Compare with the published client on every attempt, without executing the module.
     protocol = None
 
-    def read_spec(body):
+    def specification(body):
         nonlocal protocol
-        matches = re.findall(rb"^export const LIVE_PROTOCOL = (\d+);\r?$", body, re.M)
+        matches = re.findall(rb"^export const LIVE_PROTOCOL = ([0-9]+);\r?$", body, re.MULTILINE)
         if len(matches) != 1:
             return False
         protocol = int(matches[0])
         return 0 < protocol < 2**53
 
-    state = probe(SERIES + "shared/live-spec.mjs", "text/javascript", read_spec, opener=opener)
+    state = probe(SERIES + "shared/live-spec.mjs", "text/javascript", specification, None, opener)
     if state != "operational":
         return state
-
-    def compatible(config):
-        version = config.get("liveProtocol")
-        return type(version) is int and version == protocol and config.get("turnstileEnabled") is True
-
     return probe("https://omoi-for-us-online.omoi-live.workers.dev/api/config", "application/json",
-                 json_matches(compatible), origin=SERIES.rstrip("/"), opener=opener)
+                 json_matches(lambda x: type(x.get("liveProtocol")) is int and x["liveProtocol"] == protocol
+                              and x.get("turnstileEnabled") is True), SERIES.rstrip("/"), opener)
+
+
+def teens():
+    return combined([
+        probe(SERIES + "teens/", "text/html", lambda body: b"teens.mjs" in body),
+        probe(SERIES + "teens/stories.mjs", "text/javascript",
+              lambda body: re.search(rb"export const stories\s*=\s*\[\s*\{", body)),
+    ])
 
 
 def timed_probe(check, *args):
@@ -199,14 +227,36 @@ def history(previous, keys, now):
     return sorted(rows.items())
 
 
-def snapshot(previous=None):
+def snapshot(previous=None, now=None):
+    started = now or datetime.now(timezone.utc)
+    past = (previous or {}).get("checks", {})
+    teens_published = "teens" in past
+    lessons_published = "lessonStorage" in past
+
+    def teacher(body):
+        nonlocal lessons_published
+        if b"shared-lessons.js" in body or b"school/library/" in body:
+            lessons_published = True
+        return b"purpose=live" in body and (not lessons_published or all(
+            value in body for value in (b"shared-lessons.js", b"school/library/", b"classroom=1")
+        ))
+
+    def manifest(data):
+        nonlocal teens_published
+        entry = data.get("series", {}).get("teens", {})
+        if entry.get("status") == "published":
+            teens_published = True
+        return series_manifest(data) and (not teens_published or (
+            entry.get("status") == "published" and entry.get("storyFile") == "teens/stories.mjs"
+        ))
+
     endpoints = {
-        **dict(resources()),
+        **dict(resources(started)),
         "pickup": (OMOI + quote("データ/ピックアップ/questions.json"), "application/json", json_matches(pickup)),
         "website": (SITE, "text/html", page_named("VIUK-Light")),
         "omoi": (OMOI, "text/html", page_named("Omoi")),
         "omoiFor": (SERIES, "text/html", page_named("Omoi for Series")),
-        "omoiForData": (SERIES + "shared/series-manifest.json", "application/json", json_matches(series_manifest)),
+        "omoiForData": (SERIES + "shared/series-manifest.json", "application/json", json_matches(manifest)),
         "omoiLive": ("https://omoi-live.omoi-live.workers.dev/api/health", "application/json",
                      json_matches(lambda x: x.get("ok") is True and x.get("testMode") is False
                                   and x.get("turnstileConfigured") is True and x.get("rateLimiterOk") is True)),
@@ -217,12 +267,20 @@ def snapshot(previous=None):
         **{f"level{level}": (OMOI + quote(f"データ/質問/level{level}.json"), "application/json",
                             json_matches(omoi_questions)) for level in (2, 3, 4)},
     }
+    endpoints["teacher"] = (*endpoints["teacher"][:2], teacher)
     with ThreadPoolExecutor(max_workers=8) as pool:
         jobs = {key: pool.submit(timed_probe, probe, *args) for key, args in endpoints.items()}
         jobs["omoiForLive"] = pool.submit(timed_probe, series_live)
+        jobs["teacher"].result()
+        if started >= OMOI_31_START and lessons_published:
+            for key, args in lesson_resources():
+                jobs[key] = pool.submit(timed_probe, probe, *args)
+        jobs["omoiForData"].result()
+        if teens_published:
+            jobs["teens"] = pool.submit(timed_probe, teens)
         results = {key: job.result() for key, job in jobs.items()}
     checks = {key: result[0] for key, result in results.items()}
-    now = datetime.now(timezone.utc).replace(microsecond=0)
+    now = (now or datetime.now(timezone.utc)).replace(microsecond=0)
     return {
         "schemaVersion": 2,
         "checkedAt": now.isoformat().replace("+00:00", "Z"),
