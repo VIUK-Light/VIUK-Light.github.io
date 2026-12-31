@@ -1,0 +1,65 @@
+name: Publish VIUK-Light
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: [".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Validate site and public status
+        run: |
+          python3 tools/check-site.py
+          python3 tools/sync-omoi-data.py --check
+          python3 -B tools/test-public-status.py
+          node --test tools/test-contact.mjs
+      - name: Assemble public assets
+        run: node tools/build-pages.mjs dist
+      - name: Check both sides of midnight JST
+        if: hashFiles('dist/site-2026/site-nav.js') != ''
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test --config tools/release/playwright.config.js
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: viuk-light-official-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Confirm the tested main commit is current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
