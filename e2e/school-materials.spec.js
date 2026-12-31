@@ -11,20 +11,23 @@ test('all three school PDFs open and download directly without registration', as
   const section = page.getByRole('region', { name: '学校向け資料（PDF）' });
   await expect(section.locator('form, input')).toHaveCount(0);
 
-  await expect(section).toContainText('全60ページ');
+  await expect(section).toContainText('全62ページ');
   for (const [title, file, pages, sheetPage, extraPage] of [
-    ['Omoi School', 'Omoi-School-v3.1.pdf', 28, 13, 23],
+    ['Omoi School', 'Omoi-School-v3.1.pdf', 26, 13, 23],
     ['Omoi Kids for school', 'Omoi-Kids-for-school-v3.1.pdf', 20, 13, 12],
-    ['学校・教育機関向け導入概要', 'Omoi-School-Overview-v3.1.pdf', 12, 12, 11],
+    ['学校・教育機関向け導入概要', 'Omoi-School-Overview-v3.1.pdf', 16, 16, 14],
   ]) {
     const item = section.getByRole('article').filter({
       has: page.getByRole('heading', { name: title, exact: true }),
     });
-    const cover = item.locator('img');
-    await expect(cover).toHaveAttribute('src', 'assets/omoi/v3.1/pdf/' + file.replace('.pdf', '.webp?v=4'));
+    const url = 'assets/omoi/v3.1/pdf/' + file;
+    const coverUrl = url.replace('.pdf', '.webp?v=5');
+    await expect(item.locator('img')).toHaveAttribute('src', coverUrl);
+    const image = await request.get('/' + coverUrl, { maxRedirects: 0 });
+    expect(image.status()).toBe(200);
+    expect(image.headers()['content-type']).toContain('image/webp');
     const view = item.getByRole('link', { name: /PDFを見る/ });
     const save = item.getByRole('link', { name: /ダウンロード/ });
-    const url = 'assets/omoi/v3.1/pdf/' + file;
     await expect(view).toHaveAttribute('href', url);
     await expect(view).toHaveAttribute('target', '_blank');
     await expect(save).toHaveAttribute('href', url);
