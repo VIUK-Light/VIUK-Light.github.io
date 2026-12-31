@@ -33,6 +33,8 @@ test('Series history lists dated releases and distinguishes the three-category t
   await expect(history).toBeVisible();
   await filter.fill('v1.00');
   await expect(history).toBeVisible();
+  await filter.fill('v3.1');
+  await expect(history).toBeVisible();
   await filter.fill('v3.0.3');
   await expect(history).toBeVisible();
   await history.click();
@@ -41,6 +43,7 @@ test('Series history lists dated releases and distinguishes the three-category t
   const entries = page.locator('.version-history section');
   const base = 'https://github.com/VIUK-Light/Omoi-for-Series/';
   const releases = [
+    ['v3.1', '2027-01-01'],
     ['v3.0.3', '2026-12-27'],
     ['v3.0.2', '2026-12-26'],
     ['v3.0.1', '2026-12-24'],
@@ -50,22 +53,26 @@ test('Series history lists dated releases and distinguishes the three-category t
     ['v2.0.0', '2026-10-17'],
     ['v1.00', '2026-10-15'],
   ];
-  await expect(page.locator('.docs-lead a')).toHaveAttribute('href', '#v3.0.3');
+  await expect(page.locator('.docs-lead a')).toHaveAttribute('href', '#v3.1');
   await expect(entries).toHaveCount(releases.length);
-  await expect(entries.first()).toContainText('恋の相談室');
-  await expect(entries.nth(1)).toContainText('この設定で遊ぶ');
-  await expect(entries.first().locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.2...v3.0.3');
+  await expect(entries.first()).toContainText('Teens');
+  await expect(entries.first()).toContainText('おしゃべり時計');
+  await expect(entries.nth(1)).toContainText('恋の相談室');
+  await expect(entries.nth(2)).toContainText('この設定で遊ぶ');
+  const snapshot = '150e876687386cb7de01f34cf933dc5808a106fc';
+  await expect(entries.first().locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.3...' + snapshot);
+  await expect(entries.nth(1).locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.2...v3.0.3');
   for (const [i, [version, date]] of releases.entries()) {
     const entry = entries.nth(i);
     await expect(entry.locator('h2')).toHaveAttribute('id', version);
     await expect(entry.locator('h2 time')).toHaveAttribute('datetime', date);
-    const source = (version === 'v1.00' ? 'tree/' : 'releases/tag/') + version;
+    const source = version === 'v3.1' ? 'tree/' + snapshot : (version === 'v1.00' ? 'tree/' : 'releases/tag/') + version;
     await expect(entry.locator('.version-source a.external:not([href*="/compare/"])')).toHaveAttribute('href', base + source);
   }
   await page.locator('.page-toc summary').click();
   await page.locator('.page-toc').getByRole('link', { name: 'v3.0.3', exact: true }).click();
   await expect(page).toHaveURL(/#v3\.0\.3$/);
-  await expect(entries.first().locator('h2')).toBeInViewport();
+  await expect(entries.nth(1).locator('h2')).toBeInViewport();
   await page.locator('.page-toc').getByRole('link', { name: 'v1.00', exact: true }).click();
   await expect(entries.last().locator('h2')).toBeInViewport();
   await expect(entries.last()).toContainText(/Couples.*Family.*Friends/);
@@ -383,5 +390,34 @@ test('documentation follows the color setting of the device', async ({ page }) =
     }
     expect(colors[0], path).toBe('rgb(255, 255, 255)');
     expect(colors[1], path).not.toBe(colors[0]);
+  }
+});
+
+test('Series guides start with four illustrated choices and keep desktop contents alongside the text', async ({ page }) => {
+  await page.setViewportSize({ width: 1360, height: 950 });
+  await page.goto('/omoi-for-docs.html');
+  const start = page.getByRole('navigation', { name: '使う場面から資料を選ぶ' });
+  await expect(start.locator('img')).toHaveCount(4);
+  expect(await start.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href')))).toEqual([
+    'omoi-for-getting-started.html', 'omoi-for-live.html', 'omoi-for-self-care-guide.html', 'omoi-for-print.html',
+  ]);
+  const toc = await page.locator('.page-toc').boundingBox();
+  const article = await page.locator('.docs-article').boundingBox();
+  expect(toc.x).toBeGreaterThanOrEqual(article.x + article.width);
+  await page.locator('.docs-tasks a[href="omoi-for-live.html#join"]').click();
+  await expect(page.locator('#join')).toBeInViewport();
+});
+
+test('both January announcements lead from the home page to the matching version', async ({ page }) => {
+  for (const [i, product] of ['omoi', 'omoi-for'].entries()) {
+    await page.goto('/');
+    const link = page.locator('.home-news-link').nth(i);
+    const title = await link.locator('.home-news-title').innerText();
+    await expect(link.locator('time')).toHaveAttribute('datetime', '2027-01-01');
+    await link.click();
+    const article = page.locator('#month-2027-01 article:target');
+    await expect(article.locator('h3')).toHaveText(title);
+    await article.locator('a[href="' + product + '-version-history.html#v3.1"]').click();
+    await expect(page.locator('h2:target time')).toHaveAttribute('datetime', '2027-01-01');
   }
 });
