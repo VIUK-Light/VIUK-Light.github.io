@@ -1,0 +1,108 @@
+const { test, expect } = require('@playwright/test');
+
+const challenge = 'https://challenges.cloudflare.com/turnstile/**';
+const endpoint = 'https://viuk-light-contact.omoi-live.workers.dev/contact';
+
+// Keep all test submissions local, including the anti-spam check.
+async function setup(page, statuses = [200]) {
+  const requests = [];
+  await page.route(challenge, route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.turnstile = {
+      render(container, options) {
+        if (options.action !== 'contact') throw new Error('Unexpected action');
+        queueMicrotask(() => options.callback('test-token'));
+        return 'test-widget';
+      },
+      remove() {},
+    };`,
+  }));
+  await page.route(endpoint, async route => {
+    const headers = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Methods': 'POST',
+    };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    requests.push(route.request().postDataJSON());
+    const status = statuses.shift() || 500;
+    await route.fulfill({ status, headers, json: { ok: status === 200 } });
+  });
+  return requests;
+}
+
+test('open a private school report and request contact separately', async ({ page }) => {
+  const requests = await setup(page);
+  await page.goto('/projects.html#adoption');
+  await page.getByRole('link', { name: '利用報告を送る' }).click();
+  await expect(page.getByRole('radio', { name: '学校・団体の利用報告' })).toBeChecked();
+  const consult = page.getByRole('checkbox', { name: /掲載について/ });
+  const email = page.getByLabel(/返信先メールアドレス/);
+  const send = page.getByRole('button', { name: '利用報告を送る' });
+  await expect(consult).not.toBeChecked();
+  await expect(email).not.toHaveAttribute('required');
+  await page.getByRole('combobox', { name: /利用したサービス/ }).selectOption({ label: 'Omoi School' });
+  await page.getByRole('combobox', { name: /学校・団体の種類/ }).selectOption({ label: '中学校' });
+  await page.locator('#message').fill('授業で使いました。');
+  await consult.check();
+  await send.click();
+  await expect(email).toBeFocused();
+  expect(requests).toHaveLength(0);
+  await email.fill('teacher@example.org');
+  await send.click();
+  await expect(page.getByRole('status')).toContainText('利用報告を受け付けました');
+  expect(requests).toEqual([{
+    kind: 'report', service: 'Omoi School', setting: '中学校', consult: true,
+    email: 'teacher@example.org', message: '授業で使いました。', token: 'test-token',
+  }]);
+  await expect(consult).not.toBeChecked();
+  await expect(email).toHaveValue('');
+  await expect(email).not.toHaveAttribute('required');
+});
+
+test('ordinary inquiries exclude report fields and preserve drafts when delivery fails', async ({ page }) => {
+  const requests = await setup(page, [503, 200]);
+  await page.goto('/omoi-school.html');
+  await page.getByRole('link', { name: '授業での利用を報告する' }).click();
+  await page.locator('#service').selectOption('Omoi');
+  await page.locator('#setting').selectOption('小学校');
+  await page.locator('[name="consult"]').check();
+  await page.getByRole('radio', { name: 'お問い合わせ' }).check();
+  await expect(page.locator('#report-fields')).toBeHidden();
+  const message = page.locator('#message');
+  const send = page.getByRole('button', { name: '送信する' });
+  await message.fill('   ');
+  await send.click();
+  expect(requests).toHaveLength(0);
+  await message.fill('質問です。');
+  await send.click();
+  await expect(page.getByRole('status')).toContainText('送信完了を確認できませんでした');
+  await expect(message).toHaveValue('質問です。');
+  expect(requests).toEqual([{ kind: 'inquiry', email: '', message: '質問です。', token: 'test-token' }]);
+  await send.click();
+  await expect(page.getByRole('status')).toContainText('お問い合わせを受け付けました');
+  await expect(message).toHaveValue('');
+  expect(requests).toHaveLength(2);
+});
+
+test('blocked verification keeps the text and email option available', async ({ page }) => {
+  const requests = await setup(page);
+  await page.route(challenge, route => route.abort());
+  await page.goto('/contact.html');
+  await page.locator('#message').fill('お問い合わせ');
+  await page.getByRole('button', { name: '送信する' }).click();
+  await expect(page.getByRole('status')).toContainText('送信前の確認ができませんでした');
+  await expect(page.locator('#message')).toHaveValue('お問い合わせ');
+  await expect(page.locator('#email a')).toHaveAttribute('href', 'mailto:contact@viuk-light.org');
+  expect(requests).toHaveLength(0);
+});
+
+test('report controls fit narrow screens and dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/contact.html?type=report#form');
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator('#report-fields')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});

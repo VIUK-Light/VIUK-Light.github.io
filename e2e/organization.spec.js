@@ -77,7 +77,7 @@ test('VIUK-Light describes itself as an independent project everywhere', async (
 
 test('the contact page shows the email address and links private inquiries to it', async ({ page }) => {
   await page.goto('/contact.html');
-  const address = 'VIUK-Light@protonmail.com';
+  const address = 'contact@viuk-light.org';
   const mail = page.getByRole('link', { name: address, exact: true });
   await expect(mail).toBeVisible();
   await expect(mail).toHaveAttribute('href', `mailto:${address}`);

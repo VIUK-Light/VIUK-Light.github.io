@@ -26,7 +26,7 @@ VIUK-Lightは、**法人ではない独立したオープンソースの開発�
 
 ## Development
 
-このリポジトリはVIUK-Light公式サイトの静的ソースです。HTML / CSS / JavaScriptで構成し、GitHub Pagesから公開しています。
+公式サイトはHTML / CSS / JavaScriptで構成し、GitHub Pagesから公開しています。お問い合わせフォームの送信処理はCloudflare Workersで動作します。
 
 主な入口は、`index.html`（Home・直近のお知らせ）、`news.html`（News一覧）、`projects.html`（公開プロジェクト）、`style.css`（Homeの表示）、`organization.css`（オモイ・プロジェクト・大切にしていること・参加する・お問い合わせの表示）、`interior.css`（Documentation・法務・稼働状況などの共通表示）、`omoi-docs.css`・`omoi-for-docs.css`（OmoiとOmoi for SeriesのDocumentationの表示。製品ごとに分けています）、`site-nav.js` / `site-nav.css`（日本語ナビゲーションとモバイルメニュー）、`docs.js`（Documentationの補助機能）です。
 
@@ -43,6 +43,23 @@ python3 -m http.server 8000
 ```sh
 python3 tools/check-site.py
 python3 tools/sync-omoi-data.py --check
+```
+
+## お問い合わせと利用報告
+
+`contact.html` では一般のお問い合わせ、`contact.html?type=report#form` では学校・団体の利用報告を受け付けます。報告は非公開です。「掲載の相談　連絡可」の場合だけ掲載について連絡し、紹介文と掲載名（匿名を含む）への許可をメールで確認してから、`projects.html#adoption` に許可済みの内容を追加します。報告メールや連絡先はリポジトリやIssueに載せません。
+
+送信処理は `worker/contact.mjs` をモジュール形式で Worker `viuk-light-contact` に個別にデプロイします。GitHub Pagesへの反映だけではWorkerは更新されません。
+
+- Turnstileは `viuk-light.org` で使い、公開サイトキーはフォームの `data-sitekey`、秘密鍵はWorkerのシークレット `TURNSTILE_SECRET` に設定します。
+- `MAIL` は送信先を1件に制限する `send_email` バインディングです。宛先には `contact@viuk-light.org` の確認済み転送先を使い、同じ値をシークレット `CONTACT_TO` に設定します。転送先の変更時は両方を更新してください。
+- `LIMITER` は専用の名前空間を持つRate Limitingバインディングで、IPアドレスごとに60秒に5回を上限とします。
+
+ローカル環境は入力画面の確認用です。以下のテストは外部の認証とメール送信を模擬します。
+
+```sh
+node --test tools/test-contact.mjs
+npm run test:e2e -- e2e/contact.spec.js
 ```
 
 ## 質問カタログの更新
