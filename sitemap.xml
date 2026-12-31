@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://viuk-light.org/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://viuk-light.org/news.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://viuk-light.org/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://viuk-light.org/news.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://viuk-light.org/news-omoi-v31.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://viuk-light.org/news-omoi-for-v31.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://viuk-light.org/news-omoi-v3.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://viuk-light.org/news-omoi-for-v3.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://viuk-light.org/about.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://viuk-light.org/projects.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -25,7 +28,7 @@
   <url><loc>https://viuk-light.org/omoi-question.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-school-guide.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-kids-guide.html</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://viuk-light.org/omoi-version-history.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://viuk-light.org/omoi-version-history.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-safety.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-question-catalog.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-technical.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -37,7 +40,7 @@
   <url><loc>https://viuk-light.org/omoi-for-getting-started.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-for-series.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-for-question-catalog.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://viuk-light.org/omoi-for-version-history.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://viuk-light.org/omoi-for-version-history.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-for-levels.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-for-question.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://viuk-light.org/omoi-for-print.html</loc><lastmod>2026-12-28</lastmod></url>

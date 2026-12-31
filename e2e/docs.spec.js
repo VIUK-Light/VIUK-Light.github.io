@@ -421,3 +421,26 @@ test('both January announcements lead from the home page to the matching version
     await expect(page.locator('h2:target time')).toHaveAttribute('datetime', '2027-01-01');
   }
 });
+
+test('major releases link announcements, illustrated features and detailed histories', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const product of ['omoi', 'omoi-for']) {
+    await page.goto('/news.html#20270101-' + product + '-v31');
+    const feature = 'news-' + product + '-v31.html';
+    await page.locator('article:target a[href="' + feature + '"]').click();
+    await expect(page.locator('article time')).toHaveAttribute('datetime', '2027-01-01');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    const images = page.locator('article figure img');
+    await expect(images.first()).toBeVisible();
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img => img.decode());
+    }
+    await page.locator('article footer a[href$="#v3.1"]').click();
+    for (const [version, url] of [['v3.1', feature], ['v3.0.0', 'news-' + product + '-v3.html']]) {
+      const section = page.locator('.version-history section').filter({ has: page.locator('h2[id="' + version + '"]') });
+      expect(await section.locator('h3').count()).toBeGreaterThanOrEqual(2);
+      await expect(section.locator('a[href="' + url + '"]')).toBeVisible();
+    }
+  }
+});
