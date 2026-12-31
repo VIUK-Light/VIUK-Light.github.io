@@ -5,11 +5,11 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Omoi Kids — Omoi Documentation</title>
-<meta content="小学校低学年向けのOmoi Kidsと、授業で使うOmoi Kids for schoolの使い方。絵付きカード全18枚の一覧、1〜4人での進め方、投影、班の意見のまとめ方、データの扱いを説明します。" name="description"/>
+<meta content="小学校低学年向けのOmoi Kidsと、授業で使うOmoi Kids for schoolの使い方。絵付きカード全18枚の一覧、1〜4人での進め方、授業用カードの編集・共有・配布、投影、班の意見のまとめ方、データの扱いを説明します。" name="description"/>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="VIUK-Light">
   <meta property="og:title" content="Omoi Kids — Omoi Documentation">
-  <meta property="og:description" content="小学校低学年向けのOmoi Kidsと、授業で使うOmoi Kids for schoolの使い方。絵付きカード全18枚の一覧、1〜4人での進め方、投影、班の意見のまとめ方、データの扱いを説明します。">
+  <meta property="og:description" content="小学校低学年向けのOmoi Kidsと、授業で使うOmoi Kids for schoolの使い方。絵付きカード全18枚の一覧、1〜4人での進め方、授業用カードの編集・共有・配布、投影、班の意見のまとめ方、データの扱いを説明します。">
   <meta property="og:url" content="https://viuk-light.org/omoi-kids-guide.html">
   <meta property="og:image" content="https://viuk-light.org/assets/omoi/v3.1/kids.webp">
   <meta property="og:image:width" content="1920">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Omoi Kids — Omoi Documentation">
-  <meta name="twitter:description" content="小学校低学年向けのOmoi Kidsと、授業で使うOmoi Kids for schoolの使い方。絵付きカード全18枚の一覧、1〜4人での進め方、投影、班の意見のまとめ方、データの扱いを説明します。">
+  <meta name="twitter:description" content="小学校低学年向けのOmoi Kidsと、授業で使うOmoi Kids for schoolの使い方。絵付きカード全18枚の一覧、1〜4人での進め方、授業用カードの編集・共有・配布、投影、班の意見のまとめ方、データの扱いを説明します。">
   <meta name="twitter:image" content="https://viuk-light.org/assets/omoi/v3.1/kids.webp">
   <meta name="twitter:image:alt" content="「Omoi Kids 登場」の文字と、公園で手をあげるペンギンと猫。">
     <link href="https://viuk-light.org/omoi-kids-guide.html" rel="canonical"/>
@@ -70,11 +70,13 @@
               <summary class="docs-group-label">学校と子ども</summary>
               <a data-doc-link="" data-doc-keywords="学校・若者向け 授業モード 生徒" href="omoi-getting-started.html#classroom-mode">Omoi Schoolの始め方</a>
               <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業セット 編集 自作 並べ替え URL QRコード 削除" href="omoi-school-guide.html#lesson-share">授業の準備と共有</a>
               <a data-doc-link="" data-doc-keywords="印刷" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
               <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
               <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
               <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
               <a data-doc-link="" data-doc-keywords="先生 小学校" href="omoi-kids-guide.html#school">低学年の授業（Kids for school）</a>
+              <a data-doc-link="" data-doc-keywords="先生 子ども キッズ 授業の準備 自作 編集 URL QRコード" href="omoi-kids-guide.html#lesson-share">カードの共有と配布（Kids）</a>
               <a data-doc-link="" data-doc-keywords="グループ" href="omoi-kids-guide.html#groups">班の意見をまとめる</a>
             </details>
             <div class="docs-group" data-doc-group="">
@@ -108,7 +110,7 @@
         <aside class="page-toc">
           <details open="">
             <summary>このページ</summary>
-            <nav aria-label="ページ内の目次"><a href="#choose">家で使う・教室で使う</a><a href="#home">家でカードを始める</a><a href="#play">カードを読んで話す</a><a href="#cards">カード全18枚</a><a href="#school">低学年の授業を準備する</a><a href="#school-ways">3つの進め方</a><a href="#groups">班の意見をまとめる</a><a href="#reading">読みやすさ</a><a href="#print">カードを印刷する</a><a href="#data">入力とデータの扱い</a></nav>
+            <nav aria-label="ページ内の目次"><a href="#choose">家で使う・教室で使う</a><a href="#home">家でカードを始める</a><a href="#play">カードを読んで話す</a><a href="#cards">カード全18枚</a><a href="#school">低学年の授業を準備する</a><a href="#lesson-share">先生と共有する・子どもに配る</a><a href="#school-ways">3つの進め方</a><a href="#groups">班の意見をまとめる</a><a href="#reading">読みやすさ</a><a href="#print">カードを印刷する</a><a href="#data">入力とデータの扱い</a></nav>
           </details>
         </aside>
         <div class="docs-article">
@@ -190,11 +192,23 @@
               <p><a href="omoi-school.html#materials">低学年向けの機能ガイド（PDF）</a>には、全18枚のカードの絵と、投影・配布・班活動の機能を掲載しています。</p>
               <ol>
                 <li>ホームの「Omoi School」から「Omoi Kids for school」を開き、「先生」を選びます。初回は、授業でできることと進め方を3画面で案内します。</li>
-                <li>「授業の準備」で公式カード18枚から選ぶか、「＋ 自分でカードを作る」で追加します。使えるのは合わせて1〜3枚です。「編集」で文を変えられます。「今日のカード」で題名を押すと、場面と問いを確かめられます。</li>
-                <li>「進め方」を選び、「投影を始める」か「Liveを始める」を押します。</li>
+                <li>「授業の準備」で公式カード18枚から選ぶか、「＋ 自分でカードを作る」を押します。合わせて1〜3枚使えます。</li>
+                <li>「今日のカード」の題名を押して場面と問いを読み、「編集」で書き換えます。上下の矢印で使う順に並べます。</li>
+                <li>先生が書いた文は、内容とふりがなを確認します。投影やLiveなら、共有URLを発行せずに「投影を始める」か「Liveを始める」を押すと、編集した文で進められます。</li>
               </ol>
               <figure class="docs-screenshot"><a href="assets/omoi/v3.1/editions/kids-school-prepare.png" aria-label="画像を拡大（カードと進め方を選ぶ）"><img src="assets/omoi/v3.1/editions/kids-school-prepare.png" width="1280" height="900" alt="「授業の準備」で04「町のお金」を選び、Omoi Liveで5班に分かれる設定。" loading="lazy" decoding="async"></a><figcaption>カードと進め方を選ぶ</figcaption></figure>
               <p>カード1枚を「一人で考える」「みんなで話す」「ふりかえる」の順に進めます。案内は、見出しの横の「授業ガイド」からもう一度開けます。</p>
+            </section>
+            <section>
+              <h2 id="lesson-share">先生と共有する・子どもに配る</h2>
+              <p>たとえば、04「町のお金」の次に、公園にベンチを置く場面のカードを加えます。問いは「どこにおく？　だれに話を聞いてみたい？」です。順番を確かめて「準備の仕上げへ」を押します。</p>
+              <ol>
+                <li><strong>先生に渡すとき</strong>は、必要に応じて授業名を入力し、「準備を完了」を押します。ここで表示されるURLとQRコードで、ほかの先生も同じ順番で開けます。</li>
+                <li><strong>子どもが各自で読むとき</strong>は、完了後に「投影・カード配布」の「子どもに配る」を押し、子ども用のURLかQRコードを渡します。編集した場面と問い、自作のカードが届きます。授業名や先生の編集画面は表示されません。</li>
+              </ol>
+              <figure class="docs-screenshot"><a href="assets/omoi/v3.1/docs/kids-lesson-finish.png" aria-label="画像を拡大（先生用は「準備を完了」、子ども用は「子どもに配る」から。）"><img src="assets/omoi/v3.1/docs/kids-lesson-finish.png" width="1280" height="850" alt="左に授業名と「準備を完了」、右に「今日のカード」と「子どもに配る」が表示された先生の画面。" loading="lazy" decoding="async"></a><figcaption>先生用は「準備を完了」、子ども用は「子どもに配る」から。</figcaption></figure>
+              <p>先生用のURLを知る人は誰でも、発行から365日間、何度でも閲覧・複製できます。書き換えて準備を完了すると別のURLが発行され、元のURLには元の版が残ります。授業名・場面・問いに個人情報を入れないでください。</p>
+              <p>作成したブラウザの「共有中の授業セット」から「共有セットを削除」を選ぶと、その版の先生用と子ども用のURLが両方とも使えなくなります。<a href="omoi-school-guide.html#delete-lesson">削除できないときの連絡先</a></p>
             </section>
             <section>
               <h2 id="school-ways">3つの進め方</h2>
@@ -206,9 +220,8 @@
                 </tbody>
               </table>
               <h3>子どもの端末で開く</h3>
-              <p>未編集の公式カードは「子ども」から「カードのすうじ」（例：04 17）を入力して開けます。編集・自作したカードを各自の端末で開く場合は「準備を完了」を押し、「子どもに配る」の子ども用URLかQRコードを渡します。授業名やカードに個人情報を入れないでください。</p>
-              <p>先生用URLを知っている人は授業セットを閲覧・複製できます。<a href="omoi-school-guide.html#lesson-share">共有期間と削除方法</a>も確認してください。</p>
-              <p>投影やLiveには授業セットの共有URLは不要です。Liveでは「ライブのコード」に6文字を入力して参加します。参加できる端末は40台までです。</p>
+              <p>公式カードをそのまま配る場合は「子どもに配る」のQRコードやリンクを使えます。「子ども」→「カードのすうじ」に番号（例：04 17）を入れても開けます。番号では書き換えた文が届かないため、編集や自作を含むときは<a href="#lesson-share">子ども用のURLかQRコード</a>を使います。</p>
+              <p>Liveでは「Liveを始める」→「子どもに配る」と進みます。参加用のリンクやQRコードのほか、「ライブのコード」に6文字を入力しても参加できます。編集した文も参加した端末に届きます。参加は40台までです。</p>
               <div class="docs-media-grid">
                 <figure class="docs-screenshot"><a href="assets/omoi/v3.1/editions/kids-school-project.png" aria-label="画像を拡大（教室に映す画面）"><img src="assets/omoi/v3.1/editions/kids-school-project.png" width="1280" height="800" alt="「町のお金」の投影画面。水のみ場とベンチの絵に「どちらを作るか、どうやってきめる？」という問いが添えられている。" loading="lazy" decoding="async"></a><figcaption>教室に映す画面</figcaption></figure>
                 <figure class="docs-screenshot"><a href="assets/omoi/v3.1/editions/kids-school-child.png" aria-label="画像を拡大（子どもの端末の画面）"><img src="assets/omoi/v3.1/editions/kids-school-child.png" width="390" height="844" alt="子どもの端末のふりかえり画面。「ほかの人の考えを聞いて、どう思った？」と書かれ、下に「つぎのカードへ」がある。" loading="lazy" decoding="async"></a><figcaption>子どもの端末の画面</figcaption></figure>
@@ -246,9 +259,10 @@
               <table class="spec-table">
                 <tbody>
                   <tr><th scope="row">Omoi Kids</th><td>名前や答えの入力はありません。途中のカードは、通常版の「前回の続き」とは別に扱います。</td></tr>
+                  <tr><th scope="row">共有した授業セット</th><td>授業名とカードの順番、編集・自作した文を保存します。リンクの有効期間は発行から365日間です。Liveを終了してもセットは残ります。</td></tr>
                   <tr><th scope="row">一斉に進めるLive</th><td>名前は使わず、回答も集めません。</td></tr>
                   <tr><th scope="row">班に分かれるLive</th><td>端末を番号で区別します。案と票数は同じ班に、代表が送った意見は同じ班と先生に、先生が選んだ意見は全員に表示されます。</td></tr>
-                  <tr><th scope="row">削除</th><td>先生が授業を終了するか、3時間操作がないと、案、投票、班の意見をサーバーから削除します。</td></tr>
+                  <tr><th scope="row">Liveの終了と削除</th><td>先生が授業を終了するか、3時間操作がないと、案、投票、班の意見をサーバーから削除します。</td></tr>
                 </tbody>
               </table>
               <p>意見には、本人や友だちの名前など、個人が分かることを書かないよう伝えてください。<a href="omoi-safety.html#section-4">データとプライバシーを読む</a></p>

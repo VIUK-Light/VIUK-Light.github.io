@@ -84,9 +84,13 @@
 
 PDFを差し替えるときは同名の表紙画像（高さ680pxのWebP）と、掲載ページの説明、各冊と合計のページ数、ファイルサイズ、各ページへの直接リンク（`#page=`）を確認してください。ページ指定に対応していないPDFビューアでも印刷箇所を探せるよう、リンクにもページ番号を表示しています。
 
+### 先生向けガイドの操作例
+
+[問いを並べ替える画面](docs/lesson-order.png)、[授業の仕上げ](docs/lesson-finish.png)、[Kidsの仕上げ](docs/kids-lesson-finish.png) は同じ版で撮影した例です。配布先を間違えないように、[先生用の共有URL](../../../omoi-school-guide.html#lesson-share) と [Kidsの子ども用URL](../../../omoi-kids-guide.html#lesson-share) の手順を分けています。
+
 ## 公開時の確認
 
-1. [本体の公開手順](https://github.com/VIUK-Light/Omoi/blob/c19bcdc1600479c2beb4f80996789618d244899c/omoi-live/README.md) に合わせ、Omoi LiveのWorkerをフロントより先に更新します。
+1. [本体の公開手順](https://github.com/VIUK-Light/Omoi/blob/7628bbf13a04b7706308428e6517ab6118de62a3/omoi-live/README.md) に沿って、非公開のR2バケット、365日のライフサイクル、LESSONSのバインディングを確認し、Omoi LiveのWorkerをフロントより先に更新します。
 2. Omoi本体のv3.1を公開するタイミングで、公式サイトのv3.1も公開ブランチへ反映します。動画とポスターはこのページと同じ配信元に含まれ、動画サービスへのアップロードは不要です。
 3. 製品紹介の3テーマ・8問の切り替え、動画4本それぞれの再生・停止、リンク先の `/kids/`、`/school/`、`/school/kids/` を確認します。Newsに掲載する場合は実際の公開日と公開コミットを使います。
 4. 両サイトの公開後に、[学校向け資料](../../../omoi-school.html#materials)の3冊が入力なしで開き、保存できることを確認します。各冊のQRコード、サイトから各冊へのリンクとページ指定も公開先で確認します。

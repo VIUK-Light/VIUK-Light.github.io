@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学校で使う — Omoi Documentation</title>
-  <meta name="description" content="Omoi Schoolを授業で使う教師向けのガイド。問いの準備、教室への投影、Omoi Liveでの回答の受付・公開、グループ討議、15分の授業例を紹介します。">
+  <meta name="description" content="Omoi Schoolを授業で使う教師向けのガイド。問いの編集・共有、教室への投影、Omoi Liveでの回答の受付・公開、グループ討議、15分の授業例を紹介します。">
   <link rel="canonical" href="https://viuk-light.org/omoi-school-guide.html">
   <link rel="icon" href="assets/viuk-light-logo.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="VIUK-Light">
   <meta property="og:title" content="学校で使う — Omoi Documentation">
-  <meta property="og:description" content="問いの準備から投影、Omoi Liveでの回答の受付・公開まで。Omoiを使った15分の授業例も掲載しています。">
+  <meta property="og:description" content="授業セットの作成・共有から投影、Omoi Liveでの回答の受付・公開まで。Omoiを使った15分の授業例も掲載しています。">
   <meta property="og:url" content="https://viuk-light.org/omoi-school-guide.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://viuk-light.org/assets/omoi/v3.1/docs/classroom-mode.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Omoiの授業モードで、スマホを預かる学校のルールについての問いを大きく表示した画面。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="学校で使う — Omoi Documentation">
-  <meta name="twitter:description" content="問いの準備から投影、Omoi Liveでの回答の受付・公開まで。Omoiを使った15分の授業例も掲載しています。">
+  <meta name="twitter:description" content="授業セットの作成・共有から投影、Omoi Liveでの回答の受付・公開まで。Omoiを使った15分の授業例も掲載しています。">
   <meta name="twitter:image" content="https://viuk-light.org/assets/omoi/v3.1/docs/classroom-mode.png">
   <meta name="twitter:image:alt" content="Omoiの授業モードで、スマホを預かる学校のルールについての問いを大きく表示した画面。">
   <link rel="stylesheet" href="interior.css?v=20261229-omoi-docs">
@@ -77,11 +77,13 @@
               <summary class="docs-group-label">学校と子ども</summary>
               <a data-doc-link="" data-doc-keywords="学校・若者向け 授業モード 生徒" href="omoi-getting-started.html#classroom-mode">Omoi Schoolの始め方</a>
               <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業セット 編集 自作 並べ替え URL QRコード 削除" href="omoi-school-guide.html#lesson-share">授業の準備と共有</a>
               <a data-doc-link="" data-doc-keywords="印刷" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
               <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
               <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
               <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
               <a data-doc-link="" data-doc-keywords="先生 小学校" href="omoi-kids-guide.html#school">低学年の授業（Kids for school）</a>
+              <a data-doc-link="" data-doc-keywords="先生 子ども キッズ 授業の準備 自作 編集 URL QRコード" href="omoi-kids-guide.html#lesson-share">カードの共有と配布（Kids）</a>
               <a data-doc-link="" data-doc-keywords="グループ" href="omoi-kids-guide.html#groups">班の意見をまとめる</a>
             </details>
             <div class="docs-group" data-doc-group="">
@@ -108,7 +110,7 @@
         <p class="docs-breadcrumb"><a href="omoi-docs.html">資料一覧</a></p>
         <header class="docs-hero">
           <h1>学校で使う</h1>
-          <p class="docs-lead">問いを選んで教室に投影し、話し合いを始められます。Omoi Liveでは児童・生徒の端末から回答を集めたり、グループで話し合ったりできます。</p>
+          <p class="docs-lead">「授業の準備」で問いを編集し、使う順に並べてほかの先生と共有できます。Omoi Liveでは児童・生徒の端末から回答を集めたり、グループで話し合ったりできます。</p>
           <div class="docs-hero-actions">
             <a class="button primary" href="#dashboard">授業の準備を見る</a>
             <a class="text-link" href="omoi-school.html">学校での活用を見る</a>
@@ -122,6 +124,7 @@
           <nav aria-label="ページ内の目次">
             <a href="#dashboard">教師向けダッシュボード</a>
             <a href="#prepare">授業の前に問いを選ぶ</a>
+            <a href="#lesson-share">ほかの先生と授業を共有する</a>
             <a href="#print">教材を印刷する</a>
             <a href="#projector">教室の画面に投影する</a>
             <a href="#classroom-live">各自の端末から回答する</a>
@@ -143,28 +146,49 @@
             <table class="spec-table">
               <tbody>
                 <tr><th scope="row"><a href="#classroom-live">回答を集める</a></th><td>「Omoi Live school」の「Liveの問いを選ぶ」を押します。クラスやグループで各自の端末を使います。</td></tr>
-                <tr><th scope="row"><a href="#projector">問いを投影する</a></th><td>「授業の準備」を選びます。教師の端末だけで授業を進められます。</td></tr>
+                <tr><th scope="row"><a href="#projector">問いを投影する</a></th><td>「授業の準備」で問いを選び、「通常」で始めます。教師の端末だけで授業を進められます。</td></tr>
                 <tr><th scope="row"><a href="omoi-getting-started.html#section-11">問いを下見する</a></th><td>「質問データベース」で本文、場面や背景、ヒントを読みます。</td></tr>
                 <tr><th scope="row"><a href="#print">紙で配る</a></th><td>「教材を印刷する」から「ワークシート」か「質問カード」を選びます。回答欄が必要ならワークシートを選びます。</td></tr>
               </tbody>
             </table>
             <p>授業に招待された児童・生徒は、先生から受け取ったリンクやQRコードで<a href="omoi-live.html#student-join">授業ルームに参加</a>してください。</p>
             <h3>小学校低学年の授業で使うとき</h3>
-            <p>Omoi Schoolで「<a href="https://omoi.viuk-light.org/school/kids/">Omoi Kids for school</a>」→「先生」と進み、<a href="omoi-kids-guide.html#cards">絵付きのカード全18枚</a>から選んだカードや自作のカードを合わせて1〜3枚使えます。「投影を始める」で教室に映せます。Omoi Liveを使うと、クラス全員で同じ場面を見たり、2〜10班に分かれて意見をまとめたりできます。<a href="omoi-kids-guide.html#school">低学年の授業の準備と進め方</a></p>
+            <p>Omoi Schoolで「<a href="https://omoi.viuk-light.org/school/kids/">Omoi Kids for school</a>」→「先生」と進み、<a href="omoi-kids-guide.html#cards">絵付きのカード全18枚</a>と自作のカードから計1〜3枚を選びます。「投影を始める」で教室に映せます。Omoi Liveを使うと、クラス全員で同じ場面を見たり、2〜10班に分かれて意見をまとめたりできます。<a href="omoi-kids-guide.html#school">低学年の授業の準備と進め方</a></p>
           </section>
           <section>
             <h2 id="prepare">授業の前に問いを選ぶ</h2>
             <ol>
-              <li>ダッシュボードで「Liveの問いを選ぶ」「授業の準備」「ワークシート」のいずれかを選びます。</li>
+              <li>ダッシュボードの「授業の準備」を開きます。</li>
               <li>話の深さと「重い内容を避ける」の設定を確かめます。「重い内容を避ける」は、深さにかかわらず特に配慮が必要な問いを候補から外します。</li>
               <li>カテゴリーと問いの数（5問・10問・20問・すべて）を選びます。最初は学校・若者向けから10問です。一問ずつ選ぶ場合は「問いを個別に選ぶ」を押し、言葉やテーマで探します。</li>
-              <li>「セットを確認する」を押し、文面と順番を確かめます。外す問いは「×」で取り除きます。</li>
+              <li>「セットを確認する」を押します。選んだ順に並んだ問いを上下の矢印で動かし、使わない問いは「×」で外します。</li>
             </ol>
             <figure class="docs-screenshot"><a href="assets/omoi/v3.1/docs/project-select.png" aria-label="画像を拡大（「授業の準備」では、カテゴリーと条件を1画面で選びます。）"><img src="assets/omoi/v3.1/docs/project-select.png" width="1280" height="900" alt="「授業の準備」画面。左にカテゴリー、右に話の深さ、問いの数、重い内容を避ける、授業モードで始めるの設定がある。" loading="lazy" decoding="async"></a><figcaption>「授業の準備」では、カテゴリーと条件を1画面で選びます。</figcaption></figure>
             <p>学校・若者向けは全170問です。投影とLiveの自動選択では、初期設定で「重い内容を避ける」がオンのため、69問を除いた101問から10問を選びます。カテゴリーを追加せず、深さ「すべて」で除外をオフにすると、170問が候補になります。</p>
             <p>カテゴリーを選ぶと、学校・若者向け以外の問いも候補になります。先生の「問いを個別に選ぶ」では、カテゴリーを選ばなくても、深さと除外の設定に合う問いを学校・若者向け以外からも検索できます。最初は深さ「低」の一問を選び、場面を想像しやすいか確かめてください。</p>
-            <p>授業セットの先生用URLではLiveに参加できません。回答を集める場合は<a href="#classroom-live">ルームの招待リンク</a>を使います。</p>
+            <h3>クラスに合わせて問いを書き換える</h3>
+            <p>ダッシュボードの「授業テンプレート」で問いの組み合わせを選んだり、「＋ 自分で問いを作る」から始めたりすることもできます。</p>
+            <p>問いの横の「編集」で場面と問いを書き換えます。たとえば、遅刻をテーマにした授業なら「待ち合わせに遅れた友達に、最初にどんな言葉をかける？」に変え、「＋ 問いを追加」で「自分が遅れたら、どう伝える？」を続けられます。</p>
+            <p>変更はこの授業セットだけに反映されます。先生が書いた文には「重い内容を避ける」の自動判定や元の解説・ふりがなが付かないため、授業前に読み返してください。</p>
+            <figure class="docs-screenshot"><a href="assets/omoi/v3.1/docs/lesson-order.png" aria-label="画像を拡大（問いを並べてから「通常」と「Omoi Live」を切り替えられます。）"><img src="assets/omoi/v3.1/docs/lesson-order.png" width="1280" height="800" alt="「授業の進め方」と3問の一覧。各問に編集、削除、順番を変えるボタンがあります。" loading="lazy" decoding="async"></a><figcaption>問いを並べてから「通常」と「Omoi Live」を切り替えられます。</figcaption></figure>
+            <p>そのまま教室に映すなら<a href="#projector">「通常」</a>、生徒の端末で回答を集めるなら<a href="#classroom-live">「Omoi Live」</a>を選びます。投影・Live・印刷は、共有URLを発行せずに使えます。</p>
             <div class="link-list"><a href="questions.html#discussion">授業で使える問いの一覧</a><a class="external" href="https://omoi.viuk-light.org/education/">Omoiの教育向けガイド</a></div>
+          </section>
+          <section>
+            <h2 id="lesson-share">ほかの先生と授業を共有する</h2>
+            <p>自宅で準備した授業を学校の端末で開くときも、先生用の共有URLを使えます。授業セットに入室パスワードや生徒の回答は含まれません。</p>
+            <ol>
+              <li>問いの文面と順番が決まったら「準備の仕上げへ」を押します。授業名は任意です。授業名や問い、場面に個人情報を入れないでください。</li>
+              <li><strong>「準備を完了」を押すと、先生用の共有URLとQRコードが表示されます。</strong>一緒に授業を準備する先生に渡してください。</li>
+              <li>受け取った先生はその順番で授業を始められます。自分のクラスに合わせて編集し、もう一度「準備を完了」を押すと、新しいURLが発行されます。</li>
+            </ol>
+            <figure class="docs-screenshot"><a href="assets/omoi/v3.1/docs/lesson-finish.png" aria-label="画像を拡大（編集中はURLが発行されません。）"><img src="assets/omoi/v3.1/docs/lesson-finish.png" width="1280" height="800" alt="「準備の仕上げ」に授業名の入力欄と「準備を完了」ボタンがあり、その下に端末内の保存を選ぶ項目があります。" loading="lazy" decoding="async"></a><figcaption>編集中はURLが発行されません。</figcaption></figure>
+            <p>共有URLを知る人は誰でも、発行から365日間、何度でも閲覧・複製できます。作成者を含めて誰も元の版を上書きできないので、配布済みのURLには元の版が残ります。未編集の問いは開いた時点の教材を参照します。非公開になった問いや安全設定に合わない問いを除き、残りの順番を保ちます。</p>
+            <h3>児童・生徒に配るとき</h3>
+            <p>先生用の共有URLではLiveに参加できません。公式の問いだけを各自で読む場合は、書き換えずに準備を完了し、「生徒用リンクをコピー」を使います。編集・自作した問いを届けるときや回答を集めるときは、<a href="#classroom-live">Liveの参加者用リンク</a>を配ります。低学年では<a href="omoi-kids-guide.html#lesson-share">Kidsの「子どもに配る」</a>を使います。</p>
+            <h3 id="delete-lesson">共有をやめるとき</h3>
+            <p>発行したブラウザの「共有中の授業セット」で対象の版を開き、「共有セットを削除」を押します。その版のURLが無効になり、別のURLで作った版は残ります。</p>
+            <p>ブラウザのサイトデータを消すと、削除用の管理キーを失い、共有先のデータは残ります。削除の依頼やお問い合わせは、対象の先生用URLと理由を添えて<a href="mailto:contact@viuk-light.org">contact@viuk-light.org</a>へ。管理キーや個人情報は送らないでください。</p>
           </section>
           <section>
             <h2 id="print">教材を印刷する</h2>
@@ -175,16 +199,13 @@
           </section>
           <section>
             <h2 id="projector">教室の画面に投影する</h2>
-            <h3 id="lesson-share">問いを編集して、ほかの先生と共有する</h3>
-            <p>「授業の準備」で問いを選ぶか、「授業テンプレート」から始めます。公式の問いを編集したり、自分で問いを作ったりできます。編集・自作した文には「重い内容を避ける」の自動判定が働かず、元の解説やふりがなも付きません。授業で使う前に内容を確認し、授業名や問いに個人情報を入れないでください。</p>
-            <p>同じ端末で使う場合は「このブラウザだけに保存する」を選びます。共用端末では同じブラウザの同じプロフィールを使う人も開けます。投影やLiveのために共有URLを作る必要はありません。</p>
-            <p>別の端末やほかの先生に渡す場合は「準備を完了」を押します。授業セットがサーバーに最長365日間保存され、先生用URLとQRコードが発行されます。URLを知っている人は誰でも閲覧・複製できます。編集して再度完了すると、別のURLが発行されます。元のURLには前の版が残ります。</p>
-            <p>入室パスワードや生徒の回答は授業セットに含まれません。未編集の公式の問いは開いた時点の教材を参照するため、非公開になった問いや安全設定に合わない問いは除外されます。</p>
-            <p>共有を止めるには、作成したブラウザで「共有中の授業セット」から「共有セットを削除」を選びます。複製済みのセットは残ります。ブラウザのサイトデータを消すと管理に必要な情報が失われ、サーバーの共有セットは残ります。削除できない場合は先生用URLと理由を contact@viuk-light.org にお知らせください。管理用のキーは送らないでください。</p>
+            <h3>同じ端末で次の授業にも使う</h3>
+            <p>共有せずに残すには「このブラウザだけに保存する」を開き、セット名を入力して保存します。次回は教師向けダッシュボードの「保存した授業セット」から開きます。</p>
+            <p>共用端末では同じブラウザの同じプロフィールを使う人もセットを開けます。端末内のセットは別のブラウザに同期されず、サイトデータを消すと失われます。学校の別の端末で開くときは、事前に<a href="#lesson-share">先生用の共有URL</a>を発行してください。</p>
             <h3>問いを投影して話し合う</h3>
             <p>「授業の準備」を開くと、「授業モードで始める」と「重い内容を避ける」がオンになっています。設定を確かめてから「セットを確認する」を押します。</p>
             <ol>
-              <li>教師の端末をプロジェクターや教室のモニターにつなぎ、「授業の準備」で「通常」を選び、「通常で始める」を押します。</li>
+              <li>教師の端末をプロジェクターや教室のモニターにつなぎ、「授業の進め方」で「通常」を選び、「通常で始める」を押します。</li>
               <li>大きく表示された場面と問いを読みます。「全画面」が表示される場合は、そのボタンで画面いっぱいに表示できます。</li>
               <li>クラスで考える時間を取り、話し終えたら「次の問いを見る」を押します。「前の問い」で戻れます。途中で終えるときは「ここで終える」、最後の問いでは「すべての問いを終える」を押します。</li>
             </ol>
@@ -197,7 +218,7 @@
             <h2 id="classroom-live">各自の端末から回答する</h2>
             <p>Omoi Live schoolでは、教師1名と児童・生徒40名までが同じ授業ルームを使えます。アカウント登録は不要です。</p>
             <ol>
-              <li>「教師向けダッシュボード」の「Liveの問いを選ぶ」から問いを選び、「セットを確認する」を押します。</li>
+              <li>「Liveの問いを選ぶ」または「授業の準備」で問いを選び、「セットを確認する」を押します。「授業の進め方」で「Omoi Live」を選びます。</li>
               <li>必要なら入室パスワード（6〜64文字）を設定します。名簿順に確認したいときは、作成前に「入室時に名簿番号を入力してもらう」を選びます。</li>
               <li>「Omoi Live schoolで授業を始める」を押し、教師として入室します。「授業ツール」の「招待する」から参加者用のリンク、QRコード、または6文字のルームコードを配ります。パスワードは別に伝えます。</li>
               <li>「授業の設定」で「クラス全体で回答を集める」か「グループで話し合う」を選び、参加者を確認したら「授業を始める」を押します。</li>
@@ -250,6 +271,7 @@
               <li>Kidsで「町のお金」を拡大投影し、「もっと考える」から「もとのカードへ」で戻りました。</li>
             </ul>
             <p>別に、教師役1人と生徒役2人のテストデータで、Liveの公開範囲が次の問いに引き継がれることと、「教師のみ」で提出した回答を後から編集してもクラスに公開されないことを確認しました。実際の授業や通信負荷の試験は含みません。</p>
+            <p><a href="https://github.com/VIUK-Light/Omoi/tree/7628bbf13a04b7706308428e6517ab6118de62a3">授業セットの共有に対応した版</a>では、Chromiumで授業テンプレートの問いを並べ替えて書き換え、仕上げの画面まで進みました。Kidsでは公式カードと自作カードを組み合わせて、同じ画面まで確認しました。</p>
           </section>
           <section>
             <h2 id="privacy">参加と回答の扱い</h2>
@@ -261,8 +283,8 @@
             <div class="link-list">
               <a href="omoi-live.html#privacy">Omoi Liveのデータとプライバシー</a>
               <a href="omoi-safety.html#section-4">Omoiの安全設計</a>
-              <a href="https://github.com/VIUK-Light/Omoi/blob/c19bcdc1600479c2beb4f80996789618d244899c/画面/案内/terms.html">Omoi v3.1の利用規約（GitHub）</a>
-              <a href="https://github.com/VIUK-Light/Omoi/tree/c19bcdc1600479c2beb4f80996789618d244899c/omoi-live">Omoi Liveの実装と資料（GitHub）</a>
+              <a href="https://github.com/VIUK-Light/Omoi/blob/7628bbf13a04b7706308428e6517ab6118de62a3/画面/案内/terms.html">Omoi v3.1の利用規約（GitHub）</a>
+              <a href="https://github.com/VIUK-Light/Omoi/tree/7628bbf13a04b7706308428e6517ab6118de62a3/omoi-live">Omoi Liveの実装と資料（GitHub）</a>
             </div>
           </section>
         </section>

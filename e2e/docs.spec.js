@@ -451,3 +451,26 @@ test('major releases link announcements, illustrated features and detailed histo
     }
   }
 });
+
+test('teachers can find the sharing steps for both school editions on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  for (const [guide, query, image, distribution] of [
+    ['omoi-school-guide', '授業セット 共有', 'lesson-finish', '生徒用リンクをコピー'],
+    ['omoi-kids-guide', 'Kids 配布', 'kids-lesson-finish', '子どもに配る'],
+  ]) {
+    await page.goto('/omoi-docs.html');
+    await page.getByText('Omoiの目次', { exact: true }).click();
+    await page.getByLabel('目次を検索').fill(query);
+    await page.locator(`[data-doc-link][href="${guide}.html#lesson-share"]`).click();
+    const heading = page.locator('#lesson-share');
+    await expect(heading).toBeInViewport();
+    const steps = heading.locator('..');
+    await expect(steps).toContainText('準備を完了');
+    await expect(steps).toContainText(distribution);
+    await expect(steps).toContainText('365日');
+    const screenshot = steps.locator(`img[src$="/${image}.png"]`);
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect(screenshot).toHaveJSProperty('naturalWidth', 1280);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});

@@ -70,11 +70,13 @@
               <summary class="docs-group-label">学校と子ども</summary>
               <a data-doc-link="" data-doc-keywords="学校・若者向け 授業モード 生徒" href="omoi-getting-started.html#classroom-mode">Omoi Schoolの始め方</a>
               <a data-doc-link="" data-doc-keywords="先生 授業" href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>
+              <a data-doc-link="" data-doc-keywords="先生 授業セット 編集 自作 並べ替え URL QRコード 削除" href="omoi-school-guide.html#lesson-share">授業の準備と共有</a>
               <a data-doc-link="" data-doc-keywords="印刷" href="omoi-school-guide.html#print">ワークシート・質問カード</a>
               <a data-doc-link="" data-doc-keywords="生徒 参加者" href="omoi-live.html#student-join">授業の入室・名簿番号</a>
               <a data-doc-link="" href="omoi-live.html#audience">回答の公開範囲</a>
               <a data-doc-link="" href="omoi-school-guide.html#records">授業の回答・CSV保存</a>
               <a data-doc-link="" data-doc-keywords="先生 小学校" href="omoi-kids-guide.html#school">低学年の授業（Kids for school）</a>
+              <a data-doc-link="" data-doc-keywords="先生 子ども キッズ 授業の準備 自作 編集 URL QRコード" href="omoi-kids-guide.html#lesson-share">カードの共有と配布（Kids）</a>
               <a data-doc-link="" data-doc-keywords="グループ" href="omoi-kids-guide.html#groups">班の意見をまとめる</a>
             </details>
             <div class="docs-group" data-doc-group="">
@@ -258,19 +260,23 @@
               <p>グループ討議では、締め切り後に同じグループの児童・生徒が回答を読み、メッセージを交換できます。教師は全グループを確認し、選択したグループに投稿できます。投影は参加枠を使わない表示専用の接続で、問い・場面文とクラスに公開済みの回答を受け取ります。</p>
               <p>Liveの表示用ふりがなは、配信前に質問と読みのデータから生成します。ルームでは読みが有効になったときに、場面文と問いに対応する読みを取得します。該当データがある箇所を、本文とルビに分けて表示します。<a href="omoi-live.html#reading-settings">操作画面での読みやすさ設定</a></p>
               <h3 id="kids-live">Omoi Kids for schoolのルーム</h3>
-              <p><code>POST /api/rooms</code>に<code>mode: "kids"</code>、1〜3枚のカード番号、班の数（一斉に進めるときは0、班に分かれるときは2〜10）を渡して作ります。実装は<code>omoi-live/src/kids-room.js</code>です。</p>
+              <p><code>POST /api/rooms</code>に<code>mode: "kids"</code>、1〜3枚のカードIDと編集・自作した場面や問い、班の数（一斉に進めるときは0、班に分かれるときは2〜10）を渡して作ります。実装は<code>omoi-live/src/kids-room.js</code>です。</p>
               <ul>
                 <li>一斉に進めるときは授業の位置だけを同期します。回答は集めません。</li>
                 <li>班に分かれるときは、班ごとに位置と代表の番号を管理します。案と票は同じ班だけに送ります。1台1票で、案を書き換えるとその案への票を取り消します。</li>
                 <li>代表が送った意見は先生と班に届きます。先生が選んだ文だけを全員に共有します。</li>
                 <li>先生の鍵と再接続用の情報はタブの<code>sessionStorage</code>に保存し、配布するURLには含めません。</li>
               </ul>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/c19bcdc1600479c2beb4f80996789618d244899c/omoi-live/README.md">Omoi Liveの実装資料</a><a href="omoi-live.html">Omoi Liveの使い方</a><a href="omoi-live.html#classroom-live">授業モードの操作</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi/blob/7628bbf13a04b7706308428e6517ab6118de62a3/omoi-live/README.md">Omoi Liveの実装資料</a><a href="omoi-live.html">Omoi Liveの使い方</a><a href="omoi-live.html#classroom-live">授業モードの操作</a></div>
             </section>
             <section>
               <h2 id="section-5">データとプライバシー</h2>
               <h3>通常の質問カード</h3>
               <p>通常の質問カードでは、進行状況をブラウザ内に最長7日間保存します。表示設定やふりがな設定も、使っているブラウザに保存します。Omoi Kidsの途中のカードは、開いているタブの履歴に保持します。</p>
+              <h3 id="shared-lessons">SchoolとKids for schoolの授業セット</h3>
+              <p>「準備を完了」で<code>POST /api/lessons</code>を呼び出し、授業名、順序付きの問いのID、編集・自作した本文などを非公開のCloudflare R2バケットに保存します。入室パスワードや児童・生徒の回答は含みません。端末内だけに保存したセットは自動送信されません。</p>
+              <p>編集後の保存では新しいIDを発行します。既存の版を上書きする操作や、セットを公開一覧に載せる機能はありません。URLを知る人は発行から365日間、<code>GET /api/lessons/:id</code>でその版を取得できます。Liveのルームとは保存期間が異なります。</p>
+              <p>Kidsの先生用URL（<code>?s=…</code>）と子ども用URL（<code>?play=…</code>）は同じ版を参照します。子ども用の応答はカードIDと編集内容だけです。作成したブラウザの管理キーと対象の版を確認して<code>DELETE /api/lessons/:id</code>で削除すると、両方のURLが無効になります。<a href="omoi-school-guide.html#delete-lesson">削除と問い合わせ</a></p>
               <h3>Omoi Liveのルーム</h3>
               <p>Omoi LiveはWebSocketでルームの状態を同期します。再入室に使う情報は参加したタブのセッションに保持します。ニックネームと回答は公開範囲に応じた表示のために一時保持し、ルーム終了時または3時間無操作後に削除します。対話モードは参加者の誰でも、授業モードは教師が終了できます。授業モードでは、次の問いに進むと、前の回答は児童・生徒の画面と投影画面に表示されなくなります。授業中は教師だけが前の回答を履歴で確認できます。グループ内のメッセージは問いが変わると削除されます。教師が保存したCSVや参加者が撮ったスクリーンショットは、ルームの削除後も端末に残ります。</p>
               <h3 id="workspace-reports">運営者のWorkspaceへの質問報告</h3>
