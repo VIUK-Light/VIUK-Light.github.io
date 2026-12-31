@@ -1,24 +1,22 @@
 # VIUK-Light
 
-VIUK-Lightは、**法人ではない独立したオープンソース開発組織**です。GitHubに限らず活動し、GitHubはソースコードや開発情報を公開する場の一つです。
+VIUK-Lightは、**法人ではない独立したオープンソースの開発プロジェクト**です。GitHubに限らず活動し、GitHubはソースコードや開発情報を公開する場の一つです。
 現在は、社会や価値観、身近な関係について対話するための**Omoiシリーズ**を中心に開発しています。
 
-[公式サイトを見る](https://viuk-light.org/) · [News](https://viuk-light.org/news.html) · [Projects](https://viuk-light.org/projects.html) · [Principles](https://viuk-light.org/principles.html) · [Contributing](CONTRIBUTING.md) · [GitHub](https://github.com/VIUK-Light)
+[公式サイトを見る](https://viuk-light.org/) · [News](https://viuk-light.org/news.html) · [Projects](https://viuk-light.org/projects.html) · [Contact](https://viuk-light.org/contact.html) · [Contributing](CONTRIBUTING.md) · [GitHub](https://github.com/VIUK-Light)
 
 ## Projects
 
 | Project | Status | What it is | Links |
 | --- | --- | --- | --- |
-| SafeSearch 4 — X-filtering system | **Published** | Microsoft Edge向けのローカルWebフィルタリング拡張機能 | [公式ページ](https://viuk-light.org/x-filtering-system.html) · [Repository](https://github.com/VIUK-Light/X-filtering-system) |
-| Omoi | **Active development** | 社会・倫理・価値観・人生について話すための質問カード | [公式ページ](https://viuk-light.org/omoi.html) · [Repository](https://github.com/VIUK-Light/Omoi) |
-| Omoi for Series | **v3** | ふたりで遊ぶCouples、家族や友だちと遊ぶUs、大人向けのAdults、ひとりで振り返るSelf-Care | [公式ページ](https://viuk-light.org/omoi-for.html) · [Open](https://omoi-for.viuk-light.org/) |
-| Kizuna | **Maintenance** | AIキャラクターとの会話・関係・物語を、利用者のペースで育てるiOS / macOSアプリ。新機能開発は最小限とし、主に重大な不具合やセキュリティ上の問題に対応します。 | [公式ページ](https://viuk-light.org/kizuna.html) · [Repository](https://github.com/VIUK-Light/Kizuna) |
+| Omoi | **v3.1** | 社会・倫理・価値観・人生について話すための質問カード。小学校低学年向けのOmoi Kidsと授業向けのOmoi Schoolも利用できます。 | [公式ページ](https://viuk-light.org/omoi.html) · [紹介動画](https://viuk-light.org/omoi.html#intro-video) · [Repository](https://github.com/VIUK-Light/Omoi) |
+| Omoi for Series | **v3.1** | ふたりで遊ぶCouples、家族や友だちと遊ぶUs、大人向けのAdults、ひとりで振り返るSelf-Care、中高生が身近な社会問題を考えるTeens | [公式ページ](https://viuk-light.org/omoi-for.html) · [紹介動画](https://viuk-light.org/omoi-for.html#intro-video) · [Open](https://omoi-for.viuk-light.org/) |
 
 ## Principles
 
 公開するプロダクトでは、安全性、透明性、プライバシー、利用者の選択を判断基準にしています。
 
-[判断基準を読む](https://viuk-light.org/principles.html)
+[お問い合わせ](https://viuk-light.org/contact.html)
 
 ## Contribute
 
@@ -28,9 +26,9 @@ VIUK-Lightは、**法人ではない独立したオープンソース開発組�
 
 ## Development
 
-このリポジトリはVIUK-Light公式サイトの静的ソースです。HTML / CSS / JavaScriptで構成し、GitHub Pagesから公開しています。
+公式サイトはHTML / CSS / JavaScriptで構成し、GitHub Pagesから公開しています。お問い合わせフォームの送信処理はCloudflare Workersで動作します。
 
-主な入口は、`index.html`（Home・直近のお知らせ）、`news.html`（News一覧）、`projects.html`（公開プロジェクト）、`style.css`（Homeの表示）、`interior.css`（組織・製品紹介・Documentationの表示）、`site-nav.js` / `site-nav.css`（日本語ナビゲーションとモバイルメニュー）、`docs.js`（Documentationの補助機能）です。
+主な入口は、`index.html`（Home・直近のお知らせ）、`news.html`（News一覧）、`projects.html`（公開プロジェクト）、`style.css`（Homeの表示）、`organization.css`（オモイ・プロジェクト・大切にしていること・参加する・お問い合わせの表示）、`interior.css`（Documentation・法務・稼働状況などの共通表示）、`docs-layout.css`（両製品の資料に共通のレイアウト）、`omoi-docs.css`・`omoi-for-docs.css`（各製品の資料に固有の表示）、`site-nav.js` / `site-nav.css`（日本語ナビゲーションとモバイルメニュー）、`docs.js`（Documentationの補助機能）です。
 
 ローカル確認は、リポジトリ直下で次を実行します。
 
@@ -47,9 +45,26 @@ python3 tools/check-site.py
 python3 tools/sync-omoi-data.py --check
 ```
 
+## お問い合わせと利用報告
+
+`contact.html` では一般のお問い合わせ、`contact.html?type=report#form` では学校・団体の利用報告を受け付けます。報告は非公開です。導入実績はOmoi（Omoi School、Omoi Kidsを含む）のみが対象です。「掲載の相談　連絡可」の場合だけ掲載について連絡し、紹介文と掲載名（匿名を含む）への許可をメールで確認してから、`projects.html#adoption` に許可済みの内容を追加します。報告メールや連絡先はリポジトリやIssueに載せません。
+
+送信処理は `worker/contact.mjs` をモジュール形式で Worker `viuk-light-contact` に個別にデプロイします。GitHub Pagesへの反映だけではWorkerは更新されません。
+
+- Turnstileは `viuk-light.org` で使い、公開サイトキーはフォームの `data-sitekey`、秘密鍵はWorkerのシークレット `TURNSTILE_SECRET` に設定します。
+- `MAIL` は送信先を1件に制限する `send_email` バインディングです。宛先には `contact@viuk-light.org` の確認済み転送先を使い、同じ値をシークレット `CONTACT_TO` に設定します。転送先の変更時は両方を更新してください。
+- `LIMITER` は専用の名前空間を持つRate Limitingバインディングで、IPアドレスごとに60秒に5回を上限とします。
+
+ローカル環境は入力画面の確認用です。以下のテストは外部の認証とメール送信を模擬します。
+
+```sh
+node --test tools/test-contact.mjs
+npm run test:e2e -- e2e/contact.spec.js
+```
+
 ## 質問カタログの更新
 
-Omoiの質問JSONは、各版の参照コミットからそのまま同期します。カタログではv3（Beta）、公開タグ（v3.0.2〜v0.1.0）、公開元mainの保存版を切り替えられます。v3の原本はLevel 2が351問、Level 3が301問、Level 4が368問の計1,020問です。
+Omoiの質問JSONは、各版の参照コミットからそのまま同期します。カタログではv3.1（本体のv3.1ブランチ）、公開タグ（v3.0.3〜v0.1.0）、以前に同期したBetaとmainの保存版を切り替えられます。次の版に移るときは`tools/sync-omoi-data.py`の`CURRENT_BRANCH`と`CURRENT_ID`を変更します。v3.1の原本はLevel 2が351問、Level 3が301問、Level 4が368問の計1,020問です。
 
 ```sh
 python3 tools/sync-omoi-data.py --check
@@ -59,13 +74,15 @@ python3 tools/sync-omoi-data.py --check
 
 `--check`ではネットワークを使わず、全保存版の件数・SHA-256・参照情報と、最新JSONのID・Levelを確認します。過去版に含まれる重複やLevelの不一致は修正せず、当時のデータのまま保存し、`legacy_warnings`に件数を記録します。集計や画面の操作説明、Newsは正本と照合して別途更新してください。
 
-`omoi-question-catalog.html?version=v3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は同じコミットの906件です。
+`omoi-question-catalog.html?version=v3.0.3`のように選択した版を共有でき、再読み込みやブラウザーの戻る・進むでも版を復元します。v2.01とv2.1は同じコミットの906件です。
 
 ## Omoiシリーズの資料
 
-[Omoiの資料](omoi-docs.html)は2026年12月26日に[公開元main（fa1f4e3）](https://github.com/VIUK-Light/Omoi/tree/fa1f4e3f4d5315850574e4fa5189946cb9013970)と照合しました。[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)を案内しています。カタログのv3（Betaの`cf00baa`）・v3.0.2・[同日のmain](omoi-question-catalog.html?version=main-fa1f4e3f4d53)で、原本3ファイルのSHA-256は一致します。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
+[Omoi v3.1の紹介ページ](omoi.html)では、災害とSNS、介護と仕事、教育費、顔認証、地域の予算をめぐる8問を試せます。[90秒の紹介動画](omoi.html#intro-video)では、災害時の救助要請を広めるかどうかを、現地に家族がいる立場からも考えます。24秒からは[Omoi Kids](omoi.html#kids)と[Omoi Kids for school](omoi.html#kids-school)で「町のお金」の同じカードを親子と教室で使う様子を、1分04秒からは[Omoi School](omoi.html#student)で大学の授業料の無償化について話し合う授業を紹介します。子どもや学校向けの3つの章には、ペンギンと猫が登場する短編アニメが1本ずつあります。[Omoi Schoolの45秒版](omoi.html#student)では、先生のPCでの問いの選択から、生徒のタブレットでの入力、教室での回答の共有までを見られます。[動画と質問の出典、公開手順](assets/omoi/v3.1/README.md)も参照してください。
 
-[Omoi for Seriesの資料](omoi-for-docs.html)は同日に[Omoi for Series v3.0.2](https://github.com/VIUK-Light/Omoi-for-Series/tree/v3.0.2)と照合しました。シリーズ別の操作、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[バージョン履歴](omoi-for-version-history.html)では、3カテゴリーだった最後の版 [v1.00](https://github.com/VIUK-Light/Omoi-for-Series/tree/v1.00) から [v3.0.2](https://github.com/VIUK-Light/Omoi-for-Series/releases/tag/v3.0.2) までの変更点を紹介しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
+[Omoiの資料](omoi-docs.html)は2026年12月31日に[Omoi v3.1（7628bbf）](https://github.com/VIUK-Light/Omoi/tree/7628bbf13a04b7706308428e6517ab6118de62a3)と照合しました。[Omoi Kidsの使い方と全18枚](omoi-kids-guide.html)、[授業の準備と共有](omoi-school-guide.html#lesson-share)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)、[バージョン履歴](omoi-version-history.html)を案内しています。質問の文面と補助はv3.0.3・v3.0.2と同じで、v3.1ではLevel 3・4の一部のラベルが変わりました。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
+
+[Omoi for Seriesの資料](omoi-for-docs.html)は2026年12月31日に[Omoi for Series v3.1](https://github.com/VIUK-Light/Omoi-for-Series/tree/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151)と照合しました。[Teensで考える6つのテーマ](omoi-for-teens.html#stories)、[Usの5つのゲーム](omoi-for-us-guide.html)、[カードの印刷とPDF保存](omoi-for-print.html)、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[バージョン履歴](omoi-for-version-history.html)では、3カテゴリーだった最後の版 [v1.00](https://github.com/VIUK-Light/Omoi-for-Series/tree/v1.00) から [v3.0.3](https://github.com/VIUK-Light/Omoi-for-Series/releases/tag/v3.0.3) までの変更点を紹介しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
 
 ## Contributing
 
@@ -91,7 +108,7 @@ Source code is available under the MIT License.
 
 VIUK-Workspace の Cloudflare Workers が5分ごとに計測します。公開用の `/public/status` は最大43項目について直近の判定・所要時間と、今日を含む最大90日分の稼働履歴を返します。「1日」では日本時間の0時から翌0時までを5分ごとに表示します。カレンダーと前日・翌日ボタンで日付を指定できます。「90日間」で日別の棒を選ぶと、その日の記録を開きます。計測がない時間は稼働率に含めません。ページを開いている間は WebSocket の更新通知で再取得し、5分ごとの再取得とタブ復帰時の再取得も行います。
 
-旧 GitHub Actions の `Public status refresh` は手動実行用です。公開グラフは新しい計測結果を Cloudflare から取得します。
+旧 GitHub Actions の `Public status refresh` は手動実行用です。Omoi for Series の Live 設定は、[配信中の通信仕様](https://omoi-for.viuk-light.org/shared/live-spec.mjs) の `LIVE_PROTOCOL` と API の `liveProtocol` の一致、および `turnstileEnabled` が `true` であることを確認します。公開グラフは新しい計測結果を Cloudflare から取得します。
 
 ```sh
 python3 tools/test-public-status.py

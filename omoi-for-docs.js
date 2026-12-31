@@ -50,8 +50,8 @@
       for (const result of score.querySelectorAll('[data-points]')) {
         const mode = result.dataset.points;
         const turns = players * Number(score.elements[mode].value);
-        // A shared device gets one team guess. In Live each non-lead player guesses.
-        const maximum = turns * (mode === 'live' ? players - 1 : 1);
+        // Every player except the lead predicts, even when sharing one phone.
+        const maximum = turns * (players - 1);
         const target = Math.floor(maximum / 2) + 1;
         result.textContent = `全${turns}問・${maximum}点満点のうち、${target}点以上で勝ち`;
       }

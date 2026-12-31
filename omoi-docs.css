@@ -1,0 +1,15 @@
+@import url("docs-layout.css?v=20270101");
+
+/* Omoi question catalog */
+.question-catalog-controls { padding: 24px; border-radius: 0; background: var(--canvas); }
+:is(.question-catalog-version select, .question-catalog-controls :is(input, select)) { min-height: 46px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 6px; background: var(--bg); font-size: 16px; }
+.question-catalog-controls label { font-size: 14px; }
+.question-catalog-status { font-size: 15px; }
+.question-entry { padding: 30px 0; }
+.question-entry header, .question-meta, .question-warning { font-size: 14px; }
+.question-entry h3 { font-size: 21px !important; }
+.question-entry summary { font-size: 16px; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .question-catalog-controls { padding: 18px 20px; }
+}

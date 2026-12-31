@@ -1,0 +1,71 @@
+#contact-form {
+  max-width: 720px;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+#contact-form [hidden] { display: none; }
+#contact-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.contact-fields { display: grid; gap: 24px; }
+#contact-form label { display: block; font-weight: 700; line-height: 1.65; }
+#contact-form .contact-kinds {
+  display: flex;
+  gap: 6px 32px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+#contact-form :is(.contact-kinds, #consultation) label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+#contact-form :is([type=radio], [type=checkbox]) {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+#report-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+#contact-form :is(textarea, select, [type=email]) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 var(--font-body);
+}
+#contact-form textarea { min-height: 144px; resize: vertical; }
+#contact-form :is(textarea, input)::placeholder { color: var(--muted); opacity: 1; }
+#contact-form :is(small, .contact-note) {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+#contact-form small { display: inline-block; }
+#contact-form .contact-note a { color: var(--ink); }
+#message-tip { margin-top: 8px; }
+#contact-check:not(:empty) { margin-top: 18px; }
+.contact-actions { display: flex; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.contact-actions .button { cursor: pointer; border-color: var(--ink); flex: none; }
+.contact-actions .button:disabled { opacity: .65; cursor: wait; }
+#contact-status { font-size: 15px; font-weight: 700; }
+#contact-status.error { color: var(--signal); }
+@media (max-width: 540px) {
+  #report-fields { grid-template-columns: minmax(0, 1fr); }
+  #contact-form .contact-kinds, .contact-actions { flex-direction: column; align-items: stretch; }
+  #email-note { display: block; }
+}

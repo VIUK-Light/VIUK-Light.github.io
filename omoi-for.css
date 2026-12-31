@@ -1,6 +1,6 @@
-/* Omoi for Series. Keep the home page's orange, type and desktop scale. */
+/* Omoi for Series v3.1 */
 .for-intro {
-  color-scheme: light;
+  color-scheme: light dark;
   --max: 1200px;
   --bg: #fff;
   --ink: #171715;
@@ -8,6 +8,8 @@
   --line: #dcdcd8;
   --accent: var(--ink);
   --orange: #ef502b;
+  --series: #2947ef;
+  --sheet: #f7f7f9;
   --display: "Helvetica Neue", Arial, var(--sans);
   --space: clamp(40px, 3.9vw, 58px);
   --gutter: clamp(20px, 4vw, 64px);
@@ -24,10 +26,10 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .for-intro main [id] { scroll-margin-top: calc(var(--nav) + 18px); }
 .for-intro main :is(.chapter, section, .chapter-cover, .walk-steps li) { scroll-margin-top: calc(var(--nav) + 1px); }
 .for-intro main h2, .for-intro main h4 {
-  font-size: clamp(34px, 3.6vw, 50px);
+  font-size: clamp(29px, 2.6vw, 38px);
   line-height: 1.42;
-  letter-spacing: -.045em;
-  margin-bottom: 28px;
+  letter-spacing: -.02em;
+  margin-bottom: 20px;
   text-wrap: balance;
 }
 .for-intro main h5, .room-steps h3 { margin: 0 0 12px; font-size: 23px; line-height: 1.55; }
@@ -43,7 +45,7 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .for-intro .button.primary { min-height: 54px; padding: 12px 24px; border-radius: 6px; }
 .for-intro .button.primary:hover { color: var(--ink); background: #fff; }
 .for-wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
-.spread, .for-guide {
+.spread {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8%;
@@ -51,7 +53,26 @@ html:has(.for-intro) { scroll-padding-top: 0; }
   padding-block: var(--space);
 }
 .reverse > :last-child { grid-area: 1 / 1; }
-.for-guide { grid-template-columns: 36% 1fr; align-items: start; }
+/* Give each guide a single, readable column. */
+.for-guide {
+  max-width: 42em;
+  margin-inline: auto;
+  padding-block: clamp(30px, 3vw, 44px);
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.for-intro .for-guide :is(h2, h4) {
+  font-size: clamp(22px, 5.6vw, 30px);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.for-guide h2 br { display: none; }
+.for-guide .guide-link, .for-intro .for-guide .action-row { margin-top: 12px; }
+.for-guide .for-screens { margin-inline: auto; }
+.for-guide .for-screens.pair { max-width: 600px; }
+.for-detail .for-guide a:not(.button) { color: var(--topic); }
+.for-intro .for-guide .action-row { row-gap: 0; }
 .for-guide + .for-guide { border-top: 1px solid var(--line); }
 .guide-link { margin-top: 20px; }
 .for-intro details { border-block: 1px solid rgb(23 23 21 / 28%); }
@@ -75,23 +96,33 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .for-intro details[open] { padding-bottom: 24px; }
 
 /* A real card and two sheets underneath it. */
-.for-hero, .signoff { background: var(--orange); }
+.signoff { background: var(--orange); }
+.for-hero { background: var(--sheet); }
 .for-hero .for-wrap {
   display: grid;
   grid-template-columns: 1.08fr 1fr;
   gap: 4%;
   align-items: center;
-  padding-block: clamp(56px, 5.5vw, 88px) clamp(40px, 4vw, 60px);
+  padding-block: clamp(40px, 4.5vw, 72px) 26px;
 }
 .for-copy { padding-bottom: 24px; }
 .for-copy h1 {
-  font: 700 clamp(78px, 9.4vw, 138px)/.92 var(--display);
-  letter-spacing: -.064em;
+  font: 700 min(6vw, 78px)/1.15 var(--display);
+  letter-spacing: -.055em;
   margin-left: -.044em;
 }
-.for-copy p { font-size: clamp(16px, 1.56vw, 20px); line-height: 1.82; margin-top: 32px; }
+.for-copy h1::before {
+  content: "";
+  display: block;
+  width: 1.65em;
+  aspect-ratio: 170 / 136;
+  background: url("assets/omoi-for/v3.1/voices.svg") center / contain no-repeat;
+  margin-bottom: .24em;
+}
+.for-copy h1 span { color: var(--series); }
+.for-copy p { font-size: clamp(16px, 1.56vw, 20px); line-height: 1.9; margin-top: 24px; }
 .sample {
-  width: min(78%, 360px);
+  width: min(78%, 330px);
   justify-self: center;
   container-type: inline-size;
   isolation: isolate;
@@ -109,14 +140,13 @@ html:has(.for-intro) { scroll-padding-top: 0; }
   position: absolute;
   inset: 1% 0 -1%;
   z-index: -1;
-  background: #fff;
+  background: #ffb19e;
   border-radius: inherit;
-  border: 1px solid #ded8d0;
   --turn: -7deg;
   transform: rotate(var(--turn));
   box-shadow: 0 14px 24px -12px rgb(64 19 0 / 22%);
 }
-.sample-card::after { inset: 1.5% 0 -1.5%; --turn: 5deg; }
+.sample-card::after { inset: 1.5% 0 -1.5%; --turn: 5deg; background: #b6abf6; }
 #sample-question { display: grid; border-radius: inherit; }
 [data-series="couples"] { --card-ink: #b7491c; --back: #fcf3ed; }
 [data-series="us"] { --card-ink: #2947d9; --back: #efeeff; }
@@ -167,7 +197,7 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .sample-next:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sample-flip:hover { text-decoration-thickness: 2px; }
 
-/* Keep the four chapters within reach as the reader moves down the page. */
+/* Keep all series within reach as the reader moves down the page. */
 .chapter-nav {
   position: sticky;
   top: 0;
@@ -175,7 +205,7 @@ html:has(.for-intro) { scroll-padding-top: 0; }
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
-.chapter-nav .for-wrap { display: flex; align-items: center; gap: 4%; min-height: var(--nav); }
+.chapter-nav .for-wrap { display: flex; align-items: center; gap: 3%; min-height: var(--nav); }
 .chapter-nav a {
   display: inline-flex;
   align-items: center;
@@ -205,16 +235,37 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .deck-links span { margin-left: auto; font-weight: 400; }
 .for-intro .game-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 18px; }
 
-/* Series colors come from the four choices in the product. */
+/* Series colors follow the product. */
 .couples { --paper: #fbe9e0; --topic: #ae3f13; }
 .us { --paper: #e5ebff; --topic: #233dd5; }
 .adults { --paper: #f0e9f5; --topic: #70419c; }
 .self-care { --paper: #e1f2eb; --topic: #00624b; }
+.teens { --paper: #dcf5f1; --topic: #007567; }
+.teens .lead span { display: inline-block; }
+.for-intro .teens .lead { font-size: clamp(21px, 2.1vw, 28px); }
+.story-list { margin-top: 26px; }
+.for-intro .story-scene {
+  float: right;
+  width: 38%;
+  margin: 6px 0 14px 28px;
+}
+.story-scene img { display: block; width: 100%; }
+.story-scene figcaption { margin-top: 7px; font-size: 14px; color: var(--muted); }
+@media (max-width: 620px) {
+  .for-intro .story-scene { float: none; width: 100%; margin: 0 0 18px; }
+}
+.story-list summary { justify-content: flex-start; }
+.story-list summary:hover { text-decoration: none; }
+.story-list summary:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.story-list summary::after { margin-left: auto; }
+.story-list img { width: clamp(72px, 9vw, 118px); height: auto; border-radius: 6px; }
+.story-list small { display: block; font-size: 13px; color: var(--topic); }
+.story-list p { font-size: 16px; }
 .chapter-cover { background: var(--paper); }
 .chapter-cover :is(h1, h3) {
-  font: 700 clamp(68px, 8.6vw, 128px)/1 var(--display);
+  font: 700 clamp(56px, 6.4vw, 86px)/1.08 var(--display);
   color: var(--topic);
-  letter-spacing: -.064em;
+  letter-spacing: -.05em;
   margin: 0 0 28px -.04em;
 }
 .for-intro .lead { font-size: clamp(22px, 2.3vw, 32px); line-height: 1.5; font-weight: 700; letter-spacing: -.04em; }
@@ -222,6 +273,11 @@ html:has(.for-intro) { scroll-padding-top: 0; }
 .solo { background: #fff1cd; }
 .half { background: #daf5ee; }
 .predict { background: #e8e6ff; }
+.odd { background: #ffe5e6; }
+.clock { background: #dcf2ff; }
+.clock-trial { margin-top: 28px; }
+.clock-trial button { min-width: 10em; cursor: pointer; font: inherit; font-weight: 700; }
+.clock-trial [role="status"] { min-height: 3.5em; margin-top: 14px; font-size: 16px; }
 .live { background: #1c1b23; color: #fff; --muted: #dfdeea; --accent: #fff; }
 .for-intro .live h4 { font-family: var(--display); font-size: clamp(48px, 6vw, 78px); line-height: 1.1; }
 .conversation { padding-block: 30px; }
@@ -261,7 +317,7 @@ p + .try-it { margin-top: 38px; }
 .try-choices:not([hidden]) + .try-result { display: flex; align-items: center; gap: 20px; min-height: 5.2em; }
 .try-result strong { flex: none; font-size: 30px; letter-spacing: -.04em; }
 
-/* Only the original v3 screens. A tap always opens the complete capture. */
+/* A tap always opens the complete capture. */
 .for-screens {
   width: min(100%, 240px);
   justify-self: center;
@@ -281,8 +337,12 @@ p + .try-it { margin-top: 38px; }
 .for-screens img { display: block; width: 100%; }
 .for-screens figcaption { margin-top: 20px; font-size: 14px; line-height: 1.65; color: var(--muted); text-align: center; }
 .directory .for-screens, .chapter-cover .for-screens { width: min(100%, 316px); }
-.directory .for-screens a, .chapter-cover .for-screens a { aspect-ratio: 390 / 604; }
-.us .chapter-cover .for-screens a, .self-care .chapter-cover .for-screens a { aspect-ratio: 390 / 680; }
+.chapter-cover .for-screens a { aspect-ratio: 390 / 604; }
+.directory .for-screens a { aspect-ratio: 390 / 852; }
+.us .chapter-cover .for-screens a { aspect-ratio: 390 / 782; }
+.self-care .chapter-cover .for-screens a { aspect-ratio: 390 / 680; }
+.teens .chapter-cover .for-screens a { aspect-ratio: 390 / 665; }
+#print .for-screens { width: min(100%, 350px); }
 .quiz-story .for-screens a { aspect-ratio: 390 / 632; }
 .for-viewer {
   color: #fff;
@@ -299,6 +359,7 @@ p + .try-it { margin-top: 38px; }
 .for-viewer > div { overflow: auto; overscroll-behavior: contain; }
 .for-viewer img {
   display: block;
+  height: auto;
   margin: auto;
   width: clamp(310px, (100dvh / var(--site-desktop-scale, 1) - 116px) * 390 / 844, 390px);
 }
@@ -340,13 +401,13 @@ html:has(.for-viewer[open]) { overflow: hidden; }
 /* Individual guides share the chapter cover but have no pinned index. */
 .for-intro.for-detail { --nav: 0px; }
 .for-detail .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 26px; font-size: 15px; }
-.for-detail h1 span { display: block; margin: 0 0 4px .1em; font-size: .35em; letter-spacing: -.04em; }
-.for-detail .for-guide h3 { margin: 32px 0 14px; line-height: 1.55; font-size: 1.4em; }
+.for-detail h1 span { display: block; margin: 0 0 4px .1em; font-size: .38em; letter-spacing: -.035em; color: var(--ink); }
+.for-detail .for-guide h3 { margin: 32px 0 14px; line-height: 1.55; font-size: 1.2em; }
 .for-detail .for-guide .for-screens { margin-block: 28px; }
 .for-detail .for-guide details + p { margin-top: 24px; }
 .for-detail .deck-links li[id] { scroll-margin-top: min(42vh, 340px); }
 .for-detail .deck-links li:target { background: var(--paper); box-shadow: 0 0 0 8px var(--paper); }
-.for-detail .other-series { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.for-detail .other-series { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .for-detail .other-series a { display: inline-flex; align-items: center; min-height: 48px; font: 700 1.25em var(--display); letter-spacing: -.035em; }
 
 @media (max-height: 760px) {
@@ -367,7 +428,8 @@ html:has(.for-viewer[open]) { overflow: hidden; }
   .for-intro .action-row { gap: 8px 18px; }
   .for-intro .action-row a { font-size: 14px; }
   .for-intro .button.primary { padding: 10px 18px; min-height: 48px; }
-  .spread, .for-guide { gap: 5%; }
+  .chapter-cover .action-row .button { flex-basis: 100%; }
+  .spread { gap: 5%; }
   .chapter-nav .for-wrap { justify-content: space-between; gap: 12px; }
   .chapter-nav a { font-size: 16px; }
   .chapter-nav .chapter-brand { font-size: 20px; }
@@ -383,21 +445,23 @@ html:has(.for-viewer[open]) { overflow: hidden; }
   .for-intro { --nav: 50px; --space: 34px; }
   .for-hero .for-wrap { grid-template-columns: 1fr; gap: 34px; padding-block: 28px 10px; }
   .for-copy { padding: 0; }
-  .for-copy h1 { font-size: clamp(50px, 14.5vw, 78px); }
+  .for-detail .other-series { display: grid; grid-template-columns: 1fr 1fr; }
+  .for-detail .other-series a { font-size: 18px; }
+  .for-copy h1 { font-size: min(11vw, 60px); }
   .for-copy p { font-size: 15px; margin-top: 18px; line-height: 1.7; }
   .for-copy .action-row { margin-top: 18px; }
-  .sample { width: min(76%, 290px); }
+  .sample { width: min(74%, 270px); }
   .sample-next { margin-top: 20px; font-size: 15px; }
   .chapter-nav .chapter-brand, .chapter-nav .chapter-help { display: none; }
+  .chapter-nav .for-wrap { gap: 6px; }
   .chapter-nav a { font-size: clamp(14px, 4.1vw, 17px); }
-  .for-intro main h2, .for-intro main h4 { font-size: clamp(29px, 8vw, 38px); margin-bottom: 22px; }
+  .for-intro main h2, .for-intro main h4 { font-size: clamp(24px, 6.6vw, 30px); margin-bottom: 22px; }
   .for-intro main h5, .room-steps h3 { font-size: 21px; }
-  .spread, .for-guide { grid-template-columns: 1fr; gap: 24px; }
-  .for-guide { gap: 0; }
+  .spread { grid-template-columns: 1fr; gap: 24px; }
   .reverse > :last-child { grid-area: auto; }
   .for-intro .directory-links strong { font-size: 26px; }
   .directory .for-screens, .chapter-cover .for-screens { width: min(100%, 224px); }
-  .chapter-cover :is(h1, h3) { font-size: clamp(58px, 16vw, 90px); margin-bottom: 22px; }
+  .chapter-cover :is(h1, h3) { font-size: clamp(46px, 13vw, 68px); margin-bottom: 22px; }
   .for-screens { width: min(100%, 212px); }
   .for-screens.pair { width: min(100%, 408px); }
   .for-screens figcaption { margin-top: 14px; font-size: 13px; }
@@ -432,7 +496,7 @@ html:has(.for-viewer[open]) { overflow: hidden; }
 @media (min-width: 560px) and (max-width: 720px) {
   .for-intro { --space: 48px; }
   .chapter-cover .spread { grid-template-columns: 1fr 36%; }
-  .chapter-cover :is(h1, h3) { font-size: 10vw; }
+  .chapter-cover :is(h1, h3) { font-size: 8.8vw; }
   .walk-steps .for-screens { width: min(100%, 202px); }
 }
 @media (max-width: 380px) {
@@ -459,7 +523,57 @@ html:has(.for-viewer[open]) { overflow: hidden; }
   html:has(.for-intro) { scroll-behavior: auto; }
 }
 
-.for-compare table { width: 100%; margin-bottom: 16px; border-collapse: collapse; font-size: 14px; }
-.for-compare th, .for-compare td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
-.for-compare thead th, .for-compare tbody th { font-weight: 700; }
-.for-compare .compare-note { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+/* Emphasize the product column without relying on color alone. */
+.for-compare table { width: 100%; margin: 24px 0 16px; border-collapse: collapse; font-size: 17px; line-height: 1.6; }
+.for-compare th, .for-compare td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+.for-compare tr > :first-child { padding-left: 0; }
+.for-compare tr > :last-child { background: var(--sheet); font-weight: 700; }
+.for-compare thead th { font-weight: 700; }
+.for-compare td span { white-space: nowrap; }
+.for-compare .compare-note { font-size: 14px; text-wrap: balance; color: var(--muted); margin-bottom: 28px; }
+@media (max-width: 620px) {
+  .for-compare table { font-size: 14px; table-layout: fixed; }
+  .for-compare th, .for-compare td { padding: 10px 4px; word-break: keep-all; overflow-wrap: anywhere; }
+  .for-compare tr > :first-child { width: 27%; }
+  .for-compare tr > :last-child { width: 39%; }
+}
+
+/* Dark setting on the device. Only colours change; the light page stays as it is. */
+@media (prefers-color-scheme: dark) {
+  .for-intro {
+    --bg: #171614;
+    --ink: #f3f0ea;
+    --muted: #bdb8ae;
+    --line: #3e3b36;
+    --rule: rgb(255 255 255 / 28%);
+    --surface: #262420;
+    --series: #a9bdff;
+    --sheet: #201f23;
+  }
+  /* Keep the orange signoff and the example card legible on paper. */
+  .signoff, .sample-card { --bg: #fff; --ink: #171715; --accent: #171715; color: var(--ink); }
+  .sample-card { color: #282724; }
+  .for-intro .button.primary:hover { background: var(--bg); }
+  .for-intro details { border-color: var(--rule); }
+  .deck-links a { border-color: var(--rule); }
+  .couples { --paper: #331b10; --topic: #ffa47c; }
+  .us { --paper: #182046; --topic: #a9b8ff; }
+  .adults { --paper: #291c36; --topic: #d3b3f3; }
+  .self-care { --paper: #112d23; --topic: #83dcba; }
+  .teens { --paper: #0c2e2a; --topic: #75dccd; }
+  .quiz-story, .room { background: #201e1b; }
+  .solo { background: #31270f; }
+  .half { background: #102e27; }
+  .predict { background: #232042; }
+  .odd { background: #391c1f; }
+  .clock { background: #102b3b; }
+  .live { background: #282632; }
+  .try-choices button { background: var(--surface); border-color: rgb(255 255 255 / 45%); }
+  .try-choices button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .for-intro .release-film video, .for-viewer, .for-viewer::backdrop { background: #0d0c0b; }
+}

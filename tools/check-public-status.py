@@ -170,7 +170,7 @@ def lesson_resources():
                             "application/json", json_matches(lambda x: x.get("ok") is True))
 
 
-def series_live():
+def series_live(opener=urlopen):
     # Compare with the published client on every attempt, without executing the module.
     protocol = None
 
@@ -182,12 +182,12 @@ def series_live():
         protocol = int(matches[0])
         return 0 < protocol < 2**53
 
-    state = probe(SERIES + "shared/live-spec.mjs", "text/javascript", specification)
+    state = probe(SERIES + "shared/live-spec.mjs", "text/javascript", specification, None, opener)
     if state != "operational":
         return state
     return probe("https://omoi-for-us-online.omoi-live.workers.dev/api/config", "application/json",
                  json_matches(lambda x: type(x.get("liveProtocol")) is int and x["liveProtocol"] == protocol
-                              and x.get("turnstileEnabled") is True), SERIES.rstrip("/"))
+                              and x.get("turnstileEnabled") is True), SERIES.rstrip("/"), opener)
 
 
 def teens():
@@ -198,13 +198,13 @@ def teens():
     ])
 
 
-def timed_probe(*args, check=None):
+def timed_probe(check, *args):
     # Record one verdict per slot and only the final attempt's response time.
     for delay in (0, 2, 5):
         if delay:
             sleep(delay)
         start = monotonic()
-        state = check() if check else probe(*args)
+        state = check(*args)
         elapsed = round((monotonic() - start) * 1000)
         if state != "degraded":
             break
@@ -269,15 +269,15 @@ def snapshot(previous=None, now=None):
     }
     endpoints["teacher"] = (*endpoints["teacher"][:2], teacher)
     with ThreadPoolExecutor(max_workers=8) as pool:
-        jobs = {key: pool.submit(timed_probe, *args) for key, args in endpoints.items()}
-        jobs["omoiForLive"] = pool.submit(timed_probe, check=series_live)
+        jobs = {key: pool.submit(timed_probe, probe, *args) for key, args in endpoints.items()}
+        jobs["omoiForLive"] = pool.submit(timed_probe, series_live)
         jobs["teacher"].result()
         if started >= OMOI_31_START and lessons_published:
             for key, args in lesson_resources():
-                jobs[key] = pool.submit(timed_probe, *args)
+                jobs[key] = pool.submit(timed_probe, probe, *args)
         jobs["omoiForData"].result()
         if teens_published:
-            jobs["teens"] = pool.submit(timed_probe, check=teens)
+            jobs["teens"] = pool.submit(timed_probe, teens)
         results = {key: job.result() for key, job in jobs.items()}
     checks = {key: result[0] for key, result in results.items()}
     now = (now or datetime.now(timezone.utc)).replace(microsecond=0)

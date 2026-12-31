@@ -33,7 +33,7 @@
     animation.addEventListener('cancel', () => runningAnimations.delete(animation), { once: true });
   };
   const nav = page.querySelector('.project-subnav');
-  const depthItems = [...page.querySelectorAll('.project-hero-media, .home-product-media, .project-directory-media')]
+  const depthItems = [...page.querySelectorAll('.project-hero-media, .home-product-media')]
     .map((element) => { element.classList.add('motion-depth'); return element; });
   const stories = [...page.querySelectorAll('[data-motion-story]')].map((element) => ({
     element,
@@ -120,7 +120,7 @@
     if (target.left < track.left + 8) seriesGallery.scrollLeft -= track.left + 8 - target.left;
     else if (target.right > track.right - 8) seriesGallery.scrollLeft += target.right - track.right + 8;
   });
-  const hero = page.querySelector('.project-hero, .home-intro, .projects-intro');
+  const hero = page.querySelector('.project-hero, .home-intro');
   if (hero) {
     const introItems = [...hero.querySelectorAll('h1, .project-catch, .project-intro, .action-row, .home-intro-tagline, .hero-lead')];
     introItems.forEach((element, i) => animate(element, [
@@ -136,7 +136,7 @@
   const revealItems = [...page.querySelectorAll(
     '.project-overview-heading, .project-overview-copy, .project-journey-heading, ' +
     '.product-resources > *, .for-series-section > .section-header, .for-series-card, ' +
-    '.for-flow-list > li, .project-directory-copy, .project-directory-media > *, ' +
+    '.for-flow-list > li, ' +
     '.home-showcase-heading h2, .home-product-copy, .home-product-media > *, .home-news'
   )];
   const observer = new IntersectionObserver((entries) => {

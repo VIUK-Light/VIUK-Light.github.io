@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お問い合わせ — VIUK-Light</title>
+  <meta name="description" content="OmoiやOmoi for Seriesへのご質問や感想、不具合の報告、学校・団体での利用報告を受け付けています。">
+  <link rel="canonical" href="https://viuk-light.org/contact.html">
+  <link rel="icon" href="assets/viuk-light-logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VIUK-Light">
+  <meta property="og:title" content="お問い合わせ — VIUK-Light">
+  <meta property="og:description" content="OmoiやOmoi for Seriesへのご質問や感想、不具合の報告、学校・団体での利用報告を受け付けています。">
+  <meta property="og:url" content="https://viuk-light.org/contact.html">
+  <meta property="og:image" content="https://viuk-light.org/assets/ogp/viuk-light.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VIUK-Lightのロゴとワードマーク、色違いの疑問符。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="お問い合わせ — VIUK-Light">
+  <meta name="twitter:description" content="OmoiやOmoi for Seriesへのご質問や感想、不具合の報告、学校・団体での利用報告を受け付けています。">
+  <meta name="twitter:image" content="https://viuk-light.org/assets/ogp/viuk-light.png">
+  <meta name="twitter:image:alt" content="VIUK-Lightのロゴとワードマーク、色違いの疑問符。">
+  <link rel="stylesheet" href="style.css?v=20261103-header-height-2">
+  <link rel="stylesheet" href="organization.css?v=20261230-omoi-1">
+  <link rel="stylesheet" href="contact.css?v=20261231">
+  <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
+  <link rel="stylesheet" href="site-brand.css?v=20261218">
+</head>
+<body class="org-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="VIUK-Light ホーム">
+      <img class="brand-logo" src="assets/viuk-light-logo.svg" width="1254" height="1254" alt="">
+      <span>VIUK-Light</span>
+    </a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="about.html">オモイ</a>
+      <a href="projects.html">プロジェクト</a>
+      <a href="contact.html" aria-current="page">お問い合わせ</a>
+      <a href="contribute.html">参加する</a>
+      <a href="status.html">ステータス</a>
+      <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="org-main home-container" tabindex="-1">
+    <header class="org-intro">
+      <p class="org-breadcrumb"><a href="index.html">VIUK-Light</a> / お問い合わせ</p>
+      <h1>お問い合わせ</h1>
+    </header>
+
+    <section class="org-row org-row--lead" id="form">
+      <h2 id="form-title">フォームで送る</h2>
+      <div>
+        <p id="form-fallback">フォームを使うにはJavaScriptを有効にしてください。<a href="#email">メールでも送れます</a>。</p>
+        <form id="contact-form" aria-labelledby="form-title" method="post" action="https://viuk-light-contact.omoi-live.workers.dev/contact" data-sitekey="0x4AAAAAAHKYoBleK-EC3M5S" hidden>
+          <fieldset class="contact-fields">
+            <legend class="visually-hidden">送信内容</legend>
+            <fieldset class="contact-kinds">
+              <legend class="visually-hidden">ご用件</legend>
+              <label><input type="radio" name="kind" value="inquiry" checked>お問い合わせ</label>
+              <label><input type="radio" name="kind" value="report">学校・団体の利用報告</label>
+            </fieldset>
+            <fieldset id="report-fields" hidden disabled>
+              <legend class="visually-hidden">利用したサービスと活動の場</legend>
+              <div>
+                <label for="service">利用したサービス <small>必須</small></label>
+                <select id="service" name="service" required>
+                  <option value="">選択してください</option>
+                  <option>Omoi</option>
+                  <option>Omoi School</option>
+                  <option>Omoi Kids</option>
+                  <option>Omoi for Series</option>
+                  <option>その他</option>
+                </select>
+              </div>
+              <div>
+                <label for="setting">学校・団体の種類 <small>必須</small></label>
+                <select id="setting" name="setting" required>
+                  <option value="">選択してください</option>
+                  <option>小学校</option>
+                  <option>中学校</option>
+                  <option>高等学校</option>
+                  <option>大学・専門学校など</option>
+                  <option>その他の教育機関</option>
+                  <option>地域・団体など</option>
+                </select>
+              </div>
+            </fieldset>
+            <div>
+              <label for="message"><span id="message-label">お問い合わせ内容</span> <small>必須・2,000文字まで</small></label>
+              <textarea id="message" name="message" rows="5" required maxlength="2000" aria-describedby="message-tip"></textarea>
+              <p class="contact-note" id="message-tip">個人を特定できる情報や、ゲームでの回答、ルームコードは書かないでください。</p>
+            </div>
+            <div id="consultation" hidden>
+              <label><input type="checkbox" name="consult" aria-describedby="consult-tip">Omoiの導入実績への掲載について連絡を受けてもよい</label>
+              <p class="contact-note" id="consult-tip">掲載をお願いする場合は、事前に紹介文と学校・団体名の出し方を確認し、許可をいただいてから公開します。</p>
+            </div>
+            <div>
+              <label for="email-address">返信先メールアドレス <small id="email-note">任意・返信を希望する方はご記入ください</small></label>
+              <input id="email-address" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="name@example.com">
+            </div>
+            <p class="contact-note" id="preview-note" hidden>プレビューでは入力欄を確認できます。実際の送信は公式サイト（viuk-light.org）でご利用ください。</p>
+            <p class="contact-note">送信内容は運営に届きます。<a href="privacy.html#contact">入力情報の取り扱い</a></p>
+          </fieldset>
+          <div id="contact-check"></div>
+          <div class="contact-actions">
+            <button class="button has-arrow" type="submit">送信する</button>
+            <p id="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="org-row" id="email">
+      <h2>メールで送る</h2>
+      <div class="org-text">
+        <p><a href="mailto:contact@viuk-light.org"><strong>contact@viuk-light.org</strong></a></p>
+        <p>感想やご質問、不具合の報告をお寄せください。アプリ名や該当するページを添えていただくと、内容を確認しやすくなります。</p>
+      </div>
+    </section>
+
+    <section class="org-row" id="feedback">
+      <h2>GitHubで報告する</h2>
+      <div class="org-text">
+        <p>GitHubのアカウントがあれば、Issueにも投稿できます。投稿は誰でも読めるので、個人情報は書かないでください。</p>
+        <ul class="org-start">
+          <li><a href="https://github.com/VIUK-Light/Omoi/issues"><strong>Omoi</strong><span>社会問題を話し合う質問カード</span></a></li>
+          <li><a href="https://github.com/VIUK-Light/Omoi-for-Series/issues"><strong>Omoi for Series</strong><span>会話ゲームと質問カード</span></a></li>
+          <li><a href="https://github.com/VIUK-Light/VIUK-Light.github.io/issues"><strong>公式サイト</strong><span>このサイトと、使い方の資料</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="org-row" id="questions">
+      <h2><span class="w">質問カードの</span><span class="w">報告</span></h2>
+      <div class="org-text">
+        <p>Omoiの質問に関する報告は、質問画面の「問いを報告」から非公開で送れます。画面が狭いときは「…」から開きます。詳しくは<a href="omoi-contributing.html">Omoiの報告方法</a>と<a href="omoi-for-contributing.html">Omoi forの報告方法</a>をご覧ください。</p>
+      </div>
+    </section>
+
+    <section class="org-row" id="private">
+      <h2><span class="w">個人情報や</span><span class="w">無断公開の相談</span></h2>
+      <div class="org-text">
+        <p>公開のIssueには書かず、<a href="#email">メールでご相談ください</a>。Omoi for Seriesについては、<a href="https://omoi-for.viuk-light.org/terms.html#contact">お問い合わせと申告</a>で、申告に必要な情報を確認できます。</p>
+      </div>
+    </section>
+
+    <nav class="org-next" aria-label="次のページ">
+      <a class="text-link has-arrow" href="contribute.html">参加する</a>
+      <a class="text-link has-arrow" href="projects.html">プロジェクト</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="home-container">
+      <div class="footer-top">
+        <a class="footer-brand" href="index.html">
+          <img class="brand-logo" src="assets/viuk-light-logo.svg" width="1254" height="1254" alt="">
+          <span>VIUK-Light</span>
+        </a>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="about.html">オモイ</a>
+          <a href="projects.html">プロジェクト</a>
+          <a href="contribute.html">参加する</a>
+          <a href="privacy.html">プライバシー</a>
+          <a href="contact.html" aria-current="page">お問い合わせ</a>
+          <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
+        </nav>
+      </div>
+      <p class="footer-meta">© 2026-2027 VIUK-Light</p>
+      <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br>VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
+    </div>
+  </footer>
+<script src="contact.js?v=20261231-adoption" defer></script>
+<script src="site-nav.js?v=20261017-ja-1" defer></script>
+</body>
+</html>

@@ -1,12 +1,21 @@
 {
   "schema_version": 1,
-  "default": "v3",
+  "default": "v3.1",
   "versions": [
     {
-      "id": "v3",
-      "label": "v3",
+      "id": "v3.1",
+      "label": "v3.1",
       "tag": null,
-      "commit": "cf00baaf1d7a57786b2031ac94cca262cfdd7e02",
+      "commit": "c19bcdc1600479c2beb4f80996789618d244899c",
+      "release_date": null,
+      "release_url": null,
+      "total": 1020
+    },
+    {
+      "id": "v3.0.3",
+      "label": "v3.0.3",
+      "tag": "v3.0.3",
+      "commit": "fa1f4e3f4d5315850574e4fa5189946cb9013970",
       "release_date": null,
       "release_url": null,
       "total": 1020
@@ -85,13 +94,23 @@
       "total": 365
     },
     {
+      "id": "v3",
+      "label": "v3（Beta・12月20日）",
+      "tag": null,
+      "commit": "cf00baaf1d7a57786b2031ac94cca262cfdd7e02",
+      "release_date": null,
+      "release_url": null,
+      "total": 1020
+    },
+    {
       "id": "main-fa1f4e3f4d53",
-      "label": "公開元main（2026-12-26確認）",
+      "label": "main（12月26日）",
       "tag": null,
       "commit": "fa1f4e3f4d5315850574e4fa5189946cb9013970",
       "release_date": null,
       "release_url": null,
-      "total": 1020
+      "total": 1020,
+      "same_as": "v3.0.3"
     }
   ]
 }

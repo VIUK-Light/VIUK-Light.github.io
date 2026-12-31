@@ -24,7 +24,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/viuk-light-logo.svg">
     <link rel="stylesheet" href="interior.css?v=20261226-docs">
     <link rel="stylesheet" href="site-brand.css?v=20261218">
-    <script defer src="docs.js?v=20261226-search"></script>
+    <link rel="stylesheet" href="omoi-for-docs.css?v=20270101">
+    <script defer src="docs.js?v=20261230"></script>
     <script defer src="omoi-for-docs.js?v=20261226"></script>
   </head>
   <body class="docs-body" data-product="omoi-for">
@@ -50,14 +51,15 @@
               <a data-doc-link="" href="omoi-for-docs.html">概要</a>
               <a data-doc-link="" href="omoi-for-details.html">Omoi for Seriesについて</a>
               <a data-doc-link="" href="omoi-for-getting-started.html">はじめる</a>
-              <a data-doc-link="" href="omoi-for-series.html">4つのシリーズ</a>
+              <a data-doc-link="" href="omoi-for-series.html">5つのシリーズ</a>
               <a data-doc-link="" aria-current="page" data-doc-keywords="質問集 話題 お題 一覧 読む" href="omoi-for-question-catalog.html">質問とお題を探す</a>
-              <a data-doc-link="" data-doc-keywords="更新履歴 変更履歴 リリース アップデート 旧版 タグ v3.0.2 v3.0.1 v3.0.0 v2.1.1 v2.1.0 v2.0.0 v1.00" href="omoi-for-version-history.html">バージョン履歴</a>
+              <a data-doc-link="" data-doc-keywords="更新履歴 変更履歴 リリース アップデート 旧版 タグ v3.1 v3.1.0 v3.0.3 v3.0.2 v3.0.1 v3.0.0 v2.1.1 v2.1.0 v2.0.0 v1.00" href="omoi-for-version-history.html">バージョン履歴</a>
             </div>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">使い方</p>
               <a data-doc-link="" href="omoi-for-levels.html">質問の深さと進め方</a>
               <a data-doc-link="" href="omoi-for-question.html">カードとゲームの操作</a>
+              <a data-doc-link="" data-doc-keywords="紙 PDF A4 コンビニ 印刷用" href="omoi-for-print.html">カードを印刷する</a>
               <a data-doc-link="" data-doc-keywords="オンライン 遠距離 通話 別端末" href="omoi-for-live.html">Omoi Live</a>
             </div>
             <div class="docs-group" data-doc-group="">
@@ -66,9 +68,10 @@
               <a data-doc-link="" data-doc-keywords="家族 友だち 友達 友人 ファミリー" href="omoi-for-us-guide.html">Us</a>
               <a data-doc-link="" data-doc-keywords="アダルツ 同意" href="omoi-for-adults-guide.html">Adults（大人向け）</a>
               <a data-doc-link="" data-doc-keywords="ひとり セルフケア 一人" href="omoi-for-self-care-guide.html">Self-Care</a>
+              <a data-doc-link="" data-doc-keywords="ティーンズ 10代 中高生 中学生 高校生 社会問題 犯罪 SNS 裏アカ 寝落ち通話 動画の拡散 写真加工 闇バイト お金配り 詐欺 物語 選択肢 相談先" href="omoi-for-teens-guide.html">Teens</a>
             </div>
-            <div class="docs-group" data-doc-group="">
-              <p class="docs-group-label">機能から探す</p>
+            <details class="docs-group" data-doc-group="">
+              <summary class="docs-group-label">機能から探す</summary>
               <a data-doc-link="" href="omoi-for-live.html#join">招待リンク・ルームコード</a>
               <a data-doc-link="" data-doc-keywords="開始 そろった ホスト" href="omoi-for-live.html#start">合流したあとの操作</a>
               <a data-doc-link="" data-doc-keywords="回答 公開範囲 送り直す" href="omoi-for-live.html#reveal">答えが見えるタイミング</a>
@@ -78,12 +81,14 @@
               <a data-doc-link="" href="omoi-for-us-guide.html#solo">ひとりじめ</a>
               <a data-doc-link="" href="omoi-for-us-guide.html#split">ぴったり半分</a>
               <a data-doc-link="" data-doc-keywords="得点 計算 勝利条件 満点" href="omoi-for-us-guide.html#score">なんて答える？の勝ち方</a>
+              <a data-doc-link="" data-doc-keywords="投票 推理" href="omoi-for-us-guide.html#odd">まぎれもの</a>
+              <a data-doc-link="" data-doc-keywords="時間 鐘" href="omoi-for-us-guide.html#clock">おしゃべり時計</a>
               <a data-doc-link="" href="omoi-for-levels.html#section-3">質問とお題の収録数</a>
               <a data-doc-link="" href="omoi-for-question.html#section-3">パスする方法</a>
               <a data-doc-link="" data-doc-keywords="フォント サイズ" href="omoi-for-accessibility.html#size">表示設定・文字の大きさ</a>
               <a data-doc-link="" data-doc-keywords="履歴 プライバシー データ 削除" href="omoi-for-safety.html#section-3">回答・下書きの保存と削除</a>
               <a data-doc-link="" data-doc-keywords="再開 再接続 復帰" href="omoi-for-live.html#rejoin">接続が切れたとき</a>
-            </div>
+            </details>
             <div class="docs-group" data-doc-group="">
               <p class="docs-group-label">安全と使いやすさ</p>
               <a data-doc-link="" href="omoi-for-safety.html">安全な使い方</a>
@@ -214,24 +219,28 @@
                   </details>
                 </div>
                 <div data-series="us">
-                  <a href="https://omoi-for.viuk-light.org/us/party-games/"><strong class="external">集まったときのゲーム3選</strong><span>Us　1台を回して遊ぶ前に、ひとりじめ、ぴったり半分、なんて答える？の例を読みます。</span></a>
+                  <a href="https://omoi-for.viuk-light.org/us/party-games/"><strong class="external">集まったときのゲーム5選</strong><span>Us　ひとりじめや、まぎれもの、おしゃべり時計などを例題で体験できます。</span></a>
                   <details>
-                    <summary aria-label="集まったときのゲーム3選のゲームを選ぶ">ゲームを選ぶ（3）</summary>
+                    <summary aria-label="集まったときのゲーム5選のゲームを選ぶ">ゲームを選ぶ（5）</summary>
                     <ul>
                       <li><a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#solo">ひとりじめ</a></li>
                       <li><a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#split">ぴったり半分</a></li>
                       <li><a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#predict">なんて答える？</a></li>
+                      <li><a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#odd">まぎれもの</a></li>
+                      <li><a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#clock">おしゃべり時計</a></li>
                     </ul>
                   </details>
                 </div>
                 <div data-series="us">
-                  <a href="https://omoi-for.viuk-light.org/us/discord/"><strong class="external">離れて遊べるゲーム3選</strong><span>Us　Discordなどの通話をつないで、各自のスマホで遊ぶときに。</span></a>
+                  <a href="https://omoi-for.viuk-light.org/us/discord/"><strong class="external">離れて遊べるゲーム5選</strong><span>Us　Discordなどの通話をつないで、各自のスマホで遊ぶときに。</span></a>
                   <details>
-                    <summary aria-label="離れて遊べるゲーム3選のゲームを選ぶ">ゲームを選ぶ（3）</summary>
+                    <summary aria-label="離れて遊べるゲーム5選のゲームを選ぶ">ゲームを選ぶ（5）</summary>
                     <ul>
                       <li><a class="external" href="https://omoi-for.viuk-light.org/us/discord/#solo">ひとりじめ</a></li>
                       <li><a class="external" href="https://omoi-for.viuk-light.org/us/discord/#split">ぴったり半分</a></li>
                       <li><a class="external" href="https://omoi-for.viuk-light.org/us/discord/#predict">なんて答える？</a></li>
+                      <li><a class="external" href="https://omoi-for.viuk-light.org/us/discord/#odd">まぎれもの</a></li>
+                      <li><a class="external" href="https://omoi-for.viuk-light.org/us/discord/#clock">おしゃべり時計</a></li>
                     </ul>
                   </details>
                 </div>
@@ -251,7 +260,7 @@
                   <a href="https://omoi-for.viuk-light.org/adults/communication/"><strong class="external">大人のふたりで話す前に（20問）</strong><span>Adults　性や身体に関する直接的な表現があります。ふたりが読みたいときだけ開いてください。</span></a>
                 </div>
               </div>
-              <p>各質問集の20問は、アプリの収録内容から選んでいます。ゲームガイドでは、3つの遊び方を例つきで読めます。</p>
+              <p>各質問集の20問は、アプリの収録内容から選んでいます。ゲームガイドでは、5つの遊び方を例つきで読めます。</p>
             </section>
             <section>
               <h2 id="read-together">同じ話題を一緒に開く</h2>
@@ -267,25 +276,25 @@
               <h2 id="decks">お題を指定して遊ぶ</h2>
               <p>Usの「なんて答える？」は、相手に合わせてお題の組を選べます。ひとつの質問だけを固定するリンクではありません。</p>
               <div class="link-list"><a class="external" href="https://omoi-for.viuk-light.org/us/?deck=everyone">だれとでも（64問）</a><a class="external" href="https://omoi-for.viuk-light.org/us/?deck=family">家族（166問）</a><a class="external" href="https://omoi-for.viuk-light.org/us/?deck=friends">友人（150問）</a></div>
-              <p>「ひとりじめ」と「ぴったり半分」は共通のお題を違うルールで使います。<a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#solo">ひとりじめの三択</a>と<a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#split">ぴったり半分の二択</a>を比べてみてください。</p>
+              <p>「ひとりじめ」と「ぴったり半分」は共通のお題を違うルールで使います。<a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#solo">ひとりじめの選択肢</a>と<a class="external" href="https://omoi-for.viuk-light.org/us/party-games/#split">ぴったり半分の二択</a>を比べてみてください。</p>
             </section>
             <section>
               <h2 id="sources">収録範囲と出典</h2>
               <p>各リンクはOmoi for Seriesの公開ページです。Adultsのリンク先は大人向けです。内容を開く前に<a href="omoi-for-adults-guide.html#before">使う前の注意</a>を確かめてください。</p>
               <p>授業や社会問題の問いを探すなら<a href="questions.html">場面別の質問一覧</a>へ。Omoiの過去の問いをIDで調べる場合は<a href="omoi-question-catalog.html">Omoiの質問カタログ</a>で版を選びます。</p>
-              <div class="link-list"><a href="omoi-for-levels.html#section-3">各シリーズの収録数</a><a href="omoi-for-data.html">データ構造</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/3c6fc44d1288c05dd98b5ca523fb1196b1b4d4af/tools/sync-reading.mjs">質問集の照合処理</a></div>
+              <div class="link-list"><a href="omoi-for-levels.html#section-3">各シリーズの収録数</a><a href="omoi-for-data.html">データ構造</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/tools/sync-reading.mjs">質問集の照合処理</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination">
-            <a href="omoi-for-series.html"><span>前の資料</span><strong>4つのシリーズ</strong></a>
+            <a href="omoi-for-series.html"><span>前の資料</span><strong>5つのシリーズ</strong></a>
             <a href="omoi-for-version-history.html"><span>次の資料</span><strong>バージョン履歴</strong></a>
           </nav>
         </div>
       </main>
     </div>
     <footer class="docs-footer">
-      <span>© 2026 VIUK-Light</span>
-      <nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">プライバシー</a></nav>
+      <span>© 2026-2027 VIUK-Light</span>
+      <nav aria-label="資料フッター"><a href="index.html">VIUK-Light</a><a href="privacy.html">プライバシー</a><a href="contact.html">お問い合わせ</a></nav>
     </footer>
   </body>
 </html>

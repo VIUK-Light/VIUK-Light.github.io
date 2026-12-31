@@ -41,7 +41,7 @@ class PublicStatus(unittest.TestCase):
         for states in (["operational"], ["unknown"], ["degraded", "operational"],
                        ["degraded", "degraded", "operational"], ["degraded"] * 3):
             with patch.object(status, "probe", side_effect=states) as probe, patch.object(status, "sleep") as sleep:
-                self.assertEqual(status.timed_probe()[0], states[-1])
+                self.assertEqual(status.timed_probe(probe)[0], states[-1])
                 self.assertEqual(probe.call_count, len(states))
                 self.assertEqual([call.args[0] for call in sleep.call_args_list], [2, 5][:len(states)-1])
 
@@ -67,6 +67,35 @@ class PublicStatus(unittest.TestCase):
             error = HTTPError(TEST_URL, code, "test", None, None)
             self.assertEqual(self.probe(error), "unknown" if code < 500 else "degraded")
         self.assertEqual(self.probe(URLError("timeout")), "unknown")
+
+    def check_series_live(self, spec, config):
+        def opener(request, timeout):
+            if request.full_url == status.SERIES + "shared/live-spec.mjs":
+                if isinstance(spec, Exception):
+                    raise spec
+                return Response(spec, "application/javascript", request.full_url)
+            self.assertEqual(request.full_url, "https://omoi-for-us-online.omoi-live.workers.dev/api/config")
+            self.assertEqual(request.get_header("Origin"), status.SERIES.rstrip("/"))
+            return Response(config, url=request.full_url)
+        return status.series_live(opener=opener)
+
+    def test_series_live_follows_the_deployed_protocol(self):
+        for version in (4, 6, 7):
+            spec = b"// Shared client and Worker version\r\nexport const LIVE_PROTOCOL = %d;\r\n" % version
+            config = b'{"liveProtocol":%d,"turnstileEnabled":true}' % version
+            self.assertEqual(self.check_series_live(spec, config), "operational")
+        spec = b"export const LIVE_PROTOCOL = 6;\n"
+        for config in (b'{"liveProtocol":4,"turnstileEnabled":true}',
+                       b'{"liveProtocol":"6","turnstileEnabled":true}',
+                       b'{"liveProtocol":6,"turnstileEnabled":false}'):
+            self.assertEqual(self.check_series_live(spec, config), "degraded")
+
+    def test_series_live_requires_one_specification_and_preserves_unknown(self):
+        spec = b"export const LIVE_PROTOCOL = 6;\n"
+        config = b'{"liveProtocol":6,"turnstileEnabled":true}'
+        for invalid in (b"", spec * 2, b"// " + spec, b"export const LIVE_PROTOCOL = 0;"):
+            self.assertEqual(self.check_series_live(invalid, config), "degraded")
+        self.assertEqual(self.check_series_live(URLError("timeout"), config), "unknown")
 
     def test_combined_data_keeps_worst_observed_condition(self):
         self.assertEqual(status.combined(["operational", "operational", "operational"]), "operational")

@@ -1,0 +1,16 @@
+@import url("docs-layout.css?v=20270101");
+
+/* Omoi for Series overview, reading filters and score calculator */
+.overview-screenshot { width: 212px; margin: 4px 0 28px 40px; padding: 0; background: none; }
+.overview-screenshot img { max-height: none; border: 1px solid var(--line); border-radius: 9px; }
+.docs-article summary { font-weight: 700; line-height: 1.7; }
+.series-doc-controls { padding: 24px; border-radius: 0; }
+.series-doc-controls :is(select, input, button) { min-height: 46px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 6px; }
+.series-doc-controls button { font-size: 16px; }
+@media (max-width: 700px) {
+  .docs-title-link { display: none; }
+}
+@media (max-width: 600px) {
+  .overview-screenshot { margin: 0 auto 28px; }
+  .series-doc-controls { padding: 18px 20px; }
+}

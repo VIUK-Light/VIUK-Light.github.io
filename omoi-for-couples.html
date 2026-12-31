@@ -10,20 +10,21 @@
     <meta property="og:title" content="Omoi for Couples — VIUK-Light">
     <meta property="og:description" content="Omoi for Couplesの遊び方。ふたりのスマホで相手の本音を当てる「ふたりクイズ」と、ひとつの画面で読める質問カードや恋愛相談を紹介します。">
     <meta property="og:url" content="https://viuk-light.org/omoi-for-couples.html">
-    <meta property="og:image" content="https://viuk-light.org/assets/omoi-for/v3/omoi-for-v3-poster.webp">
+    <meta property="og:image" content="https://viuk-light.org/assets/omoi-for/v3.1/films/couples-16x9.webp">
     <meta property="og:image:width" content="1920">
     <meta property="og:image:height" content="1080">
-    <meta property="og:image:alt" content="オレンジ色の背景に「Omoi for Series v3」の文字と、色の異なる4枚の質問カード。">
+    <meta property="og:image:alt" content="「ふたりで行くなら、海・山・街のどれ？」と、Omoi for Couplesの質問カード。">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Omoi for Couples — VIUK-Light">
     <meta name="twitter:description" content="Omoi for Couplesの遊び方。ふたりのスマホで相手の本音を当てる「ふたりクイズ」と、ひとつの画面で読める質問カードや恋愛相談を紹介します。">
-    <meta name="twitter:image" content="https://viuk-light.org/assets/omoi-for/v3/omoi-for-v3-poster.webp">
-    <meta name="twitter:image:alt" content="オレンジ色の背景に「Omoi for Series v3」の文字と、色の異なる4枚の質問カード。">
+    <meta name="twitter:image" content="https://viuk-light.org/assets/omoi-for/v3.1/films/couples-16x9.webp">
+    <meta name="twitter:image:alt" content="「ふたりで行くなら、海・山・街のどれ？」と、Omoi for Couplesの質問カード。">
     <link rel="canonical" href="https://viuk-light.org/omoi-for-couples.html" />
     <link rel="icon" type="image/svg+xml" href="assets/viuk-light-logo.svg" />
     <link rel="stylesheet" href="interior.css?v=20261103-header-height-2" />
-    <link rel="stylesheet" href="omoi-for.css?v=20261220-series-v3" />
+    <link rel="stylesheet" href="omoi-for.css?v=v31-reading-1" />
+    <link rel="stylesheet" href="omoi-for-film.css?v=20270101-v31" />
     <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1" />
     <link rel="stylesheet" href="site-brand.css?v=20261218" />
   </head>
@@ -36,9 +37,9 @@
         <span>VIUK-Light</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
-        <a href="about.html">VIUK-Lightについて</a>
+        <a href="about.html">オモイ</a>
         <a aria-current="page" href="projects.html">プロジェクト</a>
-        <a href="principles.html">大切にしていること</a>
+        <a href="contact.html">お問い合わせ</a>
         <a href="contribute.html">参加する</a>
         <a href="status.html">ステータス</a>
         <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
@@ -55,6 +56,7 @@
             <p>同じお題でも、ふたりのスマホに届く選択肢は別々。相手なら選びそうな答えを混ぜて、お互いの本音を当て合います。スマホが1台のときは、質問カードを一緒に読めます。</p>
             <div class="action-row">
               <a class="button primary external" href="https://omoi-for.viuk-light.org/couples/">Couplesを開く</a>
+              <a href="#intro-video">紹介動画を見る</a>
               <a href="#how-to-use">ふたりクイズの遊び方</a>
             </div>
           </div>
@@ -67,6 +69,24 @@
             </figure>
           </div>
         </div>
+      </section>
+
+      <section class="for-wrap film-intro" id="intro-video" aria-labelledby="intro-title">
+        <div>
+          <h2 id="intro-title">ふたりの話を<wbr>動画で</h2>
+          <p id="film-intro-text">海、山、街。ふたりで行くならどこがいい？　同じ画面でカードをめくる様子と、離れた場所からお互いの答えを予想する様子を見比べてみてください。</p>
+        </div>
+        <figure class="release-film">
+          <video width="1920" height="1080" controls playsinline preload="none"
+                 src="assets/omoi-for/v3.1/films/couples-16x9.mp4" poster="assets/omoi-for/v3.1/films/couples-16x9.webp"
+                 aria-labelledby="film-title" aria-describedby="film-intro-text">
+            <a href="assets/omoi-for/v3.1/films/couples-16x9.mp4">Omoi for Couplesの紹介動画を開く</a>
+          </video>
+          <figcaption>
+            <span id="film-title">Omoi for Couples 紹介動画（<time datetime="PT80.5S">約1分21秒</time>）</span>
+            <span class="film-note">AIを活用しています(GPT-6.3Astra)</span>
+          </figcaption>
+        </figure>
       </section>
 
       <div class="for-wrap">
@@ -112,7 +132,7 @@
             <h3>ふたりの話</h3>
             <p>ふたりの習慣や休日の過ごし方など、全116問。表だけを読むなら「通常」、裏の質問も読むなら「深掘り」を選んで「はじめる」を押します。「深掘り」では「さらに話す」で裏を読み、「次へ」で新しいカードに進みます。</p>
             <h3>恋の相談室</h3>
-            <p>全32件の恋愛相談があります。「性的な話題を含む質問を排除」をオンにすると、該当する相談と追加の問いが出なくなります。</p>
+            <p>全33件の恋愛相談があります。「性的な話題を含む質問を排除」をオンにすると、該当する相談と追加の問いが出なくなります。</p>
             <p>「さらに話す」で追加の問いを開きます。「相談を読み返す」で元の相談に戻り、「さらに話す」で同じ問いを再開できます。別の相談を読むときは「次の相談へ」を押します。</p>
           </div>
         </section>
@@ -133,12 +153,24 @@
           </div>
         </section>
 
+        <section class="for-guide" id="print" aria-labelledby="print-title">
+          <h2 id="print-title">紙のカードで遊ぶ</h2>
+          <div>
+            <p>質問を選んでA4用紙に片面印刷できます。「ふたりの話」は1ページに8枚まで。「恋の相談室」は2件までで、切り取ってから点線で山折りにします。</p>
+            <div class="action-row">
+              <a class="external" href="https://omoi-for.viuk-light.org/print/?series=couples">カードを印刷</a>
+              <a href="omoi-for-print.html">印刷方法を見る</a>
+            </div>
+          </div>
+        </section>
+
         <section class="for-guide" aria-labelledby="other-series-title">
           <h2 id="other-series-title">ほかのシリーズ</h2>
           <nav class="other-series" aria-label="ほかのシリーズ">
               <a href="omoi-for-us.html">Us</a>
               <a href="omoi-for-adults.html">Adults</a>
               <a href="omoi-for-self-care.html">Self-Care</a>
+              <a href="omoi-for-teens.html">Teens</a>
           </nav>
         </section>
       </div>
@@ -150,21 +182,21 @@
           <img class="brand-logo" src="assets/viuk-light-logo.svg" alt="" width="1254" height="1254" />
           <span>VIUK-Light</span>
         </a>
-        <p class="footer-meta">© 2026 VIUK-Light</p>
+        <p class="footer-meta">© 2026-2027 VIUK-Light</p>
         <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br />VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
-        <a href="about.html">VIUK-Lightについて</a>
+        <a href="about.html">オモイ</a>
         <a href="projects.html">プロジェクト</a>
-        <a href="principles.html">大切にしていること</a>
         <a href="contribute.html">参加する</a>
         <a href="privacy.html">プライバシー</a>
+        <a href="contact.html">お問い合わせ</a>
         <a class="external" href="https://github.com/VIUK-Light">GitHub</a>
       </nav>
     </footer>
 
     <dialog class="for-viewer" id="fv3-lightbox" aria-label="画像の拡大表示" aria-describedby="viewer-caption">
-      <div><img src="assets/omoi-for/v3/us-v3-menu.png" width="390" height="844" alt="" loading="lazy" /></div>
+      <div><img src="assets/omoi-for/v3/couples-v3-modes.png" width="390" height="844" alt="" loading="lazy" /></div>
       <form method="dialog">
         <p id="viewer-caption"></p>
         <button autofocus>閉じる</button>
@@ -172,6 +204,6 @@
     </dialog>
 
     <script defer src="site-nav.js?v=20261017-ja-1"></script>
-    <script defer src="omoi-for.js?v=20261220-series-v3"></script>
+    <script defer src="omoi-for.js?v=20261228-v31"></script>
   </body>
 </html>

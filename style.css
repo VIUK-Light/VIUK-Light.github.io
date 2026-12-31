@@ -146,7 +146,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .home-product-row--omoi-for .button.secondary:hover { color: var(--white); border-color: var(--ink); }
 .home-product-media--omoi-for { width: 100%; margin-top: 48px; }
 .home-product-media-gallery--omoi-for {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: start;
   gap: 20px;
   margin: 0;
@@ -250,6 +250,8 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .home-product-row--omoi-for .home-product-catch { margin-top: 28px; font-size: 23px; }
   .home-product-media--omoi-for { margin-top: 36px; }
   .home-product-media-gallery--omoi-for { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .home-product-media-gallery--omoi-for li:last-child { grid-column: 1 / -1; }
+  .home-product-media-gallery--omoi-for li:last-child a { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: center; }
   .home-series-name { margin-top: 12px; font-size: 16px; }
   .home-series-name small { margin-top: 4px; font-size: 11px; }
   .home-news { padding-block: 48px; gap: 24px; }

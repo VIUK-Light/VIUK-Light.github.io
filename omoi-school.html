@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>教育現場向けのOmoi — VIUK-Light</title>
-  <meta name="description" content="一つの問いから、教室で考えを話す。Omoi v3の投影、ワークシート、Omoi Liveを使った授業の進め方を紹介します。">
+  <meta name="description" content="Omoi SchoolとOmoi Kids for schoolの授業例や教室での使い方を紹介します。機能ガイドと学校向け導入概要のPDFは、個人情報の入力なしで閲覧・ダウンロードできます。">
   <link rel="canonical" href="https://viuk-light.org/omoi-school.html">
   <link rel="icon" href="assets/viuk-light-logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -12,20 +12,20 @@
   <meta property="og:title" content="教育現場向けのOmoi">
   <meta property="og:description" content="問いを教室で投影する、手元の端末で考えを書く、ワークシートで配る。授業に合う使い方を選べます。">
   <meta property="og:url" content="https://viuk-light.org/omoi-school.html">
-  <meta property="og:image" content="https://viuk-light.org/assets/omoi/v3/classroom-mode.png">
-  <meta property="og:image:width" content="1440">
-  <meta property="og:image:height" content="900">
-  <meta property="og:image:alt" content="Omoi v3の教室モードで、問いを大きく投影した画面。">
+  <meta property="og:image" content="https://viuk-light.org/assets/omoi/v3.1/docs/classroom-mode.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Omoiの授業モードで、スマホを預かる学校のルールについての問いを大きく表示した画面。">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="教育現場向けのOmoi">
   <meta name="twitter:description" content="問いを教室で投影する、手元の端末で考えを書く、ワークシートで配る。授業に合う使い方を選べます。">
-  <meta name="twitter:image" content="https://viuk-light.org/assets/omoi/v3/classroom-mode.png">
-  <meta name="twitter:image:alt" content="Omoi v3の教室モードで、問いを大きく投影した画面。">
+  <meta name="twitter:image" content="https://viuk-light.org/assets/omoi/v3.1/docs/classroom-mode.png">
+  <meta name="twitter:image:alt" content="Omoiの授業モードで、スマホを預かる学校のルールについての問いを大きく表示した画面。">
   <link rel="stylesheet" href="interior.css?v=20261103-header-height-2">
   <link rel="stylesheet" href="site-nav.css?v=20261017-ja-1">
   <link rel="stylesheet" href="site-brand.css?v=20261218">
-  <link rel="stylesheet" href="omoi-school.css?v=20261220">
+  <link rel="stylesheet" href="omoi-school.css?v=3.1-materials3">
   <script defer src="site-nav.js?v=20261017-ja-1"></script>
 </head>
 <body class="school-page">
@@ -33,9 +33,9 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="VIUK-Light ホーム"><img class="brand-logo" src="assets/viuk-light-logo.svg" width="1254" height="1254" alt=""><span>VIUK-Light</span></a>
     <nav class="site-nav" aria-label="メインナビゲーション">
-      <a href="about.html">VIUK-Lightについて</a>
+      <a href="about.html">オモイ</a>
       <a href="projects.html">プロジェクト</a>
-      <a href="principles.html">大切にしていること</a>
+      <a href="contact.html">お問い合わせ</a>
       <a href="contribute.html">参加する</a>
       <a href="status.html">ステータス</a>
       <a class="external" href="https://github.com/VIUK-Light/Omoi">GitHub</a>
@@ -53,12 +53,16 @@
           <p class="school-lead">一つの問いを読んで、まず自分で考える。それから、クラスメートがそう考えた理由を聞く。Omoiは、そんな時間をつくる質問カードです。</p>
           <div class="action-row">
             <a class="button primary" href="omoi-school-guide.html">先生向けガイドを読む</a>
-            <a class="button" href="#ways-to-use">授業での使い方を見る</a>
+            <a class="button" href="#materials">学校向け資料（PDF）</a>
           </div>
-          <a class="school-open external" href="https://omoi.viuk-light.org/">Omoiを開く</a>
+          <div class="school-links">
+            <a href="#ways-to-use">授業での使い方を見る</a>
+            <a href="contact.html?type=report#form">授業での利用を報告する</a>
+            <a class="external" href="https://omoi.viuk-light.org/">Omoiを開く</a>
+          </div>
         </div>
         <figure class="school-hero-figure">
-          <img src="assets/omoi/v3/classroom-mode.png" width="1440" height="900" alt="大きな文字で問いを表示した授業モードの画面。下部のボタンから次の問いへ進めます。" fetchpriority="high">
+          <img src="assets/omoi/v3.1/docs/classroom-mode.png" width="1280" height="800" alt="大きな文字で問いを表示した授業モードの画面。下部のボタンから次の問いへ進めます。" fetchpriority="high">
           <figcaption>先生の端末で開き、教室に投影する授業モード</figcaption>
         </figure>
       </div>
@@ -66,7 +70,10 @@
 
     <section class="school-wrap school-section" aria-labelledby="ways-to-use">
       <h2 id="ways-to-use">授業に合う使い方を選ぶ</h2>
-      <p class="school-intro">「学校・若者向け」から「教師」を選びます。<a href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>で、問いの投影、教材の印刷、授業ルームの準備を始められます。</p>
+      <p class="school-intro">ホームの「<a href="https://omoi.viuk-light.org/school/">Omoi School</a>」から「先生として使う」を選びます。<a href="omoi-school-guide.html#dashboard">教師向けダッシュボード</a>で、問いの投影、教材の印刷、授業ルームの準備を始められます。</p>
+      <p class="school-intro">「授業の準備」で問いを選び、クラスに合わせて書き換えたり、自分で作ったりできます。使う順に並べると、そのまま「通常」か「Omoi Live」で始められます。<a href="omoi-school-guide.html#lesson-share">ほかの先生と共有する</a>ときは、最後に「準備を完了」を押してURLを発行します。</p>
+      <p class="school-intro"><a href="omoi.html#student">生徒の意見を集めて教室に映す動画（45秒）</a>では、大学の授業料を題材に、先生のPCと生徒のタブレットでの操作を紹介します。</p>
+      <p class="school-intro">小学校低学年の授業には「<a href="https://omoi.viuk-light.org/school/kids/">Omoi Kids for school</a>」があります。<a href="omoi.html#kids">絵付きのカード</a>を教室に映したり、班ごとに意見をまとめたりできます。<a href="omoi-kids-guide.html#lesson-share">自作のカードを子どもの端末に配る方法</a></p>
       <div class="school-use-grid">
         <article>
           <h3>教室に投影する</h3>
@@ -118,30 +125,82 @@
       <dl>
         <div>
           <dt>問いは先に確認できる</dt>
-          <dd>話題や深さで絞り、実際に使う問いを選べます。児童・生徒は答えずに進むこともできます。</dd>
+          <dd>学校・若者向けは全170問。先生の自動選択では初期設定で101問が候補です。<a href="omoi-school-guide.html#prepare">問いを下見</a>し、聞くだけでも参加できると伝えます。</dd>
         </div>
         <div>
           <dt>回答を見せる範囲は先生が選ぶ</dt>
-          <dd>クラス全体で集めるときは「教師のみ」で始まります。児童・生徒は送る前に、<a href="omoi-live.html#audience">誰が回答を読めるか</a>を確認できます。</dd>
+          <dd>クラス全体で集める場合、最初の設定は「教師のみ」です。次の問いにも設定が引き継がれるので、毎回、送る前に<a href="omoi-live.html#audience">名前と回答が誰に見えるか</a>を確認します。「書かずに済ませる」も空欄での提出です。</dd>
         </div>
         <div>
           <dt>名簿番号と記録の扱いを伝える</dt>
-          <dd>必要に応じて入室時に名簿番号を求められます。番号は先生の画面だけに出ます。<a href="omoi-school-guide.html#records">CSVに保存した名前や番号、回答</a>は、授業後も先生の端末に残ります。</dd>
+          <dd>必要に応じて入室時に名簿番号を求められます。入室後、アプリで番号が見えるのは先生だけです。<a href="omoi-school-guide.html#records">CSVに保存した名前や番号、回答</a>は、授業後も先生の端末に残ります。</dd>
         </div>
       </dl>
+    </section>
+
+    <section class="school-materials" aria-labelledby="materials">
+      <div class="school-wrap school-section">
+        <h2 id="materials">学校向け資料（PDF）</h2>
+        <p>3冊・全30ページを無料で閲覧・保存できます。個人情報の入力や登録は不要です。</p>
+        <div class="school-publications">
+          <article>
+            <img src="assets/omoi/v3.1/pdf/Omoi-School-v3.1.webp?v=9" width="481" height="680" loading="lazy" alt="">
+            <h3>Omoi School</h3>
+            <p>学校・若者向けの170問から選ぶ方法、自分で問いを作る手順、授業セットの保存と共有を実画面で紹介します。</p>
+            <p class="school-format">A4・12ページ・約1.5 MB</p>
+            <div class="school-actions">
+              <a class="button primary" href="assets/omoi/v3.1/pdf/Omoi-School-v3.1.pdf" target="_blank" rel="noopener" aria-label="Omoi SchoolのPDFを見る（新しいタブ）">PDFを見る</a>
+              <a class="button" href="assets/omoi/v3.1/pdf/Omoi-School-v3.1.pdf" download aria-label="Omoi SchoolのPDFをダウンロード">ダウンロード</a>
+            </div>
+            <div class="school-shortcuts">
+              <a class="school-sheet" href="assets/omoi/v3.1/pdf/Omoi-School-v3.1.pdf#page=4" target="_blank" rel="noopener">問いの編集と追加（4ページ）</a>
+              <a href="assets/omoi/v3.1/pdf/Omoi-School-v3.1.pdf#page=5" target="_blank" rel="noopener">保存と共有（5ページ）</a>
+            </div>
+          </article>
+          <article>
+            <img src="assets/omoi/v3.1/pdf/Omoi-Kids-for-school-v3.1.webp?v=9" width="481" height="680" loading="lazy" alt="">
+            <h3>Omoi Kids for school</h3>
+            <p>絵付きカード全18枚の一覧と、カードの編集方法を掲載。番号で配れる場合と、子ども用URLが必要な場合を説明します。</p>
+            <p class="school-format">A4・10ページ・約4.4 MB</p>
+            <div class="school-actions">
+              <a class="button primary" href="assets/omoi/v3.1/pdf/Omoi-Kids-for-school-v3.1.pdf" target="_blank" rel="noopener" aria-label="Omoi Kids for schoolのPDFを見る（新しいタブ）">PDFを見る</a>
+              <a class="button" href="assets/omoi/v3.1/pdf/Omoi-Kids-for-school-v3.1.pdf" download aria-label="Omoi Kids for schoolのPDFをダウンロード">ダウンロード</a>
+            </div>
+            <div class="school-shortcuts">
+              <a class="school-sheet" href="assets/omoi/v3.1/pdf/Omoi-Kids-for-school-v3.1.pdf#page=3" target="_blank" rel="noopener">絵付きカード一覧（3ページ）</a>
+              <a href="assets/omoi/v3.1/pdf/Omoi-Kids-for-school-v3.1.pdf#page=7" target="_blank" rel="noopener">先生用と子ども用のURL（7ページ）</a>
+            </div>
+          </article>
+          <article>
+            <img src="assets/omoi/v3.1/pdf/Omoi-School-Overview-v3.1.webp?v=9" width="481" height="680" loading="lazy" alt="">
+            <h3>学校・教育機関向け導入概要</h3>
+            <p>SchoolとKidsの違い、共有リンクの使い分け、回答の公開範囲、データの保存先と削除方法をまとめました。</p>
+            <p class="school-format">A4・8ページ・約1.3 MB</p>
+            <div class="school-actions">
+              <a class="button primary" href="assets/omoi/v3.1/pdf/Omoi-School-Overview-v3.1.pdf" target="_blank" rel="noopener" aria-label="学校・教育機関向け導入概要のPDFを見る（新しいタブ）">PDFを見る</a>
+              <a class="button" href="assets/omoi/v3.1/pdf/Omoi-School-Overview-v3.1.pdf" download aria-label="学校・教育機関向け導入概要のPDFをダウンロード">ダウンロード</a>
+            </div>
+            <div class="school-shortcuts">
+              <a class="school-sheet" href="assets/omoi/v3.1/pdf/Omoi-School-Overview-v3.1.pdf#page=2" target="_blank" rel="noopener">リンクの使い分け（2ページ）</a>
+              <a href="assets/omoi/v3.1/pdf/Omoi-School-Overview-v3.1.pdf#page=7" target="_blank" rel="noopener">共有セットの管理（7ページ）</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div>
       <a class="footer-brand" href="index.html"><img class="brand-logo" src="assets/viuk-light-logo.svg" width="1254" height="1254" alt=""><span>VIUK-Light</span></a>
-      <p class="footer-meta">© 2026 VIUK-Light</p>
+      <p class="footer-meta">© 2026-2027 VIUK-Light</p>
     </div>
     <nav class="footer-nav" aria-label="フッターナビゲーション">
       <a href="omoi.html">Omoiについて</a>
       <a href="omoi-school-guide.html">先生向けガイド</a>
       <a href="omoi-docs.html">Omoiの資料一覧</a>
       <a href="privacy.html">プライバシー</a>
+      <a href="contact.html">お問い合わせ</a>
     </nav>
   </footer>
 </body>
