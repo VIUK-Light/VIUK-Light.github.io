@@ -149,13 +149,65 @@ test('an open tab expires stale status without fetching again', async ({ page })
   expect(getRequestCount()).toBe(1);
 });
 
+const originalKeys = [
+  'website', 'omoi', 'omoiLive', 'level2', 'level3', 'level4', 'pickup', 'catalog', 'custom', 'cards',
+  'worksheet', 'printCards', 'school', 'teacher', 'preview', 'entry', 'room', 'dashboard', 'classTools',
+  'groups', 'present', 'exportAnswers', 'omoiFor', 'omoiForData', 'omoiForLive', 'couples', 'us',
+  'usEveryone', 'adults', 'selfCare',
+];
+
+test('v3.1 checks appear on first measurement without changing previous days', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  const at = Date.parse('2027-01-01T12:00:00+09:00');
+  await page.clock.setFixedTime(new Date(at));
+  const lessons = [
+    'lessonLibrary', 'lessonTemplates', 'lessonCards', 'lessonEditor',
+    'lessonDecks', 'sharedLessons', 'lessonStorage', 'kidsPreparation',
+  ];
+  const columns = [...originalKeys, 'kids', 'kidsCards', 'schoolHome', 'kidsSchool', 'teens', ...lessons];
+  const checks = Object.fromEntries(originalKeys.map((key) => [key, 'operational']));
+  const snapshot = {
+    schemaVersion: 2, checkedAt: new Date(at).toISOString(), columns, checks,
+    history: [[at / 1000 - 86400, '+'.repeat(30)], [at / 1000 - 300, '+'.repeat(30) + '.....']],
+    faults: { teens: 'down', lessonStorage: 'down' },
+  };
+  await page.route(snapshotUrl, (route) => route.fulfill({ headers: cors, json: snapshot }));
+  await page.goto('/status.html');
+  await expect(page.locator('.check-count')).toHaveText(['21項目', '8項目', '1項目']);
+  await expect(page.locator('#status-summary')).toHaveText('完全に稼働中です');
+  Object.assign(checks, { kids: 'operational', kidsCards: 'operational', schoolHome: 'operational', kidsSchool: 'operational' });
+  await page.locator('#refresh').click();
+  await expect(page.locator('.check-count')).toHaveText(['25項目', '8項目', '1項目']);
+  for (const key of lessons) checks[key] = 'operational';
+  checks.lessonStorage = 'degraded';
+  checks.teens = 'degraded';
+  await page.locator('#refresh').click();
+  await expect(page.locator('.check-count')).toHaveText(['33項目', '9項目', '1項目']);
+  await expect(page.locator('#status-description')).toContainText('Teens · トップページ・物語データ：停止・接続エラー');
+  await page.locator('#expand').click();
+  await expect(page.locator('[data-status-check=teens]')).toBeVisible();
+  await expect(page.locator('#details-omoi .category')).toHaveText([
+    '基本サービス', '質問データ', 'カード・教材', '学校・若者向け', 'Omoi Live', '授業モード',
+    'Omoi Kids', 'Omoi School', 'Omoi Kids for school', '授業準備',
+  ]);
+  await expect(page.locator('[data-status-check=lessonStorage]')).toHaveText('停止・接続エラー');
+  await expect(page.locator('[data-status-check=lessonEditor]')).toHaveText('正常');
+  await expect(page.locator('#history')).toContainText('授業準備 · 共有先ストレージの接続');
+  await expect(page.locator('[data-status-check=kidsCards]')).toHaveText('正常');
+  await expect(page.locator('.product-row').first().locator('i.operational')).toHaveCount(1);
+  await expect(page.locator('#history')).toContainText('Teens');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('#previous-day').click();
+  await expect(page.locator('.check-count')).toHaveText(['21項目', '8項目', '1項目']);
+  await expect(page.locator('.product-row .rate')).toHaveText(Array(3).fill('100.00%'));
+  await page.locator('#today').click();
+  await expect(page.locator('[data-status-check=teens]')).toBeVisible();
+});
+
 test('product history separates classroom checks, questions, incomplete periods and recovery', async ({
   page,
 }) => {
-  const keys =
-    'website omoi omoiLive level2 level3 level4 pickup catalog custom cards worksheet printCards school teacher preview entry room dashboard classTools groups present exportAnswers omoiFor omoiForData omoiForLive couples us usEveryone adults selfCare'.split(
-      ' ',
-    );
+  const keys = originalKeys;
   const checks = Object.fromEntries(keys.map((k) => [k, 'operational']));
   const at = Date.parse('2026-12-21T12:00:00+09:00');
   await page.clock.setFixedTime(new Date(at));
@@ -455,13 +507,13 @@ test('affected editions stay under Omoi for Series in ongoing and past incidents
   const item = {
     id: 'series',
     title: '接続の遅延',
-    affected: ['omoi', 'couples', 'us'],
+    affected: ['omoi', 'couples', 'us', 'teens'],
     impact: 'degraded',
     updates: [{ at, stage: 'investigating', message: '調査中です。' }],
   };
   await page.route(publicFeed, (r) => r.fulfill({ headers: cors, json: [item] }));
   await page.goto('/status.html');
-  const affected = 'Omoi、Omoi for Series（Couples、Us）';
+  const affected = 'Omoi、Omoi for Series（Couples、Us、Teens）';
   await expect(page.locator('#open-list')).toContainText(affected);
   item.updates.unshift({ at: at + 1000, stage: 'resolved', message: '復旧しました。' });
   await page.getByRole('button', { name: '再読み込み' }).click();

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
+from datetime import timedelta
 from email.message import Message
+import json
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -76,6 +78,54 @@ class PublicStatus(unittest.TestCase):
         self.assertFalse(status.omoi_questions([{"id": "example", "question": " "}]))
         self.assertFalse(status.omoi_questions([]))
 
+
+    def test_live_uses_the_published_specification(self):
+        for spec, version, enabled, expected in [
+            ("4", 4, True, "operational"), ("6", 6, True, "operational"),
+            ("6", 4, True, "degraded"), ("6", "6", True, "degraded"),
+            ("6", 6, False, "degraded"), ("0", 0, True, "degraded"),
+            ("6;\nexport const LIVE_PROTOCOL = 6", 6, True, "degraded"),
+        ]:
+            def probe(url, media, check, *args):
+                body = (f"export const LIVE_PROTOCOL = {spec};" if url.endswith(".mjs") else
+                        json.dumps({"liveProtocol": version, "turnstileEnabled": enabled}))
+                return "operational" if check(body.encode()) else "degraded"
+            with patch.object(status, "probe", side_effect=probe):
+                self.assertEqual(status.series_live(), expected)
+
+    def test_independent_publications(self):
+        series = {key: {"status": "published", "questionFile": key + ".json"}
+                  for key in ("couples", "us", "adults", "self-care")}
+        teacher = b"purpose=live"
+
+        def probe(url, media, check, *args):
+            if url.endswith("teacher-dashboard.html"):
+                ok = check(teacher)
+            elif url.endswith("series-manifest.json"):
+                ok = check(json.dumps({"schemaVersion": 1, "series": series}).encode())
+            elif url.endswith("/health/lessons"):
+                ok = check(b'{"ok":false}')
+            else:
+                ok = True
+            return "operational" if ok else "degraded"
+
+        with patch.object(status, "probe", side_effect=probe), patch.object(status, "sleep"):
+            start = status.OMOI_31_START
+            self.assertEqual(len(status.snapshot(now=start - timedelta(seconds=1))["checks"]), 30)
+            self.assertEqual(len(status.snapshot(now=start)["checks"]), 34)
+            teacher += b" shared-lessons.js school/library/ classroom=1"
+            series["teens"] = {"status": "published", "storyFile": "teens/stories.mjs"}
+            active = status.snapshot(now=start)
+            self.assertEqual(len(active["checks"]), 43)
+            self.assertEqual(active["checks"]["lessonStorage"], "degraded")
+            self.assertEqual(active["checks"]["omoiLive"], "operational")
+            teacher = b"purpose=live"
+            del series["teens"]
+            later = status.snapshot(active, now=start + timedelta(minutes=5))
+            self.assertEqual(later["checks"]["teacher"], "degraded")
+            self.assertEqual(later["checks"]["omoiForData"], "degraded")
+            self.assertIn("teens", later["checks"])
+            self.assertIn("lessonStorage", later["checks"])
 
     def test_history_is_bounded_and_only_preserves_public_verdicts(self):
         now = 1800000000
