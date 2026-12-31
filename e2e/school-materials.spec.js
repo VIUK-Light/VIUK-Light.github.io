@@ -21,7 +21,7 @@ test('all three school PDFs open and download directly without registration', as
       has: page.getByRole('heading', { name: title, exact: true }),
     });
     const url = 'assets/omoi/v3.1/pdf/' + file;
-    const coverUrl = url.replace('.pdf', '.webp?v=5');
+    const coverUrl = url.replace('.pdf', '.webp?v=6');
     await expect(item.locator('img')).toHaveAttribute('src', coverUrl);
     const image = await request.get('/' + coverUrl, { maxRedirects: 0 });
     expect(image.status()).toBe(200);
