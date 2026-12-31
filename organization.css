@@ -94,6 +94,10 @@
 .org-screens figcaption { margin-top: 20px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 
 /* Omoi is measured and navy. */
+.org-adoption { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.org-adoption h3 { font-size: 22px; }
+.org-adoption p { margin-block: 10px; font-size: 16px; line-height: 1.9; }
+.org-adoption a { color: var(--tone); }
 .org-product--omoi { --tone: #174c7d; --tone-ink: #fff; }
 .org-product--omoi h2 { font-size: clamp(76px, 8.4vw, 120px); line-height: 1; letter-spacing: -.07em; }
 .org-product--omoi .org-screens > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }

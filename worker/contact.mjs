@@ -1,6 +1,7 @@
 const ORIGIN = 'https://viuk-light.org';
 const MAX_BYTES = 20 * 1024;
-const SERVICES = ['Omoi', 'Omoi School', 'Omoi Kids', 'Omoi for Series', 'その他'];
+const OMOI_SERVICES = ['Omoi', 'Omoi School', 'Omoi Kids'];
+const SERVICES = [...OMOI_SERVICES, 'Omoi for Series', 'その他'];
 const SETTINGS = ['小学校', '中学校', '高等学校', '大学・専門学校など', 'その他の教育機関', '地域・団体など'];
 const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$/;
 
@@ -38,7 +39,8 @@ function valid(data) {
   const keys = ['kind', 'message', 'email', 'token'];
   if (data.kind === 'report') {
     if (!SERVICES.includes(data.service) || !SETTINGS.includes(data.setting)) return false;
-    if (typeof data.consult !== 'boolean' || (data.consult && !email)) return false;
+    if (typeof data.consult !== 'boolean') return false;
+    if (data.consult && (!email || !OMOI_SERVICES.includes(data.service))) return false;
     keys.push('service', 'setting', 'consult');
   }
   return Object.keys(data).every(key => keys.includes(key));

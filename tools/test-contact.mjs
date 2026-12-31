@@ -66,6 +66,15 @@ test('private reports distinguish permission to contact from permission to publi
   assert.equal(sent.length, 2);
 });
 
+test('reports outside Omoi are private and cannot request publication contact', async t => {
+  const { submit, sent } = setup(t);
+  for (const service of ['Omoi for Series', 'その他']) {
+    assert.equal((await submit({ ...report, service })).status, 200);
+    assert.equal((await submit({ ...report, service, consult: true, email: 'class@example.org' })).status, 400);
+  }
+  assert.equal(sent.length, 2);
+});
+
 test('invalid, oversized and unexpected fields do not reach Turnstile or mail', async t => {
   const { submit, verify, sent } = setup(t);
   for (const invalid of [

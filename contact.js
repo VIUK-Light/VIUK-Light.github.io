@@ -11,16 +11,18 @@
   function updateFields() {
     const report = kind.value === 'report';
     reportFields.disabled = reportFields.hidden = !report;
-    document.getElementById('consultation').hidden = !report;
-    consult.disabled = !report;
-    email.required = report && consult.checked;
+    const canConsult = report && ['Omoi', 'Omoi School', 'Omoi Kids'].includes(service.value);
+    document.getElementById('consultation').hidden = !canConsult;
+    consult.disabled = !canConsult;
+    if (!canConsult) consult.checked = false;
+    email.required = consult.checked;
     document.getElementById('email-note').textContent = email.required
       ? '必須・掲載のご相談に使います' : '任意・返信を希望する方はご記入ください';
     document.getElementById('message-label').textContent = report ? '授業や活動での使い方' : 'お問い合わせ内容';
     message.placeholder = report
       ? 'どんな場面で、どのように使いましたか？' : 'ご質問や感想、不具合の状況などをお書きください。';
     document.getElementById('message-tip').textContent = report
-      ? '学校・団体名、児童・生徒の氏名や回答、ルームコードは書かないでください。'
+      ? '利用報告は非公開です。学校・団体名、児童・生徒の氏名や回答、ルームコードは書かないでください。'
       : '個人を特定できる情報や、ゲームでの回答、ルームコードは書かないでください。';
     button.textContent = report ? '利用報告を送る' : '送信する';
   }

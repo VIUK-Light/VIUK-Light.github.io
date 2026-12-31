@@ -34,14 +34,18 @@ async function setup(page, statuses = [200]) {
 test('open a private school report and request contact separately', async ({ page }) => {
   const requests = await setup(page);
   await page.goto('/projects.html#adoption');
-  await page.getByRole('link', { name: '利用報告を送る' }).click();
+  const adoption = page.locator('#omoi #adoption');
+  await expect(adoption.getByRole('heading', { name: '導入実績' })).toBeVisible();
+  await expect(adoption).not.toContainText('Omoi for Series');
+  await expect(page.locator('#omoi-for')).not.toContainText('導入実績');
+  await adoption.getByRole('link', { name: '利用報告を送る' }).click();
   await expect(page.getByRole('radio', { name: '学校・団体の利用報告' })).toBeChecked();
   const consult = page.getByRole('checkbox', { name: /掲載について/ });
   const email = page.getByLabel(/返信先メールアドレス/);
   const send = page.getByRole('button', { name: '利用報告を送る' });
+  await page.getByRole('combobox', { name: /利用したサービス/ }).selectOption({ label: 'Omoi School' });
   await expect(consult).not.toBeChecked();
   await expect(email).not.toHaveAttribute('required');
-  await page.getByRole('combobox', { name: /利用したサービス/ }).selectOption({ label: 'Omoi School' });
   await page.getByRole('combobox', { name: /学校・団体の種類/ }).selectOption({ label: '中学校' });
   await page.locator('#message').fill('授業で使いました。');
   await consult.check();
@@ -55,9 +59,29 @@ test('open a private school report and request contact separately', async ({ pag
     kind: 'report', service: 'Omoi School', setting: '中学校', consult: true,
     email: 'teacher@example.org', message: '授業で使いました。', token: 'test-token',
   }]);
-  await expect(consult).not.toBeChecked();
+  await expect(consult).toBeHidden();
   await expect(email).toHaveValue('');
   await expect(email).not.toHaveAttribute('required');
+});
+
+test('only Omoi reports offer contact about publication', async ({ page }) => {
+  const requests = await setup(page);
+  await page.goto('/contact.html?type=report#form');
+  const service = page.locator('#service');
+  const consult = page.locator('[name="consult"]');
+  for (const [eligible, other] of [['Omoi', 'その他'], ['Omoi Kids', 'Omoi for Series']]) {
+    await service.selectOption(eligible);
+    await consult.check();
+    await service.selectOption(other);
+    await expect(consult).toBeHidden();
+    await expect(consult).not.toBeChecked();
+    await expect(page.locator('#email-address')).not.toHaveAttribute('required');
+  }
+  await page.locator('#setting').selectOption('中学校');
+  await page.locator('#message').fill('活動で使いました。');
+  await page.getByRole('button', { name: '利用報告を送る' }).click();
+  await expect(page.getByRole('status')).toContainText('利用報告を受け付けました');
+  expect(requests[0]).toMatchObject({ service: 'Omoi for Series', consult: false });
 });
 
 test('ordinary inquiries exclude report fields and preserve drafts when delivery fails', async ({ page }) => {

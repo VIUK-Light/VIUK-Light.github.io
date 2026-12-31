@@ -47,7 +47,7 @@ python3 tools/sync-omoi-data.py --check
 
 ## お問い合わせと利用報告
 
-`contact.html` では一般のお問い合わせ、`contact.html?type=report#form` では学校・団体の利用報告を受け付けます。報告は非公開です。「掲載の相談　連絡可」の場合だけ掲載について連絡し、紹介文と掲載名（匿名を含む）への許可をメールで確認してから、`projects.html#adoption` に許可済みの内容を追加します。報告メールや連絡先はリポジトリやIssueに載せません。
+`contact.html` では一般のお問い合わせ、`contact.html?type=report#form` では学校・団体の利用報告を受け付けます。報告は非公開です。導入実績はOmoi（Omoi School、Omoi Kidsを含む）のみが対象です。「掲載の相談　連絡可」の場合だけ掲載について連絡し、紹介文と掲載名（匿名を含む）への許可をメールで確認してから、`projects.html#adoption` に許可済みの内容を追加します。報告メールや連絡先はリポジトリやIssueに載せません。
 
 送信処理は `worker/contact.mjs` をモジュール形式で Worker `viuk-light-contact` に個別にデプロイします。GitHub Pagesへの反映だけではWorkerは更新されません。
 
