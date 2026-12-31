@@ -234,6 +234,7 @@ test('the overview, update and five series have native landscape films without s
     await expect(page.locator('[href*="9x16"], [src*="9x16"]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     if (key === 'series') {
+      await expect(page.locator('#intro-title')).toHaveText('5つのシリーズ');
       for (const [linkedPath, linkedKey] of films.slice(1)) {
         const from = linkedKey === 'update' ? '#intro-video' : '#for-series-' + linkedKey;
         await expect(page.locator(from + ' a[href="' + linkedPath + '#intro-video"]')).toBeVisible();
@@ -270,11 +271,11 @@ test('Teens has six illustrated stories and connects the gallery, reading guide 
   await page.locator('.home-product-media-gallery--omoi-for a[href$="#for-series-teens"]').click();
   await expect(page.locator('.chapter-nav [aria-current="location"]')).toHaveText('Teens');
   const introduction = page.locator('#for-series-teens .lead');
-  await expect(introduction).toContainText('「知らなかった」を、');
-  await expect(introduction).toContainText('経験する前に経験できるサービス。');
+  const lead = '全ての中高生へ、君たちが関係する社会問題について考えない？';
+  await expect(introduction).toHaveText(lead);
   await page.getByRole('link', { name: 'Teensで考えること' }).click();
   await expect(page.locator('h1')).toHaveText('Omoi for Teens');
-  await expect(page.locator('.chapter-cover .lead')).toContainText('経験する前に経験できるサービス。');
+  await expect(page.locator('.chapter-cover .lead')).toHaveText(lead);
   await page.getByRole('link', { name: '6つのテーマを見る' }).click();
   const summaries = page.locator('#stories summary');
   await expect(summaries).toHaveCount(6);
@@ -304,6 +305,24 @@ test('Teens has six illustrated stories and connects the gallery, reading guide 
   await expect(background.getByRole('link', { name: /児童ポルノの提供/ })).toHaveAttribute('href', /^https:\/\/www\.police\.pref\.kanagawa\.jp\//);
   await expect(background).toContainText('何かが起きる前に');
   await expect(background.getByRole('link', { name: 'Omoi' })).toHaveAttribute('href', 'omoi-details.html#what');
+});
+
+test('Teens keeps the reading guide under its headings and links directly to help', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/omoi-for-teens.html');
+  await expect(page.getByRole('link', { name: '相談先を見る' }))
+    .toHaveAttribute('href', 'https://omoi-for.viuk-light.org/teens/howto.html#support-contacts');
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const id of ['background', 'how-to-use', 'before-use']) {
+      const section = page.locator('#' + id);
+      const title = await section.locator('h2').boundingBox();
+      const body = await section.locator('p').first().boundingBox();
+      expect(body.x).toBeCloseTo(title.x, 0);
+      expect(body.y).toBeGreaterThanOrEqual(title.y + title.height);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
 });
 
 test('students can find Teens by social issue and open a related story on mobile', async ({ page }) => {

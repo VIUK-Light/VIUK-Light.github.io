@@ -20,6 +20,8 @@
 
 特記のない画像は [Omoi-for-Series の 2585d68](https://github.com/VIUK-Light/Omoi-for-Series/tree/2585d682808794a8cf922ad86579e738845a4e04) を使用しました。PNGとSVGは加工していません。
 
+`voices.svg` は、[アプリのホーム](https://github.com/VIUK-Light/Omoi-for-Series/blob/v3.1/index.html)の2つの吹き出し（`art-voice` と `art-reply`）を1枚の静止画にまとめたものです。
+
 ## ローカルで撮影した画面
 
 Chromiumで幅390pxの画面を使って撮影しました。
