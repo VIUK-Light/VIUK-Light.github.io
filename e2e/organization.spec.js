@@ -4,17 +4,17 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const pages = [
-  ['about.html', 'オモイ'],
+  ['about.html', 'オモイ', 'VIUK-Lightのオモイ'],
   ['projects.html', 'プロジェクト'],
   ['contact.html', 'お問い合わせ'],
   ['contribute.html', '参加する'],
 ];
 const layouts = [...pages, ['principles.html', '大切にしていること']];
 
-test('each organization page is titled with its name in the menu', async ({ page }) => {
-  for (const [url, name] of pages) {
+test('organization headings, page titles and current menu labels match the site copy', async ({ page }) => {
+  for (const [url, name, heading = name] of pages) {
     await page.goto(`/${url}`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
     await expect(page).toHaveTitle(new RegExp(`^${name}`));
     const current = page.getByRole('navigation', { name: 'メインナビゲーション' }).locator('[aria-current="page"]');
     await expect(current).toHaveText(name);
