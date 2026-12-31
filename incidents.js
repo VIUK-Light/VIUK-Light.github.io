@@ -19,6 +19,7 @@
     us: 'Us',
     adults: 'Adults',
     selfCare: 'Self-Care',
+    teens: 'Teens',
   };
   function affectedProducts(ids) {
     const series = ids.filter((id) => Object.hasOwn(seriesNames, id)).map((id) => seriesNames[id]);

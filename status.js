@@ -35,6 +35,18 @@
     school: '学校・若者向けの問い選択画面',
     teacher: '授業モード · 教師用準備画面',
     preview: '授業モード · セット確認画面',
+    kids: 'Omoi Kids · トップページ',
+    kidsCards: 'Omoi Kids · カードデータ',
+    schoolHome: 'Omoi School · トップページ',
+    kidsSchool: 'Omoi Kids for school · 授業画面',
+    lessonLibrary: '授業準備 · テンプレート画面',
+    lessonTemplates: '授業準備 · テンプレートデータ',
+    lessonCards: '授業準備 · 問いの編集機能',
+    lessonEditor: '授業準備 · セット編集画面の配信',
+    lessonDecks: '授業準備 · 端末への保存機能',
+    sharedLessons: '授業準備 · 共有リンク・QRコードの発行機能',
+    lessonStorage: '授業準備 · 共有先ストレージの接続',
+    kidsPreparation: '授業準備 · Kids の授業準備機能',
     entry: 'Omoi Live · 入室画面',
     room: '対話モード · ルーム画面の配信',
     dashboard: '授業モード · 進行画面の配信',
@@ -51,6 +63,7 @@
     usEveryone: 'Us · みんな向け質問データ',
     adults: 'Adults · 質問データ',
     selfCare: 'Self-Care · 質問データ',
+    teens: 'Teens · トップページ・物語データ',
   };
   const seriesCommon = ['omoiFor', 'omoiForData', 'omoiForLive'];
   const official = ['website', '公式サイト', ['website']];
@@ -91,7 +104,35 @@
     ['series', 'Omoi for Series', seriesCommon],
     official,
   ];
+  // Columns are reserved before launch. Only actual samples activate new checks.
+  const additions = {
+    omoi: [
+      'kids', 'kidsCards', 'schoolHome', 'kidsSchool',
+      'lessonLibrary', 'lessonTemplates', 'lessonCards', 'lessonEditor',
+      'lessonDecks', 'sharedLessons', 'lessonStorage', 'kidsPreparation',
+    ],
+    series: ['teens'],
+  };
+  const firstSample = new Map();
   let groups = products;
+  function activeProducts(data, at) {
+    firstSample.clear();
+    if (data.schemaVersion === 1) return legacy;
+    return products.map(([id, name, keys]) => {
+      const active = [...keys];
+      for (const key of additions[id] || []) {
+        let first = Object.hasOwn(data.checks, key) ? at : Infinity;
+        for (const [time, values] of observations) {
+          const code = verdict(values, key);
+          if (code === '+' || code === '-') first = Math.min(first, time);
+        }
+        if (!Number.isFinite(first)) continue;
+        firstSample.set(key, first);
+        active.push(key);
+      }
+      return [id, name, active];
+    });
+  }
   let days = 1;
   let picked = null;
   let observations = [];
@@ -227,7 +268,8 @@
             seen = true;
           }
         }
-        if (!seen) missing = true;
+        // A product was complete before a new check started. Its own empty bars stay gray.
+        if (!seen && (keys.length === 1 || !firstSample.has(k) || at >= firstSample.get(k))) missing = true;
       });
       const color = fail ? (pass ? 'partial' : 'degraded') : missing ? 'unknown' : 'operational';
       return { at, pass, fail, color };
@@ -319,7 +361,10 @@
   function updateExpand() {
     $('#expand').textContent = groups.every(([id]) => expanded.has(id)) ? 'すべて閉じる' : 'すべて開く';
   }
-  function product([id, name, keys], buckets, readings) {
+  function product([id, name, allKeys], buckets, readings) {
+    const keys = readings === current ? allKeys : allKeys.filter(
+      (key) => !firstSample.has(key) || firstSample.get(key) < buckets[0].at + day,
+    );
     const product = element('div', 'product');
     const line = element('div', 'product-row');
     const toggle = element('button', 'product-name');
@@ -355,9 +400,14 @@
       us: 'Us',
       adults: 'Adults',
       selfCare: 'Self-Care',
+      kids: 'Omoi Kids',
+      schoolHome: 'Omoi School',
+      kidsSchool: 'Omoi Kids for school',
+      lessonLibrary: '授業準備',
+      teens: 'Teens',
     };
     for (const key of keys) {
-      if (groups === products && headings[key])
+      if (groups !== legacy && headings[key])
         details.append(element('h3', 'category', headings[key]));
       const row = element('div', 'component');
       // Keep the full name in the incident log, where the section heading is absent.
@@ -468,21 +518,12 @@
         Array.isArray(data.checks)
       )
         throw Error();
-      groups = data.schemaVersion === 2 ? products : legacy;
 
       $('#status-timestamp').hidden = false;
       $('#status-checked-at').dateTime = data.checkedAt;
       $('#status-checked-at').textContent = lastChecked.format(at);
       durations = data.elapsedMs || {};
       faults = data.faults || {};
-      current = {};
-      const latest = {};
-      for (const key of keysFor()) {
-        const value = data.checks[key];
-        current[key] = typeof value === 'string' && Object.hasOwn(labels, value) ? value : 'unknown';
-        if (value === 'operational' || value === 'degraded')
-          latest[key] = value === 'operational' ? '+' : '-';
-      }
       observations = [];
       resolved = data.resolved ?? {};
       columns = Array.isArray(data.columns) ? Object.fromEntries(data.columns.map((key, i) => [key, i])) : {};
@@ -493,6 +534,15 @@
           if (typeof values === 'object' || (typeof values === 'string' && Array.isArray(data.columns)))
             observations.push([row[0] * 1000, values]);
         }
+      groups = activeProducts(data, at);
+      current = {};
+      const latest = {};
+      for (const key of keysFor()) {
+        const value = data.checks[key];
+        current[key] = typeof value === 'string' && Object.hasOwn(labels, value) ? value : 'unknown';
+        if (value === 'operational' || value === 'degraded')
+          latest[key] = value === 'operational' ? '+' : '-';
+      }
       observations.push([at, latest]);
       clearTimeout(expiry);
       const expire = () => unknown('最新の稼働状況を確認できません。');
