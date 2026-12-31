@@ -18,6 +18,8 @@ test('home and projects link to the Omoi film and Kids cards', async ({ page }) 
   for (const [url, section] of [['/', '.home-product-row--omoi'], ['/projects.html', '#omoi']]) {
     await page.goto(url);
     const product = page.locator(section);
+    const series = page.locator(url === '/' ? '.home-product-row--omoi-for' : '#omoi-for');
+    await expect(series.getByRole('link', { name: '紹介動画' })).toHaveAttribute('href', 'omoi-for.html#intro-video');
     await expect(product).toContainText('Omoi は無償で提供しています。');
     await expect(product.getByRole('link', { name: '製品紹介' })).toHaveAttribute('href', 'omoi.html');
     await expect(product.getByRole('link', { name: '紹介動画' })).toHaveAttribute('href', 'omoi.html#intro-video');

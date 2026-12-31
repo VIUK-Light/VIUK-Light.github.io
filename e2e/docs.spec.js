@@ -59,7 +59,7 @@ test('Series history lists dated releases and distinguishes the three-category t
   await expect(entries.first()).toContainText('おしゃべり時計');
   await expect(entries.nth(1)).toContainText('恋の相談室');
   await expect(entries.nth(2)).toContainText('この設定で遊ぶ');
-  const snapshot = '150e876687386cb7de01f34cf933dc5808a106fc';
+  const snapshot = '7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151';
   await expect(entries.first().locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.3...' + snapshot);
   await expect(entries.nth(1).locator('a[href*="/compare/"]')).toHaveAttribute('href', base + 'compare/v3.0.2...v3.0.3');
   for (const [i, [version, date]] of releases.entries()) {
@@ -427,8 +427,15 @@ test('major releases link announcements, illustrated features and detailed histo
   for (const product of ['omoi', 'omoi-for']) {
     await page.goto('/news.html#20270101-' + product + '-v31');
     const feature = 'news-' + product + '-v31.html';
+    if (product === 'omoi-for') {
+      await expect(page.locator('article:target').getByRole('link', { name: '新機能を動画で見る' }))
+        .toHaveAttribute('href', feature + '#intro-video');
+    }
     await page.locator('article:target a[href="' + feature + '"]').click();
-    await expect(page.locator('article time')).toHaveAttribute('datetime', '2027-01-01');
+    await expect(page.locator('article .org-breadcrumb time')).toHaveAttribute('datetime', '2027-01-01');
+    if (product === 'omoi-for') {
+      await expect(page.locator('#intro-video time')).toHaveAttribute('datetime', 'PT139S');
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     const images = page.locator('article figure img');
     await expect(images.first()).toBeVisible();

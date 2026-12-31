@@ -202,60 +202,96 @@ test('the product and guides describe the v3.1 line-up outside the version histo
   }
 });
 
-test('the product page shows the one-minute film and the news story shows the two-minute film', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 780 });
-  for (const [path, suffix, duration] of [
-    ['/omoi-for.html', '', '1分'],
-    ['/news-omoi-for-v3.html', '-120s', '2分'],
-  ]) {
-    await page.goto(path + '#intro-video');
-    const film = page.locator('.release-film');
+test('the overview, update and five series have native landscape films without scripts', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 760 } });
+  const films = [
+    ['omoi-for.html', 'series', 'Series', '4分14秒'],
+    ['news-omoi-for-v31.html', 'update', 'Series v3.1', '2分19秒'],
+    ['omoi-for-couples.html', 'couples', 'Couples', '約1分21秒'],
+    ['omoi-for-us.html', 'us', 'Us', '約1分22秒'],
+    ['omoi-for-adults.html', 'adults', 'Adults', '約1分32秒'],
+    ['omoi-for-self-care.html', 'self-care', 'Self-Care', '約54秒'],
+    ['omoi-for-teens.html', 'teens', 'Teens', '約1分31秒'],
+  ];
+  for (const [path, key, name, duration] of films) {
+    await page.goto('/' + path + '#intro-video');
+    const film = page.locator('#intro-video .release-film');
     const video = film.locator('video');
-    const base = 'assets/omoi-for/v3/omoi-for-v3' + suffix;
-    await expect(video).toHaveCount(1);
+    const base = 'assets/omoi-for/v3.1/films/' + key + '-16x9';
+    await expect(page.locator('video')).toHaveCount(1);
     await expect(film.locator('button, .film-versions')).toHaveCount(0);
-    await expect(film).not.toContainText('動画の長さ');
-    await expect(video).toHaveAccessibleName('Omoi for Series v3 紹介動画（' + duration + '）');
+    await expect(video).toBeInViewport();
+    await expect(video).toHaveAccessibleName('Omoi for ' + name + ' 紹介動画（' + duration + '）');
+    await expect(video).toHaveAccessibleDescription(/.+/);
     await expect(video).toHaveAttribute('preload', 'none');
-    await expect(video).toHaveAttribute('poster', base + '-poster.webp');
-    const url = await video.getAttribute('src');
-    expect(url.split('?')[0]).toBe(base + '.mp4');
-    await expect(video.locator('a')).toHaveAttribute('href', url);
+    await expect(video).toHaveAttribute('src', base + '.mp4');
+    await expect(video).toHaveAttribute('poster', base + '.webp');
+    await expect(video.locator('a')).toHaveAttribute('href', base + '.mp4');
     expect(await video.evaluate(el => el.controls && el.playsInline && el.paused && !el.autoplay)).toBe(true);
-    await expect(film.getByText('AIを活用しています（GPT-6.3astra）', { exact: true })).toBeVisible();
-    await expect(film.getByText('動画の内容を読む')).toHaveCount(0);
+    const box = await video.boundingBox();
+    expect(box.width / box.height).toBeCloseTo(16 / 9, 2);
+    await expect(film.locator('.film-note')).toContainText('AI');
+    await expect(page.locator('[href*="9x16"], [src*="9x16"]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    if (key === 'series') {
+      for (const [linkedPath, linkedKey] of films.slice(1)) {
+        const from = linkedKey === 'update' ? '#intro-video' : '#for-series-' + linkedKey;
+        await expect(page.locator(from + ' a[href="' + linkedPath + '#intro-video"]')).toBeVisible();
+      }
+    }
   }
+  await page.close();
 });
 
-test('Teens has eight illustrated stories and connects the gallery, reading guide and app', async ({ page }) => {
+test('the historical v3 news keeps the two-minute film', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/news-omoi-for-v3.html#intro-video');
+  const film = page.locator('#intro-video');
+  const video = film.locator('video');
+  const base = 'assets/omoi-for/v3/omoi-for-v3-120s';
+  await expect(video).toHaveCount(1);
+  await expect(film.locator('button, .film-versions')).toHaveCount(0);
+  await expect(film).not.toContainText('動画の長さ');
+  await expect(video).toHaveAccessibleName('Omoi for Series v3 紹介動画（2分）');
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveAttribute('poster', base + '-poster.webp');
+  await expect(video).toHaveAttribute('src', base + '.mp4');
+  await expect(video.locator('a')).toHaveAttribute('href', base + '.mp4');
+  expect(await video.evaluate(el => el.controls && el.playsInline && el.paused && !el.autoplay)).toBe(true);
+  await expect(film.getByText('AIを活用しています（GPT-6.3astra）', { exact: true })).toBeVisible();
+  await expect(film.getByText('動画の内容を読む')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('Teens has six illustrated stories and connects the gallery, reading guide and app', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.locator('.home-product-media-gallery--omoi-for a[href$="#for-series-teens"]').click();
   await expect(page.locator('.chapter-nav [aria-current="location"]')).toHaveText('Teens');
   const introduction = page.locator('#for-series-teens .lead');
-  await expect(introduction).toContainText('すべての中高生へ');
-  await expect(introduction).toContainText('社会問題');
+  await expect(introduction).toContainText('「知らなかった」を、');
+  await expect(introduction).toContainText('経験する前に経験できるサービス。');
   await page.getByRole('link', { name: 'Teensで考えること' }).click();
   await expect(page.locator('h1')).toHaveText('Omoi for Teens');
-  await expect(page.locator('.chapter-cover .lead')).toContainText('社会問題');
-  await page.getByRole('link', { name: '8つのテーマを見る' }).click();
+  await expect(page.locator('.chapter-cover .lead')).toContainText('経験する前に経験できるサービス。');
+  await page.getByRole('link', { name: '6つのテーマを見る' }).click();
   const summaries = page.locator('#stories summary');
-  await expect(summaries).toHaveCount(8);
-  await expect(summaries.nth(6)).toContainText('不登校');
-  await expect(summaries.nth(7)).toContainText('ヤングケアラー');
+  await expect(summaries).toHaveCount(6);
+  await expect(summaries).toContainText([
+    '七か月記念日', '今日、電話できない', '圭にだけ', 'そこ、分かるんだ', '土曜、空いてる？', 'ほんとにもらえた',
+  ]);
   for (const summary of await summaries.all()) {
     await summary.click();
     await expect.poll(() => summary.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
     await expect(summary.locator('..').locator('p')).toBeVisible();
   }
   await page.goto('/omoi-for-teens.html#story-2');
-  await expect(page.locator('#story-2 p')).toContainText('ミナにしか頼めない');
+  await expect(page.locator('#story-2 p')).toContainText('ごめん、今日電話できない');
   await expect(page.locator('#story-2 p')).toBeInViewport();
   await page.getByRole('link', { name: '視点の切り替えと振り返り方' }).click();
   await expect(page.locator('#viewpoints')).toBeInViewport();
-  await expect(page.locator('.docs-article')).toContainText('ふたりが見ていた景色');
+  await expect(page.locator('.docs-article')).toContainText('陸の視点で、七か月記念日まで読む');
   await expect(page.locator('.docs-article')).toContainText('一週間後を読む');
   await expect(page.locator('.docs-article')).toContainText('最初の選択に戻る');
   await expect(page.locator('.docs-hero-actions a').first()).toHaveAttribute('href', 'https://omoi-for.viuk-light.org/teens/');
@@ -277,16 +313,16 @@ test('students can find Teens by social issue and open a related story on mobile
   await page.getByText('Omoi for Seriesの目次', { exact: true }).click();
   const search = page.getByLabel('目次を検索');
   const teens = page.locator('[data-doc-link][href="omoi-for-teens-guide.html"]');
-  for (const query of ['中高生 社会問題', 'ヤングケアラー']) {
+  for (const query of ['中高生 社会問題', '寝落ち通話', 'お金配り']) {
     await search.fill(query);
     await expect(teens).toBeVisible();
   }
   await teens.click();
   await expect(page.locator('h1')).toHaveText('Teensの読み方');
-  await page.getByRole('link', { name: '8つのテーマを見る' }).click();
-  await page.locator('#story-8 summary').click();
-  await expect(page.locator('#story-8 p')).toContainText('妹のお迎え');
-  await expect(page.locator('#story-8 p')).toBeVisible();
+  await page.getByRole('link', { name: '6つのテーマを見る' }).click();
+  await page.locator('#story-6 summary').click();
+  await expect(page.locator('#story-6 p')).toContainText('明細とDM');
+  await expect(page.locator('#story-6 p')).toBeVisible();
 });
 
 test('clock trial scores the time left and can be retried after the deadline', async ({ page }) => {

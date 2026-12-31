@@ -67,7 +67,7 @@
               <a data-doc-link="" data-doc-keywords="家族 友だち 友達 友人 ファミリー" href="omoi-for-us-guide.html">Us</a>
               <a data-doc-link="" data-doc-keywords="アダルツ 同意" href="omoi-for-adults-guide.html">Adults（大人向け）</a>
               <a data-doc-link="" data-doc-keywords="ひとり セルフケア 一人" href="omoi-for-self-care-guide.html">Self-Care</a>
-              <a data-doc-link="" data-doc-keywords="ティーンズ 10代 中高生 中学生 高校生 社会問題 犯罪 SNS 不登校 ヤングケアラー 物語 選択肢 相談先" href="omoi-for-teens-guide.html">Teens</a>
+              <a data-doc-link="" data-doc-keywords="ティーンズ 10代 中高生 中学生 高校生 社会問題 犯罪 SNS 裏アカ 寝落ち通話 動画の拡散 写真加工 闇バイト お金配り 詐欺 物語 選択肢 相談先" href="omoi-for-teens-guide.html">Teens</a>
             </div>
             <details class="docs-group" data-doc-group="">
               <summary class="docs-group-label">機能から探す</summary>
@@ -144,14 +144,14 @@
               <h2 id="section-2">ファイルとURL</h2>
               <table class="spec-table">
                 <tbody>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/shared/app.js">shared/app.js</a></th><td>Couples、Adults、Self-Careの設定と端末上のカードを扱います。表示する面は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/shared/question-card.mjs">共通カード</a>で切り替えます。</td></tr>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/us/menu.mjs">us/menu.mjs</a></th><td>Usの5つのゲームの一覧です。1台の「なんて答える？」は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/us/game-engine.mjs">ゲーム進行</a>で主役と予想の状態を管理します。</td></tr>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/teens/teens.mjs">teens/teens.mjs</a></th><td>物語を表示し、選択肢や視点の切り替えを扱います。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/teens/stories.mjs">全8話</a>は質問カードと別に管理します。</td></tr>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/print/decks.mjs">print/decks.mjs</a></th><td>印刷できるシリーズ、カードの種類、用紙1枚あたりの件数を指定します。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/tools/build-print.mjs">PDFの生成処理</a>はカードの版と差分を管理します。</td></tr>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/us/us-online.mjs">us/us-online.mjs</a></th><td><code>/us/</code> のLiveと <code>/online/</code> に共通する部屋の画面です。招待ページから6文字のコードを引き継ぎます。</td></tr>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/shared/live-api.mjs">shared/live-api.mjs</a></th><td>公式サイトと開発環境の接続先を選び、APIが返す <code>liveProtocol</code> と<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/shared/live-spec.mjs">通信仕様</a>の値を照合します。</td></tr>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/worker.js">src/worker.js</a></th><td>Workerの入口です。一般のリクエストは <code>src/index.js</code> に渡し、入室と同期の監視には専用の <code>LiveHealth</code> を使います。</td></tr>
-                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/index.js">src/index.js</a>・<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/room.js">src/room.js</a></th><td><code>/api/</code> のリクエストと <code>/ws/</code> の接続を処理し、部屋の状態を保存・更新します。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/shared/app.js">shared/app.js</a></th><td>Couples、Adults、Self-Careの設定と端末上のカードを扱います。表示する面は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/shared/question-card.mjs">共通カード</a>で切り替えます。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/us/menu.mjs">us/menu.mjs</a></th><td>Usの5つのゲームの一覧です。1台の「なんて答える？」は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/us/game-engine.mjs">ゲーム進行</a>で主役と予想の状態を管理します。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/teens/teens.mjs">teens/teens.mjs</a></th><td>物語を表示し、選択肢や視点の切り替えを扱います。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/teens/stories.mjs">全6話</a>は質問カードと別に管理します。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/print/decks.mjs">print/decks.mjs</a></th><td>印刷できるシリーズ、カードの種類、用紙1枚あたりの件数を指定します。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/tools/build-print.mjs">PDFの生成処理</a>はカードの版と差分を管理します。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/us/us-online.mjs">us/us-online.mjs</a></th><td><code>/us/</code> のLiveと <code>/online/</code> に共通する部屋の画面です。招待ページから6文字のコードを引き継ぎます。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/shared/live-api.mjs">shared/live-api.mjs</a></th><td>公式サイトと開発環境の接続先を選び、APIが返す <code>liveProtocol</code> と<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/shared/live-spec.mjs">通信仕様</a>の値を照合します。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/worker.js">src/worker.js</a></th><td>Workerの入口です。一般のリクエストは <code>src/index.js</code> に渡し、入室と同期の監視には専用の <code>LiveHealth</code> を使います。</td></tr>
+                  <tr><th scope="row"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/index.js">src/index.js</a>・<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/room.js">src/room.js</a></th><td><code>/api/</code> のリクエストと <code>/ws/</code> の接続を処理し、部屋の状態を保存・更新します。</td></tr>
                 </tbody>
               </table>
               <p>質問ファイル、追加の問い、改稿元のIDの対応は<a href="omoi-for-data.html">データ構造</a>にまとめています。</p>
@@ -159,9 +159,9 @@
             <section>
               <h2 id="section-3">質問やお題の選び方</h2>
               <h3>カード</h3>
-              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/shared/question-engine.mjs">質問選択の処理</a>はレベルや設定で候補を絞り、未使用のIDを優先します。1台で遊ぶときは、選んだ範囲を一巡すると終了します。「恋の相談室」は深掘りに固定されます。</p>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/shared/question-engine.mjs">質問選択の処理</a>はレベルや設定で候補を絞り、未使用のIDを優先します。1台で遊ぶときは、選んだ範囲を一巡すると終了します。「恋の相談室」は深掘りに固定されます。</p>
               <h3>ふたりクイズ</h3>
-              <p>問題数に合わせてテーマを分け、同じお題についてふたりに候補を5つずつ、重ならないように配ります。三択の並びは相手に出すときに入れ替えます。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/couples-quiz.mjs">出題と得点の処理</a></p>
+              <p>問題数に合わせてテーマを分け、同じお題についてふたりに候補を5つずつ、重ならないように配ります。三択の並びは相手に出すときに入れ替えます。<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/couples-quiz.mjs">出題と得点の処理</a></p>
               <h3>Us</h3>
               <p>「ひとりじめ」は5題、「ぴったり半分」は最大10題を共通の24題から重複なく選びます。「まぎれもの」は20題、「おしゃべり時計」は24題からそれぞれ5題を選びます。「なんて答える？」は1周で全員が1回ずつ主役になり、Liveでは主役にだけ候補5問を送ります。<a href="omoi-for-us-guide.html#score">端末ごとの配点と勝利条件</a></p>
             </section>
@@ -173,17 +173,17 @@
                 <li>切断後は同じタブの参加情報を使って再接続します。最後の参加またはゲーム操作から1時間で、サーバーの部屋と残った回答を削除します。</li>
               </ol>
               <p>本番設定では音声共有用のR2は無効です。開発用の録音テストは本番の提供機能に含めていません。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/couples-game.mjs">Couplesの進行</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/us-sync-game.mjs">Usの同時進行ゲーム</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/online-game.mjs">Usの予想ゲーム</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/src/adults-game.mjs">Adultsの進行</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/couples-game.mjs">Couplesの進行</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/us-sync-game.mjs">Usの同時進行ゲーム</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/online-game.mjs">Usの予想ゲーム</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/src/adults-game.mjs">Adultsの進行</a></div>
             </section>
             <section>
               <h2 id="section-4">データの確認</h2>
-              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/shared/series-manifest.json">公開設定</a>でシリーズの状態とファイルを指定し、<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/shared/content-policy.mjs">読み込み時の検査</a>で出典やレビュー状態を確認します。公開する原文と追加の問いが決まったあとで、画面幅に応じた表示文を使います。</p>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/shared/series-manifest.json">公開設定</a>でシリーズの状態とファイルを指定し、<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/shared/content-policy.mjs">読み込み時の検査</a>で出典やレビュー状態を確認します。公開する原文と追加の問いが決まったあとで、画面幅に応じた表示文を使います。</p>
               <p>ビルドや検査に成功しても、承認が必要な変更は自動で公開されません。元データと承認記録の対応を<a href="omoi-for-validation.html#data">データ検証</a>で確認します。</p>
             </section>
             <section>
               <h2 id="section-5">ソースと検証手順</h2>
-              <p>この資料の参照元は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/150e876687386cb7de01f34cf933dc5808a106fc">Omoi for Series v3.1</a>です。静的サイトとルーム用のWorkerには別々の公開手順があります。</p>
-              <div class="link-list"><a href="omoi-for-validation.html">ローカルでの起動と検証</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/README.md">公開元のREADME</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/wrangler.toml">本番設定</a><a href="omoi-for-contributing.html">改善に参加する</a></div>
+              <p>この資料の参照元は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151">Omoi for Series v3.1</a>です。静的サイトとルーム用のWorkerには別々の公開手順があります。</p>
+              <div class="link-list"><a href="omoi-for-validation.html">ローカルでの起動と検証</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/README.md">公開元のREADME</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/wrangler.toml">本番設定</a><a href="omoi-for-contributing.html">改善に参加する</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination">

@@ -10,7 +10,7 @@ VIUK-Lightは、**法人ではない独立したオープンソースの開発�
 | Project | Status | What it is | Links |
 | --- | --- | --- | --- |
 | Omoi | **v3.1** | 社会・倫理・価値観・人生について話すための質問カード。小学校低学年向けのOmoi Kidsと授業向けのOmoi Schoolも利用できます。 | [公式ページ](https://viuk-light.org/omoi.html) · [紹介動画](https://viuk-light.org/omoi.html#intro-video) · [Repository](https://github.com/VIUK-Light/Omoi) |
-| Omoi for Series | **v3.1** | ふたりで遊ぶCouples、家族や友だちと遊ぶUs、大人向けのAdults、ひとりで振り返るSelf-Care、中高生が身近な社会問題を考えるTeens | [公式ページ](https://viuk-light.org/omoi-for.html) · [Open](https://omoi-for.viuk-light.org/) |
+| Omoi for Series | **v3.1** | ふたりで遊ぶCouples、家族や友だちと遊ぶUs、大人向けのAdults、ひとりで振り返るSelf-Care、中高生が身近な社会問題を考えるTeens | [公式ページ](https://viuk-light.org/omoi-for.html) · [紹介動画](https://viuk-light.org/omoi-for.html#intro-video) · [Open](https://omoi-for.viuk-light.org/) |
 
 ## Principles
 
@@ -82,7 +82,7 @@ python3 tools/sync-omoi-data.py --check
 
 [Omoiの資料](omoi-docs.html)は2026年12月29日に[Omoi v3.1（c19bcdc）](https://github.com/VIUK-Light/Omoi/tree/c19bcdc1600479c2beb4f80996789618d244899c)と照合しました。[Omoi Kidsの使い方と全18枚](omoi-kids-guide.html)、[授業の準備](omoi-school-guide.html)、[参加者が見られる回答](omoi-live.html#audience)、[質問を報告する手順](omoi-contributing.html#section-2)、[バージョン履歴](omoi-version-history.html)を案内しています。質問の文面と補助はv3.0.3・v3.0.2と同じで、v3.1ではLevel 3・4の一部のラベルが変わりました。[Workspaceで承認した公開差分](omoi-data.html#workspace)は別に管理されます。
 
-[Omoi for Seriesの資料](omoi-for-docs.html)は2026年12月28日に[Omoi for Series v3.1](https://github.com/VIUK-Light/Omoi-for-Series/tree/150e876687386cb7de01f34cf933dc5808a106fc)と照合しました。[Teensで考える8つのテーマ](omoi-for-teens.html#stories)、[Usの5つのゲーム](omoi-for-us-guide.html)、[カードの印刷とPDF保存](omoi-for-print.html)、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[バージョン履歴](omoi-for-version-history.html)では、3カテゴリーだった最後の版 [v1.00](https://github.com/VIUK-Light/Omoi-for-Series/tree/v1.00) から [v3.0.3](https://github.com/VIUK-Light/Omoi-for-Series/releases/tag/v3.0.3) までの変更点を紹介しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
+[Omoi for Seriesの資料](omoi-for-docs.html)は2026年12月31日に[Omoi for Series v3.1](https://github.com/VIUK-Light/Omoi-for-Series/tree/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151)と照合しました。[Teensで考える6つのテーマ](omoi-for-teens.html#stories)、[Usの5つのゲーム](omoi-for-us-guide.html)、[カードの印刷とPDF保存](omoi-for-print.html)、[Omoi Liveの招待と再接続](omoi-for-live.html)、[収録数と出典](omoi-for-data.html)を掲載しています。[バージョン履歴](omoi-for-version-history.html)では、3カテゴリーだった最後の版 [v1.00](https://github.com/VIUK-Light/Omoi-for-Series/tree/v1.00) から [v3.0.3](https://github.com/VIUK-Light/Omoi-for-Series/releases/tag/v3.0.3) までの変更点を紹介しています。[質問集の絞り込み](omoi-for-question-catalog.html)と[Usの得点計算](omoi-for-us-guide.html#score)は `omoi-for-docs.js` で処理します。JavaScriptが無効でも一覧と計算例を読めます。
 
 ## Contributing
 

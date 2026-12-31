@@ -67,7 +67,7 @@
               <a data-doc-link="" data-doc-keywords="家族 友だち 友達 友人 ファミリー" href="omoi-for-us-guide.html">Us</a>
               <a data-doc-link="" data-doc-keywords="アダルツ 同意" href="omoi-for-adults-guide.html">Adults（大人向け）</a>
               <a data-doc-link="" data-doc-keywords="ひとり セルフケア 一人" href="omoi-for-self-care-guide.html">Self-Care</a>
-              <a data-doc-link="" data-doc-keywords="ティーンズ 10代 中高生 中学生 高校生 社会問題 犯罪 SNS 不登校 ヤングケアラー 物語 選択肢 相談先" href="omoi-for-teens-guide.html">Teens</a>
+              <a data-doc-link="" data-doc-keywords="ティーンズ 10代 中高生 中学生 高校生 社会問題 犯罪 SNS 裏アカ 寝落ち通話 動画の拡散 写真加工 闇バイト お金配り 詐欺 物語 選択肢 相談先" href="omoi-for-teens-guide.html">Teens</a>
             </div>
             <details class="docs-group" data-doc-group="">
               <summary class="docs-group-label">機能から探す</summary>
@@ -131,7 +131,7 @@
           <section class="docs-page-content">
             <section>
               <h2 id="local">手元で1台の画面を開く</h2>
-              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/150e876687386cb7de01f34cf933dc5808a106fc">Omoi for Series v3.1のソース</a>を用意し、リポジトリのルートで実行します。1台で画面を確認するだけならビルドは不要です。JavaScriptモジュールと質問データを読み込むため、HTTP経由で開きます。</p>
+              <p><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/tree/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151">Omoi for Series v3.1のソース</a>を用意し、リポジトリのルートで実行します。1台で画面を確認するだけならビルドは不要です。JavaScriptモジュールと質問データを読み込むため、HTTP経由で開きます。</p>
               <pre class="code-block"><code>node e2e/static-server.mjs 4174</code></pre>
               <p><code>http://127.0.0.1:4174/</code> でシリーズ一覧を開きます。カードの表と裏だけを確認したいときは、別のターミナルで次のコマンドを実行し、<code>http://127.0.0.1:4176/preview/</code> を開きます。</p>
               <pre class="code-block"><code>node tools/card-preview.mjs</code></pre>
@@ -147,7 +147,7 @@ node tools/sync-reading.mjs --require-all</code></pre>
               <table class="spec-table">
                 <tbody>
                   <tr><th scope="row"><code>npm test</code></th><td>カード選択、ゲーム進行、送信前後の公開範囲、接続や復帰の処理を確認します。</td></tr>
-                  <tr><th scope="row"><code>npm run verify:data</code></th><td>シリーズの出典と公開状態、追加の問い、画面用の表示文、Usの再生成結果、Teens全8話の選択肢と結末を検査します。</td></tr>
+                  <tr><th scope="row"><code>npm run verify:data</code></th><td>シリーズの出典と公開状態、追加の問い、画面用の表示文、Usの再生成結果、Teens全6話の選択肢と結末を検査します。</td></tr>
                   <tr><th scope="row"><code>verify-us-dataset.mjs</code></th><td>Usの380問、共通の24題、まぎれもの20題、おしゃべり時計24題と承認状態を検証します。</td></tr>
                   <tr><th scope="row"><code>sync-reading.mjs --require-all</code></th><td>8つの質問集と2つのゲームガイドを確認します。ページの不足もエラーになります。</td></tr>
                 </tbody>
@@ -178,12 +178,12 @@ npm run test:e2e</code></pre>
               <h2 id="release">公開時の確認</h2>
               <ol>
                 <li>GitHub Actionsの <code>test</code> では、印刷用PDFを含む配信ファイルを使って各画面を検証します。<code>v3.1</code> へのプッシュ時は、<code>readiness</code> の概要でGitHub Pages、印刷設定、Omoi Liveの検査結果も確認できます。</li>
-                <li>初回はマージする前に<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/docs/card-print-plan.md#ブランチでの確認と公開">印刷用PDFの配信手順</a>に沿って、GitHub Pagesの公開元をGitHub Actionsに設定します。</li>
-                <li><code>main</code> の <code>pages</code> ジョブは配信直前に <code>npm run check:release</code> を実行します。通信仕様が合わない場合は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/README.md#公開構成">本体の手順</a>に沿って同じコミットのWorkerを更新し、<code>pages</code> ジョブを再実行します。</li>
+                <li>初回はマージする前に<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/docs/card-print-plan.md#ブランチでの確認と公開">印刷用PDFの配信手順</a>に沿って、GitHub Pagesの公開元をGitHub Actionsに設定します。</li>
+                <li><code>main</code> の <code>pages</code> ジョブは配信直前に <code>npm run check:release</code> を実行します。通信仕様が合わない場合は<a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/README.md#公開構成">本体の手順</a>に沿って同じコミットのWorkerを更新し、<code>pages</code> ジョブを再実行します。</li>
               </ol>
               <p>本番APIの <code>liveProtocol</code> が<a class="external" href="https://omoi-for.viuk-light.org/shared/live-spec.mjs">配信中の通信仕様</a>の <code>LIVE_PROTOCOL</code> と一致するか確認します。<code>turnstileEnabled</code> は <code>true</code> で、<code>turnstileSiteKey</code> に値が入っている必要があります。</p>
               <p>Couples・Us・Adultsそれぞれで部屋の作成、招待、合流、回答、同じタブからの復帰までを確かめます。Usの「まぎれもの」は3人で確認します。</p>
-              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/.github/workflows/playwright.yml">自動テストの構成</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/150e876687386cb7de01f34cf933dc5808a106fc/tools/series-contracts.mjs">データの件数・承認記録</a><a href="omoi-for-technical.html">技術仕様</a></div>
+              <div class="link-list"><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/.github/workflows/playwright.yml">自動テストの構成</a><a class="external" href="https://github.com/VIUK-Light/Omoi-for-Series/blob/7f6f61ad8c5d3c3715aa2d5ea9a3963b10f5b151/tools/series-contracts.mjs">データの件数・承認記録</a><a href="omoi-for-technical.html">技術仕様</a></div>
             </section>
           </section>
           <nav aria-label="前後の資料" class="document-pagination">

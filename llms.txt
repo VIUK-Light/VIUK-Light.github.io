@@ -16,7 +16,7 @@ Current development focus: Omoi series.
 
 Checked on 2026-12-29. Omoi v3.1 (c19bcdc) has 1,020 base questions (Level 2 351 / Level 3 301 / Level 4 368). Question text and supporting notes are unchanged from v3.0.3 and v3.0.2; v3.1 revises some topic labels. Omoi Kids adds 18 illustrated cards, counted separately. The catalog defaults to v3.1 and keeps earlier versions selectable. https://viuk-light.org/omoi-question-catalog.html
 The operator reviews in-app question reports privately. https://viuk-light.org/omoi-contributing.html#section-2
-Omoi for Series v3.1 includes 116 Couples conversation cards, 33 advice stories and 100 quiz questions. Us has 380 prompts for なんて答える？ (everyone 64, family 166, friends 150). ひとりじめ (5 rounds) and ぴったり半分 (up to 10 rounds) share 24 prompts. まぎれもの has 20 sets of questions and おしゃべり時計 has 24 prompts. Adults has 37 Lite and 66 Deep pairs. Self-Care has 32 Lite and 32 Deep cards. Teens invites middle and high school students to explore social issues in their own lives, including the spread of private images, school absence and the responsibilities of young carers. Its eight stories let readers consider a situation from different perspectives.
+Omoi for Series v3.1 includes 116 Couples conversation cards, 33 advice stories and 100 quiz questions. Us has 380 prompts for なんて答える？ (everyone 64, family 166, friends 150). ひとりじめ (5 rounds) and ぴったり半分 (up to 10 rounds) share 24 prompts. まぎれもの has 20 sets of questions and おしゃべり時計 has 24 prompts. Adults has 37 Lite and 66 Deep pairs. Self-Care has 32 Lite and 32 Deep cards. Teens offers six interactive stories for middle and high school students about relationships, sharing private videos, editing photos, recruitment into crime and online scams. Readers choose a reply and revisit the same situation from another person’s perspective.
 
 ## Question lists (readable without opening the apps)
 
@@ -50,7 +50,7 @@ Index by situation: https://viuk-light.org/questions.html
 - Us and its scoring calculator: https://viuk-light.org/omoi-for-us-guide.html
 - Adults, consent and skipping: https://viuk-light.org/omoi-for-adults-guide.html
 - Self-Care: https://viuk-light.org/omoi-for-self-care-guide.html
-- Teens and eight social issues for students to explore: https://viuk-light.org/omoi-for-teens.html#stories
+- Teens and its six interactive stories: https://viuk-light.org/omoi-for-teens.html#stories
 - Teens reading guide: https://viuk-light.org/omoi-for-teens-guide.html
 - Printing and saving cards as PDFs for Couples, Adults and Self-Care: https://viuk-light.org/omoi-for-print.html
 - Omoi for Series question data and attribution: https://viuk-light.org/omoi-for-data.html

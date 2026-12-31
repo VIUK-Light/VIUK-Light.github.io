@@ -11,6 +11,28 @@
   align-items: center;
   padding-block: var(--space);
 }
+.for-intro .film-intro h2 { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Keep each chapter's film visually separate from the written guide. */
+.for-detail .film-intro { border-bottom: 1px solid var(--line); }
+.release-text .release-film { margin-bottom: 0; }
+.film-intro .release-film video, .release-text .release-film video {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.release-film video:fullscreen { border-radius: 0; }
+.film-intro .release-film figcaption, .release-text .release-film figcaption {
+  text-align: start;
+  gap: 4px 18px;
+  line-height: 1.65;
+}
+.film-intro #film-title, .release-text #film-title {
+  color: var(--ink);
+  font-weight: 700;
+}
 @media (max-width: 800px) {
   .for-intro .film-intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .for-intro .film-intro h2 { margin-bottom: 12px; font-size: clamp(26px, 6.6vw, 34px); }
+  .for-intro .film-intro .guide-link { margin-top: 6px; }
+  .release-text .release-film { margin-top: 18px; }
 }
