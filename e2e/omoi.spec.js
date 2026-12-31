@@ -193,7 +193,7 @@ test('app, Kids, School and Live destinations work without JavaScript', async ({
     const chapter = page.locator(`.chapters a[href="#${id}"]`);
     await expect(chapter).toContainText(label);
     await chapter.click();
-    await expect(page).toHaveURL(new RegExp('#' + id + '$'));
+    await expect(page).toHaveURL(url => url.hash === '#' + id);
     await expect(page.locator('#' + id + ' .more')).toHaveAttribute('href', href);
   }
   await page.getByRole('link', { name: 'Omoi Liveで答える' }).click();
