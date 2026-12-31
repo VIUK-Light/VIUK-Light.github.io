@@ -9,6 +9,10 @@ test('the refreshed catalog supports search, filters, details and pagination', a
   await page.goto('/omoi-question-catalog.html');
 
   await expect(page).toHaveTitle('質問カタログ — Omoi Documentation');
+  const description = `Omoiの最新${source.total.toLocaleString('ja-JP')}問と過去の公開版を、質問IDやキーワード、深さで検索できます。場面や背景、参照元も確認できます。`;
+  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    await expect(page.locator(selector)).toHaveAttribute('content', description);
+  }
   await expect(page.locator('#questionResultCount')).toHaveText(defaultResult);
   await expect(page.getByRole('link', { name: new RegExp(`^${source.commit.slice(0, 7)}`) })).toHaveAttribute(
     'href', `https://github.com/VIUK-Light/Omoi/tree/${source.commit}`
