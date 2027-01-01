@@ -2,7 +2,7 @@
   const form = document.getElementById('contact-form');
   const fields = form.querySelector('.contact-fields');
   const reportFields = document.getElementById('report-fields');
-  const { kind, message, consult, email, service, setting } = form.elements;
+  const { kind, message, consult, email, service, setting, region, purpose } = form.elements;
   const button = form.querySelector('button');
   const status = document.getElementById('contact-status');
   const check = document.getElementById('contact-check');
@@ -91,6 +91,8 @@
     const data = { kind: kind.value, message: message.value.trim(), email: email.value.trim() };
     if (data.kind === 'report') {
       Object.assign(data, { service: service.value, setting: setting.value, consult: consult.checked });
+      if (region.value) data.region = region.value;
+      if (purpose.value) data.purpose = purpose.value;
     }
     fields.disabled = button.disabled = true;
     try {

@@ -3,6 +3,8 @@ const MAX_BYTES = 20 * 1024;
 const OMOI_SERVICES = ['Omoi', 'Omoi School', 'Omoi Kids'];
 const SERVICES = [...OMOI_SERVICES, 'Omoi for Series', 'その他'];
 const SETTINGS = ['小学校', '中学校', '高等学校', '大学・専門学校など', 'その他の教育機関', '地域・団体など'];
+const REGIONS = ['北海道', '東北', '関東', '中部', '近畿', '中国', '四国', '九州・沖縄', '海外'];
+const PURPOSES = ['授業', '道徳・人権教育', '総合学習', '学級活動', '研修', '交流・対話', 'その他'];
 const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$/;
 
 function reply(status, allowed = true) {
@@ -41,18 +43,46 @@ function valid(data) {
     if (!SERVICES.includes(data.service) || !SETTINGS.includes(data.setting)) return false;
     if (typeof data.consult !== 'boolean') return false;
     if (data.consult && (!email || !OMOI_SERVICES.includes(data.service))) return false;
-    keys.push('service', 'setting', 'consult');
+    if ('region' in data && !REGIONS.includes(data.region)) return false;
+    if ('purpose' in data && !PURPOSES.includes(data.purpose)) return false;
+    keys.push('service', 'setting', 'consult', 'region', 'purpose');
   }
   return Object.keys(data).every(key => keys.includes(key));
 }
 
-function emailFor(data, recipient) {
+// This object is the entire private RPC payload. Never spread form fields,
+// delivery details or request headers into the operations queue.
+function makeReceipt(data) {
+  const base = { reference: crypto.randomUUID(), kind: data.kind, productId: null };
+  if (data.kind === 'inquiry') return base;
+  return {
+    ...base, productId: OMOI_SERVICES.includes(data.service) ? 1 : null,
+    service: data.service, setting: data.setting,
+    region: data.region ?? '未回答', purpose: data.purpose ?? '未回答',
+  };
+}
+
+async function recordReceipt(intake, receipt) {
+  // Retrying the same receipt is idempotent. Never retry mail delivery here.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      if ((await intake.receive(receipt))?.ok) return;
+    } catch {
+      // The original receipt is still available in the operator's mailbox.
+    }
+  }
+}
+
+function emailFor(data, recipient, receipt) {
   const report = data.kind === 'report';
   const body = ['返信先　' + (data.email || '記入なし')];
+  if (receipt) body.unshift('受付番号　' + receipt.reference);
   if (report) {
     body.push(
       'サービス　' + data.service,
       '学校・団体　' + data.setting,
+      ...(data.region ? ['地域　' + data.region] : []),
+      ...(data.purpose ? ['利用目的　' + data.purpose] : []),
       '掲載の相談　' + (data.consult ? '連絡可（掲載許可は未取得）' : '連絡不可'),
       '非公開の利用報告です。掲載には紹介文と学校・団体名の扱いについて別途許可が必要です。'
     );
@@ -68,7 +98,7 @@ function emailFor(data, recipient) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (new URL(request.url).pathname !== '/contact') return reply(404, false);
     if (request.headers.get('Origin') !== ORIGIN) return reply(403, false);
     if (request.method === 'OPTIONS') return reply(204);
@@ -96,8 +126,15 @@ export default {
         return reply(403);
       }
       // The binding also restricts delivery to this one verified recipient.
-      const delivery = await env.MAIL.send(emailFor(data, env.CONTACT_TO));
-      return reply(delivery?.messageId ? 200 : 502);
+      const receipt = env.PRODUCT_INTAKE ? makeReceipt(data) : null;
+      const delivery = await env.MAIL.send(emailFor(data, env.CONTACT_TO, receipt));
+      if (!delivery?.messageId) return reply(502);
+      if (receipt) {
+        const task = recordReceipt(env.PRODUCT_INTAKE, receipt);
+        if (ctx) ctx.waitUntil(task);
+        else await task;
+      }
+      return reply(200);
     } catch {
       // Never echo the form, recipient, token or upstream error in logs or responses.
       return reply(503);

@@ -115,3 +115,60 @@ test('provider errors never return success or expose private details', async t =
   assert.equal(failed.status, 503);
   assert.deepEqual(await failed.json(), { ok: false });
 });
+
+test('only the private receipt and permitted options reach the dashboard after mail succeeds', async t => {
+  const { submit, sent, env } = setup(t);
+  const receipts = [];
+  env.PRODUCT_INTAKE = { receive: async receipt => {
+    receipts.push({ receipt, sent: sent.length });
+    return { ok: true };
+  } };
+  const school = { ...report, email: 'school@example.org', consult: true, region: '東北', purpose: '学級活動' };
+  assert.equal((await submit(school)).status, 200);
+  assert.equal((await submit(inquiry)).status, 200);
+  assert.equal((await submit({ ...report, service: 'Omoi for Series' })).status, 200);
+  const references = sent.map(mail => mail.text.match(/^受付番号　([0-9a-f-]{36})\n/)[1]);
+  assert.equal(new Set(references).size, 3);
+  assert.match(sent[0].text, /地域　東北\n利用目的　学級活動/);
+  assert.deepEqual(receipts, [
+    { sent: 1, receipt: { reference: references[0], kind: 'report', productId: 1,
+      service: 'Omoi School', setting: '中学校', region: '東北', purpose: '学級活動' } },
+    { sent: 2, receipt: { reference: references[1], kind: 'inquiry', productId: null } },
+    { sent: 3, receipt: { reference: references[2], kind: 'report', productId: null,
+      service: 'Omoi for Series', setting: '中学校', region: '未回答', purpose: '未回答' } },
+  ]);
+});
+
+test('untrusted fields, rejected mail and rejected proofs never create a receipt', async t => {
+  const { submit, verify, env, sent } = setup(t);
+  const receipts = [];
+  env.PRODUCT_INTAKE = { receive: async value => receipts.push(value) };
+  for (const data of [
+    { ...report, purpose: '授業、詳しい内容' }, { ...report, region: 'person@example.org' },
+    { ...inquiry, region: '関東' }, { ...report, reference: crypto.randomUUID() },
+  ]) assert.equal((await submit(data)).status, 400);
+  assert.equal(verify.mock.callCount(), 0);
+  env.MAIL.send = async () => ({});
+  assert.equal((await submit(inquiry)).status, 502);
+  env.MAIL.send = async () => { throw new Error('delivery failed'); };
+  assert.equal((await submit(inquiry)).status, 503);
+  verify.mock.mockImplementationOnce(async () => Response.json({ success: false }));
+  assert.equal((await submit(report)).status, 403);
+  assert.equal(sent.length, 0);
+  assert.deepEqual(receipts, []);
+});
+
+test('a failed queue retries with the same reference and never resends mail', async t => {
+  const { submit, env, sent } = setup(t);
+  const attempts = [];
+  env.PRODUCT_INTAKE = { receive: async value => {
+    attempts.push(value.reference);
+    throw new Error('outage');
+  } };
+  const response = await submit(inquiry);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(sent.length, 1);
+  assert.equal(attempts.length, 2);
+  assert.equal(attempts[0], attempts[1]);
+});
