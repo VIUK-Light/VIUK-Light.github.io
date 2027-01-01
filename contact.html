@@ -88,6 +88,34 @@
                   <option>地域・団体など</option>
                 </select>
               </div>
+              <div>
+                <label for="region">地域 <small>任意</small></label>
+                <select id="region" name="region">
+                  <option value="">回答しない</option>
+                  <option>北海道</option>
+                  <option>東北</option>
+                  <option>関東</option>
+                  <option>中部</option>
+                  <option>近畿</option>
+                  <option>中国</option>
+                  <option>四国</option>
+                  <option>九州・沖縄</option>
+                  <option>海外</option>
+                </select>
+              </div>
+              <div>
+                <label for="purpose">主な利用目的 <small>任意</small></label>
+                <select id="purpose" name="purpose">
+                  <option value="">回答しない</option>
+                  <option>授業</option>
+                  <option>道徳・人権教育</option>
+                  <option>総合学習</option>
+                  <option>学級活動</option>
+                  <option>研修</option>
+                  <option>交流・対話</option>
+                  <option>その他</option>
+                </select>
+              </div>
             </fieldset>
             <div>
               <label for="message"><span id="message-label">お問い合わせ内容</span> <small>必須・2,000文字まで</small></label>
@@ -103,7 +131,7 @@
               <input id="email-address" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="name@example.com">
             </div>
             <p class="contact-note" id="preview-note" hidden>プレビューでは入力欄を確認できます。実際の送信は公式サイト（viuk-light.org）でご利用ください。</p>
-            <p class="contact-note">送信内容は運営に届きます。<a href="privacy.html#contact">入力情報の取り扱い</a></p>
+            <p class="contact-note">送信内容は運営に届きます。受付番号と分類は対応管理のため365日間保存します。<a href="privacy.html#contact">入力情報の取り扱い</a></p>
           </fieldset>
           <div id="contact-check"></div>
           <div class="contact-actions">
@@ -174,7 +202,7 @@
       <p class="footer-legal">VIUK-Light is an independent project and is not incorporated.<br>VIUK-Lightは独立したプロジェクトであり、法人ではありません。</p>
     </div>
   </footer>
-<script src="contact.js?v=20261231-adoption" defer></script>
+<script src="contact.js?v=20270101-receipts" defer></script>
 <script src="site-nav.js?v=20261017-ja-1" defer></script>
 </body>
 </html>

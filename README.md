@@ -54,6 +54,8 @@ python3 tools/sync-omoi-data.py --check
 - Turnstileは `viuk-light.org` で使い、公開サイトキーはフォームの `data-sitekey`、秘密鍵はWorkerのシークレット `TURNSTILE_SECRET` に設定します。
 - `MAIL` は送信先を1件に制限する `send_email` バインディングです。宛先には `contact@viuk-light.org` の確認済み転送先を使い、同じ値をシークレット `CONTACT_TO` に設定します。転送先の変更時は両方を更新してください。
 - `LIMITER` は専用の名前空間を持つRate Limitingバインディングで、IPアドレスごとに60秒に5回を上限とします。
+- Workspace の受付記録を有効にするには、Worker `viuk-light-dashboard` の `ProductIntake` エントリーポイントを `PRODUCT_INTAKE` の名前で Service Binding に追加します。送信成功後にランダムな受付番号と定型の分類だけを送ります。受付番号は原文のメールにも入ります。メール本文、返信先、相談の希望、IP アドレス、認証情報は渡しません。
+- 追加の任意項目に対応する Worker を先に反映します。プライバシーポリシーの公開と Workspace 側の受信準備を確認してから連携を有効にします。未設定のときはメールのみが届きます。連携失敗時でもメールは再送しません。
 
 ローカル環境は入力画面の確認用です。以下のテストは外部の認証とメール送信を模擬します。
 

@@ -130,3 +130,25 @@ test('report controls fit narrow screens and dark mode', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
+
+test('school options are voluntary, fit on a phone and stay out of inquiries', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  const requests = await setup(page, [200, 200]);
+  await page.goto('/contact.html?type=report#form');
+  await page.locator('#service').selectOption('Omoi School');
+  await page.locator('#setting').selectOption('高等学校');
+  await page.getByRole('combobox', { name: /地域/ }).selectOption('九州・沖縄');
+  await page.getByRole('combobox', { name: /主な利用目的/ }).selectOption('道徳・人権教育');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('#message').fill('授業で使いました。');
+  await page.getByRole('button', { name: '利用報告を送る' }).click();
+  await expect(page.getByRole('status')).toContainText('利用報告を受け付けました');
+  expect(requests[0]).toMatchObject({ region: '九州・沖縄', purpose: '道徳・人権教育' });
+  await page.locator('#region').selectOption('東北');
+  await page.getByRole('radio', { name: 'お問い合わせ' }).check();
+  await expect(page.locator('#region')).toBeHidden();
+  await page.locator('#message').fill('質問です。');
+  await page.getByRole('button', { name: '送信する' }).click();
+  await expect.poll(() => requests.length).toBe(2);
+  expect(requests[1]).toEqual({ kind: 'inquiry', email: '', message: '質問です。', token: 'test-token' });
+});
